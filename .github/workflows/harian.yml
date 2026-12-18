@@ -44,7 +44,8 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add riwayat.csv skenario_riwayat.csv arsip_kuartal
           git diff --cached --quiet || git commit -m "riwayat $(date +%F)"
-          git push
+          git pull --rebase -X theirs origin main || git rebase --abort
+          git push || echo "Riwayat tidak terunggah (repo berubah di tengah jalan); halaman tetap diterbitkan."
       - name: Siapkan halaman
         run: |
           python buat_beranda.py
