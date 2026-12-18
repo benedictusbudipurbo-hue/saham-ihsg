@@ -875,6 +875,17 @@ def analisa_sendiri(h, a, rs, ihsg_r3m, sk):
             f'Timbangan ini aturan tetap yang sama untuk semua saham, tidak mengambil target/rekomendasi analis lain.</p></div>')
 
 
+def blok_sinyal(h, sk):
+    d = dua_potensi(h, sk)
+    w = {"BELI bertahap": "#3fb950", "TAHAN / tunggu": "#d29922", "JUAL / hindari": "#f85149"}[d["sg"]]
+    return f"""<div class="kotak" style="border-left:4px solid {w}"><div class="kecil">SINYAL MENURUT ATURAN ALAT (bukan nasihat)</div>
+<h3 style="color:{w}">{e(d['sg'])}</h3><p>Karena {e(d['sa'])}. Fundamental: <b>{e(d['fl'])}</b>{'' if d['fp'] is None else f" (skor {d['fp']:+g})"}
+· Harga 3 bulan: <b>{e(d['ha'])}</b>.</p>
+<!--UJI_SINYAL--><p class="redup">Aturan: BELI bertahap = fundamental kuat (skor ≥ 4); JUAL/hindari = fundamental lemah
+(skor &lt; 0, risiko ambruk); sisanya TAHAN. Arah harga hanya mengatur cara masuk karena di uji mundur hampir setara tebakan. Saya bukan penasihat berlisensi:
+ini keluaran aturan yang sama untuk semua saham, bukan saran untuk keadaan keuanganmu.</p></div>"""
+
+
 def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
     b = h["b"]
     ubah = b[-1]["c"] - b[-2]["c"] if len(b) > 1 else 0
@@ -886,6 +897,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <div class="kanan"><div class="harga">Rp{ribu(h['harga'])}</div><div class="{'naik' if ubah >= 0 else 'turun'}">{ubah:+,.0f} ({pct(100 * ubah / (b[-2]['c'] or 1))})</div></div></div>
 <div class="kotak"><div class="kecil">KESIMPULAN</div><h3>{e(judul)}</h3><p>{e(kalimat)}</p></div>
 <div class="ubin6">{ubin(h, a)}</div>
+{blok_sinyal(h, sk)}
 {analisa_sendiri(h, a, rs, ihsg_r3m, sk)}
 <div class="kotak"><h4>Pertumbuhan per kuartal (Rp miliar)</h4>
 <div class="legenda"><i style="background:#58a6ff"></i>Pendapatan <i style="background:#3fb950"></i>Laba usaha <i style="background:#e6edf3"></i>Laba bersih <i style="background:#f0883e"></i>Rugi</div>
@@ -900,6 +912,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <div class="dua"><div class="kotak"><h4>Karakter dari sejarah harganya</h4>{blok_karakter(h)}</div>
 <div class="kotak">{blok_pembanding(h, rekan, rs, ihsg_r3m, a)}</div></div>
 {blok_skenario(sk, h)}
+<!--UJI_MUNDUR-->
 <div class="kotak"><h4>Yang perlu dipantau</h4><ol>{pantau(h, a, sk)}</ol></div>
 <p class="kaki">Sumber: Yahoo Finance (laporan kuartal & harga), dihitung otomatis {date.today():%d-%m-%Y}. Cocokkan dengan laporan resmi di idx.co.id. Alat belajar, bukan rekomendasi beli/jual.</p>
 </section>"""
@@ -1000,6 +1013,8 @@ JELAJAH_HTML = """
 <div class="dua2">
 <div><div class="kecil">POTENSI FUNDAMENTAL (bisnis)</div>
 <select id="ff"><option value="">Semua</option><option value="kuat">kuat</option><option value="baik+">baik atau kuat</option><option value="netral">netral</option><option value="lemah">lemah</option></select></div>
+<div><div class="kecil">SINYAL ATURAN</div>
+<select id="fs"><option value="">Semua</option><option>BELI bertahap</option><option>TAHAN / tunggu</option><option>JUAL / hindari</option></select></div>
 <div><div class="kecil">POTENSI HARGA (3 bulan)</div>
 <select id="fh"><option value="">Semua</option><option value="cenderung naik">cenderung naik</option><option value="mendatar">mendatar</option><option value="cenderung turun">cenderung turun</option></select></div>
 </div>
@@ -1024,7 +1039,7 @@ JELAJAH_HTML = """
 <div id="jml" class="redup"></div>
 </div>
 <div class="gulir"><table id="tbl"><thead><tr>
-<th data-k="k" class="kiri">Saham</th><th data-k="fp">Fundamental</th><th data-k="pn">Harga 3 bln</th><th data-k="v">Analisa</th><th data-k="h">Harga</th><th data-k="r3">3 bln</th>
+<th data-k="k" class="kiri">Saham</th><th data-k="sg">Sinyal</th><th data-k="fp">Fundamental</th><th data-k="pn">Harga 3 bln</th><th data-k="v">Analisa</th><th data-k="h">Harga</th><th data-k="r3">3 bln</th>
 <th data-k="dp">Dr puncak</th><th data-k="per">PER</th><th data-k="pbv">P/BV</th><th data-k="roe">ROE</th>
 <th data-k="y">Div</th><th data-k="s">Skor</th><th data-k="t">Rp M/hr</th></tr></thead><tbody></tbody></table></div>
 <style>
@@ -1042,7 +1057,7 @@ details summary{cursor:pointer;color:#58a6ff;font-size:13px;margin:4px 0}
 #tbl a{color:#e6edf3;text-decoration:none} .pos{color:#3fb950} .neg{color:#f85149} .bintang{color:#d29922}
 .dua2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0} .dua2 .kecil{font-size:10px;margin-bottom:2px}
 .chip button.f{border-color:#3fb950;color:#3fb950} .chip button.h{border-color:#58a6ff;color:#58a6ff}
-.tagf{color:#3fb950} .tagh{color:#58a6ff} td .kecil2{font-size:11px;color:#8b949e}
+.kun{color:#d29922} .tagf{color:#3fb950} .tagh{color:#58a6ff} td .kecil2{font-size:11px;color:#8b949e}
 .ket{font-size:12px;color:#8b949e;margin:6px 0}
 #tbl tr.alasan td{white-space:normal;font-size:12px;color:#c9d1d9;text-align:left;border-bottom:1px solid #30363d;padding:2px 6px 8px;max-width:600px}
 #tbl tr.alasan .wk{color:#8b949e}
@@ -1061,7 +1076,7 @@ function isi(sel,kunci){var u={};DATA.forEach(function(d){u[d[kunci]]=(u[d[kunci
 isi($('fg'),'g');isi($('fc'),'c');
 function f(v,d){if(v===null||v===undefined)return '–';return v.toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
 function pc(v){if(v===null||v===undefined)return '–';return '<span class="'+(v>=0?'pos':'neg')+'">'+(v>0?'+':'')+f(v,1)+'%</span>'}
-function baca(){var q={};['cari','fg','fc','fv','ff','fh'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
+function baca(){var q={};['cari','fg','fc','fv','ff','fh','fs'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
  if($('fx').checked)q.fx=1;q.u=urut.k+(urut.arah>0?'+':'-');return q}
 function tulisHash(q){var s=Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&');history.replaceState(null,'','#'+s)}
 function muatHash(){var h=location.hash.slice(1);if(!h)return;h.split('&').forEach(function(p){var kv=p.split('=');var k=kv[0],v=decodeURIComponent(kv[1]||'');
@@ -1073,8 +1088,9 @@ function lolos(d,q){
  if(q.fx&&!d.x)return false;
  if(q.ff){if(q.ff==='baik+'){if(d.fl!=='baik'&&d.fl!=='kuat')return false}else if(d.fl!==q.ff)return false}
  if(q.fh&&d.ha!==q.fh)return false;
- if(q.pn!==undefined&&!(d.pn!==null&&d.pn>=n('pn')))return false;
+ if(q.fs&&d.sg!==q.fs)return false;
  var n=function(k){return parseFloat(String(q[k]).replace(',','.'))};
+ if(q.pn!==undefined&&!(d.pn!==null&&d.pn>=n('pn')))return false;
  if(q.per!==undefined&&!(d.per!==null&&d.per<=n('per')))return false;
  if(q.pbv!==undefined&&!(d.pbv!==null&&d.pbv<=n('pbv')))return false;
  if(q.roe!==undefined&&!(d.roe!==null&&d.roe>=n('roe')))return false;
@@ -1093,17 +1109,18 @@ function gambar(){var q=baca();tulisHash(q);
   th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===k?(urut.arah>0?' ▲':' ▼'):'')});
  $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+
   '<div>'+d.n.replace(/</g,'&lt;')+'</div><div>'+d.g+' · '+d.c+'</div></a></td>'+
+  '<td class="'+(d.sg[0]==='B'?'pos':d.sg[0]==='J'?'neg':'kun')+'"><b>'+d.sg.split(' ')[0]+'</b></td>'+
   '<td class="'+(d.fl==='kuat'||d.fl==='baik'?'pos':d.fl==='lemah'?'neg':'redup')+'">'+d.fl+(d.fp===null?'':'<div class="kecil2">skor '+(d.fp>0?'+':'')+d.fp+'</div>')+'</td>'+
   '<td class="'+(d.ha==='cenderung naik'?'tagh':d.ha==='cenderung turun'?'neg':'redup')+'">'+d.ha+(d.pn===null?'':'<div class="kecil2">naik '+d.pn+'% · ↑'+f(d.up,0)+'%</div>')+'</td>'+
   '<td class="'+(WV[d.v]||'redup')+'">'+d.v+'</td><td>'+f(d.h)+'</td><td>'+pc(d.r3)+'</td><td>'+pc(d.dp)+'</td>'+
   '<td>'+(d.per===null?'–':f(d.per,1)+'x')+'</td><td>'+(d.pbv===null?'–':f(d.pbv,2)+'x')+'</td>'+
   '<td>'+(d.roe===null?'–':f(d.roe,0)+'%')+'</td><td>'+(d.y===null||d.y===0?'–':f(d.y,1)+'%')+'</td>'+
   '<td>'+(d.s===null||d.s===undefined?'–':(d.s>0?'+':'')+d.s)+'</td><td>'+f(d.t,0)+'</td></tr>'+
-  ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="13"><div class="isi">'+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
-function kosong(){['cari','fg','fc','fv','ff','fh'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
+  ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="14"><div class="isi"><b>'+d.sg+'</b>: '+d.sa+'. '+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
+function kosong(){['cari','fg','fc','fv','ff','fh','fs'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
 document.querySelectorAll('#tbl th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;
  if(urut.k===k)urut.arah=-urut.arah;else{urut.k=k;urut.arah=(k==='k'||k==='per'||k==='pbv'||k==='dp')?1:-1}gambar()}});
-['cari','fg','fc','fv','ff','fh','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
+['cari','fg','fc','fv','ff','fh','fs','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
 $('cepatF').onclick=function(){kosong();$('ff').value='baik+';urut={k:'fp',arah:-1};gambar()};
 $('cepatH').onclick=function(){kosong();$('fh').value='cenderung naik';urut={k:'pn',arah:-1};gambar()};
 $('cepatFH').onclick=function(){kosong();$('ff').value='baik+';$('fh').value='cenderung naik';urut={k:'fp',arah:-1};gambar()};
@@ -1147,6 +1164,30 @@ def alasan_harga(h, sk):
     return f"{arah[0].upper() + arah[1:]} karena " + "; ".join(a) + ".", waktu
 
 
+SINYAL = ("BELI bertahap", "TAHAN / tunggu", "JUAL / hindari")
+
+
+def sinyal_aturan(fl, ha):
+    """Sinyal menurut aturan alat (BUKAN nasihat). Disusun dari uji mundur 18 Des 2026:
+    - fundamental KUAT konsisten mengalahkan saham biasa (+11% s.d. +15% median 12 bln, dua uji);
+      "baik" justru kalah (-6%), jadi hanya "kuat" yang diberi BELI;
+    - fundamental LEMAH: median kadang tinggi (reli saham spekulatif) tetapi 1 dari 10 ambruk ~-80%,
+      jadi sinyalnya soal RISIKO, bukan perkiraan hasil;
+    - arah harga 3 bln hampir setara tebakan: hanya dipakai untuk cara masuk (bertahap).
+    -> (sinyal, alasan)"""
+    if fl == "kuat":
+        if ha == "cenderung turun":
+            return SINYAL[0], "bisnis kuat; harga sedang cenderung turun, jadi cicil pelan-pelan, jangan sekaligus"
+        return SINYAL[0], "bisnis kuat (kelompok yang di uji mundur paling sering mengalahkan saham biasa)"
+    if fl == "lemah":
+        return SINYAL[2], ("bisnis lemah: di uji mundur 1 dari 10 saham kelompok ini ambruk sekitar 80% dalam setahun; "
+                           "kenaikan besarnya ada, tetapi seperti undian")
+    if fl in ("baik", "netral"):
+        return SINYAL[1], (f"bisnis {fl}: di uji mundur kelompok ini tidak lebih baik dari saham biasa, "
+                           "jadi belum ada alasan kuat untuk menambah atau menjual")
+    return SINYAL[1], "data fundamental tidak cukup untuk menilai"
+
+
 def dua_potensi(h, sk):
     """Dua penilaian TERPISAH untuk halaman jelajah:
     - fundamental (fp/fl): skor laporan keuangan per industri (-5..+5) + arah laba usaha
@@ -1168,7 +1209,9 @@ def dua_potensi(h, sk):
         pn = round(next(x["p"] for x in sk["skenario"] if x["nama"] == "Naik"))
         up = round(100 * (sk["naik_t"] / sk["harga"] - 1), 1)
     alasan, waktu = alasan_harga(h, sk)
-    return {"fp": fp, "fl": fl or "-", "ha": ha or "-", "pn": pn, "up": up, "al": alasan, "wk": waktu}
+    sg, sa = sinyal_aturan(fl, ha or "-")
+    return {"fp": fp, "fl": fl or "-", "ha": ha or "-", "pn": pn, "up": up, "al": alasan, "wk": waktu,
+            "sg": sg, "sa": sa}
 
 
 def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8, sorot=()):
