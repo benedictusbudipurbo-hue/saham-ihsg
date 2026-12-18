@@ -228,7 +228,7 @@ def kesimpulan(h, a, rs, sk):
         kalimat += (f" Angka konsolidasi: kepentingan minoritas {rp_t(a['minoritas'])}, jadi sebagian kas "
                     "milik anak usaha dan diskon riilnya lebih kecil dari yang terlihat.")
     if sk:
-        kalimat += f" Arah harga 3 bulan: {sk['arah']} (jejak volume: {sk['akm']['label']})."
+        kalimat += f" Arah harga 3 bulan: {sk['arah']}."
     return judul[0].upper() + judul[1:], kalimat
 
 
@@ -381,7 +381,7 @@ def pantau(h, a, sk):
         if sk.get("broker") and sk["broker"].get("ada"):
             t.append("Broker summary terbaru: siapa mengumpulkan vs melepas")
         else:
-            t.append(f"Jejak volume ({sk['akm']['label']}); ekspor broker summary ke folder broker/ untuk melihat siapa yang memegang")
+            t.append("Ekspor broker summary ke folder broker/ untuk melihat siapa yang memegang (jejak volume OBV/CMF tidak berguna di uji mundur)")
     if h["profil"] == "investasi":
         t.append("Nilai pasar anak usaha yang tercatat × % kepemilikan vs market cap (sum-of-the-parts)")
     if h["profil"] == "bank":
@@ -840,10 +840,6 @@ def analisa_sendiri(h, a, rs, ihsg_r3m, sk):
         if sk["ma200"] and h["harga"] < sk["ma200"]:
             minus.append((1, "Harga masih di bawah MA200 (tren besar belum berbalik)"))
             ubah.append(f"Harga kembali di atas MA200 ({ribu(sk['ma200'])}) dan bertahan")
-        if sk["akm"]["skor"] >= 2:
-            plus.append((1, "Volume menunjukkan pola dikumpulkan"))
-        elif sk["akm"]["skor"] <= -2:
-            minus.append((1, "Volume menunjukkan pola dibuang"))
     sp, sm = sum(w for w, _ in plus), sum(w for w, _ in minus)
     if sp - sm >= 3:
         vonis = "Bukti condong positif"
@@ -1050,7 +1046,7 @@ JELAJAH_HTML = """
 <label><input type="checkbox" id="fx"> Pantauan & kandidat saja</label>
 <button id="cepat1" type="button">PER rendah + ROE tinggi</button><button id="cepat2" type="button">Tumbuh stabil terkoreksi</button>
 <button id="cepat3" type="button">Dividen tinggi</button><button id="nol" type="button">Hapus filter</button></div>
-<div class="ket"><b class="tagf">Fundamental</b> = bisnisnya membaik/sehat (laporan keuangan per industri + arah laba usaha). <b class="tagh">Harga</b> = harga cenderung naik 3 bulan (tren, sebaran sejarah, jejak volume; % = peluang skenario Naik, ↑ = jarak ke target). Keduanya bisa berlawanan: bisnis bagus belum tentu harganya sedang naik.</div>
+<div class="ket"><b class="tagf">Fundamental</b> = bisnisnya membaik/sehat (laporan keuangan per industri + arah laba usaha). <b class="tagh">Harga</b> = harga cenderung naik 3 bulan (tren MA200, sebaran sejarah; % = peluang skenario Naik, ↑ = jarak ke target). Keduanya bisa berlawanan: bisnis bagus belum tentu harganya sedang naik.</div>
 <div id="jml" class="redup"></div>
 </div>
 <div class="gulir"><table id="tbl"><thead><tr>
@@ -1164,7 +1160,6 @@ def alasan_harga(h, sk):
     if r3:
         naik3 = 100 * sum(1 for x in r3 if x > 0) / len(r3)
         a.append(f"dulu dalam keadaan serupa harga naik dalam 3 bulan di {naik3:.0f}% kejadian")
-    a.append(f"jejak volume {sk['akm']['label']}")
     sken = {x["nama"]: x for x in sk["skenario"]}
     hari = lambda xs: statistics.median(xs) if xs else None
     def jangka(hr):
@@ -1208,7 +1203,7 @@ def dua_potensi(h, sk):
     - fundamental (fp/fl): skor laporan keuangan per industri (-5..+5) + arah laba usaha
       kuartalan (+1 naik, -1 turun). Menjawab: apakah bisnisnya membaik/sehat?
     - harga (ha/pn/up): arah 3 bulan dari skenario.py (tren MA200, sebaran sejarah,
-      jejak volume), peluang skenario Naik, dan jarak ke target naik. Menjawab: apakah
+      tanpa jejak volume sejak 18 Des 2026), peluang skenario Naik, dan jarak ke target naik. Menjawab: apakah
       harganya cenderung naik dalam 3 bulan? Keduanya bisa berbeda arah."""
     fp = h.get("f_skor")
     q = h.get("_q") or {}

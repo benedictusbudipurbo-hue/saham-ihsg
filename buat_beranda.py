@@ -25,6 +25,8 @@ def main():
     item = [("Petunjuk cara pakai (baca dulu)", "petunjuk.html" if os.path.exists(os.path.join(HASIL, "petunjuk.html")) else None),
             ("Ringkasan semua saham (cari kode, kelompok, karakter)", "emiten/index.html"
              if os.path.exists(os.path.join(HASIL, "emiten", "index.html")) else None),
+            ("Indeks Takut–Serakah BEI (suasana pasar)", "takut_serakah.html"
+             if os.path.exists(os.path.join(HASIL, "takut_serakah.html")) else None),
             ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
             ("Laporan harian seluruh IHSG", terbaru("laporan_*.html")),
             ("Skenario arah harga + rapor ketepatan", terbaru("skenario_*.html")),

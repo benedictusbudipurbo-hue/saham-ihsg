@@ -52,6 +52,7 @@ jobs:
           python puncak.py || echo "Perkiraan puncak gagal"
           python elliott.py || echo "Elliott gagal"
           python volume.py || echo "Volume gagal"
+          python takut_serakah.py || echo "Takut-serakah gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
       - uses: actions/upload-pages-artifact@v3

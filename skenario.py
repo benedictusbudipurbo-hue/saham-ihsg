@@ -300,10 +300,11 @@ def buat_skenario(h, b):
     akm = jejak_akumulasi(b)
 
     # kecenderungan: sebaran 3 bulan (simetris; peluang balapan tidak dipakai karena
-    # jarak batas atas dan bawah berbeda) + jejak akumulasi + tren MA200
+    # jarak batas atas dan bawah berbeda) + tren MA200. Jejak akumulasi (OBV/CMF) TIDAK dipakai lagi
+    # sejak 18 Des 2026: uji mundur 34.959 kejadian, akumulasi vs distribusi selisih -0,1% (tak berguna).
     r3 = st["ret"][63]
     naik3 = 100 * sum(1 for x in r3 if x > 0) / len(r3) if r3 else 50
-    poin = (naik3 - 50) / 10 + akm["skor"] + (1 if c > (ma200 or c) else -1) + \
+    poin = (naik3 - 50) / 10 + (1 if c > (ma200 or c) else -1) + \
         (1 if ma200 and ma200_lalu and ma200 > ma200_lalu else -1)
     arah = ("cenderung naik" if poin >= 2.5 else "cenderung turun" if poin <= -2.5 else "mendatar / belum jelas")
 
@@ -559,6 +560,7 @@ terang = 80% tengah) untuk 1, 3 dan 6 bulan ke depan.</p>
 <div class="dua"><div><h3>Resistance (penghalang naik)</h3><ul>{lv(sk['atas'])}</ul></div>
 <div><h3>Support (penahan turun)</h3><ul>{lv(sk['bawah'])}</ul></div></div>
 <h3>Jejak kumpul / buang dari harga + volume: {sk['akm']['label']}</h3>
+<p class="kecilteks">Hanya informasi: sejak 18 Des 2026 tidak dipakai untuk arah karena di uji mundur tidak berguna (lihat Handbook).</p>
 <ul>{''.join(f'<li>{html.escape(a)}</li>' for a in sk['akm']['alasan'])}</ul>
 <h3>Ringkasan broker (siapa simpan, siapa buang)</h3>{bagian_broker}</div>"""
 

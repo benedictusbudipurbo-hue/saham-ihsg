@@ -13,5 +13,6 @@ rem Uji mundur (halaman gabungan + rapor di tiap kartu saham)
 "C:\Espressif\tools\python\python.exe" puncak.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" elliott.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" volume.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
+"C:\Espressif\tools\python\python.exe" takut_serakah.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 rem Hapus cache data lebih dari 7 hari
 forfiles /p cache /d -7 /c "cmd /c if @isdir==TRUE rmdir /s /q @path" 2>nul
