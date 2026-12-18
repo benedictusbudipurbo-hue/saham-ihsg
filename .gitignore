@@ -4,3 +4,4 @@ __pycache__/
 situs/
 *.pyc
 CLAUDE.md
+.alat/
