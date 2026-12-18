@@ -1249,7 +1249,7 @@ def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8, soro
             "y": bulat(h.get("yield")), "dp": bulat(100 * (h["harga"] / h["tinggi52"] - 1)) if h.get("tinggi52") else None,
             "t": bulat(h.get("nilai20", 0) / 1e9), "s": h.get("total"),
             "x": 1 if h["kode"] in (sorot or ()) else 0, **dua_potensi(h, sk_map.get(h["kode"]))})
-    isi = (f'<nav><a href="../index.html">&#8592; beranda</a></nav>'
+    isi = (f'<nav><a href="../index.html">&#8592; beranda</a> · <a href="../petunjuk.html">cara pakai</a></nav>'
            f'<h2 style="font-size:24px;margin:8px 0">Jelajah saham · {date.today():%d-%m-%Y}</h2>'
            f'<p class="redup">{len(baris)} saham (likuid + pantauan + kandidat + tambahan). Filter tersimpan di alamat '
            f'halaman, jadi bisa dijadikan bookmark.</p>' + JELAJAH_HTML

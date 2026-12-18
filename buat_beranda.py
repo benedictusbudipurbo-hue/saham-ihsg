@@ -14,7 +14,16 @@ def terbaru(pola):
 
 def main():
     os.makedirs(HASIL, exist_ok=True)
-    item = [("Ringkasan semua saham (cari kode, kelompok, karakter)", "emiten/index.html"
+    try:
+        import ringkasan as RK
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "petunjuk_isi.html"), encoding="utf-8") as f:
+            isi = f.read()
+        with open(os.path.join(HASIL, "petunjuk.html"), "w", encoding="utf-8") as f:
+            f.write(RK.halaman("Petunjuk cara pakai", isi))
+    except Exception as ex:
+        print("Petunjuk gagal dibuat:", ex)
+    item = [("Petunjuk cara pakai (baca dulu)", "petunjuk.html" if os.path.exists(os.path.join(HASIL, "petunjuk.html")) else None),
+            ("Ringkasan semua saham (cari kode, kelompok, karakter)", "emiten/index.html"
              if os.path.exists(os.path.join(HASIL, "emiten", "index.html")) else None),
             ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
             ("Laporan harian seluruh IHSG", terbaru("laporan_*.html")),
