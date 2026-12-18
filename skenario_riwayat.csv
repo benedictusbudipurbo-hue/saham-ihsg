@@ -75,3 +75,6 @@ tanggal,kode,harga,atas,bawah,hari,p_naik,p_turun,p_datar,arah,hasil,tgl_hasil
 2026-12-17,JSMR,2770,3180,1965,63,35,6,59,mendatar / belum jelas,,
 2026-12-17,ACES,372,412,316,63,80,17,3,cenderung naik,,
 2026-12-17,ITMG,24950,30700,21925,63,39,41,20,cenderung naik,,
+2026-12-18,UNTR,24900,28800,21875,63,39,42,19,cenderung turun,,
+2026-12-18,JSMR,2770,3180,1965,63,35,6,59,cenderung turun,,
+2026-12-18,PGAS,1550,1840,1360,63,33,49,18,mendatar / belum jelas,,
