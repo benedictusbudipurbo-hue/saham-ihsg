@@ -50,6 +50,7 @@ jobs:
         run: |
           python uji_backtest.py || echo "Uji mundur gagal"
           python puncak.py || echo "Perkiraan puncak gagal"
+          python elliott.py || echo "Elliott gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
       - uses: actions/upload-pages-artifact@v3

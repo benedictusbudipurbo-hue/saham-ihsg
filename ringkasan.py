@@ -886,6 +886,17 @@ def blok_sinyal(h, sk):
 ini keluaran aturan yang sama untuk semua saham, bukan saran untuk keadaan keuanganmu.</p></div>"""
 
 
+def penanda_grafik(sk):
+    """Penanda untuk puncak.py: grafik + kotak Sekilas diisi sesudah laporan. Data skenario disimpan sebagai JSON."""
+    if not sk:
+        return "<!--GRAFIK-->"
+    d = {"atas": [[v, k] for v, k, _ in sk["atas"]], "bawah": [[v, k] for v, k, _ in sk["bawah"]],
+         "naik_t": sk["naik_t"], "turun_t": sk["turun_t"], "arah": sk["arah"].split(" /")[0],
+         "rentang": {k: {"10": v[10], "25": v[25], "75": v[75], "90": v[90]} for k, v in sk["rentang"].items()},
+         "p": {x["nama"]: round(x["p"]) for x in sk["skenario"]}}
+    return "<!--SK:" + json.dumps(d, ensure_ascii=True).replace("--", "- -") + "--><!--GRAFIK-->"
+
+
 def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
     b = h["b"]
     ubah = b[-1]["c"] - b[-2]["c"] if len(b) > 1 else 0
@@ -896,6 +907,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <div class="redup">{e(h['nama'])} · {e(K.PROFIL[h['profil']]['nama'])}</div></div>
 <div class="kanan"><div class="harga">Rp{ribu(h['harga'])}</div><div class="{'naik' if ubah >= 0 else 'turun'}">{ubah:+,.0f} ({pct(100 * ubah / (b[-2]['c'] or 1))})</div></div></div>
 <div class="kotak"><div class="kecil">KESIMPULAN</div><h3>{e(judul)}</h3><p>{e(kalimat)}</p></div>
+{penanda_grafik(sk)}
 <div class="ubin6">{ubin(h, a)}</div>
 {blok_sinyal(h, sk)}
 {analisa_sendiri(h, a, rs, ihsg_r3m, sk)}
@@ -913,6 +925,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <div class="kotak">{blok_pembanding(h, rekan, rs, ihsg_r3m, a)}</div></div>
 {blok_skenario(sk, h)}
 <!--PUNCAK-->
+<!--ELLIOTT-->
 <!--UJI_MUNDUR-->
 <div class="kotak"><h4>Yang perlu dipantau</h4><ol>{pantau(h, a, sk)}</ol></div>
 <p class="kaki">Sumber: Yahoo Finance (laporan kuartal & harga), dihitung otomatis {date.today():%d-%m-%Y}. Cocokkan dengan laporan resmi di idx.co.id. Alat belajar, bukan rekomendasi beli/jual.</p>

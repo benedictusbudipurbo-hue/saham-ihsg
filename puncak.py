@@ -207,6 +207,152 @@ Rp{rp(ekstrem)} ({pc(sudah)}). {pers}Dari {r["n"]} episode {ek} lampau (semua sa
 (cepat/median/lama), bukan pasangan kolom harga di atasnya; 0 = {kata} episode itu sudah lewat pada umur ini.{saran}{uji_t} Rentang dari sejarah, bukan janji; tren bisa patah kapan saja oleh berita/laporan.</p></div>"""
 
 
+def info_horizon(b, eps, pool):
+    """Ringkasan tren berjalan untuk grafik/Sekilas: None bila tidak sedang dalam tren."""
+    ep = next((p for p in eps if p["e"] is None), None)
+    if not ep:
+        return None
+    z_now, hari = sejauh(b, ep, len(b) - 1)
+    r = rentang([p for p in pool if p is not ep], ep["arah"], z_now, hari)
+    out = {"ep": ep, "hari": hari, "arah": ep["arah"],
+           "ekstrem": (max if ep["arah"] == 1 else min)(x["h" if ep["arah"] == 1 else "l"] for x in b[ep["s"]:])}
+    if r:
+        out.update({k: harga_z(ep, r[z]) for k, z in (("p10", "z10"), ("p50", "z50"), ("p90", "z90"))})
+        out.update({"h10": r["h10"], "h50": r["h50"], "h90": r["h90"]})
+    return out
+
+
+WARNA_H = {"pendek": "#d29922", "menengah": "#bc8cff"}
+
+
+def grafik(b, sk, infos):
+    """Grafik gelap 1 tahun: harga, MA20, MA200, support/resistance, sebaran 1/3/6 bln, batas skenario,
+    zona perkiraan puncak/dasar per horizon."""
+    W, Ht, L, R = 900, 360, 8, 78
+    hist = b[-250:]
+    maju = 130
+    n = len(hist) + maju
+    X = lambda i: L + (W - L - R) * i / (n - 1)
+    i0 = len(hist) - 1
+    harga = hist[-1]["c"]
+    lo_h, hi_h = min(x["l"] for x in hist), max(x["h"] for x in hist)
+    vals = [lo_h, hi_h]
+    if sk:
+        vals += [sk["naik_t"], sk["turun_t"]] + [v["10"] for v in sk["rentang"].values()] + [v["90"] for v in sk["rentang"].values()]
+    for inf in infos.values():
+        if inf and "p50" in inf:
+            vals += [inf["p10"], inf["p90"]]
+    lo = max(min(vals) * 0.97, lo_h * 0.5)
+    hi = min(max(vals) * 1.03, hi_h * 2.0)
+    Y = lambda v: 16 + (Ht - 44) * (1 - (math.log(min(max(v, lo), hi)) - math.log(lo)) / (math.log(hi) - math.log(lo)))
+    s = [f'<svg viewBox="0 0 {W} {Ht}" style="width:100%;height:auto;display:block" font-family="system-ui" font-size="12">']
+    # garis bantu harga
+    for k in range(5):
+        v = math.exp(math.log(lo) + (math.log(hi) - math.log(lo)) * k / 4)
+        s.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#30363d"/>'
+                 f'<text x="{L + 2}" y="{Y(v) - 3:.1f}" fill="#6e7681">{rp(v)}</text>')
+    # pemisah hari ini
+    s.append(f'<line x1="{X(i0):.1f}" x2="{X(i0):.1f}" y1="12" y2="{Ht - 28}" stroke="#6e7681" stroke-dasharray="2 3"/>'
+             f'<text x="{X(i0) + 4:.1f}" y="24" fill="#8b949e">ke depan →</text>')
+    if sk:
+        rg = sk["rentang"]
+        titik = [(0, harga, harga, harga, harga)]
+        for lbl, hr in (("1 bulan", 21), ("3 bulan", 63), ("6 bulan", 126)):
+            if lbl in rg:
+                v = rg[lbl]
+                titik.append((hr, v["10"], v["25"], v["75"], v["90"]))
+        if len(titik) > 1:
+            luar = [(X(i0 + d), Y(p90)) for d, _, _, _, p90 in titik] + [(X(i0 + d), Y(p10)) for d, p10, _, _, _ in reversed(titik)]
+            dalam = [(X(i0 + d), Y(p75)) for d, _, _, p75, _ in titik] + [(X(i0 + d), Y(p25)) for d, _, p25, _, _ in reversed(titik)]
+            s.append('<polygon fill="#58a6ff" opacity=".10" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in luar) + '"/>')
+            s.append('<polygon fill="#58a6ff" opacity=".18" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in dalam) + '"/>')
+            for d, *_ in titik[1:]:
+                s.append(f'<text x="{X(i0 + d):.1f}" y="{Ht - 8}" fill="#8b949e" text-anchor="middle">+{d // 21} bln</text>')
+        for v, _ in sk["atas"][:2]:
+            s.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#3fb950" stroke-dasharray="4 4" opacity=".55"/>'
+                     f'<text x="{W - R + 4}" y="{Y(v) + 4:.1f}" fill="#3fb950">{rp(v)}</text>')
+        for v, _ in sk["bawah"][:2]:
+            s.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#f85149" stroke-dasharray="4 4" opacity=".55"/>'
+                     f'<text x="{W - R + 4}" y="{Y(v) + 4:.1f}" fill="#f85149">{rp(v)}</text>')
+        for v, w in ((sk["naik_t"], "#3fb950"), (sk["turun_t"], "#f85149")):
+            s.append(f'<line x1="{X(i0):.1f}" x2="{X(i0 + 63):.1f}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{w}" stroke-width="2.5"/>')
+    # bulan
+    for i, x in enumerate(hist):
+        if i and x["t"].month != hist[i - 1]["t"].month and x["t"].month % 2 == 1:
+            s.append(f'<text x="{X(i):.1f}" y="{Ht - 8}" fill="#8b949e" text-anchor="middle">{x["t"]:%m/%y}</text>')
+    c_all = [x["c"] for x in b]
+    for n_ma, w in ((200, WARNA_H["menengah"]), (20, WARNA_H["pendek"])):
+        m = ma(c_all, n_ma)[-250:]
+        s.append(f'<polyline fill="none" stroke="{w}" stroke-width="1.2" opacity=".8" points="'
+                 + " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(m) if v) + '"/>')
+    s.append('<polyline fill="none" stroke="#e6edf3" stroke-width="1.6" points="'
+             + " ".join(f"{X(i):.1f},{Y(x['c']):.1f}" for i, x in enumerate(hist)) + '"/>')
+    # awal tren + zona puncak/dasar
+    geser = {"pendek": -7, "menengah": 7}
+    for nama, inf in infos.items():
+        if not inf:
+            continue
+        w = WARNA_H[nama]
+        j = inf["ep"]["s"] - (len(b) - len(hist))
+        if 0 <= j < len(hist):
+            y = Y(hist[j]["c"])
+            s.append(f'<path d="M{X(j):.1f},{y + 7:.1f} l-5,8 h10z" fill="{w}"/>' if inf["arah"] == 1 else
+                     f'<path d="M{X(j):.1f},{y - 7:.1f} l-5,-8 h10z" fill="{w}"/>')
+        if "p50" in inf:
+            x = X(i0 + max(3, min(maju - 6, inf["h50"]))) + geser[nama]
+            kata = "puncak" if inf["arah"] == 1 else "dasar"
+            s.append(f'<rect x="{x - 5:.1f}" y="{min(Y(inf["p10"]), Y(inf["p90"])):.1f}" width="10" '
+                     f'height="{abs(Y(inf["p10"]) - Y(inf["p90"])) + 0.5:.1f}" rx="3" fill="{w}" opacity=".35"/>'
+                     f'<circle cx="{x:.1f}" cy="{Y(inf["p50"]):.1f}" r="5" fill="{w}"/>'
+                     f'<line x1="{X(i0):.1f}" x2="{x:.1f}" y1="{Y(harga):.1f}" y2="{Y(inf["p50"]):.1f}" stroke="{w}" stroke-dasharray="3 3"/>'
+                     f'<text x="{x + 8:.1f}" y="{Y(inf["p50"]) + 4:.1f}" fill="{w}">{kata} {nama} {rp(inf["p50"])}</text>')
+    s.append(f'<circle cx="{X(i0):.1f}" cy="{Y(harga):.1f}" r="4" fill="#e6edf3"/></svg>')
+    leg = ('<div class="legenda"><i style="background:#e6edf3"></i>Harga <i style="background:#d29922"></i>MA20 / jangka pendek '
+           '<i style="background:#bc8cff"></i>MA200 / jangka menengah <i style="background:#58a6ff"></i>Sebaran 1-3-6 bln '
+           '<i style="background:#3fb950"></i>Resistance / batas naik <i style="background:#f85149"></i>Support / batas turun</div>')
+    ket = ('<p class="redup">Segitiga = awal tren berjalan. Batang ke depan = perkiraan puncak/dasar akhir tren (8 dari 10 episode serupa '
+           'berakhir di dalam batang, titik = median, posisinya = median waktu). Garis tebal hijau/merah = target skenario 3 bulan; '
+           'area biru = sebaran harga masa lalu dari keadaan yang sama (gelap 50%, terang 80%).</p>')
+    return "".join(s) + leg + ket
+
+
+def sekilas(isi_kartu, b, sk, infos):
+    import re
+    m = re.search(r'>(BELI bertahap|TAHAN / tunggu|JUAL / hindari)</h3>', isi_kartu)
+    sinyal = m.group(1) if m else None
+    warna = {"BELI bertahap": "pos", "TAHAN / tunggu": "kun", "JUAL / hindari": "neg"}.get(sinyal, "")
+    harga = b[-1]["c"]
+    li = []
+    if sinyal:
+        li.append(f'<li>Sinyal aturan: <b class="{warna}">{sinyal}</b> (alasan di kotak Sinyal)</li>')
+    if sk:
+        p = sk.get("p", {})
+        li.append(f'<li>Arah harga 3 bulan: <b>{sk["arah"]}</b>. Dalam 3 bulan, mana yang tersentuh dulu (sejarah keadaan serupa): '
+                  f'<span class="pos">Rp{rp(sk["naik_t"])} ({pc(100 * (sk["naik_t"] / harga - 1))}) {p.get("Naik", "-")}%</span>, '
+                  f'<span class="neg">Rp{rp(sk["turun_t"])} ({pc(100 * (sk["turun_t"] / harga - 1))}) {p.get("Turun", "-")}%</span>, '
+                  f'tidak keduanya {p.get("Mendatar", "-")}%</li>')
+    for nama, judul in (("menengah", "Tren menengah (bulan)"), ("pendek", "Tren pendek (minggu)")):
+        inf = infos.get(nama)
+        if not inf:
+            li.append(f"<li>{judul}: tidak ada tren jelas</li>")
+            continue
+        naik = inf["arah"] == 1
+        t = (f'<li>{judul}: <b class="{"pos" if naik else "neg"}">{"naik" if naik else "turun"}</b> sejak '
+             f'{inf["ep"]["t_s"]:%d-%m-%Y} ({pc(100 * (harga / inf["ep"]["awal"] - 1))})')
+        if "p50" in inf:
+            t += (f'; perkiraan {"puncak" if naik else "dasar"} median <b>Rp{rp(inf["p50"])}</b> '
+                  f'({pc(100 * (inf["p50"] / harga - 1))}), ±{inf["h50"]} hari bursa lagi; 8 dari 10: Rp{rp(inf["p10"])}–Rp{rp(inf["p90"])}')
+        li.append(t + "</li>")
+    li.append("<!--SEKILAS_ELLIOTT-->")
+    if sk:
+        a = sk["atas"][0][0] if sk["atas"] else sk["naik_t"]
+        bw = sk["bawah"][0][0] if sk["bawah"] else sk["turun_t"]
+        li.append(f'<li>Awasi: tembus <b class="pos">Rp{rp(a)}</b> dengan volume = tanda naik; tutup di bawah '
+                  f'<b class="neg">Rp{rp(bw)}</b> = tanda turun</li>')
+    return (f'<div class="kotak"><h4>Sekilas: hal terpenting</h4><ul class="akar">{"".join(li)}</ul></div>'
+            f'<div class="kotak"><h4>Grafik harga 1 tahun + perkiraan</h4>{grafik(b, sk, infos)}</div>')
+
+
 def main():
     cache = U.folder_cache()
     kode_list = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(FOLDER, "hasil", "emiten", "*.html"))
@@ -219,6 +365,7 @@ def main():
             pass
     tgl = U.tanggal_uji(cache)
     blok_k = {k: [] for k in bars}
+    info_k = {k: {} for k in bars}
     bagian = []
     for nama, (n_ma, miring, selesai, judul) in HORIZON.items():
         data = {k: (b, episode(b, n_ma, miring, selesai)) for k, b in bars.items()}
@@ -226,6 +373,7 @@ def main():
         cakupan = uji(data, tgl)
         for k, (b, eps) in data.items():
             blok_k[k].append(blok(k, b, eps, pool, cakupan, judul, n_ma))
+            info_k[k][nama] = info_horizon(b, eps, pool)
         lama = sorted(p["akhir"] - p["s"] for p in pool if p["e"] is not None)
         teks = []
         for a, nm in ((1, "puncak uptrend"), (-1, "dasar downtrend")):
@@ -247,8 +395,17 @@ def main():
             isi = f.read()
         if "<!--PUNCAK-->" not in isi:
             continue
+        isi = isi.replace("<!--PUNCAK-->", "".join(bl))
+        if "<!--GRAFIK-->" in isi:
+            import re
+            m = re.search(r"<!--SK:(.*?)-->", isi)
+            sk = json.loads(m.group(1).replace("- -", "--")) if m else None
+            try:
+                isi = isi.replace("<!--GRAFIK-->", sekilas(isi, bars[k], sk, info_k[k]))
+            except Exception as ex:
+                print(f"  grafik {k} gagal: {ex}")
         with open(p, "w", encoding="utf-8") as f:
-            f.write(isi.replace("<!--PUNCAK-->", "".join(bl)))
+            f.write(isi)
         n += 1
     uj = os.path.join(FOLDER, "hasil", "uji_backtest.html")
     if os.path.exists(uj):
