@@ -1,0 +1,2 @@
+# Saham yang selalu ditampilkan lengkap di laporan, pisahkan dengan spasi/baris
+EMTK BBCA

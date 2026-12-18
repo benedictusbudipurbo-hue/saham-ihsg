@@ -1,0 +1,973 @@
+"""
+Ringkasan emiten: satu kartu per saham, hanya sorotan yang informatif dan
+menunjukkan arah pertumbuhan (hasil/ringkasan_<tgl>.html).
+
+Isi tiap kartu:
+1. Kesimpulan satu kalimat (dirakit dari aturan, bukan pendapat).
+2. Enam angka kunci, disesuaikan profil industri (holding: harga/kas bersih dan
+   P/BV; bank: PER, PBV, ROE; lainnya: PER, ROE).
+3. Pertumbuhan per kuartal: pendapatan, laba usaha, laba bersih (Yahoo
+   fundamentals-timeseries kuartalan, biasanya 5 kuartal terakhir).
+4. Karakter dari sejarah harga sendiri (tumbuh stabil / siklikal / investasi /
+   spekulatif / campuran) + apa yang terjadi dulu setiap kali harga turun
+   sedalam sekarang.
+5. Pembanding sejenis: bank vs bank, holding vs holding, sisanya per sektor;
+   kekuatan kelompok vs IHSG 3 bulan.
+6. Naik / Mendatar / Turun dari skenario.py, dan hal yang perlu dipantau.
+
+Alat belajar, bukan rekomendasi beli/jual.
+"""
+import html
+import json
+import os
+import statistics
+import time
+from datetime import date
+
+import fundamental as F
+import sektor as K
+
+FOLDER = os.path.dirname(os.path.abspath(__file__))
+JENIS_Q = ["quarterlyOperatingRevenue", "quarterlyNetIncomeCommonStockholders",
+           "quarterlyOperatingIncome", "quarterlyCashAndCashEquivalents",
+           "quarterlyTotalDebt", "quarterlyStockholdersEquity", "quarterlyMinorityInterest",
+           "quarterlyOrdinarySharesNumber", "quarterlyGrossProfit", "quarterlyNetInterestIncome",
+           "quarterlyPretaxIncome", "quarterlyTaxProvision", "quarterlyMinorityInterests",
+           "quarterlyCostOfRevenue"]
+KARAKTER_WARNA = {"tumbuh stabil": "#3fb950", "siklikal": "#d29922", "investasi": "#58a6ff",
+                  "spekulatif": "#f85149", "campuran": "#a371f7", "baru": "#8b949e"}
+
+
+# ---------------------------------------------------------------- data kuartalan
+def ambil_kuartal(kode):
+    """{jenis: [(tanggal, nilai rupiah)]}, disimpan di cache harian."""
+    folder = os.path.join(FOLDER, "cache", date.today().isoformat())
+    os.makedirs(folder, exist_ok=True)
+    berkas = os.path.join(folder, f"{kode}_kuartal2.json")
+    if os.path.exists(berkas):
+        with open(berkas, encoding="utf-8") as f:
+            return gabung_arsip(kode, json.load(f))
+    url = ("https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/"
+           f"timeseries/{kode}.JK?type={','.join(JENIS_Q)}&period1=1609459200"
+           f"&period2={int(time.time()) + 86400}")
+    d = F._ambil_json(url)
+    out = {}
+    for hasil in d["timeseries"]["result"] or []:
+        j = hasil["meta"]["type"][0]
+        seri = []
+        for x in hasil.get(j) or []:
+            if x and x.get("reportedValue"):
+                v = x["reportedValue"]["raw"]
+                if j != "quarterlyOrdinarySharesNumber":
+                    v *= F.kurs(x.get("currencyCode") or "IDR")
+                seri.append((x["asOfDate"], v))
+        out[j.replace("quarterly", "")] = sorted(seri)
+    with open(berkas, "w", encoding="utf-8") as f:
+        json.dump(out, f)
+    return gabung_arsip(kode, out)
+
+
+def gabung_arsip(kode, baru):
+    """Yahoo hanya memberi ±5 kuartal terakhir. Setiap kuartal yang pernah diambil
+    disimpan permanen di arsip_kuartal/<KODE>.json, jadi riwayat makin panjang
+    setiap kali laporan dijalankan (di awan, folder ini ikut disimpan ke repo)."""
+    folder = os.path.join(FOLDER, "arsip_kuartal")
+    os.makedirs(folder, exist_ok=True)
+    berkas = os.path.join(folder, f"{kode}.json")
+    arsip = {}
+    if os.path.exists(berkas):
+        with open(berkas, encoding="utf-8") as f:
+            arsip = json.load(f)
+    for j, seri in baru.items():
+        arsip.setdefault(j, {}).update({t: v for t, v in seri})
+    with open(berkas, "w", encoding="utf-8") as f:
+        json.dump(arsip, f, sort_keys=True)
+    return {j: sorted(d.items()) for j, d in arsip.items()}
+
+
+def label_q(tgl):
+    return f"Q{(int(tgl[5:7]) - 1) // 3 + 1}'{tgl[2:4]}"
+
+
+def tumbuh_q(seri):
+    """Kuartal terakhir dibanding kuartal yang sama tahun lalu (YoY); bila tidak
+    ada, dibanding kuartal paling awal yang tersedia. -> (persen, teks) / None."""
+    if len(seri) < 2:
+        return None
+    t1, v1 = seri[-1]
+    lalu = f"{int(t1[:4]) - 1}{t1[4:]}"
+    pas = next((x for x in seri if x[0] == lalu), None)
+    t0, v0 = pas or seri[-2]
+    if v0 is None or v0 <= 0 or v1 is None:
+        return None
+    return 100 * (v1 / v0 - 1), f"{label_q(t1)} vs {label_q(t0)} {'YoY' if pas else 'QoQ'}"
+
+
+def terakhir(q, j):
+    s = q.get(j) or []
+    return s[-1][1] if s else None
+
+
+# ---------------------------------------------------------------- format
+def rp_t(v):
+    if v is None:
+        return "–"
+    a = abs(v)
+    if a >= 1e12:
+        return f"Rp{v / 1e12:,.1f}T".replace(",", "#").replace(".", ",").replace("#", ".")
+    return f"Rp{ribu(v / 1e9)}M".replace(",", ".")
+
+
+def pct(v, tanda=True):
+    if v is None:
+        return "–"
+    return (f"{v:+.1f}%" if tanda else f"{v:.1f}%").replace(".", ",")
+
+
+def x_(v, d=2):
+    return "–" if v is None else f"{v:.{d}f}x".replace(".", ",")
+
+
+def ribu(v):
+    return f"{v:,.0f}".replace(",", ".")
+
+
+def e(s):
+    return html.escape(str(s))
+
+
+# ---------------------------------------------------------------- isi kartu
+def angka_kunci(h, q):
+    harga = h["harga"]
+    saham = terakhir(q, "OrdinarySharesNumber")
+    mcap = harga * saham if saham else h.get("mcap")
+    kas, utang = terakhir(q, "CashAndCashEquivalents"), terakhir(q, "TotalDebt") or 0
+    kas_bersih = kas - utang if kas is not None else None
+    ekuitas = terakhir(q, "StockholdersEquity")
+    pbv_q = mcap / ekuitas if mcap and ekuitas and ekuitas > 0 else h.get("pbv")
+    laba4 = [v for _, v in (q.get("NetIncomeCommonStockholders") or [])[-4:]]
+    laba_ttm = sum(laba4) if len(laba4) == 4 else None
+    per_ttm = mcap / laba_ttm if mcap and laba_ttm and laba_ttm > 0 else None
+    g_pend = tumbuh_q(q.get("OperatingRevenue") or [])
+    g_laba = tumbuh_q(q.get("NetIncomeCommonStockholders") or [])
+    g_usaha = tumbuh_q(q.get("OperatingIncome") or [])
+    return {"mcap": mcap, "kas_bersih": kas_bersih, "pbv": pbv_q, "per": per_ttm,
+            "laba_ttm": laba_ttm, "g_pend": g_pend, "g_laba": g_laba, "g_usaha": g_usaha,
+            "minoritas": terakhir(q, "MinorityInterest"), "ekuitas": ekuitas}
+
+
+def ubin(h, a):
+    """Enam angka sesuai profil."""
+    p = h["profil"]
+    t = [("Market cap", rp_t(a["mcap"]), "")]
+    if p == "investasi":
+        hk = a["mcap"] / a["kas_bersih"] if a["mcap"] and a["kas_bersih"] and a["kas_bersih"] > 0 else None
+        t += [("Kas bersih", rp_t(a["kas_bersih"]), "biru"),
+              ("Harga / kas bersih", x_(hk), "hijau" if hk and hk < 1 else ""),
+              ("P/BV", x_(a["pbv"]), "hijau" if a["pbv"] and a["pbv"] < 1 else ""),
+              ("Nilai buku / th", pct(h.get("g_buku")), ""),
+              ("Dividend yield", pct(h.get("yield"), False), "")]
+    else:
+        t += [("PER (4 kuartal)", x_(a["per"], 1), ""),
+              ("P/BV", x_(a["pbv"]), ""),
+              ("ROE", pct(h.get("roe"), False), "hijau" if (h.get("roe") or 0) >= 15 else ""),
+              ("Laba 4 kuartal", rp_t(a["laba_ttm"]), "merah" if a["laba_ttm"] is not None and a["laba_ttm"] <= 0 else ""),
+              ("Dividend yield", pct(h.get("yield"), False), "")]
+    return "".join(f'<div class="ubin"><span>{e(n)}</span><b class="{w}">{e(v)}</b></div>' for n, v, w in t)
+
+
+def kesimpulan(h, a, rs, sk):
+    """Judul satu kalimat + kalimat penjelas, dirakit dari aturan."""
+    p = h["profil"]
+    gp = a["g_pend"][0] if a["g_pend"] else None
+    gl = a["g_laba"][0] if a["g_laba"] else None
+    laba_akhir = terakhir_seri(h, "laba")
+    # bagian tumbuh
+    gu = a["g_usaha"][0] if a["g_usaha"] else None
+    q = h.get("_q") or {}
+    oi_akhir = terakhir(q, "OperatingIncome")
+    if laba_akhir is not None and laba_akhir < 0:
+        tumbuh = "masih rugi di kuartal terakhir"
+    elif gu is not None and gu >= 15 and oi_akhir and laba_akhir is not None and laba_akhir < 0.4 * oi_akhir:
+        tumbuh = "laba usaha membaik, tapi belum sampai ke laba bersih"
+    elif gp is not None and gl is not None and gp >= 8 and gl >= 8:
+        tumbuh = "pendapatan dan laba sama-sama tumbuh"
+    elif gp is not None and gp >= 8 and (gl is None or gl < 0):
+        tumbuh = "pendapatan naik, laba belum ikut"
+    elif gp is not None and gp <= -8:
+        tumbuh = "pendapatan menyusut"
+    elif gl is not None and gl >= 15:
+        tumbuh = "laba tumbuh lebih cepat dari pendapatan"
+    elif gp is not None and gl is not None and gp >= 3 and gl >= 3:
+        tumbuh = "pendapatan dan laba tumbuh moderat"
+    else:
+        tumbuh = "pertumbuhan datar"
+    # bagian harga
+    if p == "investasi" and a["pbv"] and a["pbv"] < 1:
+        harga = f"Diskon {100 * (1 - a['pbv']):.0f}% dari nilai buku"
+    elif a["per"] and rs and rs.get("per"):
+        r = a["per"] / rs["per"]
+        harga = ("Lebih murah dari rekan sejenis" if r < 0.8 else
+                 "Lebih mahal dari rekan sejenis" if r > 1.25 else "Harga setara rekan sejenis")
+    elif a["pbv"] and rs and rs.get("pbv"):
+        harga = "P/BV di bawah rekan sejenis" if a["pbv"] < 0.8 * rs["pbv"] else "Valuasi sekelas rekan sejenis"
+    else:
+        harga = "Valuasi sulit dibandingkan"
+    sambung = ", tapi " if ("rugi" in tumbuh or ("belum" in tumbuh and "tapi" not in tumbuh) or "menyusut" in tumbuh or "datar" in tumbuh) \
+        and ("murah" in harga.lower() or "diskon" in harga.lower()) else "; " if "tapi" in tumbuh else ", "
+    judul = f"{harga}{sambung}{tumbuh}."
+    bagian = []
+    if a["g_pend"]:
+        bagian.append(f"Pendapatan {pct(a['g_pend'][0])} ({a['g_pend'][1]})")
+    if a["g_usaha"]:
+        bagian.append(f"laba usaha {pct(a['g_usaha'][0])}")
+    if a["g_laba"]:
+        bagian.append(f"laba bersih {pct(a['g_laba'][0])}")
+    kalimat = ", ".join(bagian) + "." if bagian else "Data kuartalan tidak tersedia di Yahoo."
+    if p == "investasi" and a["minoritas"] and a["ekuitas"]:
+        kalimat += (f" Angka konsolidasi: kepentingan minoritas {rp_t(a['minoritas'])}, jadi sebagian kas "
+                    "milik anak usaha dan diskon riilnya lebih kecil dari yang terlihat.")
+    if sk:
+        kalimat += f" Arah harga 3 bulan: {sk['arah']} (jejak volume: {sk['akm']['label']})."
+    return judul[0].upper() + judul[1:], kalimat
+
+
+def terakhir_seri(h, jenis):
+    q = h.get("_q") or {}
+    s = q.get("NetIncomeCommonStockholders") or []
+    return s[-1][1] if s else None
+
+
+def svg_kuartal(q):
+    pend = q.get("OperatingRevenue") or []
+    laba = dict(q.get("NetIncomeCommonStockholders") or [])
+    usaha = dict(q.get("OperatingIncome") or [])
+    tgl = [t for t, _ in pend] or sorted(laba)
+    tgl = tgl[-8:]
+    if len(tgl) < 2:
+        return '<p class="redup">Data kuartalan tidak tersedia.</p>'
+    pd_ = dict(pend)
+    W, H1, H2, kiri = 640, 120, 90, 8
+    lebar = (W - 2 * kiri) / len(tgl)
+    bw = lebar * 0.62
+    mp = max([pd_.get(t) or 0 for t in tgl] + [1])
+    ml = max([abs(laba.get(t) or 0) for t in tgl] + [abs(usaha.get(t) or 0) for t in tgl] + [1])
+    o = [f'<svg viewBox="0 0 {W} {H1 + H2 + 60}" class="grafik">']
+    nol = H1 + 30 + H2 * 0.75                                   # garis nol laba
+    for i, t in enumerate(tgl):
+        x = kiri + i * lebar + (lebar - bw) / 2
+        v = pd_.get(t)
+        if v:
+            hh = (H1 - 18) * v / mp
+            o.append(f'<rect x="{x:.1f}" y="{H1 - hh:.1f}" width="{bw:.1f}" height="{hh:.1f}" rx="3" fill="#58a6ff"/>'
+                     f'<text x="{x + bw / 2:.1f}" y="{H1 - hh - 4:.1f}" class="t" text-anchor="middle">{ribu(v / 1e9)}</text>'.replace(",", "."))
+        v = laba.get(t)
+        if v is not None:
+            hh = (H2 * 0.7) * abs(v) / ml
+            y = nol - hh if v >= 0 else nol
+            o.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw * 0.48:.1f}" height="{max(hh, 1.5):.1f}" rx="2" '
+                     f'fill="{"#e6edf3" if v >= 0 else "#f0883e"}"/>'
+                     f'<text x="{x + bw * 0.24:.1f}" y="{(y - 4) if v >= 0 else (y + hh + 12):.1f}" class="t" '
+                     f'text-anchor="middle">{ribu(v / 1e9)}</text>'.replace(",", "."))
+        v = usaha.get(t)
+        if v is not None:
+            hh = (H2 * 0.7) * abs(v) / ml
+            y = nol - hh if v >= 0 else nol
+            o.append(f'<rect x="{x + bw * 0.52:.1f}" y="{y:.1f}" width="{bw * 0.48:.1f}" height="{max(hh, 1.5):.1f}" rx="2" '
+                     f'fill="#3fb950" opacity=".85"/>')
+        o.append(f'<text x="{x + bw / 2:.1f}" y="{H1 + H2 + 52}" class="t" text-anchor="middle">{label_q(t)}</text>')
+    o.append(f'<line x1="0" x2="{W}" y1="{nol:.1f}" y2="{nol:.1f}" stroke="#30363d"/>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def blok_karakter(h):
+    kar = h["karakter"]
+    w = KARAKTER_WARNA.get(kar, "#8b949e")
+    baris = [f'<span class="pil" style="background:{w}22;color:{w};border-color:{w}">{e(kar)}</span> '
+             f'<span class="redup">{e(h["karakter_ket"])}</span>']
+    k = h.get("koreksi")
+    if k and k.get("n", 0) >= 3:
+        kuat = h["karakter"] == "tumbuh stabil"
+        baris.append(f'<p{" class=sorot" if kuat else ""}>Sekarang {-k["kini"]:.0f}% di bawah puncak 52 minggu. '
+                     f'Dulu, pada <b>{k["n"]} episode</b> turun sedalam ini, setahun kemudian harga naik '
+                     f'<b>{k["naik"]:.0f}%</b> kali (median {pct(k["median"])}).'
+                     + (" Untuk tipe tumbuh stabil, koreksi seperti ini dulu lebih sering pulih (bukan jaminan)."
+                        if kuat and k["naik"] >= 70 else "") + '</p>')
+    elif k and k.get("kini", 0) <= -10:
+        baris.append(f'<p>Sekarang {-k["kini"]:.0f}% di bawah puncak 52 minggu; kejadian serupa terlalu jarang untuk disimpulkan.</p>')
+    elif k:
+        baris.append(f'<p>Harga hanya {k["kini"]:.0f}% dari puncak 52 minggu (belum koreksi dalam).</p>')
+    if h.get("cagr") is not None:
+        baris.append(f'<p class="redup">Rata-rata {pct(h["cagr"])}/tahun selama {h["th_cagr"]:.0f} tahun; '
+                     f'naik di {h["naik_th_pct"]:.0f}% tahun kalender.</p>' if h.get("naik_th_pct") is not None else "")
+    return "".join(baris)
+
+
+def blok_pembanding(h, rekan, rs, ihsg_r3m, a):
+    kel = K.kelompok(h)
+    lik = sorted([x for x in rekan if x["kode"] != h["kode"]], key=lambda x: -x["nilai20"])[:4]
+    abaikan = K.PROFIL[h["profil"]].get("abaikan_laba")
+    kolom = ([] if abaikan else [("PER", "per", 1)]) + [("P/BV", "pbv", 2)] + ([] if abaikan else [("ROE", "roe", None)]) + [("3 bln", "r3m", None)]
+
+    def sel(x, kunci, d):
+        v = x.get(kunci)
+        if v is None:
+            return "–"
+        if kunci == "per" and abaikan:
+            return "–"
+        return x_(v, d) if d else pct(v, kunci == "r3m")
+    kepala = "".join(f"<th>{n}</th>" for n, _, _ in kolom)
+    sini = {**h, "per": a["per"] or h.get("per"), "pbv": a["pbv"]}
+    baris = [f'<tr class="ini"><td>{e(h["kode"])}</td>' + "".join(f"<td>{sel(sini, k, d)}</td>" for _, k, d in kolom) + "</tr>"]
+    baris += [f'<tr><td>{e(x["kode"])}</td>' + "".join(f"<td>{sel(x, k, d)}</td>" for _, k, d in kolom) + "</tr>" for x in lik]
+    if rs:
+        baris.append(f'<tr class="med"><td>median {rs["jumlah"]}</td>'
+                     + "".join(f"<td>{sel(rs, k, d)}</td>" for _, k, d in kolom) + "</tr>")
+    kuat = ""
+    if rs and rs.get("r3m") is not None and ihsg_r3m is not None:
+        m = max(abs(rs["r3m"]), abs(ihsg_r3m), abs(h.get("r3m") or 0), 1)
+        def bar(nm, v, w):
+            lb = 45 * abs(v) / m
+            return (f'<div class="bar"><span>{e(nm)}</span><div class="jalur"><i style="left:{50 if v >= 0 else 50 - lb:.1f}%;'
+                    f'width:{lb:.1f}%;background:{w}"></i></div><b>{pct(v)}</b></div>')
+        beda = rs["r3m"] - ihsg_r3m
+        kuat = (bar(h["kode"], h.get("r3m") or 0, "#e6edf3") + bar(f"Kelompok {kel}", rs["r3m"], "#58a6ff")
+                + bar("IHSG", ihsg_r3m, "#8b949e")
+                + f'<p class="redup">Kelompok {e(kel)} {"lebih kuat" if beda > 0 else "lebih lemah"} '
+                  f'{pct(abs(beda), False).rstrip("%")} poin dari IHSG dalam 3 bulan.</p>')
+    return (f'<h4>Pembanding sejenis: {e(kel)}</h4><table><tr><th></th>{kepala}</tr>{"".join(baris)}</table>'
+            f'<h4>Kekuatan 3 bulan</h4>{kuat}')
+
+
+def angka_id(t):
+    """'5,600' -> '5.600' dan '2.0 bulan' -> '2,0 bulan' untuk teks dari skenario.py."""
+    import re
+    t = re.sub(r"(\d)\.(\d)", r"\1§\2", t)
+    t = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", ".", t)
+    return t.replace("§", ",")
+
+
+def blok_skenario(sk):
+    if not sk:
+        return ""
+    nama = {"Naik": ("Bull", "naik"), "Mendatar": ("Base", "datar"), "Turun": ("Bear", "turun")}
+    out = []
+    for s in sk["skenario"]:
+        n, kls = nama[s["nama"]]
+        out.append(f'<div class="sken {kls}"><b>{n} · {s["p"]:.0f}%</b><p>' + angka_id(
+            f'{e(s["syarat"])}. Target {e(s["target"])}, {e(s["waktu"].split(" (")[0])}. Batal: {e(s["batal"].lower())}.')
+            + '</p></div>')
+    return '<div class="tiga">' + "".join(out) + "</div>"
+
+
+def pantau(h, a, sk):
+    t = []
+    q = h.get("_q") or {}
+    s = q.get("OperatingRevenue") or q.get("NetIncomeCommonStockholders") or []
+    if s:
+        akhir = s[-1][0]
+        th, bl = int(akhir[:4]), int(akhir[5:7])
+        bl_next, th_next = (bl + 3, th) if bl < 12 else (3, th + 1)
+        t.append(f"Laporan Q{(bl_next - 1) // 3 + 1} {th_next}: apakah {('laba kembali tumbuh' if a['g_laba'] and a['g_laba'][0] < 0 else 'pertumbuhan berlanjut')}"
+                 + (", laba usaha bukan sekali-saja" if h["profil"] == "investasi" else ""))
+    if sk:
+        atas_ = sk["atas"][0][0] if sk["atas"] else sk["naik_t"]
+        bawah_ = sk["bawah"][0][0] if sk["bawah"] else sk["turun_t"]
+        t.append(f"Batas harga: tembus {ribu(atas_)} dengan volume = tanda naik; tutup di bawah {ribu(bawah_)} = tanda turun")
+        if sk.get("broker") and sk["broker"].get("ada"):
+            t.append("Broker summary terbaru: siapa mengumpulkan vs melepas")
+        else:
+            t.append(f"Jejak volume ({sk['akm']['label']}); ekspor broker summary ke folder broker/ untuk melihat siapa yang memegang")
+    if h["profil"] == "investasi":
+        t.append("Nilai pasar anak usaha yang tercatat × % kepemilikan vs market cap (sum-of-the-parts)")
+    if h["profil"] == "bank":
+        t.append("Kualitas kredit (NPL) dan pertumbuhan kredit di laporan berikut")
+    if h.get("b_skor", 0) < 0:
+        t.append("Ada berita bernada negatif: baca di laporan harian")
+    return "".join(f"<li>{e(x)}</li>" for x in t[:4])
+
+
+# ---------------------------------------------------------------- KPI: arah, perkiraan, akar masalah
+def tgl_berikut(tgl):
+    """Akhir kuartal berikutnya dari 'YYYY-MM-DD'."""
+    th, bl = int(tgl[:4]), int(tgl[5:7])
+    bl, th = (bl + 3, th) if bl < 12 else (3, th + 1)
+    return f"{th}-{bl:02d}-{30 if bl in (6, 9) else 31}"
+
+
+def kapan_rilis(tgl_q):
+    """Batas rilis laporan di BEI: Q1 akhir Apr, Q2 akhir Jul, Q3 akhir Okt,
+    tahunan (Q4) akhir Mar tahun berikutnya. Banyak emiten rilis menjelang batas."""
+    th, bl = int(tgl_q[:4]), int(tgl_q[5:7])
+    return {3: f"akhir Apr {th}", 6: f"akhir Jul {th}", 9: f"akhir Okt {th}",
+            12: f"akhir Mar {th + 1}"}[bl]
+
+
+def satu_tahun_lalu(tgl):
+    return f"{int(tgl[:4]) - 1}{tgl[4:]}"
+
+
+def rp_m(v):
+    return "–" if v is None else f"{ribu(v / 1e9)}".replace(",", ".").replace("-", "−")
+
+
+def kpi_seri(q, h):
+    """Daftar (nama, seri) sesuai profil."""
+    out = [("Pendapatan", q.get("OperatingRevenue") or [])]
+    if h["profil"] == "bank" and q.get("NetInterestIncome"):
+        out.append(("Pendapatan bunga bersih", q["NetInterestIncome"]))
+    rev = dict(q.get("OperatingRevenue") or [])
+    gp = q.get("GrossProfit") or []
+    if gp and rev:
+        out.append(("Margin kotor", [(t, 100 * v / rev[t]) for t, v in gp if rev.get(t)]))
+    if q.get("OperatingIncome"):
+        out.append(("Laba usaha", q["OperatingIncome"]))
+    elif q.get("PretaxIncome"):
+        out.append(("Laba sebelum pajak", q["PretaxIncome"]))
+    out.append(("Laba bersih", q.get("NetIncomeCommonStockholders") or []))
+    return [(n, s) for n, s in out if len(s) >= 3]
+
+
+def arah_kpi(nama, seri):
+    """Status sekarang + perkiraan kuartal depan (kasar, tidak diuji)."""
+    persen = nama.startswith("Margin")
+    nilai = [v for _, v in seri]
+    akhir_t, akhir = seri[-1]
+    d = dict(seri)
+    beda = [b - a for a, b in zip(nilai[:-1], nilai[1:])]
+    skala = max(abs(akhir), statistics.mean(abs(x) for x in nilai) or 1)
+    if persen:
+        tren = statistics.mean(beda[-2:])
+        status = "naik" if tren > 1 else "turun" if tren < -1 else "stabil"
+    else:
+        tren = statistics.mean(beda[-2:]) / skala
+        status = "naik" if tren > 0.05 else "turun" if tren < -0.05 else "stabil"
+    t_dep = tgl_berikut(akhir_t)
+    lalu_dep, lalu_kini = d.get(satu_tahun_lalu(t_dep)), d.get(satu_tahun_lalu(akhir_t))
+    if not persen and lalu_dep is not None and lalu_kini and lalu_kini > 0 and akhir > 0:
+        g = max(-0.5, min(1.0, akhir / lalu_kini - 1))          # pola musiman x pertumbuhan YoY
+        perk, cara = lalu_dep * (1 + g), f"{label_q(satu_tahun_lalu(t_dep))} × pertumbuhan YoY {pct(100 * g)}"
+    else:
+        perk, cara = akhir + statistics.mean(beda[-2:]), "kelanjutan tren 2 kuartal terakhir"
+    lebar = max(statistics.mean(abs(x) for x in beda), (1 if persen else 0.05 * abs(perk)))
+    if persen:
+        arah_dep = "naik" if perk - akhir > 1 else "turun" if perk - akhir < -1 else "stabil"
+    else:
+        r = (perk - akhir) / (abs(akhir) or 1)
+        arah_dep = "naik" if r > 0.05 else "turun" if r < -0.05 else "stabil"
+    balik = (status == "turun" and arah_dep == "naik") or (status == "naik" and arah_dep == "turun")
+    return {"nama": nama, "persen": persen, "akhir": akhir, "akhir_t": akhir_t, "status": status,
+            "perk": perk, "lebar": lebar, "cara": cara, "arah_dep": arah_dep, "balik": balik,
+            "t_dep": t_dep, "rilis": kapan_rilis(t_dep)}
+
+
+def pembanding(seri):
+    """(tanggal kini, tanggal pembanding, label): YoY bila ada, kalau tidak QoQ."""
+    d = dict(seri)
+    t1 = seri[-1][0]
+    t0 = satu_tahun_lalu(t1) if satu_tahun_lalu(t1) in d else seri[-2][0]
+    return t1, t0, ("YoY" if t0 == satu_tahun_lalu(t1) else "QoQ")
+
+
+def akar_masalah(q, h):
+    """Asal-usul perubahan, dihitung dari laporan: [(kpi, teks)]."""
+    out = []
+    rev = dict(q.get("OperatingRevenue") or [])
+    oi = dict(q.get("OperatingIncome") or [])
+    pt = dict(q.get("PretaxIncome") or [])
+    tax = dict(q.get("TaxProvision") or [])
+    mino = dict(q.get("MinorityInterests") or [])
+    ni = dict(q.get("NetIncomeCommonStockholders") or [])
+    nii = dict(q.get("NetInterestIncome") or [])
+    gp = dict(q.get("GrossProfit") or [])
+    # 1. pendapatan
+    if len(rev) >= 2:
+        t1, t0, jenis = pembanding(sorted(rev.items()))
+        g = 100 * (rev[t1] / rev[t0] - 1) if rev[t0] else None
+        teks = f"{label_q(t1)} Rp{rp_m(rev[t1])} M, {pct(g)} {jenis} (vs {label_q(t0)})."
+        if h["profil"] == "bank" and nii.get(t1) and nii.get(t0):
+            teks += (f" Pendapatan bunga bersih {pct(100 * (nii[t1] / nii[t0] - 1))} dan menyumbang "
+                     f"{100 * nii[t1] / rev[t1]:.0f}% pendapatan: arahnya ikut volume kredit dan suku bunga.")
+        elif h["profil"] == "siklikal":
+            teks += " Untuk saham komoditas, pendapatan terutama ikut harga jual komoditas dan volume produksi."
+        if gp.get(t1) and gp.get(t0) and rev[t0]:
+            m1, m0 = 100 * gp[t1] / rev[t1], 100 * gp[t0] / rev[t0]
+            teks += f" Margin kotor {pct(m0, False)} → {pct(m1, False)} ({'biaya pokok naik lebih cepat dari harga jual' if m1 < m0 - 1 else 'harga jual/efisiensi membaik' if m1 > m0 + 1 else 'relatif sama'})."
+        out.append(("Pendapatan", teks))
+    # 2. laba usaha: efek volume vs efek margin
+    if len(oi) >= 2 and len(rev) >= 2:
+        sama = sorted(t for t in oi if t in rev)
+        if len(sama) >= 2:
+            t1, t0, jenis = pembanding([(t, oi[t]) for t in sama])
+            m0, m1 = oi[t0] / rev[t0], oi[t1] / rev[t1]
+            ef_vol = (rev[t1] - rev[t0]) * m0
+            ef_mar = rev[t1] * (m1 - m0)
+            utama = "margin (efisiensi/biaya)" if abs(ef_mar) > abs(ef_vol) else "volume pendapatan"
+            out.append(("Laba usaha",
+                        f"{label_q(t1)} Rp{rp_m(oi[t1])} M vs {label_q(t0)} Rp{rp_m(oi[t0])} M ({jenis}). "
+                        f"Dari perubahan Rp{rp_m(oi[t1] - oi[t0])} M: efek volume pendapatan Rp{rp_m(ef_vol)} M, "
+                        f"efek margin Rp{rp_m(ef_mar)} M (margin usaha {pct(100 * m0, False)} → {pct(100 * m1, False)}). "
+                        f"Penggerak utama: {utama}."))
+    # 3. laba bersih: jembatan laba usaha -> di luar usaha -> pajak -> minoritas
+    tgl = sorted(t for t in ni if t in pt)
+    if tgl:
+        t1 = tgl[-1]
+        dasar = oi.get(t1)
+        luar = pt[t1] - dasar if dasar is not None else None
+        jembatan = ([("Laba usaha", dasar)] if dasar is not None else [("Laba sebelum pajak", pt[t1])])
+        if luar is not None:
+            jembatan.append(("Di luar usaha (bunga, investasi, kurs, lain-lain)", luar))
+        jembatan += [("Pajak", -(tax.get(t1) or 0)), ("Minoritas", mino.get(t1) or 0)]
+        sisa = ni[t1] - sum(v for _, v in jembatan)
+        if abs(sisa) > 0.02 * max(abs(ni[t1]), 1e9):
+            jembatan.append(("Lain-lain (operasi dihentikan, dsb.)", sisa))
+        jembatan.append(("Laba bersih", ni[t1]))
+        teks = ""
+        if len(tgl) >= 2:
+            t1_, t0, jenis = pembanding([(t, ni[t]) for t in tgl])
+            def pos(t):
+                o = oi.get(t)
+                return {"usaha": o if o is not None else pt[t],
+                        "di luar usaha": (pt[t] - o) if o is not None else 0,
+                        "pajak": -(tax.get(t) or 0), "minoritas": mino.get(t) or 0}
+            p1, p0 = pos(t1_), pos(t0)
+            sumb = sorted(((k, p1[k] - p0[k]) for k in p1), key=lambda x: -abs(x[1]))
+            k, v = sumb[0]
+            teks = (f"Laba bersih {label_q(t1_)} Rp{rp_m(ni[t1_])} M vs {label_q(t0)} Rp{rp_m(ni[t0])} M ({jenis}). "
+                    f"Akar perubahan terbesar: pos <b>{k}</b> ({'+' if v >= 0 else ''}Rp{rp_m(v)} M). "
+                    + "; ".join(f"{kk} {'+' if vv >= 0 else ''}{rp_m(vv)}" for kk, vv in sumb[1:]) + ".")
+            if k == "di luar usaha":
+                teks += (" Artinya perubahan laba datang dari luar usaha inti (bagian laba/rugi perusahaan "
+                         "asosiasi, revaluasi investasi, bunga atau kurs), bukan dari jualan.")
+            elif k == "minoritas":
+                teks += " Sebagian besar laba/rugi milik pemegang saham minoritas anak usaha."
+        out.append(("Laba bersih", (teks, jembatan, label_q(t1))))
+    return out
+
+
+def blok_kpi(h, q):
+    seri = kpi_seri(q, h)
+    if not seri:
+        return ""
+    warna = {"naik": "#3fb950", "turun": "#f85149", "stabil": "#8b949e"}
+    baris = []
+    for nama, s in seri:
+        k = arah_kpi(nama, s)
+        f = (lambda v: f"{v:.1f}%") if k["persen"] else (lambda v: rp_m(v))
+        baris.append(
+            f'<tr><td>{e(nama)}</td><td>{f(k["akhir"])}<span class="redup"> {label_q(k["akhir_t"])}</span></td>'
+            f'<td style="color:{warna[k["status"]]}">{k["status"]}</td>'
+            f'<td><b style="color:{warna[k["arah_dep"]]}">{k["arah_dep"]}</b> {f(k["perk"] - k["lebar"])}–{f(k["perk"] + k["lebar"])}'
+            f'{" <span class=balik>berbalik?</span>" if k["balik"] else ""}<div class="redup">{e(k["cara"])}</div></td>'
+            f'<td>{label_q(k["t_dep"])}<div class="redup">{k["rilis"]}</div></td></tr>')
+    akar = []
+    for nama, isi in akar_masalah(q, h):
+        if nama == "Laba bersih":
+            teks, jem, lq = isi
+            m = max(abs(v) for _, v in jem) or 1
+            bar = "".join(
+                f'<div class="bar"><span>{e(n)}</span><div class="jalur"><i style="left:{50 if v >= 0 else 50 - 45 * abs(v) / m:.1f}%;'
+                f'width:{45 * abs(v) / m:.1f}%;background:{"#e6edf3" if n == "Laba bersih" else "#3fb950" if v >= 0 else "#f0883e"}"></i></div>'
+                f'<b>{rp_m(v)}</b></div>' for n, v in jem)
+            akar.append(f'<li><b>Laba bersih</b>: {teks}<div class="jembatan"><div class="redup">Jembatan laba {lq} (Rp miliar)</div>{bar}</div></li>')
+        else:
+            akar.append(f"<li><b>{e(nama)}</b>: {e(isi)}</li>")
+    return (f'<div class="kotak"><h4>Arah KPI: sekarang, kuartal depan, dan kapan terlihat</h4>'
+            f'<table class="kpi"><tr><th>KPI (Rp M)</th><th>Terakhir</th><th>Tren</th><th>Perkiraan kuartal depan</th><th>Kapan terlihat</th></tr>'
+            f'{"".join(baris)}</table>'
+            f'<p class="redup">Perkiraan kasar dari pola kuartal yang sama tahun lalu dikali pertumbuhan terbaru (atau kelanjutan tren). '
+            f'Belum diuji ketepatannya dan tidak tahu kejadian baru; "berbalik?" = perkiraan berlawanan dengan tren sekarang. '
+            f'Tanggal = batas rilis laporan di BEI.</p>'
+            f'<h4>Asal-usul dan akar perubahan</h4><ul class="akar">{"".join(akar)}</ul></div>')
+
+
+# ---------------------------------------------------------------- jejak panjang
+def blok_jejak(h):
+    """Rasa jangka panjang: harga per kuartal 15 tahun, pola Q1-Q4, dan
+    pendapatan/laba tahunan yang tersedia."""
+    hq = h.get("harga_q") or []
+    if len(hq) < 8:
+        return ""
+    ret = [((y, qq), 100 * (c / hq[i - 1][1] - 1)) for i, ((y, qq), c) in enumerate(hq) if i > 0]
+    W, H = 640, 150
+    n = len(ret)
+    lb = (W - 10) / n
+    m = max(min(max(abs(v) for _, v in ret), 80), 10)
+    o = [f'<svg viewBox="0 0 {W} {H + 18}" class="grafik">',
+         f'<line x1="0" x2="{W}" y1="{H / 2}" y2="{H / 2}" stroke="#30363d"/>']
+    for i, ((y, qq), v) in enumerate(ret):
+        hh = (H / 2 - 6) * min(abs(v), m) / m
+        x = 5 + i * lb
+        o.append(f'<rect x="{x:.1f}" y="{H / 2 - hh if v >= 0 else H / 2:.1f}" width="{lb * 0.75:.1f}" height="{max(hh, 0.8):.1f}" '
+                 f'fill="{"#3fb950" if v >= 0 else "#f85149"}"><title>Q{qq} {y}: {pct(v)}</title></rect>')
+        if qq == 1 and (y % 2 == 0 or n < 30):
+            o.append(f'<text x="{x:.1f}" y="{H + 14}" class="t">{y}</text>')
+    o.append("</svg>")
+    # pola per kuartal kalender
+    per_q = {q_: [v for (y, qq), v in ret if qq == q_] for q_ in (1, 2, 3, 4)}
+    pola = "".join(
+        f'<td>{pct(statistics.mean(xs))}<div class="redup">naik {100 * sum(1 for x in xs if x > 0) / len(xs):.0f}% · {len(xs)}x</div></td>'
+        if xs else "<td>–</td>" for xs in per_q.values())
+    kini_q = (h["tanggal"].month - 1) // 3 + 1
+    dep = kini_q % 4 + 1
+    xs = per_q[dep]
+    catatan = (f"Kuartal berikutnya (Q{dep}) dulu naik {100 * sum(1 for x in xs if x > 0) / len(xs):.0f}% dari "
+               f"{len(xs)} tahun, rata-rata {pct(statistics.mean(xs))}." if len(xs) >= 5 else "")
+    # tahunan
+    th = [(t, r, l) for t, r, l in (h.get("riwayat") or []) if r or l]
+    tahunan = ""
+    if th:
+        sel = []
+        for i, (t, r, l) in enumerate(th):
+            gr = f' <span class="redup">({pct(100 * (r / th[i - 1][1] - 1))})</span>' if i and r and th[i - 1][1] else ""
+            gl = f' <span class="redup">({pct(100 * (l / th[i - 1][2] - 1))})</span>' if i and l and th[i - 1][2] and th[i - 1][2] > 0 else ""
+            sel.append(f"<tr><td>{t}</td><td>{rp_t(r)}{gr}</td><td>{rp_t(l)}{gl}</td></tr>")
+        tahunan = ('<h4 style="margin-top:10px">Tahunan (laporan tersedia)</h4><table><tr><th>Tahun</th><th>Pendapatan</th>'
+                   f'<th>Laba bersih</th></tr>{"".join(sel)}</table>')
+    jml_q = len((h.get("_q") or {}).get("NetIncomeCommonStockholders") or [])
+    return (f'<div class="kotak"><h4>Jejak panjang: harga per kuartal {ret[0][0][0]}–{ret[-1][0][0]}</h4>{"".join(o)}'
+            f'<table><tr><th></th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr><tr><td>Rata-rata harga</td>{pola}</tr></table>'
+            f'<p class="redup">{catatan} Pola kuartal ini lemah sebagai ramalan (lihat uji 15 tahun di Handbook), tapi memberi rasa '
+            f'kapan saham ini biasanya bergerak.</p>{tahunan}'
+            f'<p class="redup">Laporan kuartalan tersimpan: {jml_q} kuartal. Yahoo hanya memberi ±5 kuartal terakhir; '
+            f'arsip_kuartal/ menambah satu kuartal tiap ada laporan baru, jadi grafik kuartal makin panjang dari waktu ke waktu.</p></div>')
+
+
+# ---------------------------------------------------------------- anak usaha: upside / downside
+def baca_anak():
+    """anak_usaha.csv: induk,anak,persen,per_tanggal,sumber,catatan (isi sendiri;
+    angka kepemilikan bisa berubah, cek keterbukaan informasi BEI/KSEI)."""
+    import csv
+    berkas = os.path.join(FOLDER, "anak_usaha.csv")
+    if not os.path.exists(berkas):
+        return {}
+    out = {}
+    with open(berkas, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            out.setdefault(r["induk"].strip().upper(), []).append(r)
+    return out
+
+
+def blok_anak(h, a, anak_list, per_kode):
+    if not anak_list:
+        return ""
+    baris, total, laba_bagian = [], 0, 0
+    for r in anak_list:
+        kode, persen = r["anak"].strip().upper(), float(r["persen"]) / 100
+        x = per_kode.get(kode)
+        try:
+            q = ambil_kuartal(kode)
+        except Exception:
+            q = {}
+        saham = terakhir(q, "OrdinarySharesNumber")
+        mcap = (x["harga"] * saham if x and saham else (x or {}).get("mcap"))
+        bagian = mcap * persen if mcap else None
+        total += bagian or 0
+        laba = q.get("NetIncomeCommonStockholders") or []
+        k = arah_kpi("Laba bersih", laba) if len(laba) >= 3 else None
+        laba4 = [v for _, v in laba[-4:]]
+        if len(laba4) == 4:
+            laba_bagian += sum(laba4) * persen
+        r3 = x.get("r3m") if x else None
+        poin = 0
+        if k:
+            poin += 1 if k["status"] == "naik" else -1 if k["status"] == "turun" else 0
+            poin += -1 if k["akhir"] < 0 else 0
+        if r3 is not None:
+            poin += 1 if r3 > 5 else -1 if r3 < -5 else 0
+        label = ("upside" if poin >= 1 else "downside" if poin <= -1 else "netral")
+        warna = {"upside": "#3fb950", "downside": "#f85149", "netral": "#8b949e"}[label]
+        alasan = []
+        if k:
+            alasan.append(f"laba {label_q(k['akhir_t'])} Rp{rp_m(k['akhir'])} M, tren {k['status']}, "
+                          f"kuartal depan perkiraan {k['arah_dep']}")
+        if r3 is not None:
+            alasan.append(f"harga 3 bln {pct(r3)}")
+        if x and x.get("karakter"):
+            alasan.append(f"karakter {x['karakter']}")
+        h.setdefault("_anak_ringkas", []).append((kode, label, persen))
+        baris.append(
+            f'<tr><td>{e(kode)}<div class="redup">{e(r.get("catatan", ""))}</div></td><td>{pct(persen * 100, False)}'
+            f'<div class="redup">{e(r.get("per_tanggal", ""))}</div></td><td>{rp_t(bagian)}</td>'
+            f'<td><b style="color:{warna}">{label}</b><div class="redup">{e("; ".join(alasan))}</div></td></tr>')
+    ket = ""
+    if a.get("mcap") and total:
+        h["_sotp"] = total / a["mcap"]
+        ket = (f"<p>Nilai pasar bagian {e(h['kode'])} di anak usaha tercatat: <b>{rp_t(total)}</b> = "
+               f"<b>{100 * total / a['mcap']:.0f}%</b> dari market cap {e(h['kode'])} ({rp_t(a['mcap'])}). "
+               + ("Di atas 100% berarti pasar memberi diskon holding: anak usaha dihargai lebih tinggi daripada induknya. "
+                  if total > a["mcap"] else "")
+               + "</p>")
+    if laba_bagian and a.get("laba_ttm") is not None:
+        ket += (f"<p>Bagian laba anak tercatat 4 kuartal: Rp{rp_m(laba_bagian)} M vs laba bersih induk "
+                f"Rp{rp_m(a['laba_ttm'])} M. Selisihnya berasal dari usaha lain, biaya induk, dan bagian "
+                f"laba/rugi investasi yang tidak tercatat di bursa.</p>")
+    return (f'<div class="kotak"><h4>Anak usaha: sumber upside / downside</h4>'
+            f'<table class="kpi"><tr><th>Anak</th><th>Milik</th><th>Nilai bagian</th><th>Arah</th></tr>{"".join(baris)}</table>'
+            f'{ket}<p class="redup">Kepemilikan dari anak_usaha.csv (sumber berita/KSEI, bisa berubah: perbarui sendiri). '
+            f'Label: upside bila laba anak naik dan/atau harganya menguat 3 bulan; downside bila rugi, laba turun atau harga melemah.</p></div>')
+
+
+# ---------------------------------------------------------------- analisa sendiri
+def analisa_sendiri(h, a, rs, ihsg_r3m, sk):
+    """Menimbang bukti dari data sendiri (bukan pendapat analis lain):
+    daftar pendukung, penahan, timbangan, dan pemicu yang mengubah pandangan."""
+    q = h.get("_q") or {}
+    plus, minus, ubah = [], [], []
+    kpi = {n: arah_kpi(n, s) for n, s in kpi_seri(q, h)}
+    pend, usaha = kpi.get("Pendapatan"), kpi.get("Laba usaha") or kpi.get("Laba sebelum pajak")
+    bersih, margin = kpi.get("Laba bersih"), kpi.get("Margin kotor")
+    # 1. mesin usaha
+    if usaha and usaha["status"] == "naik":
+        plus.append((2, f"Laba usaha inti sedang naik (terakhir Rp{rp_m(usaha['akhir'])} M): mesin bisnisnya membaik"))
+    elif usaha and usaha["status"] == "turun":
+        minus.append((2, "Laba usaha inti sedang turun: masalah ada di bisnis utama, bukan sekadar pos sekali-saja"))
+    if pend and pend["status"] == "turun":
+        minus.append((1, "Pendapatan melemah (rata-rata perubahan 2 kuartal terakhir negatif)"))
+    elif pend and pend["status"] == "naik":
+        plus.append((1, "Pendapatan masih tumbuh"))
+    if margin and margin["status"] != "stabil":
+        (plus if margin["status"] == "naik" else minus).append(
+            (1, f"Margin kotor {margin['status']} ({pct(margin['akhir'], False)}): "
+                + ("efisiensi/harga jual membaik" if margin["status"] == "naik" else "biaya menekan")))
+    # 2. kualitas laba: laba usaha vs laba bersih
+    if usaha and bersih and usaha["akhir"] > 0:
+        rasio = bersih["akhir"] / usaha["akhir"]
+        if rasio < 0.4:
+            minus.append((2, f"Hanya {max(rasio, 0) * 100:.0f}% laba usaha yang sampai ke pemegang saham induk "
+                             "(tergerus pos di luar usaha, pajak atau minoritas)"))
+            ubah.append("Pos di luar usaha / minoritas berhenti menggerus: laba bersih akan melompat mengejar laba usaha")
+        elif rasio > 1.3:
+            minus.append((1, "Laba bersih lebih besar dari laba usaha: ditopang pos di luar usaha yang belum tentu berulang"))
+    if bersih and bersih["akhir"] < 0:
+        minus.append((2, "Masih rugi bersih di kuartal terakhir"))
+    if bersih and bersih["balik"]:
+        ubah.append(f"Laporan {label_q(bersih['t_dep'])} ({bersih['rilis']}) mengonfirmasi laba berbalik {bersih['arah_dep']}")
+    # 3. harga vs nilai
+    if h["profil"] == "investasi":
+        if a.get("pbv") and a["pbv"] < 0.6:
+            plus.append((1, f"Harga hanya {x_(a['pbv'])} nilai buku"))
+        sotp = h.get("_sotp")
+        if sotp and sotp > 1:
+            plus.append((2, f"Bagian di anak usaha tercatat saja bernilai {sotp * 100:.0f}% market cap: induk diberi diskon holding"))
+        elif sotp:
+            plus.append((1, f"Anak usaha tercatat = {sotp * 100:.0f}% market cap; sisanya kas dan investasi lain"))
+        ubah.append("Diskon holding baru menyempit bila ada katalis: buyback, dividen naik, atau anak usaha dimonetisasi")
+    elif a.get("per") and rs and rs.get("per"):
+        r = a["per"] / rs["per"]
+        if r < 0.8:
+            plus.append((1, f"PER {x_(a['per'], 1)} di bawah median kelompok {x_(rs['per'], 1)}"))
+        elif r > 1.4:
+            minus.append((1, f"PER {x_(a['per'], 1)} di atas median kelompok {x_(rs['per'], 1)}: pertumbuhan harus terus terbukti"))
+    for kode, lbl, _ in h.get("_anak_ringkas", []):
+        if lbl == "upside":
+            plus.append((1, f"Anak usaha {kode} sedang menjadi pendorong"))
+        elif lbl == "downside":
+            minus.append((1, f"Anak usaha {kode} sedang menjadi beban"))
+    # 4. karakter + sejarah koreksi
+    k = h.get("koreksi")
+    if h["karakter"] == "tumbuh stabil" and k and k.get("n", 0) >= 3:
+        (plus if k["naik"] >= 70 else minus).append(
+            (2, f"Tipe tumbuh stabil: dulu {k['naik']:.0f}% episode turun sedalam ini pulih dalam setahun"))
+    if h["karakter"] == "spekulatif":
+        minus.append((2, "Karakter spekulatif: gerak harga liar atau transaksi tipis"))
+    # 5. pasar & kelompok
+    if rs and rs.get("r3m") is not None and ihsg_r3m is not None:
+        beda = rs["r3m"] - ihsg_r3m
+        if beda > 3:
+            plus.append((1, "Kelompoknya lebih kuat dari IHSG"))
+        elif beda < -3:
+            minus.append((1, "Kelompoknya lebih lemah dari IHSG"))
+    if sk:
+        if sk["ma200"] and h["harga"] < sk["ma200"]:
+            minus.append((1, "Harga masih di bawah MA200 (tren besar belum berbalik)"))
+            ubah.append(f"Harga kembali di atas MA200 ({ribu(sk['ma200'])}) dan bertahan")
+        if sk["akm"]["skor"] >= 2:
+            plus.append((1, "Volume menunjukkan pola dikumpulkan"))
+        elif sk["akm"]["skor"] <= -2:
+            minus.append((1, "Volume menunjukkan pola dibuang"))
+    sp, sm = sum(w for w, _ in plus), sum(w for w, _ in minus)
+    if sp - sm >= 3:
+        vonis = "Bukti condong positif"
+    elif sm - sp >= 3:
+        vonis = "Bukti condong negatif"
+    else:
+        vonis = "Bukti seimbang"
+    h["_vonis"] = vonis
+    nilai_murah = any("nilai buku" in t or "market cap" in t or "di bawah median" in t for _, t in plus)
+    mesin = usaha["status"] if usaha else None
+    if nilai_murah and mesin == "naik" and bersih and bersih["akhir"] < 0.4 * max(usaha["akhir"], 1):
+        inti = ("Murah dan bisnis intinya membaik, tapi perbaikan itu belum sampai ke laba bersih. "
+                "Kuncinya bukan jualan, melainkan pos di bawah laba usaha.")
+    elif nilai_murah and mesin == "turun":
+        inti = "Murah, tapi bisnis intinya sedang melemah: murah bisa bertahan lama (value trap)."
+    elif mesin == "naik" and not nilai_murah:
+        inti = "Bisnis tumbuh dan pasar sudah menghargainya; yang dibayar adalah kelanjutan pertumbuhan."
+    elif mesin == "turun":
+        inti = "Bisnis inti melemah dan harga belum murah: risiko lebih besar dari peluang."
+    else:
+        inti = "Tidak ada perubahan besar di bisnis inti; harga lebih ditentukan sentimen pasar."
+    li = lambda xs: "".join(f"<li>{e(t)}</li>" for _, t in sorted(xs, key=lambda x: -x[0]))
+    return (f'<div class="kotak analisa"><h4>Analisa alat ini (dari data sendiri)</h4>'
+            f'<p><b>{vonis}</b> ({sp} poin pendukung vs {sm} poin penahan). {e(inti)}</p>'
+            f'<div class="dua"><div><div class="kecil hijau">MENDUKUNG</div><ul>{li(plus) or "<li>–</li>"}</ul></div>'
+            f'<div><div class="kecil merah">MENAHAN</div><ul>{li(minus) or "<li>–</li>"}</ul></div></div>'
+            f'<div class="kecil">YANG AKAN MENGUBAH PANDANGAN</div><ul>{"".join(f"<li>{e(x)}</li>" for x in ubah[:4]) or "<li>–</li>"}</ul>'
+            f'<p class="redup">Poin: bukti utama (bisnis inti, kualitas laba, sejarah) bobot 2, lainnya 1. '
+            f'Timbangan ini aturan tetap yang sama untuk semua saham, tidak mengambil target/rekomendasi analis lain.</p></div>')
+
+
+def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
+    b = h["b"]
+    ubah = b[-1]["c"] - b[-2]["c"] if len(b) > 1 else 0
+    judul, kalimat = kesimpulan(h, a, rs, sk)
+    tgl = h["tanggal"]
+    return f"""<section class="kartu" id="{e(h['kode'])}">
+<div class="kepala"><div><div class="kecil">RINGKASAN EMITEN · {tgl:%d-%m-%Y}</div><h2>{e(h['kode'])}</h2>
+<div class="redup">{e(h['nama'])} · {e(K.PROFIL[h['profil']]['nama'])}</div></div>
+<div class="kanan"><div class="harga">Rp{ribu(h['harga'])}</div><div class="{'naik' if ubah >= 0 else 'turun'}">{ubah:+,.0f} ({pct(100 * ubah / (b[-2]['c'] or 1))})</div></div></div>
+<div class="kotak"><div class="kecil">KESIMPULAN</div><h3>{e(judul)}</h3><p>{e(kalimat)}</p></div>
+<div class="ubin6">{ubin(h, a)}</div>
+{analisa_sendiri(h, a, rs, ihsg_r3m, sk)}
+<div class="kotak"><h4>Pertumbuhan per kuartal (Rp miliar)</h4>
+<div class="legenda"><i style="background:#58a6ff"></i>Pendapatan <i style="background:#3fb950"></i>Laba usaha <i style="background:#e6edf3"></i>Laba bersih <i style="background:#f0883e"></i>Rugi</div>
+{svg_kuartal(h.get('_q') or {})}
+<p class="redup">{' · '.join(x for x in [
+        f"Pendapatan {pct(a['g_pend'][0])} ({a['g_pend'][1]})" if a['g_pend'] else '',
+        f"Laba usaha {pct(a['g_usaha'][0])}" if a['g_usaha'] else '',
+        f"Laba bersih {pct(a['g_laba'][0])}" if a['g_laba'] else ''] if x)}</p></div>
+{blok_kpi(h, h.get('_q') or {})}
+{blok_jejak(h)}
+{anak}
+<div class="dua"><div class="kotak"><h4>Karakter dari sejarah harganya</h4>{blok_karakter(h)}</div>
+<div class="kotak">{blok_pembanding(h, rekan, rs, ihsg_r3m, a)}</div></div>
+{blok_skenario(sk)}
+<div class="kotak"><h4>Yang perlu dipantau</h4><ol>{pantau(h, a, sk)}</ol></div>
+<p class="kaki">Sumber: Yahoo Finance (laporan kuartal & harga), dihitung otomatis {date.today():%d-%m-%Y}. Cocokkan dengan laporan resmi di idx.co.id. Alat belajar, bukan rekomendasi beli/jual.</p>
+</section>"""
+
+
+GAYA = """
+:root{--bg:#0d1117;--kartu:#161b22;--kotak:#1c2330;--garis:#30363d;--teks:#e6edf3;--redup:#8b949e}
+body{margin:0;background:var(--bg);color:var(--teks);font:14px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:auto;padding:12px}
+nav{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--teks);background:var(--kotak);border:1px solid var(--garis);border-radius:14px;padding:3px 10px;margin-right:6px;text-decoration:none;font-size:13px}
+.peringatan{background:#2d2210;border-left:4px solid #d29922;padding:8px 12px;border-radius:6px;font-size:13px}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px;margin:18px 0}
+.kepala{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--garis);padding-bottom:10px}
+.kepala h2{font-size:38px;margin:0;line-height:1.1;letter-spacing:1px} .kanan{text-align:right} .harga{font-size:30px;font-weight:700}
+.kecil{font-size:11px;letter-spacing:1.5px;color:var(--redup)} .redup{color:var(--redup);font-size:13px}
+.naik{color:#58a6ff} .turun{color:#f85149}
+.kotak{background:var(--kotak);border:1px solid var(--garis);border-radius:10px;padding:12px 14px;margin:12px 0}
+.kotak h3{font-size:20px;margin:4px 0} .kotak h4{margin:0 0 8px;font-size:15px} .kotak p{margin:6px 0}
+.ubin6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ubin{background:var(--kotak);border:1px solid var(--garis);border-radius:10px;padding:8px 10px}
+.ubin span{font-size:11px;color:var(--redup);display:block} .ubin b{font-size:20px}
+b.biru{color:#58a6ff} b.hijau{color:#3fb950} b.merah{color:#f85149}
+.grafik{width:100%;height:auto} .t{font-size:11px;fill:#c9d1d9}
+.legenda{font-size:11px;color:var(--redup)} .legenda i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px 0 8px}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px} .dua .kotak{margin:0}
+.pil{border:1px solid;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:600}
+p.sorot{background:#12261a;border-left:3px solid #3fb950;padding:6px 8px;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:12.5px} th,td{padding:3px 5px;text-align:right;border-bottom:1px solid var(--garis)}
+th{color:var(--redup);font-weight:500} td:first-child{text-align:left} tr.ini td{color:#58a6ff;font-weight:700} tr.med td{color:var(--redup);font-style:italic}
+.bar{display:grid;grid-template-columns:120px 1fr 56px;gap:6px;align-items:center;font-size:12px;margin:3px 0}
+.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .bar b{text-align:right}
+.jalur{position:relative;height:10px;background:#0d1117;border-radius:5px} .jalur i{position:absolute;top:0;bottom:0;border-radius:5px}
+.jalur::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--garis)}
+.tiga{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sken{background:var(--kotak);border:1px solid var(--garis);border-top:3px solid;border-radius:10px;padding:8px 10px;font-size:12.5px}
+.sken p{margin:4px 0 0;color:#c9d1d9} .sken.naik{border-top-color:#58a6ff} .sken.naik b{color:#58a6ff}
+.sken.datar{border-top-color:#8b949e} .sken.turun{border-top-color:#f0883e} .sken.turun b{color:#f0883e}
+table.kpi td{vertical-align:top} table.kpi td:first-child{font-weight:600} .balik{background:#3a2a10;color:#d29922;border-radius:6px;padding:0 5px;font-size:11px}
+ul.akar{margin:0;padding-left:18px;font-size:13px} ul.akar li{margin:6px 0} .jembatan{margin-top:6px} .jembatan .bar{grid-template-columns:200px 1fr 60px}
+.analisa{border-color:#1f6feb} .analisa ul{margin:4px 0;padding-left:18px;font-size:13px} .kecil.hijau{color:#3fb950} .kecil.merah{color:#f85149}
+ol{margin:0;padding-left:20px;font-size:13px} .kaki{font-size:11px;color:var(--redup);margin:10px 0 0}
+@media (max-width:560px){.dua,.tiga{grid-template-columns:1fr} .ubin6{grid-template-columns:repeat(2,1fr)} .kepala h2{font-size:30px} .harga{font-size:24px}}
+"""
+
+PERINGATAN = ('<p class="peringatan"><b>Alat belajar, bukan nasihat investasi.</b> Kesimpulan dan analisa '
+              'dirakit otomatis dari aturan yang sama untuk semua saham (lihat Handbook); angka dari Yahoo '
+              'Finance yang bisa terlambat atau salah. Cocokkan dengan laporan resmi.</p>')
+
+
+def halaman(judul, isi):
+    return (f'<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(judul)}</title>'
+            f'<style>{GAYA}</style></head><body><main>{PERINGATAN}{isi}</main></body></html>')
+
+
+def siapkan(semua):
+    per_kel = {}
+    for x in semua:
+        per_kel.setdefault(K.kelompok(x), []).append(x)
+    return per_kel, baca_anak(), {x["kode"]: x for x in semua}
+
+
+def buat_kartu(h, semua_siap, kel_rs, ihsg_r3m, sk):
+    per_kel, anak_semua, per_kode = semua_siap
+    if "_q" not in h:
+        try:
+            h["_q"] = ambil_kuartal(h["kode"])
+        except Exception:
+            h["_q"] = {}
+    h.pop("_anak_ringkas", None)
+    a = angka_kunci(h, h["_q"])
+    kel = K.kelompok(h)
+    return kartu(h, a, kel_rs.get(kel), per_kel.get(kel, []), ihsg_r3m, sk,
+                 blok_anak(h, a, anak_semua.get(h["kode"]), per_kode))
+
+
+def tulis_halaman(daftar, semua, kel_rs, ihsg_r3m, skenario_per_kode, berkas):
+    """Halaman sorotan: pantauan + kandidat dalam satu halaman."""
+    siap = siapkan(semua)
+    kartu_html = [buat_kartu(h, siap, kel_rs, ihsg_r3m, skenario_per_kode.get(h["kode"])) for h in daftar]
+    nav = "".join(f'<a href="#{e(h["kode"])}">{e(h["kode"])}</a>' for h in daftar)
+    isi = (f'<nav>{nav}<a href="emiten/index.html">semua saham &#8594;</a></nav>' + "".join(kartu_html))
+    with open(berkas, "w", encoding="utf-8") as f:
+        f.write(halaman(f"Ringkasan Emiten {date.today():%d-%m-%Y}", isi))
+
+
+def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8):
+    """Satu halaman per saham (hasil/emiten/KODE.html) + indeks dengan pencarian."""
+    from concurrent.futures import ThreadPoolExecutor
+    os.makedirs(folder, exist_ok=True)
+    def q(h):
+        try:
+            h["_q"] = ambil_kuartal(h["kode"])
+        except Exception:
+            h["_q"] = {}
+    with ThreadPoolExecutor(paralel) as ex:
+        list(ex.map(q, target))
+    siap = siapkan(semua)
+    baris = []
+    for h in target:
+        try:
+            k = buat_kartu(h, siap, kel_rs, ihsg_r3m, sk_map.get(h["kode"]))
+        except Exception as ex:
+            print(f"  kartu {h['kode']} gagal: {ex}")
+            continue
+        with open(os.path.join(folder, f"{h['kode']}.html"), "w", encoding="utf-8") as f:
+            f.write(halaman(f"{h['kode']} · Ringkasan", '<nav><a href="index.html">&#8592; semua saham</a></nav>' + k))
+        baris.append(h)
+    warna = {"Bukti condong positif": "#3fb950", "Bukti condong negatif": "#f85149"}
+    tr = "".join(
+        f'<tr data-c="{e((h["kode"] + " " + h["nama"] + " " + K.kelompok(h) + " " + h["karakter"]).lower())}">'
+        f'<td><a href="{e(h["kode"])}.html"><b>{e(h["kode"])}</b></a><div class="redup">{e(h["nama"][:30])}</div></td>'
+        f'<td>{e(K.kelompok(h))}</td><td>{e(h["karakter"])}</td>'
+        f'<td style="color:{warna.get(h.get("_vonis"), "#8b949e")}">{e((h.get("_vonis") or "-").replace("Bukti ", ""))}</td>'
+        f'<td>{ribu(h["harga"])}</td><td>{pct(h.get("r3m"))}</td></tr>'
+        for h in sorted(baris, key=lambda h: h["kode"]))
+    isi = (f'<h2 style="font-size:24px">Ringkasan semua saham · {date.today():%d-%m-%Y}</h2>'
+           f'<p class="redup">{len(baris)} saham (likuid + pantauan + kandidat + tambahan). Ketik kode, nama, kelompok '
+           f'(mis. bank, holding) atau karakter (mis. tumbuh stabil).</p>'
+           f'<input id="cari" placeholder="cari..." style="width:100%;padding:10px;font-size:16px;border-radius:8px;'
+           f'border:1px solid #30363d;background:#161b22;color:#e6edf3;box-sizing:border-box">'
+           f'<table id="tbl"><tr><th>Saham</th><th>Kelompok</th><th>Karakter</th><th>Analisa</th><th>Harga</th><th>3 bln</th></tr>{tr}</table>'
+           '<script>document.getElementById("cari").oninput=function(){var q=this.value.toLowerCase();'
+           'document.querySelectorAll("#tbl tr[data-c]").forEach(function(r){r.style.display=r.dataset.c.indexOf(q)>=0?"":"none"})}</script>')
+    with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
+        f.write(halaman("Semua saham · Ringkasan", isi))
+    return len(baris)

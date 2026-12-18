@@ -1,0 +1,55 @@
+# Analisa Saham IHSG harian di awan (GitHub Actions), tidak tergantung laptop.
+# Jalan Senin-Jumat 16:30 WIB, atau manual dari tab Actions -> "Run workflow"
+# (isi "kode" untuk saham tambahan, mis. BBRI,TLKM). Hasil terbit di GitHub Pages.
+name: Analisa Saham Harian
+on:
+  schedule:
+    - cron: "30 9 * * 1-5"        # 09:30 UTC = 16:30 WIB
+  workflow_dispatch:
+    inputs:
+      kode:
+        description: "Saham tambahan untuk halaman ringkasan (mis. BBRI,TLKM)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: harian
+  cancel-in-progress: false
+jobs:
+  laporan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    environment:
+      name: github-pages
+    env:
+      TZ: Asia/Jakarta
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Analisa saham pantauan (riwayat.csv)
+        run: python saham_ihsg.py --simpan
+      - name: Buat laporan
+        env:
+          KODE: ${{ inputs.kode }}
+        run: python laporan_ihsg.py --tahun 15 --kode "$KODE"
+      - name: Simpan riwayat prediksi ke repo
+        run: |
+          git config user.name "analisa-harian"
+          git config user.email "actions@users.noreply.github.com"
+          git add riwayat.csv skenario_riwayat.csv arsip_kuartal
+          git diff --cached --quiet || git commit -m "riwayat $(date +%F)"
+          git push
+      - name: Siapkan halaman
+        run: |
+          python buat_beranda.py
+          mkdir -p situs && cp -r hasil/* situs/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: situs
+      - uses: actions/deploy-pages@v4

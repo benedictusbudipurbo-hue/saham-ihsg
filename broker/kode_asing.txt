@@ -1,0 +1,14 @@
+# Kode broker asing (perkiraan, periksa ulang dengan aplikasi sekuritas Anda).
+# Format: KODE nama. Baris diawali # diabaikan. Tambah/hapus sesuai kebutuhan.
+AK UBS
+BK J.P. Morgan
+KZ CLSA
+RX Macquarie
+ZP Maybank
+YU CGS International
+CG Citigroup
+DP DBS Vickers
+MS Morgan Stanley
+ML Merrill Lynch
+CS Credit Suisse
+GW HSBC

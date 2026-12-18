@@ -1,0 +1,6 @@
+cache/
+hasil/
+__pycache__/
+situs/
+*.pyc
+CLAUDE.md

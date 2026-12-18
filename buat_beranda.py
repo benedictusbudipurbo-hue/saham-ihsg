@@ -1,0 +1,36 @@
+"""Beranda hasil/index.html: tautan ke laporan, panduan, skenario dan ringkasan
+terbaru (dipakai di laptop maupun GitHub Pages)."""
+import glob
+import os
+
+FOLDER = os.path.dirname(os.path.abspath(__file__))
+HASIL = os.path.join(FOLDER, "hasil")
+
+
+def terbaru(pola):
+    xs = sorted(glob.glob(os.path.join(HASIL, pola)))
+    return os.path.basename(xs[-1]) if xs else None
+
+
+def main():
+    os.makedirs(HASIL, exist_ok=True)
+    item = [("Ringkasan semua saham (cari kode, kelompok, karakter)", "emiten/index.html"
+             if os.path.exists(os.path.join(HASIL, "emiten", "index.html")) else None),
+            ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
+            ("Laporan harian seluruh IHSG", terbaru("laporan_*.html")),
+            ("Skenario arah harga + rapor ketepatan", terbaru("skenario_*.html")),
+            ("Panduan investasi (sejarah 15 tahun)", terbaru("panduan_*.html"))]
+    li = "".join(f'<li><a href="{u}">{n}</a> <small>{u}</small></li>' for n, u in item if u)
+    with open(os.path.join(HASIL, "index.html"), "w", encoding="utf-8") as f:
+        f.write('<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Analisa Saham IHSG</title>'
+                '<style>body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.6 system-ui,sans-serif}'
+                'main{max-width:640px;margin:auto;padding:16px}a{color:#58a6ff}small{color:#8b949e;display:block}'
+                'li{margin:12px 0}.p{background:#2d2210;border-left:4px solid #d29922;padding:8px 12px;border-radius:6px;font-size:14px}'
+                '</style></head><body><main><h1>Analisa Saham IHSG</h1>'
+                '<p class="p"><b>Alat belajar, bukan nasihat investasi.</b></p>'
+                f'<ul>{li}</ul></main></body></html>')
+
+
+if __name__ == "__main__":
+    main()

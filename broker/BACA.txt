@@ -1,0 +1,19 @@
+Data broker (siapa mengumpulkan, siapa membuang)
+
+Program tidak bisa mengambil data broker sendiri (Yahoo tidak punya, situs BEI/KSEI
+tidak boleh diakses program). Ekspor "broker summary" dari aplikasi sekuritas Anda
+dan simpan di folder ini sebagai:
+
+  <KODE>_<YYYY-MM-DD>.csv      contoh: EMTK_2026-12-04.csv
+
+Tanggal = akhir periode yang Anda pilih di aplikasi (mis. ringkasan 1 bulan sampai
+4 Des 2026). Kolom (baris pertama persis seperti ini, lihat _format.csv):
+
+  broker,beli_lot,beli_rata,jual_lot,jual_rata
+  YP,120000,280,95000,285
+  ...
+
+Satu baris per broker. Simpan berkas baru untuk tiap periode (jangan menimpa):
+dengan 2 berkas atau lebih, laporan menunjukkan broker yang berbalik dari
+mengumpulkan ke menjual ("siap buang") atau sebaliknya.
+kode_asing.txt = daftar kode broker asing (perkiraan, boleh diubah).
