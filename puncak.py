@@ -229,6 +229,7 @@ def grafik(b, sk, infos):
     """Grafik gelap 1 tahun: harga, MA20, MA200, support/resistance, sebaran 1/3/6 bln, batas skenario,
     zona perkiraan puncak/dasar per horizon."""
     W, Ht, L, R = 900, 360, 8, 78
+    HV = 80                       # panel volume di bawah
     hist = b[-250:]
     maju = 130
     n = len(hist) + maju
@@ -245,7 +246,7 @@ def grafik(b, sk, infos):
     lo = max(min(vals) * 0.97, lo_h * 0.5)
     hi = min(max(vals) * 1.03, hi_h * 2.0)
     Y = lambda v: 16 + (Ht - 44) * (1 - (math.log(min(max(v, lo), hi)) - math.log(lo)) / (math.log(hi) - math.log(lo)))
-    s = [f'<svg viewBox="0 0 {W} {Ht}" style="width:100%;height:auto;display:block" font-family="system-ui" font-size="12">']
+    s = [f'<svg viewBox="0 0 {W} {Ht + HV}" style="width:100%;height:auto;display:block" font-family="system-ui" font-size="12">']
     # garis bantu harga
     for k in range(5):
         v = math.exp(math.log(lo) + (math.log(hi) - math.log(lo)) * k / 4)
@@ -267,7 +268,7 @@ def grafik(b, sk, infos):
             s.append('<polygon fill="#58a6ff" opacity=".10" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in luar) + '"/>')
             s.append('<polygon fill="#58a6ff" opacity=".18" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in dalam) + '"/>')
             for d, *_ in titik[1:]:
-                s.append(f'<text x="{X(i0 + d):.1f}" y="{Ht - 8}" fill="#8b949e" text-anchor="middle">+{d // 21} bln</text>')
+                s.append(f'<text x="{X(i0 + d):.1f}" y="{Ht + HV - 6}" fill="#8b949e" text-anchor="middle">+{d // 21} bln</text>')
         for v, _ in sk["atas"][:2]:
             s.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#3fb950" stroke-dasharray="4 4" opacity=".55"/>'
                      f'<text x="{W - R + 4}" y="{Y(v) + 4:.1f}" fill="#3fb950">{rp(v)}</text>')
@@ -279,7 +280,7 @@ def grafik(b, sk, infos):
     # bulan
     for i, x in enumerate(hist):
         if i and x["t"].month != hist[i - 1]["t"].month and x["t"].month % 2 == 1:
-            s.append(f'<text x="{X(i):.1f}" y="{Ht - 8}" fill="#8b949e" text-anchor="middle">{x["t"]:%m/%y}</text>')
+            s.append(f'<text x="{X(i):.1f}" y="{Ht + HV - 6}" fill="#8b949e" text-anchor="middle">{x["t"]:%m/%y}</text>')
     c_all = [x["c"] for x in b]
     for n_ma, w in ((200, WARNA_H["menengah"]), (20, WARNA_H["pendek"])):
         m = ma(c_all, n_ma)[-250:]
@@ -306,13 +307,29 @@ def grafik(b, sk, infos):
                      f'<circle cx="{x:.1f}" cy="{Y(inf["p50"]):.1f}" r="5" fill="{w}"/>'
                      f'<line x1="{X(i0):.1f}" x2="{x:.1f}" y1="{Y(harga):.1f}" y2="{Y(inf["p50"]):.1f}" stroke="{w}" stroke-dasharray="3 3"/>'
                      f'<text x="{x + 8:.1f}" y="{Y(inf["p50"]) + 4:.1f}" fill="{w}">{kata} {nama} {rp(inf["p50"])}</text>')
+    # panel volume: hijau hari naik, merah hari turun, garis = rata-rata 20 hari
+    vs = [x["v"] for x in hist]
+    vmax = sorted(vs)[int(0.98 * (len(vs) - 1))] or 1
+    y0, y1 = Ht - 22, Ht + HV - 22
+    s.append(f'<line x1="{L}" x2="{W - R}" y1="{y0 - 2}" y2="{y0 - 2}" stroke="#30363d"/>'
+             f'<text x="{L + 2}" y="{y0 + 10}" fill="#6e7681">volume</text>')
+    lebar = max(1.0, (W - L - R) / n * 0.8)
+    for k, x in enumerate(hist):
+        if k == 0:
+            continue
+        hgt = (y1 - y0) * min(1.0, x["v"] / vmax)
+        w = "#3fb950" if x["c"] >= hist[k - 1]["c"] else "#f85149"
+        s.append(f'<rect x="{X(k) - lebar / 2:.1f}" y="{y1 - hgt:.1f}" width="{lebar:.1f}" height="{hgt:.1f}" fill="{w}" opacity=".55"/>')
+    r20 = [statistics.mean(vs[max(0, k - 19):k + 1]) for k in range(len(vs))]
+    s.append('<polyline fill="none" stroke="#d29922" stroke-width="1.2" points="'
+             + " ".join(f"{X(k):.1f},{y1 - (y1 - y0) * min(1.0, v / vmax):.1f}" for k, v in enumerate(r20)) + '"/>')
     s.append(f'<circle cx="{X(i0):.1f}" cy="{Y(harga):.1f}" r="4" fill="#e6edf3"/></svg>')
     leg = ('<div class="legenda"><i style="background:#e6edf3"></i>Harga <i style="background:#d29922"></i>MA20 / jangka pendek '
            '<i style="background:#bc8cff"></i>MA200 / jangka menengah <i style="background:#58a6ff"></i>Sebaran 1-3-6 bln '
-           '<i style="background:#3fb950"></i>Resistance / batas naik <i style="background:#f85149"></i>Support / batas turun</div>')
+           '<i style="background:#3fb950"></i>Resistance / batas naik / volume hari naik <i style="background:#f85149"></i>Support / batas turun / volume hari turun</div>')
     ket = ('<p class="redup">Segitiga = awal tren berjalan. Batang ke depan = perkiraan puncak/dasar akhir tren (8 dari 10 episode serupa '
            'berakhir di dalam batang, titik = median, posisinya = median waktu). Garis tebal hijau/merah = target skenario 3 bulan; '
-           'area biru = sebaran harga masa lalu dari keadaan yang sama (gelap 50%, terang 80%).</p>')
+           'area biru = sebaran harga masa lalu dari keadaan yang sama (gelap 50%, terang 80%). Panel bawah: volume harian, garis oranye = rata-rata 20 hari.</p>')
     return "".join(s) + leg + ket
 
 
