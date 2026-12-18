@@ -921,6 +921,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <div class="kotak">{blok_pembanding(h, rekan, rs, ihsg_r3m, a)}</div></div>
 {blok_skenario(sk, h)}
 <!--PUNCAK-->
+<!--SUASANA_KOTAK-->
 <!--VOLUME-->
 <!--ELLIOTT-->
 <!--UJI_MUNDUR-->

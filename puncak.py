@@ -339,7 +339,7 @@ def sekilas(isi_kartu, b, sk, infos):
     sinyal = m.group(1) if m else None
     warna = {"BELI bertahap": "pos", "TAHAN / tunggu": "kun", "JUAL / hindari": "neg"}.get(sinyal, "")
     harga = b[-1]["c"]
-    li = ["<!--PASAR-->"]
+    li = ["<!--PASAR-->", "<!--SUASANA-->"]
     if sinyal:
         li.append(f'<li>Sinyal aturan: <b class="{warna}">{sinyal}</b> (alasan di kotak Sinyal)</li>')
     if sk:
