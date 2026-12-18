@@ -19,6 +19,8 @@ def main():
             ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
             ("Laporan harian seluruh IHSG", terbaru("laporan_*.html")),
             ("Skenario arah harga + rapor ketepatan", terbaru("skenario_*.html")),
+            ("Uji mundur: potensi harga, fundamental, risk & reward", "uji_backtest.html"
+             if os.path.exists(os.path.join(HASIL, "uji_backtest.html")) else None),
             ("Panduan investasi (sejarah 15 tahun)", terbaru("panduan_*.html"))]
     li = "".join(f'<li><a href="{u}">{n}</a> <small>{u}</small></li>' for n, u in item if u)
     with open(os.path.join(HASIL, "index.html"), "w", encoding="utf-8") as f:

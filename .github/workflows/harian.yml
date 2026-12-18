@@ -48,6 +48,7 @@ jobs:
           git push || echo "Riwayat tidak terunggah (repo berubah di tengah jalan); halaman tetap diterbitkan."
       - name: Siapkan halaman
         run: |
+          python uji_backtest.py || echo "Uji mundur gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
       - uses: actions/upload-pages-artifact@v3
