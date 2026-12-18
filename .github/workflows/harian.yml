@@ -4,7 +4,7 @@
 name: Analisa Saham Harian
 on:
   schedule:
-    - cron: "30 9 * * 1-5"        # 09:30 UTC = 16:30 WIB
+    - cron: "15 10 * * 1-5"       # 10:15 UTC = 17:15 WIB (harga penutupan Yahoo baru lengkap ±16:15-16:45; jadwal GitHub juga sering terlambat)
   workflow_dispatch:
     inputs:
       kode:
