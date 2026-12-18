@@ -912,6 +912,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <div class="dua"><div class="kotak"><h4>Karakter dari sejarah harganya</h4>{blok_karakter(h)}</div>
 <div class="kotak">{blok_pembanding(h, rekan, rs, ihsg_r3m, a)}</div></div>
 {blok_skenario(sk, h)}
+<!--PUNCAK-->
 <!--UJI_MUNDUR-->
 <div class="kotak"><h4>Yang perlu dipantau</h4><ol>{pantau(h, a, sk)}</ol></div>
 <p class="kaki">Sumber: Yahoo Finance (laporan kuartal & harga), dihitung otomatis {date.today():%d-%m-%Y}. Cocokkan dengan laporan resmi di idx.co.id. Alat belajar, bukan rekomendasi beli/jual.</p>

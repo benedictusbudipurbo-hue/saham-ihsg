@@ -49,6 +49,7 @@ jobs:
       - name: Siapkan halaman
         run: |
           python uji_backtest.py || echo "Uji mundur gagal"
+          python puncak.py || echo "Perkiraan puncak gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
       - uses: actions/upload-pages-artifact@v3
