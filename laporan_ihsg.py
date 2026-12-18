@@ -366,6 +366,11 @@ def panel_makro(makro, pasar):
             '<h3>Berita pasar 3 hari terakhir</h3>' + daftar_berita(pasar, 8))
 
 
+# Batas transaksi untuk KARTU per saham (pengguna 18 Des 2026: diturunkan dari Rp5 M ke Rp1 M/hari supaya
+# bank daerah seperti BJTM/BJBR ikut). Kandidat harian tetap memakai --min-nilai (default Rp5 M).
+KARTU_MIN_NILAI = 1e9
+
+
 def tulis_html(semua, kandidat, gagal, berkas, min_nilai, sektor_rs, ihsg_r3m, ihsg_r1m, pantau=(),
                makro=(), pasar=()):
     tgl = max(h["tanggal"] for h in semua)
@@ -623,7 +628,7 @@ def main():
         print(f"Ringkasan: {berkas_r}")
         if not a.tanpa_semua:
             tambah = {k.strip().upper() for k in a.kode.replace(" ", ",").split(",") if k.strip()}
-            target = list({h["kode"]: h for h in daftar_r + [h for h in semua if h["nilai20"] >= min_nilai
+            target = list({h["kode"]: h for h in daftar_r + [h for h in semua if h["nilai20"] >= KARTU_MIN_NILAI
                            or h["kode"] in tambah]}.values())
             sk_map = {h["kode"]: sk for h, _, sk in daftar}
             for h in target:

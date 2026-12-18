@@ -54,6 +54,7 @@ jobs:
           python volume.py || echo "Volume gagal"
           python takut_serakah.py || echo "Takut-serakah gagal"
           python suasana_saham.py || echo "Suasana saham gagal"
+          python dividen.py || echo "Dividen gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
       - uses: actions/upload-pages-artifact@v3

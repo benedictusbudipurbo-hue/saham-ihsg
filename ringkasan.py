@@ -67,6 +67,30 @@ def ambil_kuartal(kode):
     return gabung_arsip(kode, out)
 
 
+def kuartal_bersih(ni):
+    """Yahoo kadang memberi laba KUMULATIF (mis. 9 bulan) untuk satu kuartal. Bila satu nilai jauh di atas
+    kuartal lain dan kira-kira sama dengan jumlah kuartal sebelumnya di tahun yang sama + satu kuartal biasa,
+    kurangi kuartal-kuartal sebelumnya itu. ni = [(tanggal iso, nilai)] urut."""
+    out = []
+    for i, (d, v) in enumerate(ni):
+        lain = [abs(x) for j, (_, x) in enumerate(ni) if j != i]
+        med = statistics.median(lain) if lain else 0
+        if med and v > 2 * med:
+            sebelum = [x for d2, x in ni[:i] if d2[:4] == d[:4]]
+            # hanya bila SEMUA kuartal sebelumnya di tahun itu ada (mis. Sep butuh Mar + Jun)
+            if sebelum and len(sebelum) == int(d[5:7]) // 3 - 1:
+                v2 = v - sum(sebelum)
+                if 0.5 * med <= v2 <= 1.6 * med:      # sempit: laba luar biasa yang asli tidak ikut "dibetulkan"
+                    v = v2
+        out.append((d, v))
+    return out
+
+
+
+ARUS = {"OperatingRevenue", "NetIncomeCommonStockholders", "OperatingIncome", "PretaxIncome", "GrossProfit",
+        "CostOfRevenue", "MinorityInterests", "TotalRevenue", "NetIncome", "TaxProvision"}
+
+
 def gabung_arsip(kode, baru):
     """Yahoo hanya memberi ±5 kuartal terakhir. Setiap kuartal yang pernah diambil
     disimpan permanen di arsip_kuartal/<KODE>.json, jadi riwayat makin panjang
@@ -82,7 +106,8 @@ def gabung_arsip(kode, baru):
         arsip.setdefault(j, {}).update({t: v for t, v in seri})
     with open(berkas, "w", encoding="utf-8") as f:
         json.dump(arsip, f, sort_keys=True)
-    return {j: sorted(d.items()) for j, d in arsip.items()}
+    # angka arus (laba, pendapatan) yang ternyata kumulatif diperbaiki saat dibaca; arsip tetap mentah
+    return {j: (kuartal_bersih(sorted(d.items())) if j in ARUS else sorted(d.items())) for j, d in arsip.items()}
 
 
 def label_q(tgl):
@@ -922,6 +947,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 {blok_skenario(sk, h)}
 <!--PUNCAK-->
 <!--SUASANA_KOTAK-->
+<!--DIVIDEN-->
 <!--VOLUME-->
 <!--ELLIOTT-->
 <!--UJI_MUNDUR-->

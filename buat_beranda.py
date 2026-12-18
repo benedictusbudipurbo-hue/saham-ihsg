@@ -27,6 +27,8 @@ def main():
              if os.path.exists(os.path.join(HASIL, "emiten", "index.html")) else None),
             ("Indeks Takut–Serakah BEI (suasana pasar)", "takut_serakah.html"
              if os.path.exists(os.path.join(HASIL, "takut_serakah.html")) else None),
+            ("Peringkat dividen (filter dividen tertinggi, uji mundur)", "dividen.html"
+             if os.path.exists(os.path.join(HASIL, "dividen.html")) else None),
             ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
             ("Laporan harian seluruh IHSG", terbaru("laporan_*.html")),
             ("Skenario arah harga + rapor ketepatan", terbaru("skenario_*.html")),
