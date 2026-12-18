@@ -28,7 +28,7 @@ tanggal,kode,harga,atas,bawah,hari,p_naik,p_turun,p_datar,arah,hasil,tgl_hasil
 2026-12-09,PGAS,1620,1840,1360,63,48,38,14,mendatar / belum jelas,,
 2026-12-10,EMTK,258,310,179,63,24,13,63,cenderung turun,,
 2026-12-10,BBCA,6025,6850,4780,63,33,27,40,mendatar / belum jelas,,
-2026-12-10,BNGA,1600,1710,1440,63,52,40,8,cenderung turun,,
+2026-12-10,BNGA,1600,1710,1440,63,52,40,8,cenderung turun,Turun,2026-12-18
 2026-12-10,ICBP,7275,7900,6625,63,38,26,35,mendatar / belum jelas,Turun,2026-12-17
 2026-12-10,CMRY,4390,5625,3880,63,16,35,50,mendatar / belum jelas,,
 2026-12-10,UNTR,25575,29400,20100,63,43,12,45,cenderung turun,,
