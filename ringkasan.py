@@ -348,7 +348,7 @@ def angka_id(t):
     return t.replace("§", ",")
 
 
-def blok_skenario(sk):
+def blok_skenario(sk, h=None):
     if not sk:
         return ""
     nama = {"Naik": ("Bull", "naik"), "Mendatar": ("Base", "datar"), "Turun": ("Bear", "turun")}
@@ -358,7 +358,10 @@ def blok_skenario(sk):
         out.append(f'<div class="sken {kls}"><b>{n} · {s["p"]:.0f}%</b><p>' + angka_id(
             f'{e(s["syarat"])}. Target {e(s["target"])}, {e(s["waktu"].split(" (")[0])}. Batal: {e(s["batal"].lower())}.')
             + '</p></div>')
-    return '<div class="tiga">' + "".join(out) + "</div>"
+    al, wk = alasan_harga(h or {}, sk)
+    kepala = (f'<div class="kotak"><h4>Arah harga 3 bulan: {e(sk["arah"])}</h4><p>{e(al)}</p>'
+              f'<p class="redup">⏱ {e(wk)}</p></div>') if al else ""
+    return kepala + '<div class="tiga">' + "".join(out) + "</div>"
 
 
 def pantau(h, a, sk):
@@ -896,7 +899,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 {anak}
 <div class="dua"><div class="kotak"><h4>Karakter dari sejarah harganya</h4>{blok_karakter(h)}</div>
 <div class="kotak">{blok_pembanding(h, rekan, rs, ihsg_r3m, a)}</div></div>
-{blok_skenario(sk)}
+{blok_skenario(sk, h)}
 <div class="kotak"><h4>Yang perlu dipantau</h4><ol>{pantau(h, a, sk)}</ol></div>
 <p class="kaki">Sumber: Yahoo Finance (laporan kuartal & harga), dihitung otomatis {date.today():%d-%m-%Y}. Cocokkan dengan laporan resmi di idx.co.id. Alat belajar, bukan rekomendasi beli/jual.</p>
 </section>"""
@@ -970,6 +973,7 @@ def buat_kartu(h, semua_siap, kel_rs, ihsg_r3m, sk):
             h["_q"] = {}
     h.pop("_anak_ringkas", None)
     a = angka_kunci(h, h["_q"])
+    h["_a"] = a
     kel = K.kelompok(h)
     return kartu(h, a, kel_rs.get(kel), per_kel.get(kel, []), ihsg_r3m, sk,
                  blok_anak(h, a, anak_semua.get(h["kode"]), per_kode))
@@ -985,7 +989,189 @@ def tulis_halaman(daftar, semua, kel_rs, ihsg_r3m, skenario_per_kode, berkas):
         f.write(halaman(f"Ringkasan Emiten {date.today():%d-%m-%Y}", isi))
 
 
-def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8):
+JELAJAH_HTML = """
+<div class="kotak saring">
+<input id="cari" placeholder="cari kode / nama..." autocomplete="off">
+<div class="baris3">
+<select id="fg"><option value="">Semua kelompok</option></select>
+<select id="fc"><option value="">Semua karakter</option></select>
+<select id="fv"><option value="">Semua analisa</option><option>condong positif</option><option>seimbang</option><option>condong negatif</option></select>
+</div>
+<div class="dua2">
+<div><div class="kecil">POTENSI FUNDAMENTAL (bisnis)</div>
+<select id="ff"><option value="">Semua</option><option value="kuat">kuat</option><option value="baik+">baik atau kuat</option><option value="netral">netral</option><option value="lemah">lemah</option></select></div>
+<div><div class="kecil">POTENSI HARGA (3 bulan)</div>
+<select id="fh"><option value="">Semua</option><option value="cenderung naik">cenderung naik</option><option value="mendatar">mendatar</option><option value="cenderung turun">cenderung turun</option></select></div>
+</div>
+<details id="lanjut"><summary>Filter angka</summary>
+<div class="angka4">
+<label>PER maks<input id="per" type="number" inputmode="decimal" step="any"></label>
+<label>P/BV maks<input id="pbv" type="number" inputmode="decimal" step="any"></label>
+<label>ROE min %<input id="roe" type="number" inputmode="decimal" step="any"></label>
+<label>Dividen min %<input id="y" type="number" inputmode="decimal" step="any"></label>
+<label>Turun dari puncak 52 mg ≥ %<input id="dp" type="number" inputmode="decimal" step="any"></label>
+<label>3 bln min %<input id="r3" type="number" inputmode="decimal" step="any"></label>
+<label>Transaksi min Rp M/hari<input id="t" type="number" inputmode="decimal" step="any"></label>
+<label>Peluang naik min %<input id="pn" type="number" inputmode="decimal" step="any"></label>
+</div></details>
+<div class="chip"><button id="cepatF" type="button" class="f">Naik secara fundamental</button>
+<button id="cepatH" type="button" class="h">Potensi naik secara harga</button><button id="cepatFH" type="button">Keduanya</button></div>
+<div class="chip"><label><input type="checkbox" id="fa" checked> Tampilkan alasan & jangka waktu</label>
+<label><input type="checkbox" id="fx"> Pantauan & kandidat saja</label>
+<button id="cepat1" type="button">PER rendah + ROE tinggi</button><button id="cepat2" type="button">Tumbuh stabil terkoreksi</button>
+<button id="cepat3" type="button">Dividen tinggi</button><button id="nol" type="button">Hapus filter</button></div>
+<div class="ket"><b class="tagf">Fundamental</b> = bisnisnya membaik/sehat (laporan keuangan per industri + arah laba usaha). <b class="tagh">Harga</b> = harga cenderung naik 3 bulan (tren, sebaran sejarah, jejak volume; % = peluang skenario Naik, ↑ = jarak ke target). Keduanya bisa berlawanan: bisnis bagus belum tentu harganya sedang naik.</div>
+<div id="jml" class="redup"></div>
+</div>
+<div class="gulir"><table id="tbl"><thead><tr>
+<th data-k="k" class="kiri">Saham</th><th data-k="fp">Fundamental</th><th data-k="pn">Harga 3 bln</th><th data-k="v">Analisa</th><th data-k="h">Harga</th><th data-k="r3">3 bln</th>
+<th data-k="dp">Dr puncak</th><th data-k="per">PER</th><th data-k="pbv">P/BV</th><th data-k="roe">ROE</th>
+<th data-k="y">Div</th><th data-k="s">Skor</th><th data-k="t">Rp M/hr</th></tr></thead><tbody></tbody></table></div>
+<style>
+.saring input,.saring select{width:100%;padding:9px;font-size:15px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;box-sizing:border-box}
+.baris3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.angka4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.angka4 label{font-size:11px;color:#8b949e}
+details summary{cursor:pointer;color:#58a6ff;font-size:13px;margin:4px 0}
+.chip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin:6px 0}
+.chip label{display:flex;gap:4px;align-items:center;margin-right:6px} .chip input{width:auto}
+.chip button{background:#1c2330;color:#e6edf3;border:1px solid #30363d;border-radius:14px;padding:4px 10px;font-size:12px;cursor:pointer}
+.chip button:hover{border-color:#58a6ff}
+.gulir{overflow-x:auto} #tbl th{cursor:pointer;white-space:nowrap;user-select:none} #tbl th.aktif{color:#58a6ff}
+#tbl td{white-space:nowrap} #tbl td.nm div{font-size:11px;color:#8b949e;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#tbl a{color:#e6edf3;text-decoration:none} .pos{color:#3fb950} .neg{color:#f85149} .bintang{color:#d29922}
+.dua2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0} .dua2 .kecil{font-size:10px;margin-bottom:2px}
+.chip button.f{border-color:#3fb950;color:#3fb950} .chip button.h{border-color:#58a6ff;color:#58a6ff}
+.tagf{color:#3fb950} .tagh{color:#58a6ff} td .kecil2{font-size:11px;color:#8b949e}
+.ket{font-size:12px;color:#8b949e;margin:6px 0}
+#tbl tr.alasan td{white-space:normal;font-size:12px;color:#c9d1d9;text-align:left;border-bottom:1px solid #30363d;padding:2px 6px 8px;max-width:600px}
+#tbl tr.alasan .wk{color:#8b949e}
+#tbl tr.alasan .isi{position:sticky;left:0;width:min(640px,calc(100vw - 56px));white-space:normal} #tbl tbody tr:not(.alasan) td{border-bottom:none}
+@media (max-width:560px){.baris3{grid-template-columns:1fr}.angka4{grid-template-columns:repeat(2,1fr)}}
+</style>
+"""
+
+JELAJAH_JS = r"""
+(function(){
+var $=function(i){return document.getElementById(i)};
+var NUM=['per','pbv','roe','y','dp','r3','t','pn'];
+var urut={k:'s',arah:-1};
+function isi(sel,kunci){var u={};DATA.forEach(function(d){u[d[kunci]]=(u[d[kunci]]||0)+1});
+ Object.keys(u).sort().forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v+' ('+u[v]+')';sel.appendChild(o)})}
+isi($('fg'),'g');isi($('fc'),'c');
+function f(v,d){if(v===null||v===undefined)return '–';return v.toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function pc(v){if(v===null||v===undefined)return '–';return '<span class="'+(v>=0?'pos':'neg')+'">'+(v>0?'+':'')+f(v,1)+'%</span>'}
+function baca(){var q={};['cari','fg','fc','fv','ff','fh'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
+ if($('fx').checked)q.fx=1;q.u=urut.k+(urut.arah>0?'+':'-');return q}
+function tulisHash(q){var s=Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&');history.replaceState(null,'','#'+s)}
+function muatHash(){var h=location.hash.slice(1);if(!h)return;h.split('&').forEach(function(p){var kv=p.split('=');var k=kv[0],v=decodeURIComponent(kv[1]||'');
+ if(k==='fx')$('fx').checked=true;else if(k==='u'){urut.k=v.slice(0,-1);urut.arah=v.slice(-1)==='+'?1:-1}else if($(k))$(k).value=v});
+ if(NUM.some(function(i){return $(i).value!==''}))$('lanjut').open=true}
+function lolos(d,q){
+ if(q.cari){var s=q.cari.toLowerCase();if((d.k+' '+d.n).toLowerCase().indexOf(s)<0)return false}
+ if(q.fg&&d.g!==q.fg)return false; if(q.fc&&d.c!==q.fc)return false; if(q.fv&&d.v!==q.fv)return false;
+ if(q.fx&&!d.x)return false;
+ if(q.ff){if(q.ff==='baik+'){if(d.fl!=='baik'&&d.fl!=='kuat')return false}else if(d.fl!==q.ff)return false}
+ if(q.fh&&d.ha!==q.fh)return false;
+ if(q.pn!==undefined&&!(d.pn!==null&&d.pn>=n('pn')))return false;
+ var n=function(k){return parseFloat(String(q[k]).replace(',','.'))};
+ if(q.per!==undefined&&!(d.per!==null&&d.per<=n('per')))return false;
+ if(q.pbv!==undefined&&!(d.pbv!==null&&d.pbv<=n('pbv')))return false;
+ if(q.roe!==undefined&&!(d.roe!==null&&d.roe>=n('roe')))return false;
+ if(q.y!==undefined&&!(d.y!==null&&d.y>=n('y')))return false;
+ if(q.dp!==undefined&&!(d.dp!==null&&-d.dp>=n('dp')))return false;
+ if(q.r3!==undefined&&!(d.r3!==null&&d.r3>=n('r3')))return false;
+ if(q.t!==undefined&&!(d.t!==null&&d.t>=n('t')))return false;
+ return true}
+var WV={'condong positif':'pos','condong negatif':'neg'};
+function gambar(){var q=baca();tulisHash(q);
+ var xs=DATA.filter(function(d){return lolos(d,q)});
+ var k=urut.k;xs.sort(function(a,b){var x=a[k],y=b[k];if(x===null||x===undefined)return 1;if(y===null||y===undefined)return -1;
+  return (typeof x==='string'?x.localeCompare(y):x-y)*urut.arah});
+ $('jml').textContent=xs.length+' dari '+DATA.length+' saham';
+ document.querySelectorAll('#tbl th').forEach(function(th){th.classList.toggle('aktif',th.dataset.k===k);
+  th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===k?(urut.arah>0?' ▲':' ▼'):'')});
+ $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+
+  '<div>'+d.n.replace(/</g,'&lt;')+'</div><div>'+d.g+' · '+d.c+'</div></a></td>'+
+  '<td class="'+(d.fl==='kuat'||d.fl==='baik'?'pos':d.fl==='lemah'?'neg':'redup')+'">'+d.fl+(d.fp===null?'':'<div class="kecil2">skor '+(d.fp>0?'+':'')+d.fp+'</div>')+'</td>'+
+  '<td class="'+(d.ha==='cenderung naik'?'tagh':d.ha==='cenderung turun'?'neg':'redup')+'">'+d.ha+(d.pn===null?'':'<div class="kecil2">naik '+d.pn+'% · ↑'+f(d.up,0)+'%</div>')+'</td>'+
+  '<td class="'+(WV[d.v]||'redup')+'">'+d.v+'</td><td>'+f(d.h)+'</td><td>'+pc(d.r3)+'</td><td>'+pc(d.dp)+'</td>'+
+  '<td>'+(d.per===null?'–':f(d.per,1)+'x')+'</td><td>'+(d.pbv===null?'–':f(d.pbv,2)+'x')+'</td>'+
+  '<td>'+(d.roe===null?'–':f(d.roe,0)+'%')+'</td><td>'+(d.y===null||d.y===0?'–':f(d.y,1)+'%')+'</td>'+
+  '<td>'+(d.s===null||d.s===undefined?'–':(d.s>0?'+':'')+d.s)+'</td><td>'+f(d.t,0)+'</td></tr>'+
+  ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="13"><div class="isi">'+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
+function kosong(){['cari','fg','fc','fv','ff','fh'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
+document.querySelectorAll('#tbl th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;
+ if(urut.k===k)urut.arah=-urut.arah;else{urut.k=k;urut.arah=(k==='k'||k==='per'||k==='pbv'||k==='dp')?1:-1}gambar()}});
+['cari','fg','fc','fv','ff','fh','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
+$('cepatF').onclick=function(){kosong();$('ff').value='baik+';urut={k:'fp',arah:-1};gambar()};
+$('cepatH').onclick=function(){kosong();$('fh').value='cenderung naik';urut={k:'pn',arah:-1};gambar()};
+$('cepatFH').onclick=function(){kosong();$('ff').value='baik+';$('fh').value='cenderung naik';urut={k:'fp',arah:-1};gambar()};
+$('nol').onclick=function(){kosong();gambar()};
+$('cepat1').onclick=function(){kosong();$('per').value=12;$('roe').value=12;$('lanjut').open=true;urut={k:'per',arah:1};gambar()};
+$('cepat2').onclick=function(){kosong();$('fc').value='tumbuh stabil';$('dp').value=15;urut={k:'dp',arah:1};gambar()};
+$('cepat3').onclick=function(){kosong();$('y').value=5;$('lanjut').open=true;urut={k:'y',arah:-1};gambar()};
+muatHash();gambar();
+})();
+"""
+
+
+def alasan_harga(h, sk):
+    """Alasan arah harga 3 bulan + jangka waktu, dalam kalimat pendek.
+    -> (alasan, waktu) atau (None, None)."""
+    if not sk:
+        return None, None
+    c, ma200 = sk["harga"], sk["ma200"]
+    a = []
+    if ma200:
+        kd = sk["st"].get("keadaan")
+        tren_naik = bool(kd and kd[1])
+        a.append(f"harga {'di atas' if c > ma200 else 'di bawah'} MA200 ({ribu(ma200)}) yang "
+                 f"{'menanjak' if tren_naik else 'menurun'}")
+    r3 = sk["st"]["ret"][63]
+    if r3:
+        naik3 = 100 * sum(1 for x in r3 if x > 0) / len(r3)
+        a.append(f"dulu dalam keadaan serupa harga naik dalam 3 bulan di {naik3:.0f}% kejadian")
+    a.append(f"jejak volume {sk['akm']['label']}")
+    sken = {x["nama"]: x for x in sk["skenario"]}
+    hari = lambda xs: statistics.median(xs) if xs else None
+    def jangka(hr):
+        if hr is None:
+            return "jarang terjadi"
+        return f"±{hr / 5:.0f} minggu" if hr < 40 else f"±{hr / 21:.1f} bulan".replace(".", ",")
+    ha, hb = hari(sk["st"]["hari_atas"]), hari(sk["st"]["hari_bawah"])
+    waktu = (f"Naik ke {ribu(sk['naik_t'])} ({sken['Naik']['p']:.0f}%, {jangka(ha)}) · "
+             f"datar {ribu(sk['turun_t'])}–{ribu(sk['naik_t'])} ({sken['Mendatar']['p']:.0f}%, 3 bln) · "
+             f"turun ke {ribu(sk['turun_t'])} ({sken['Turun']['p']:.0f}%, {jangka(hb)})")
+    arah = sk["arah"].split(" /")[0]
+    return f"{arah[0].upper() + arah[1:]} karena " + "; ".join(a) + ".", waktu
+
+
+def dua_potensi(h, sk):
+    """Dua penilaian TERPISAH untuk halaman jelajah:
+    - fundamental (fp/fl): skor laporan keuangan per industri (-5..+5) + arah laba usaha
+      kuartalan (+1 naik, -1 turun). Menjawab: apakah bisnisnya membaik/sehat?
+    - harga (ha/pn/up): arah 3 bulan dari skenario.py (tren MA200, sebaran sejarah,
+      jejak volume), peluang skenario Naik, dan jarak ke target naik. Menjawab: apakah
+      harganya cenderung naik dalam 3 bulan? Keduanya bisa berbeda arah."""
+    fp = h.get("f_skor")
+    q = h.get("_q") or {}
+    seri = q.get("OperatingIncome") or q.get("PretaxIncome") or []
+    if fp is not None and len(seri) >= 3:
+        st = arah_kpi("Laba usaha", seri)["status"]
+        fp += 1 if st == "naik" else -1 if st == "turun" else 0
+    fl = (None if fp is None else "kuat" if fp >= 4 else "baik" if fp >= 2 else
+          "netral" if fp >= 0 else "lemah")
+    ha = pn = up = None
+    if sk:
+        ha = sk["arah"].split(" /")[0]
+        pn = round(next(x["p"] for x in sk["skenario"] if x["nama"] == "Naik"))
+        up = round(100 * (sk["naik_t"] / sk["harga"] - 1), 1)
+    alasan, waktu = alasan_harga(h, sk)
+    return {"fp": fp, "fl": fl or "-", "ha": ha or "-", "pn": pn, "up": up, "al": alasan, "wk": waktu}
+
+
+def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8, sorot=()):
     """Satu halaman per saham (hasil/emiten/KODE.html) + indeks dengan pencarian."""
     from concurrent.futures import ThreadPoolExecutor
     os.makedirs(folder, exist_ok=True)
@@ -1007,22 +1193,25 @@ def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8):
         with open(os.path.join(folder, f"{h['kode']}.html"), "w", encoding="utf-8") as f:
             f.write(halaman(f"{h['kode']} · Ringkasan", '<nav><a href="index.html">&#8592; semua saham</a></nav>' + k))
         baris.append(h)
-    warna = {"Bukti condong positif": "#3fb950", "Bukti condong negatif": "#f85149"}
-    tr = "".join(
-        f'<tr data-c="{e((h["kode"] + " " + h["nama"] + " " + K.kelompok(h) + " " + h["karakter"]).lower())}">'
-        f'<td><a href="{e(h["kode"])}.html"><b>{e(h["kode"])}</b></a><div class="redup">{e(h["nama"][:30])}</div></td>'
-        f'<td>{e(K.kelompok(h))}</td><td>{e(h["karakter"])}</td>'
-        f'<td style="color:{warna.get(h.get("_vonis"), "#8b949e")}">{e((h.get("_vonis") or "-").replace("Bukti ", ""))}</td>'
-        f'<td>{ribu(h["harga"])}</td><td>{pct(h.get("r3m"))}</td></tr>'
-        for h in sorted(baris, key=lambda h: h["kode"]))
-    isi = (f'<h2 style="font-size:24px">Ringkasan semua saham · {date.today():%d-%m-%Y}</h2>'
-           f'<p class="redup">{len(baris)} saham (likuid + pantauan + kandidat + tambahan). Ketik kode, nama, kelompok '
-           f'(mis. bank, holding) atau karakter (mis. tumbuh stabil).</p>'
-           f'<input id="cari" placeholder="cari..." style="width:100%;padding:10px;font-size:16px;border-radius:8px;'
-           f'border:1px solid #30363d;background:#161b22;color:#e6edf3;box-sizing:border-box">'
-           f'<table id="tbl"><tr><th>Saham</th><th>Kelompok</th><th>Karakter</th><th>Analisa</th><th>Harga</th><th>3 bln</th></tr>{tr}</table>'
-           '<script>document.getElementById("cari").oninput=function(){var q=this.value.toLowerCase();'
-           'document.querySelectorAll("#tbl tr[data-c]").forEach(function(r){r.style.display=r.dataset.c.indexOf(q)>=0?"":"none"})}</script>')
+    def bulat(v, d=1):
+        return None if v is None else round(v, d)
+    data = []
+    for h in sorted(baris, key=lambda h: h["kode"]):
+        data.append({
+            "k": h["kode"], "n": h["nama"][:40], "g": K.kelompok(h), "c": h["karakter"],
+            "v": (h.get("_vonis") or "-").replace("Bukti ", ""), "h": h["harga"],
+            "r3": bulat(h.get("r3m")), "r1": bulat(h.get("r1m")),
+            "per": None if h["profil"] == "investasi" else bulat((h.get("_a") or {}).get("per")),
+            "pbv": bulat((h.get("_a") or {}).get("pbv") or h.get("pbv"), 2), "roe": bulat(h.get("roe")),
+            "y": bulat(h.get("yield")), "dp": bulat(100 * (h["harga"] / h["tinggi52"] - 1)) if h.get("tinggi52") else None,
+            "t": bulat(h.get("nilai20", 0) / 1e9), "s": h.get("total"),
+            "x": 1 if h["kode"] in (sorot or ()) else 0, **dua_potensi(h, sk_map.get(h["kode"]))})
+    isi = (f'<nav><a href="../index.html">&#8592; beranda</a></nav>'
+           f'<h2 style="font-size:24px;margin:8px 0">Jelajah saham · {date.today():%d-%m-%Y}</h2>'
+           f'<p class="redup">{len(baris)} saham (likuid + pantauan + kandidat + tambahan). Filter tersimpan di alamat '
+           f'halaman, jadi bisa dijadikan bookmark.</p>' + JELAJAH_HTML
+           + '<script>var DATA=' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + ';</script>'
+           + '<script>' + JELAJAH_JS + '</script>')
     with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
         f.write(halaman("Semua saham · Ringkasan", isi))
     return len(baris)

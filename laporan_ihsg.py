@@ -634,7 +634,8 @@ def main():
                     except Exception:
                         pass
             n = RK.tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map,
-                               os.path.join(FOLDER, "hasil", "emiten"), a.paralel)
+                               os.path.join(FOLDER, "hasil", "emiten"), a.paralel,
+                               sorot={h["kode"] for h in daftar_r})
             print(f"Ringkasan per saham: {n} halaman di hasil/emiten/index.html")
     except Exception as ex:
         import traceback
