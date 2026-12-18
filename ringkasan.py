@@ -546,6 +546,64 @@ def akar_masalah(q, h):
     return out
 
 
+NAMA_PENDEK = {"Di luar usaha (bunga, investasi, kurs, lain-lain)": "Di luar usaha",
+               "Lain-lain (operasi dihentikan, dsb.)": "Lain-lain", "Laba sebelum pajak": "Laba sblm pajak"}
+
+
+def svg_jembatan(jem, lq):
+    """Grafik air terjun: mulai dari laba usaha, tiap pos naik/turun bertahap,
+    berakhir di laba bersih. Plus kalimat 'dari setiap Rp100 laba usaha ...'."""
+    W, H, atas, bawah = 640, 230, 26, 46
+    n = len(jem)
+    lebar = (W - 20) / n
+    bw = lebar * 0.6
+    # posisi kumulatif
+    langkah, jalan = [], 0
+    for i, (nm, v) in enumerate(jem):
+        if i == 0:
+            a0, a1 = 0, v
+            jalan = v
+        elif i == n - 1:
+            a0, a1 = 0, v
+        else:
+            a0, a1 = jalan, jalan + v
+            jalan += v
+        langkah.append((nm, v, a0, a1))
+    vmax = max(max(a0, a1) for _, _, a0, a1 in langkah)
+    vmin = min(min(a0, a1, 0) for _, _, a0, a1 in langkah)
+    rentang = (vmax - vmin) or 1
+    y = lambda v: atas + (H - atas - bawah) * (vmax - v) / rentang
+    o = [f'<svg viewBox="0 0 {W} {H}" class="grafik">',
+         f'<line x1="10" x2="{W - 10}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="#30363d"/>']
+    for i, (nm, v, a0, a1) in enumerate(langkah):
+        x = 10 + i * lebar + (lebar - bw) / 2
+        ujung = i in (0, n - 1)
+        warna = ("#58a6ff" if i == 0 else "#e6edf3" if i == n - 1 else "#3fb950" if v >= 0 else "#f0883e")
+        y0, y1 = sorted((y(a0), y(a1)))
+        o.append(f'<rect x="{x:.1f}" y="{y0:.1f}" width="{bw:.1f}" height="{max(y1 - y0, 1.5):.1f}" rx="3" fill="{warna}"/>')
+        tanda = "" if ujung or v < 0 else "+"
+        ty = y0 - 6 if (v >= 0 or ujung) else y1 + 15
+        o.append(f'<text x="{x + bw / 2:.1f}" y="{ty:.1f}" text-anchor="middle" class="t" '
+                 f'style="font-size:13px;font-weight:600">{tanda}{rp_m(v)}</text>')
+        if i < n - 1:                                  # garis sambung ke batang berikutnya
+            o.append(f'<line x1="{x + bw:.1f}" x2="{x + lebar:.1f}" y1="{y(a1):.1f}" y2="{y(a1):.1f}" '
+                     f'stroke="#8b949e" stroke-dasharray="3 3"/>')
+        nama = NAMA_PENDEK.get(nm, nm)
+        o.append(f'<text x="{x + bw / 2:.1f}" y="{H - 26}" text-anchor="middle" class="t">{e(nama)}</text>')
+    o.append(f'<text x="10" y="14" class="t" style="fill:#8b949e">Jembatan laba {lq} (Rp miliar)</text></svg>')
+    awal, akhir = jem[0][1], jem[-1][1]
+    kalimat = ""
+    if awal and awal > 0:
+        frasa = {"Di luar usaha": "pos di luar usaha (investasi, bunga, kurs)", "Pajak": "pajak",
+                 "Minoritas": "jatah pemegang saham minoritas anak usaha", "Lain-lain": "pos lain-lain"}
+        bagian = [f"Rp{abs(100 * v / awal):.0f} {'terpakai untuk' if v < 0 else 'tambahan dari'} "
+                  f"{frasa.get(NAMA_PENDEK.get(nm, nm), nm.lower())}" for nm, v in jem[1:-1] if abs(100 * v / awal) >= 1]
+        sisa = 100 * akhir / awal
+        kalimat = (f'<p class="mudah">Dari setiap <b>Rp100</b> {e(jem[0][0].lower())}: ' + e(", ".join(bagian))
+                   + f'. Sisa untuk pemegang saham: <b>Rp{sisa:.0f}</b>.</p>')
+    return "".join(o) + kalimat
+
+
 def blok_kpi(h, q):
     seri = kpi_seri(q, h)
     if not seri:
@@ -565,12 +623,8 @@ def blok_kpi(h, q):
     for nama, isi in akar_masalah(q, h):
         if nama == "Laba bersih":
             teks, jem, lq = isi
-            m = max(abs(v) for _, v in jem) or 1
-            bar = "".join(
-                f'<div class="bar"><span>{e(n)}</span><div class="jalur"><i style="left:{50 if v >= 0 else 50 - 45 * abs(v) / m:.1f}%;'
-                f'width:{45 * abs(v) / m:.1f}%;background:{"#e6edf3" if n == "Laba bersih" else "#3fb950" if v >= 0 else "#f0883e"}"></i></div>'
-                f'<b>{rp_m(v)}</b></div>' for n, v in jem)
-            akar.append(f'<li><b>Laba bersih</b>: {teks}<div class="jembatan"><div class="redup">Jembatan laba {lq} (Rp miliar)</div>{bar}</div></li>')
+            bar = svg_jembatan(jem, lq)
+            akar.append(f'<li><b>Laba bersih</b>: {teks}<div class="jembatan">{bar}</div></li>')
         else:
             akar.append(f"<li><b>{e(nama)}</b>: {e(isi)}</li>")
     return (f'<div class="kotak"><h4>Arah KPI: sekarang, kuartal depan, dan kapan terlihat</h4>'
@@ -883,6 +937,7 @@ th{color:var(--redup);font-weight:500} td:first-child{text-align:left} tr.ini td
 .sken.datar{border-top-color:#8b949e} .sken.turun{border-top-color:#f0883e} .sken.turun b{color:#f0883e}
 table.kpi td{vertical-align:top} table.kpi td:first-child{font-weight:600} .balik{background:#3a2a10;color:#d29922;border-radius:6px;padding:0 5px;font-size:11px}
 ul.akar{margin:0;padding-left:18px;font-size:13px} ul.akar li{margin:6px 0} .jembatan{margin-top:6px} .jembatan .bar{grid-template-columns:200px 1fr 60px}
+.mudah{background:#0d1117;border-radius:8px;padding:8px 10px;font-size:14px}
 .analisa{border-color:#1f6feb} .analisa ul{margin:4px 0;padding-left:18px;font-size:13px} .kecil.hijau{color:#3fb950} .kecil.merah{color:#f85149}
 ol{margin:0;padding-left:20px;font-size:13px} .kaki{font-size:11px;color:var(--redup);margin:10px 0 0}
 @media (max-width:560px){.dua,.tiga{grid-template-columns:1fr} .ubin6{grid-template-columns:repeat(2,1fr)} .kepala h2{font-size:30px} .harga{font-size:24px}}
