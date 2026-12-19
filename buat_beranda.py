@@ -87,6 +87,7 @@ def main():
 {a("Saham berpotensi 6 dan 12 bulan", "potensi.html#h250", "Skor dari faktor yang lolos uji 15 tahun + fundamental + perkiraan harga.")}
 {a("Mercy harga bemo (bermutu tapi murah)", "salah_harga.html#daftar", "Nilai wajar sederhana, margin aman, dan tanda jebakan nilai. Uji baru 3 tahun.")}
 {a("⭐ Gabungan terbaik: bemo + fundamental kuat", "emiten/index.html#fm=bemokuat&u=ma-", "Gabungan yang paling unggul di uji (tetapi baru 10 saham). Tombol kedua: + sedang terkoreksi.")}
+{a("Mudah keluar: ukuran posisi per saham", "emiten/index.html#u=t-", "Di tiap kartu: berapa besar posisi yang bisa dijual habis dalam 3 hari tanpa merusak harga, plus cara keluarnya. Di jelajah: filter «Mudah keluar min Rp jt».")}
 {a("Filter Mercy harga bemo di jelajah saham", "emiten/index.html#fm=bemo&u=ma-", "Bisa digabung dengan filter lain, mis. sinyal atau dividen.")}
 {a("Dividen tertinggi dan konsisten", "dividen.html", "Tekan tombol «Tinggi + konsisten». Perhatikan kolom Tanda.")}
 {a("Bisnis kuat (fundamental kuat)", "emiten/index.html#ff=kuat&u=fp-", "Sinyal BELI bertahap menurut aturan alat.")}

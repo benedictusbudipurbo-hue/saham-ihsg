@@ -950,6 +950,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <!--DIVIDEN-->
 <!--SIKLUS-->
 <!--VOLUME-->
+<!--KELUAR-->
 <!--ELLIOTT-->
 <!--UJI_MUNDUR-->
 <div class="kotak"><h4>Yang perlu dipantau</h4><ol>{pantau(h, a, sk)}</ol></div>
@@ -1081,6 +1082,7 @@ JELAJAH_HTML = """
 <label>3 bln min %<input id="r3" type="number" inputmode="decimal" step="any"></label>
 <label>Transaksi min Rp M/hari<input id="t" type="number" inputmode="decimal" step="any"></label>
 <label>Peluang naik min %<input id="pn" type="number" inputmode="decimal" step="any"></label>
+<label>Mudah keluar min Rp jt<input id="kl" type="number" inputmode="decimal" step="any"></label>
 </div></details>
 <div class="chip"><button id="cepatF" type="button" class="f">Naik secara fundamental</button>
 <button id="cepatH" type="button" class="h">Potensi naik secara harga</button><button id="cepatFH" type="button">Keduanya</button><button id="cepatM" type="button" class="m">🏷 Mercy harga bemo</button><button id="cepatG" type="button" class="g">⭐ Gabungan terbaik</button><button id="cepatGK" type="button" class="g">⭐ Gabungan + sedang terkoreksi</button></div>
@@ -1123,7 +1125,7 @@ details summary{cursor:pointer;color:#58a6ff;font-size:13px;margin:4px 0}
 JELAJAH_JS = r"""
 (function(){
 var $=function(i){return document.getElementById(i)};
-var NUM=['per','pbv','roe','y','dp','r3','t','pn'];
+var NUM=['per','pbv','roe','y','dp','r3','t','pn','kl'];
 var urut={k:'s',arah:-1};
 function isi(sel,kunci){var u={};DATA.forEach(function(d){u[d[kunci]]=(u[d[kunci]]||0)+1});
  Object.keys(u).sort().forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v+' ('+u[v]+')';sel.appendChild(o)})}
@@ -1154,6 +1156,7 @@ function lolos(d,q){
  if(q.dp!==undefined&&!(d.dp!==null&&-d.dp>=n('dp')))return false;
  if(q.r3!==undefined&&!(d.r3!==null&&d.r3>=n('r3')))return false;
  if(q.t!==undefined&&!(d.t!==null&&d.t>=n('t')))return false;
+ if(q.kl!==undefined&&!(d.kl!==null&&d.kl!==undefined&&d.kl>=n('kl')))return false;
  return true}
 var WV={'condong positif':'pos','condong negatif':'neg'};
 function gambar(){var q=baca();tulisHash(q);
@@ -1172,7 +1175,7 @@ function gambar(){var q=baca();tulisHash(q);
   '<td>'+(d.per===null?'–':f(d.per,1)+'x')+'</td><td>'+(d.pbv===null?'–':f(d.pbv,2)+'x')+'</td>'+
   '<td>'+(d.roe===null?'–':f(d.roe,0)+'%')+'</td><td>'+(d.y===null||d.y===0?'–':f(d.y,1)+'%')+'</td>'+
   '<td>'+(d.ma===null||d.ma===undefined?'–':'<span class="'+(d.mk==='bemo'?'bemo':d.ma>=0?'pos':'neg')+'">'+(d.ma>0?'+':'')+f(d.ma,0)+'%</span><div class="kecil2">wajar '+f(d.mw)+'</div>')+'</td>'+
-  '<td>'+(d.s===null||d.s===undefined?'–':(d.s>0?'+':'')+d.s)+'</td><td>'+f(d.t,0)+'</td></tr>'+
+  '<td>'+(d.s===null||d.s===undefined?'–':(d.s>0?'+':'')+d.s)+'</td><td>'+f(d.t,0)+(d.kl===null||d.kl===undefined?'':'<div class="kecil2" title="posisi yang bisa dijual habis dalam 3 hari tanpa merusak harga">keluar ≤ '+(d.kl>=1000?f(d.kl/1000,1)+' M':f(d.kl)+' jt')+'</div>')+'</td></tr>'+
   ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="15"><div class="isi"><b>'+d.sg+'</b>: '+d.sa+'. '+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
 function kosong(){['cari','fg','fc','fv','ff','fh','fs','fm','ft'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
 document.querySelectorAll('#tbl th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;
