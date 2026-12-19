@@ -16,7 +16,7 @@ sudah terbit) dengan tanggal tiap 21 hari bursa; hasil TOTAL (harga + dividen) 6
 saham pada tanggal yang sama. Jumlah saham beredar memakai laporan TERBARU karena harga Yahoo sudah disesuaikan
 pemecahan saham. Ini uji PENDEK (1-3 tahun pasar): baca sebagai petunjuk, bukan bukti.
 Peringatan jebakan hari ini: laba kuartal terakhir turun > 30% dibanding kuartal sama tahun lalu.
-Keluaran: hasil/salah_harga.html + baris Sekilas di kartu (<!--MURAH_SK-->). Alat belajar, bukan nasihat investasi.
+Keluaran: hasil/salah_harga.html + baris Sekilas di kartu (<!--MURAH_SK-->) + lencana di kepala kartu (<!--LENCANA-->). Alat belajar, bukan nasihat investasi.
 """
 import csv
 import glob
@@ -304,6 +304,17 @@ def tempel(kini, yoy):
             baris = (f"<li>Nilai wajar sederhana Rp{RK.ribu(v['wajar'])} (Rp{RK.ribu(v['wajar_hati'])}–Rp{RK.ribu(v['wajar_opt'])}), "
                      f"margin aman {RK.pct(100 * v['mos'])} · {mutu} · <a href='../salah_harga.html'>{v['kel']}</a>{j}</li>")
         s = s.replace("<!--MURAH_SK-->", baris)
+        # lencana di kepala kartu bila saham masuk golongan Mercy harga bemo (pengguna 19 Des)
+        lencana = ""
+        if v and v["kel"] == KEL[0]:
+            awas = yoy.get(k) and yoy[k][1] < -0.3
+            lencana = (f"<a class='lencana-bemo' href='../salah_harga.html#daftar' title='Bermutu dan sedang murah menurut aturan alat; "
+                       f"bukan nasihat investasi'>&#127991; Mercy harga bemo · margin aman {RK.pct(100 * v['mos'])}"
+                       f"{' · awas jebakan: laba kuartal jatuh' if awas else ''}</a>")
+        s = s.replace("<!--LENCANA-->", lencana)
+        if lencana and ".lencana-bemo" not in s:
+            s = s.replace("</head>", "<style>.lencana-bemo{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:12px;"
+                          "background:#1f3d2b;border:1px solid #2ea043;color:#7ee787;font-size:13px;text-decoration:none}</style></head>", 1)
         with open(p, "w", encoding="utf-8") as f:
             f.write(s)
         n += 1
