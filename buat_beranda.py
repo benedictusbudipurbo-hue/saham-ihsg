@@ -86,6 +86,7 @@ def main():
     investor = f"""<div class="kotak"><h4>📈 Investor</h4><p class="redup">Simpan 6 bulan sampai bertahun-tahun.</p><ul class="akar">
 {a("Saham berpotensi 6 dan 12 bulan", "potensi.html#h250", "Skor dari faktor yang lolos uji 15 tahun + fundamental + perkiraan harga.")}
 {a("Mercy harga bemo (bermutu tapi murah)", "salah_harga.html#daftar", "Nilai wajar sederhana, margin aman, dan tanda jebakan nilai. Uji baru 3 tahun.")}
+{a("⭐ Gabungan terbaik: bemo + fundamental kuat", "emiten/index.html#fm=bemokuat&u=ma-", "Gabungan yang paling unggul di uji (tetapi baru 10 saham). Tombol kedua: + sedang terkoreksi.")}
 {a("Filter Mercy harga bemo di jelajah saham", "emiten/index.html#fm=bemo&u=ma-", "Bisa digabung dengan filter lain, mis. sinyal atau dividen.")}
 {a("Dividen tertinggi dan konsisten", "dividen.html", "Tekan tombol «Tinggi + konsisten». Perhatikan kolom Tanda.")}
 {a("Bisnis kuat (fundamental kuat)", "emiten/index.html#ff=kuat&u=fp-", "Sinyal BELI bertahap menurut aturan alat.")}
@@ -104,6 +105,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 <tr><td class="kiri">✅ Dividen tinggi</td><td class="kiri">Lolos: dividen ≥ 10% sekitar +8%/tahun di atas saham biasa</td></tr>
 <tr><td class="kiri">✅ Skor potensi 12 bln</td><td class="kiri">Lolos: +6% di atas saham biasa, risiko jatuh dalam lebih kecil</td></tr>
 <tr><td class="kiri">🟡 Mercy harga bemo</td><td class="kiri">Uji PENDEK 2023–2026: +6% di atas saham biasa 12 bln (2 tahun naik, 1 datar); murah tanpa mutu −1%. Belum cukup untuk yakin</td></tr>
+<tr><td class="kiri">🟡 ⭐ Gabungan bemo + fundamental kuat</td><td class="kiri">Uji PENDEK 2023–2026: 6 bln +13%, 12 bln +31% di atas saham biasa (menang 83%), tetapi hanya dari 10 saham. Waktu masuk: yang sedang di bawah MA200 lebih baik (+10%) daripada yang sudah tren naik (+2%)</td></tr>
 <tr><td class="kiri">✅ Fundamental kuat</td><td class="kiri">Lolos, terutama untuk menghindari kerugian besar</td></tr>
 <tr><td class="kiri">✅ Suasana pasar</td><td class="kiri">Lolos: pasar takut ekstrem biasanya diikuti kenaikan</td></tr>
 <tr><td class="kiri">✅ Rentang puncak/dasar</td><td class="kiri">Lolos kalibrasi (8 dari 10 masuk rentang)</td></tr>
