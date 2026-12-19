@@ -948,6 +948,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <!--PUNCAK-->
 <!--SUASANA_KOTAK-->
 <!--DIVIDEN-->
+<!--SIKLUS-->
 <!--VOLUME-->
 <!--ELLIOTT-->
 <!--UJI_MUNDUR-->
@@ -970,6 +971,7 @@ nav{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;overflow-
  details{display:block} details>*{display:block}
 }
 @page{size:A4;margin:10mm}
+a{color:#58a6ff}
 nav a{color:var(--teks);background:var(--kotak);border:1px solid var(--garis);border-radius:14px;padding:3px 10px;margin-right:6px;text-decoration:none;font-size:13px}
 .peringatan{background:#2d2210;border-left:4px solid #d29922;padding:8px 12px;border-radius:6px;font-size:13px}
 .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px;margin:18px 0}
@@ -1281,7 +1283,7 @@ def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8, soro
             continue
         with open(os.path.join(folder, f"{h['kode']}.html"), "w", encoding="utf-8") as f:
             f.write(halaman(f"{h['kode']} · Ringkasan",
-                            '<nav><a href="index.html">&#8592; semua saham</a> · '
+                            '<nav><a href="../index.html">&#8962; beranda</a> · <a href="index.html">semua saham</a> · '
                             '<a href="#" onclick="window.print();return false">&#11015; Simpan PDF</a></nav>' + k))
         baris.append(h)
     def bulat(v, d=1):

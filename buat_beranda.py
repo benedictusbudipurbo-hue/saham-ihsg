@@ -1,7 +1,10 @@
-"""Beranda hasil/index.html: tautan ke laporan, panduan, skenario dan ringkasan
-terbaru (dipakai di laptop maupun GitHub Pages)."""
+"""Beranda hasil/index.html (laptop maupun GitHub Pages), disusun menurut PERTANYAAN pemakai:
+"saya baru mulai", "saya investor", "saya trader", "cari satu saham", "seberapa bisa dipercaya".
+Juga membuat hasil/petunjuk.html dari petunjuk_isi.html. Alat belajar, bukan nasihat investasi."""
 import glob
+import json
 import os
+import re
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 HASIL = os.path.join(FOLDER, "hasil")
@@ -12,39 +15,133 @@ def terbaru(pola):
     return os.path.basename(xs[-1]) if xs else None
 
 
+def ada(u):
+    return u if u and os.path.exists(os.path.join(HASIL, u.split("#")[0])) else None
+
+
+def suasana_pasar():
+    p = os.path.join(HASIL, "takut_serakah.html")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        s = f.read()
+    m = re.search(r'<h3 style="[^"]*color:(#[0-9a-f]+)">(\d+) · ([^<]+)', s)
+    t = re.search(r"data (\d\d-\d\d-\d{4})", s)
+    return (m.group(2), m.group(3), m.group(1), t.group(1) if t else "") if m else None
+
+
+GAYA_B = """
+a{color:#58a6ff}
+.sapa{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 14px}
+.lencana{border:1px solid #30363d;border-radius:20px;padding:4px 12px;background:#161b22;font-size:14px}
+.cari{display:flex;gap:8px;margin:8px 0 18px}.cari input{flex:1;font-size:17px;padding:10px;border-radius:8px;
+ border:1px solid #30363d;background:#0d1117;color:#e6edf3;text-transform:uppercase}
+.cari button{font-size:16px;padding:10px 16px;border-radius:8px;border:0;background:#238636;color:#fff}
+.peran{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.peran .kotak{margin:0}.peran h4{font-size:18px;margin:0 0 4px}.peran p{margin:4px 0 8px}
+.langkah{list-style:none;padding:0;margin:0;counter-reset:n}
+.langkah li{counter-increment:n;margin:8px 0;padding-left:34px;position:relative}
+.langkah li:before{content:counter(n);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:12px;
+ background:#1f6feb;color:#fff;text-align:center;font-size:14px;line-height:24px}
+.langkah a{font-weight:600}.kecil3{color:#8b949e;font-size:13px;display:block}
+.istilah dt{font-weight:600;margin-top:6px}.istilah dd{margin:0 0 4px 0;color:#c9d1d9}
+.lolos td:first-child{white-space:nowrap}
+"""
+
+
 def main():
     os.makedirs(HASIL, exist_ok=True)
+    import ringkasan as RK
     try:
-        import ringkasan as RK
-        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "petunjuk_isi.html"), encoding="utf-8") as f:
+        with open(os.path.join(FOLDER, "petunjuk_isi.html"), encoding="utf-8") as f:
             isi = f.read()
         with open(os.path.join(HASIL, "petunjuk.html"), "w", encoding="utf-8") as f:
             f.write(RK.halaman("Petunjuk cara pakai", isi))
     except Exception as ex:
         print("Petunjuk gagal dibuat:", ex)
-    item = [("Petunjuk cara pakai (baca dulu)", "petunjuk.html" if os.path.exists(os.path.join(HASIL, "petunjuk.html")) else None),
-            ("Ringkasan semua saham (cari kode, kelompok, karakter)", "emiten/index.html"
-             if os.path.exists(os.path.join(HASIL, "emiten", "index.html")) else None),
-            ("Indeks Takut–Serakah BEI (suasana pasar)", "takut_serakah.html"
-             if os.path.exists(os.path.join(HASIL, "takut_serakah.html")) else None),
-            ("Peringkat dividen (filter dividen tertinggi, uji mundur)", "dividen.html"
-             if os.path.exists(os.path.join(HASIL, "dividen.html")) else None),
-            ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
-            ("Laporan harian seluruh IHSG", terbaru("laporan_*.html")),
-            ("Skenario arah harga + rapor ketepatan", terbaru("skenario_*.html")),
-            ("Uji mundur: potensi harga, fundamental, risk & reward", "uji_backtest.html"
-             if os.path.exists(os.path.join(HASIL, "uji_backtest.html")) else None),
-            ("Panduan investasi (sejarah 15 tahun)", terbaru("panduan_*.html"))]
-    li = "".join(f'<li><a href="{u}">{n}</a> <small>{u}</small></li>' for n, u in item if u)
+
+    kode = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(HASIL, "emiten", "*.html"))
+                  if not p.endswith("index.html"))
+    ps = suasana_pasar()
+    lencana = []
+    if ps:
+        lencana.append(f'<a class="lencana" href="takut_serakah.html">Suasana pasar: <b style="color:{ps[2]}">{ps[0]} · {ps[1]}</b></a>')
+        if ps[3]:
+            lencana.append(f'<span class="lencana">Data {ps[3]} · diperbarui tiap hari bursa ±17:15 WIB</span>')
+    lencana.append(f'<span class="lencana">{len(kode)} saham</span>')
+
+    def a(teks, u, ket=""):
+        u = ada(u)
+        if not u:
+            return ""
+        return f'<li><a href="{u}">{teks}</a>' + (f'<span class="kecil3">{ket}</span>' if ket else "") + "</li>"
+
+    pemula = f"""<div class="kotak analisa"><h4>🌱 Baru mulai? Ikuti 4 langkah ini</h4><ol class="langkah">
+{a("Baca petunjuk (5 menit)", "petunjuk.html", "Apa isi tiap halaman, arti sinyal, dan cara membaca kartu saham.")}
+{a("Lihat suasana pasar hari ini", "takut_serakah.html", "Pasar sedang takut atau serakah? Dulu, pasar yang takut ekstrem biasanya naik dalam 12 bulan.")}
+{a("Lihat saham berpotensi 12 bulan", "potensi.html#h250", "20 saham dengan alasan dan perkiraan harga. Jangka 12 bulan paling teruji.")}
+{a("Buka kartu sahamnya", "emiten/index.html", "Ketik kode di kotak cari di atas. Baca Kesimpulan dan kotak Sekilas dulu.")}
+</ol><p class="redup">Aturan emas: sebar ke banyak saham, masuk bertahap, dan jangan pakai uang yang dibutuhkan dalam 1–2 tahun.</p></div>"""
+
+    investor = f"""<div class="kotak"><h4>📈 Investor</h4><p class="redup">Simpan 6 bulan sampai bertahun-tahun.</p><ul class="akar">
+{a("Saham berpotensi 6 dan 12 bulan", "potensi.html#h250", "Skor dari faktor yang lolos uji 15 tahun + fundamental + perkiraan harga.")}
+{a("Dividen tertinggi dan konsisten", "dividen.html", "Tekan tombol «Tinggi + konsisten». Perhatikan kolom Tanda.")}
+{a("Bisnis kuat (fundamental kuat)", "emiten/index.html#ff=kuat&u=fp-", "Sinyal BELI bertahap menurut aturan alat.")}
+{a("Hindari: fundamental lemah", "emiten/index.html#ff=lemah", "Kelompok yang paling sering ambruk dalam uji.")}
+</ul></div>"""
+
+    trader = f"""<div class="kotak"><h4>⚡ Trader</h4><p class="redup">Hari, minggu, sampai 3 bulan.</p><ul class="akar">
+{a("Arah harga 3 bulan + batas harga", "emiten/index.html#fh=cenderung%20naik&u=pn-", "Lihat batas «tembus = tanda naik, tutup di bawah = tanda turun» di tiap kartu.")}
+{a("Skenario Bull/Base/Bear + rapor ketepatan", terbaru("skenario_*.html") or "", "Saham pantauan dan kandidat hari ini.")}
+{a("Saham berpotensi 3 bulan", "potensi.html#h63", "Hati-hati: untuk 3 bulan hampir setara tebakan.")}
+</ul><p class="redup">Jujur dari uji mundur: arah harga jangka pendek di BEI nyaris tak bisa ditebak. Pakai batas harga dan
+perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"""
+
+    percaya = """<div class="kotak"><h4>🔍 Seberapa bisa dipercaya?</h4><div class="gulir"><table class="kpi lolos">
+<tr><th class="kiri">Alat</th><th class="kiri">Hasil uji 15 tahun</th></tr>
+<tr><td class="kiri">✅ Dividen tinggi</td><td class="kiri">Lolos: dividen ≥ 10% sekitar +8%/tahun di atas saham biasa</td></tr>
+<tr><td class="kiri">✅ Skor potensi 12 bln</td><td class="kiri">Lolos: +6% di atas saham biasa, risiko jatuh dalam lebih kecil</td></tr>
+<tr><td class="kiri">✅ Fundamental kuat</td><td class="kiri">Lolos, terutama untuk menghindari kerugian besar</td></tr>
+<tr><td class="kiri">✅ Suasana pasar</td><td class="kiri">Lolos: pasar takut ekstrem biasanya diikuti kenaikan</td></tr>
+<tr><td class="kiri">✅ Rentang puncak/dasar</td><td class="kiri">Lolos kalibrasi (8 dari 10 masuk rentang)</td></tr>
+<tr><td class="kiri">✅ Menjelang dividen</td><td class="kiri">20 hari sebelum tanggal ex, harga rata-rata +2% di atas saham biasa (lalu turun sebesar dividen)</td></tr>
+<tr><td class="kiri">❌ Musim bulanan per saham</td><td class="kiri">Setara tebakan</td></tr>
+<tr><td class="kiri">⚠️ Arah harga 3 bulan</td><td class="kiri">Hampir setara tebakan</td></tr>
+<tr><td class="kiri">❌ Elliott, Fibonacci, jejak volume</td><td class="kiri">Setara tebakan</td></tr>
+</table></div>""" + (f'<p><a href="uji_backtest.html">Lihat semua hasil uji mundur →</a></p>' if ada("uji_backtest.html") else "") + "</div>"
+
+    istilah = """<details class="kotak"><summary><b>📖 Kamus singkat</b> (istilah yang sering muncul)</summary><dl class="istilah">
+<dt>Saham biasa</dt><dd>Median semua saham pada tanggal yang sama. "Lebih dari saham biasa" = lebih baik dari rata-rata pasar.</dd>
+<dt>MA200</dt><dd>Rata-rata harga 200 hari bursa (±10 bulan). Harga di atasnya = tren besar naik.</dd>
+<dt>Dividen 12 bulan (yield)</dt><dd>Dividen yang dibayar setahun terakhir dibagi harga sekarang.</dd>
+<dt>Payout</dt><dd>Bagian laba yang dibayarkan sebagai dividen. Di atas 100% = membayar lebih dari labanya (sulit bertahan).</dd>
+<dt>PER / PBV</dt><dd>Harga dibanding laba / dibanding nilai buku. Makin kecil makin "murah", tapi bandingkan dengan sesama industri.</dd>
+<dt>Fundamental kuat/lemah</dt><dd>Skor laporan keuangan menurut aturan per industri (laba, ROE, utang, kas, dividen).</dd>
+<dt>Median</dt><dd>Angka tengah: separuh kejadian lebih baik, separuh lebih buruk.</dd>
+<dt>10% terburuk / 1 dari 10</dt><dd>Seberapa dalam harga bisa jatuh pada kejadian yang sial. Ini ukuran risiko.</dd>
+<dt>Uji mundur</dt><dd>Menguji aturan pada data lampau seolah-olah hidup di tanggal itu, tanpa mengintip masa depan.</dd></dl></details>"""
+
+    semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
+             ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"),
+             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
+             ("Laporan harian seluruh IHSG (semua saham, juga yang kecil)", terbaru("laporan_*.html")),
+             ("Skenario arah harga + rapor", terbaru("skenario_*.html")), ("Uji mundur lengkap", "uji_backtest.html"),
+             ("Panduan investasi (sejarah 15 tahun)", terbaru("panduan_*.html"))]
+    li = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in semua if ada(u))
+
+    isi = f"""<h1 style="margin-bottom:2px">Analisa Saham IHSG</h1>
+<div class="sapa">{''.join(lencana)}</div>
+<form class="cari" onsubmit="var k=this.k.value.trim().toUpperCase();if(KODE.indexOf(k)>=0){{location.href='emiten/'+k+'.html'}}else{{location.href='emiten/index.html#cari='+encodeURIComponent(k)}};return false">
+<input name="k" list="dk" placeholder="Cari saham, mis. BBCA" autocomplete="off" aria-label="Kode saham"><button>Buka</button></form>
+<datalist id="dk">{''.join(f'<option value="{k}">' for k in kode)}</datalist>
+{pemula}
+<div class="peran">{investor}{trader}</div>
+{percaya}
+{istilah}
+<details class="kotak"><summary><b>🗂 Semua halaman</b></summary><ul class="akar">{li}</ul></details>
+<script>var KODE={json.dumps(kode)};</script>"""
     with open(os.path.join(HASIL, "index.html"), "w", encoding="utf-8") as f:
-        f.write('<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">'
-                '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Analisa Saham IHSG</title>'
-                '<style>body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.6 system-ui,sans-serif}'
-                'main{max-width:640px;margin:auto;padding:16px}a{color:#58a6ff}small{color:#8b949e;display:block}'
-                'li{margin:12px 0}.p{background:#2d2210;border-left:4px solid #d29922;padding:8px 12px;border-radius:6px;font-size:14px}'
-                '</style></head><body><main><h1>Analisa Saham IHSG</h1>'
-                '<p class="p"><b>Alat belajar, bukan nasihat investasi.</b></p>'
-                f'<ul>{li}</ul></main></body></html>')
+        f.write(RK.halaman("Analisa Saham IHSG", f"<style>{GAYA_B}</style>" + isi))
 
 
 if __name__ == "__main__":
