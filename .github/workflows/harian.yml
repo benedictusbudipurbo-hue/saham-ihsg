@@ -57,6 +57,7 @@ jobs:
           python dividen.py || echo "Dividen gagal"
           python siklus.py || echo "Siklus gagal"
           python potensi.py || echo "Potensi gagal"
+          python salah_harga.py || echo "Salah harga gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
       - uses: actions/upload-pages-artifact@v3

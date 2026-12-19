@@ -85,6 +85,7 @@ def main():
 
     investor = f"""<div class="kotak"><h4>📈 Investor</h4><p class="redup">Simpan 6 bulan sampai bertahun-tahun.</p><ul class="akar">
 {a("Saham berpotensi 6 dan 12 bulan", "potensi.html#h250", "Skor dari faktor yang lolos uji 15 tahun + fundamental + perkiraan harga.")}
+{a("Mercy harga bemo (bermutu tapi murah)", "salah_harga.html#daftar", "Nilai wajar sederhana, margin aman, dan tanda jebakan nilai. Uji baru 3 tahun.")}
 {a("Dividen tertinggi dan konsisten", "dividen.html", "Tekan tombol «Tinggi + konsisten». Perhatikan kolom Tanda.")}
 {a("Bisnis kuat (fundamental kuat)", "emiten/index.html#ff=kuat&u=fp-", "Sinyal BELI bertahap menurut aturan alat.")}
 {a("Hindari: fundamental lemah", "emiten/index.html#ff=lemah", "Kelompok yang paling sering ambruk dalam uji.")}
@@ -101,6 +102,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 <tr><th class="kiri">Alat</th><th class="kiri">Hasil uji 15 tahun</th></tr>
 <tr><td class="kiri">✅ Dividen tinggi</td><td class="kiri">Lolos: dividen ≥ 10% sekitar +8%/tahun di atas saham biasa</td></tr>
 <tr><td class="kiri">✅ Skor potensi 12 bln</td><td class="kiri">Lolos: +6% di atas saham biasa, risiko jatuh dalam lebih kecil</td></tr>
+<tr><td class="kiri">🟡 Mercy harga bemo</td><td class="kiri">Uji PENDEK 2023–2026: +6% di atas saham biasa 12 bln (2 tahun naik, 1 datar); murah tanpa mutu −1%. Belum cukup untuk yakin</td></tr>
 <tr><td class="kiri">✅ Fundamental kuat</td><td class="kiri">Lolos, terutama untuk menghindari kerugian besar</td></tr>
 <tr><td class="kiri">✅ Suasana pasar</td><td class="kiri">Lolos: pasar takut ekstrem biasanya diikuti kenaikan</td></tr>
 <tr><td class="kiri">✅ Rentang puncak/dasar</td><td class="kiri">Lolos kalibrasi (8 dari 10 masuk rentang)</td></tr>
@@ -117,12 +119,14 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 <dt>Payout</dt><dd>Bagian laba yang dibayarkan sebagai dividen. Di atas 100% = membayar lebih dari labanya (sulit bertahan).</dd>
 <dt>PER / PBV</dt><dd>Harga dibanding laba / dibanding nilai buku. Makin kecil makin "murah", tapi bandingkan dengan sesama industri.</dd>
 <dt>Fundamental kuat/lemah</dt><dd>Skor laporan keuangan menurut aturan per industri (laba, ROE, utang, kas, dividen).</dd>
+<dt>Nilai wajar / margin aman</dt><dd>Taksiran kasar harga yang pantas dari nilai buku dan ROE. Margin aman = seberapa jauh nilai wajar di atas harga sekarang.</dd>
+<dt>Jebakan nilai</dt><dd>Saham yang tampak murah karena labanya memang akan turun. Murah bukan berarti salah harga.</dd>
 <dt>Median</dt><dd>Angka tengah: separuh kejadian lebih baik, separuh lebih buruk.</dd>
 <dt>10% terburuk / 1 dari 10</dt><dd>Seberapa dalam harga bisa jatuh pada kejadian yang sial. Ini ukuran risiko.</dd>
 <dt>Uji mundur</dt><dd>Menguji aturan pada data lampau seolah-olah hidup di tanggal itu, tanpa mengintip masa depan.</dd></dl></details>"""
 
     semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
-             ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"),
+             ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"), ("Mercy harga bemo (bermutu + murah)", "salah_harga.html"),
              ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
              ("Laporan harian seluruh IHSG (semua saham, juga yang kecil)", terbaru("laporan_*.html")),
              ("Skenario arah harga + rapor", terbaru("skenario_*.html")), ("Uji mundur lengkap", "uji_backtest.html"),
