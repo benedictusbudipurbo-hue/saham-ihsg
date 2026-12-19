@@ -227,7 +227,7 @@ def main():
     yoy = {k: PO.fundamental_kini(cache, k, kini[k]["c"], sek_asli.get(k, ""), profil.get(k, "umum"))[1] for k in kini}
     fl = fund_jelajah()
     tulis_halaman(kini, yoy, hasil, hasil_d, per_th, nama, kelompok, t_kini, len(tgl_dipakai), hasil_g, fl)
-    tempel(kini, yoy)
+    tempel(kini, yoy, fl)
 
 
 # ------------------------------------------------------------------ halaman
@@ -375,7 +375,8 @@ Saya bukan penasihat berlisensi; ini keluaran aturan yang sama untuk semua saham
         f.write(RK.halaman("Mercy harga bemo", gaya + isi))
 
 
-def tempel(kini, yoy):
+def tempel(kini, yoy, fl=None):
+    fl = fl or {}
     n = 0
     for p in glob.glob(os.path.join(HASIL, "emiten", "*.html")):
         k = os.path.basename(p)[:-5]
@@ -398,10 +399,19 @@ def tempel(kini, yoy):
             lencana = (f"<a class='lencana-bemo' href='../salah_harga.html#daftar' title='Bermutu dan sedang murah menurut aturan alat; "
                        f"bukan nasihat investasi'>&#127991; Mercy harga bemo · margin aman {RK.pct(100 * v['mos'])}"
                        f"{' · awas jebakan: laba kuartal jatuh' if awas else ''}</a>")
+        # lencana gabungan (pengguna 19 Des): bemo + fundamental kuat (label jelajah), plus fase vs MA200
+        if v and v["kel"] == KEL[0] and fl.get(k) == "kuat":
+            fase = ("sedang terkoreksi (di bawah MA200)" if v.get("ma200") is not None and v["ma200"] <= 0
+                    else "tren naik (di atas MA200)" if v.get("ma200") is not None else "")
+            lencana += (f" <a class='lencana-gab' href='../salah_harga.html#gabungan' title='Gabungan yang paling unggul di uji mundur "
+                        f"2023-2026, tetapi baru dari sedikit saham; bukan nasihat investasi'>&#11088; Gabungan: bemo + fundamental kuat"
+                        f"{' · ' + fase if fase else ''}</a>")
         s = s.replace("<!--LENCANA-->", lencana)
         if lencana and ".lencana-bemo" not in s:
             s = s.replace("</head>", "<style>.lencana-bemo{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:12px;"
-                          "background:#1f3d2b;border:1px solid #2ea043;color:#7ee787;font-size:13px;text-decoration:none}</style></head>", 1)
+                          "background:#1f3d2b;border:1px solid #2ea043;color:#7ee787;font-size:13px;text-decoration:none}"
+                          ".lencana-gab{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:12px;background:#3a2f12;"
+                          "border:1px solid #d29922;color:#f2cc60;font-size:13px;text-decoration:none}</style></head>", 1)
         with open(p, "w", encoding="utf-8") as f:
             f.write(s)
         n += 1
