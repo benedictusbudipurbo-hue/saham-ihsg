@@ -86,6 +86,7 @@ def main():
     investor = f"""<div class="kotak"><h4>📈 Investor</h4><p class="redup">Simpan 6 bulan sampai bertahun-tahun.</p><ul class="akar">
 {a("Saham berpotensi 6 dan 12 bulan", "potensi.html#h250", "Skor dari faktor yang lolos uji 15 tahun + fundamental + perkiraan harga.")}
 {a("Mercy harga bemo (bermutu tapi murah)", "salah_harga.html#daftar", "Nilai wajar sederhana, margin aman, dan tanda jebakan nilai. Uji baru 3 tahun.")}
+{a("Filter Mercy harga bemo di jelajah saham", "emiten/index.html#fm=bemo&u=ma-", "Bisa digabung dengan filter lain, mis. sinyal atau dividen.")}
 {a("Dividen tertinggi dan konsisten", "dividen.html", "Tekan tombol «Tinggi + konsisten». Perhatikan kolom Tanda.")}
 {a("Bisnis kuat (fundamental kuat)", "emiten/index.html#ff=kuat&u=fp-", "Sinyal BELI bertahap menurut aturan alat.")}
 {a("Hindari: fundamental lemah", "emiten/index.html#ff=lemah", "Kelompok yang paling sering ambruk dalam uji.")}

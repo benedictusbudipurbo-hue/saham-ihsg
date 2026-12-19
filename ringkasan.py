@@ -1066,6 +1066,8 @@ JELAJAH_HTML = """
 <select id="fs"><option value="">Semua</option><option>BELI bertahap</option><option>TAHAN / tunggu</option><option>JUAL / hindari</option></select></div>
 <div><div class="kecil">POTENSI HARGA (3 bulan)</div>
 <select id="fh"><option value="">Semua</option><option value="cenderung naik">cenderung naik</option><option value="mendatar">mendatar</option><option value="cenderung turun">cenderung turun</option></select></div>
+<div><div class="kecil">MERCY HARGA BEMO (bermutu + murah)</div>
+<select id="fm"><option value="">Semua</option><option value="bemo">🏷 Mercy harga bemo</option><option value="mutu">bermutu (murah atau tidak)</option><option value="mercy">bermutu tapi tidak murah</option><option value="murah">murah tanpa mutu (awas jebakan)</option></select></div>
 </div>
 <details id="lanjut"><summary>Filter angka</summary>
 <div class="angka4">
@@ -1079,7 +1081,7 @@ JELAJAH_HTML = """
 <label>Peluang naik min %<input id="pn" type="number" inputmode="decimal" step="any"></label>
 </div></details>
 <div class="chip"><button id="cepatF" type="button" class="f">Naik secara fundamental</button>
-<button id="cepatH" type="button" class="h">Potensi naik secara harga</button><button id="cepatFH" type="button">Keduanya</button></div>
+<button id="cepatH" type="button" class="h">Potensi naik secara harga</button><button id="cepatFH" type="button">Keduanya</button><button id="cepatM" type="button" class="m">🏷 Mercy harga bemo</button></div>
 <div class="chip"><label><input type="checkbox" id="fa" checked> Tampilkan alasan & jangka waktu</label>
 <label><input type="checkbox" id="fx"> Pantauan & kandidat saja</label>
 <button id="cepat1" type="button">PER rendah + ROE tinggi</button><button id="cepat2" type="button">Tumbuh stabil terkoreksi</button>
@@ -1090,7 +1092,7 @@ JELAJAH_HTML = """
 <div class="gulir"><table id="tbl"><thead><tr>
 <th data-k="k" class="kiri">Saham</th><th data-k="sg">Sinyal</th><th data-k="fp">Fundamental</th><th data-k="pn">Harga 3 bln</th><th data-k="v">Analisa</th><th data-k="h">Harga</th><th data-k="r3">3 bln</th>
 <th data-k="dp">Dr puncak</th><th data-k="per">PER</th><th data-k="pbv">P/BV</th><th data-k="roe">ROE</th>
-<th data-k="y">Div</th><th data-k="s">Skor</th><th data-k="t">Rp M/hr</th></tr></thead><tbody></tbody></table></div>
+<th data-k="y">Div</th><th data-k="ma">Mrg aman</th><th data-k="s">Skor</th><th data-k="t">Rp M/hr</th></tr></thead><tbody></tbody></table></div>
 <style>
 .saring input,.saring select{width:100%;padding:9px;font-size:15px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;box-sizing:border-box}
 .baris3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
@@ -1105,6 +1107,7 @@ details summary{cursor:pointer;color:#58a6ff;font-size:13px;margin:4px 0}
 #tbl td{white-space:nowrap} #tbl td.nm div{font-size:11px;color:#8b949e;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 #tbl a{color:#e6edf3;text-decoration:none} .pos{color:#3fb950} .neg{color:#f85149} .bintang{color:#d29922}
 .dua2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0} .dua2 .kecil{font-size:10px;margin-bottom:2px}
+.chip button.m{border-color:#2ea043;color:#7ee787;background:#1f3d2b} .bemo{color:#7ee787}
 .chip button.f{border-color:#3fb950;color:#3fb950} .chip button.h{border-color:#58a6ff;color:#58a6ff}
 .kun{color:#d29922} .tagf{color:#3fb950} .tagh{color:#58a6ff} td .kecil2{font-size:11px;color:#8b949e}
 .ket{font-size:12px;color:#8b949e;margin:6px 0}
@@ -1125,7 +1128,7 @@ function isi(sel,kunci){var u={};DATA.forEach(function(d){u[d[kunci]]=(u[d[kunci
 isi($('fg'),'g');isi($('fc'),'c');
 function f(v,d){if(v===null||v===undefined)return '–';return v.toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
 function pc(v){if(v===null||v===undefined)return '–';return '<span class="'+(v>=0?'pos':'neg')+'">'+(v>0?'+':'')+f(v,1)+'%</span>'}
-function baca(){var q={};['cari','fg','fc','fv','ff','fh','fs'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
+function baca(){var q={};['cari','fg','fc','fv','ff','fh','fs','fm'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
  if($('fx').checked)q.fx=1;q.u=urut.k+(urut.arah>0?'+':'-');return q}
 function tulisHash(q){var s=Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&');history.replaceState(null,'','#'+s)}
 function muatHash(){var h=location.hash.slice(1);if(!h)return;h.split('&').forEach(function(p){var kv=p.split('=');var k=kv[0],v=decodeURIComponent(kv[1]||'');
@@ -1137,6 +1140,7 @@ function lolos(d,q){
  if(q.fx&&!d.x)return false;
  if(q.ff){if(q.ff==='baik+'){if(d.fl!=='baik'&&d.fl!=='kuat')return false}else if(d.fl!==q.ff)return false}
  if(q.fh&&d.ha!==q.fh)return false;
+ if(q.fm){if(q.fm==='mutu'){if(d.mk!=='bemo'&&d.mk!=='mercy')return false}else if(d.mk!==q.fm)return false}
  if(q.fs&&d.sg!==q.fs)return false;
  var n=function(k){return parseFloat(String(q[k]).replace(',','.'))};
  if(q.pn!==undefined&&!(d.pn!==null&&d.pn>=n('pn')))return false;
@@ -1156,7 +1160,7 @@ function gambar(){var q=baca();tulisHash(q);
  $('jml').textContent=xs.length+' dari '+DATA.length+' saham';
  document.querySelectorAll('#tbl th').forEach(function(th){th.classList.toggle('aktif',th.dataset.k===k);
   th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===k?(urut.arah>0?' ▲':' ▼'):'')});
- $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+
+ $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+(d.mk==='bemo'?' <span class="bemo" title="Mercy harga bemo">🏷</span>':'')+
   '<div>'+d.n.replace(/</g,'&lt;')+'</div><div>'+d.g+' · '+d.c+'</div></a></td>'+
   '<td class="'+(d.sg[0]==='B'?'pos':d.sg[0]==='J'?'neg':'kun')+'"><b>'+d.sg.split(' ')[0]+'</b></td>'+
   '<td class="'+(d.fl==='kuat'||d.fl==='baik'?'pos':d.fl==='lemah'?'neg':'redup')+'">'+d.fl+(d.fp===null?'':'<div class="kecil2">skor '+(d.fp>0?'+':'')+d.fp+'</div>')+'</td>'+
@@ -1164,15 +1168,17 @@ function gambar(){var q=baca();tulisHash(q);
   '<td class="'+(WV[d.v]||'redup')+'">'+d.v+'</td><td>'+f(d.h)+'</td><td>'+pc(d.r3)+'</td><td>'+pc(d.dp)+'</td>'+
   '<td>'+(d.per===null?'–':f(d.per,1)+'x')+'</td><td>'+(d.pbv===null?'–':f(d.pbv,2)+'x')+'</td>'+
   '<td>'+(d.roe===null?'–':f(d.roe,0)+'%')+'</td><td>'+(d.y===null||d.y===0?'–':f(d.y,1)+'%')+'</td>'+
+  '<td>'+(d.ma===null||d.ma===undefined?'–':'<span class="'+(d.mk==='bemo'?'bemo':d.ma>=0?'pos':'neg')+'">'+(d.ma>0?'+':'')+f(d.ma,0)+'%</span><div class="kecil2">wajar '+f(d.mw)+'</div>')+'</td>'+
   '<td>'+(d.s===null||d.s===undefined?'–':(d.s>0?'+':'')+d.s)+'</td><td>'+f(d.t,0)+'</td></tr>'+
-  ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="14"><div class="isi"><b>'+d.sg+'</b>: '+d.sa+'. '+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
-function kosong(){['cari','fg','fc','fv','ff','fh','fs'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
+  ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="15"><div class="isi"><b>'+d.sg+'</b>: '+d.sa+'. '+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
+function kosong(){['cari','fg','fc','fv','ff','fh','fs','fm'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
 document.querySelectorAll('#tbl th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;
  if(urut.k===k)urut.arah=-urut.arah;else{urut.k=k;urut.arah=(k==='k'||k==='per'||k==='pbv'||k==='dp')?1:-1}gambar()}});
-['cari','fg','fc','fv','ff','fh','fs','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
+['cari','fg','fc','fv','ff','fh','fs','fm','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
 $('cepatF').onclick=function(){kosong();$('ff').value='baik+';urut={k:'fp',arah:-1};gambar()};
 $('cepatH').onclick=function(){kosong();$('fh').value='cenderung naik';urut={k:'pn',arah:-1};gambar()};
 $('cepatFH').onclick=function(){kosong();$('ff').value='baik+';$('fh').value='cenderung naik';urut={k:'fp',arah:-1};gambar()};
+$('cepatM').onclick=function(){kosong();$('fm').value='bemo';urut={k:'ma',arah:-1};gambar()};
 $('nol').onclick=function(){kosong();gambar()};
 $('cepat1').onclick=function(){kosong();$('per').value=12;$('roe').value=12;$('lanjut').open=true;urut={k:'per',arah:1};gambar()};
 $('cepat2').onclick=function(){kosong();$('fc').value='tumbuh stabil';$('dp').value=15;urut={k:'dp',arah:1};gambar()};

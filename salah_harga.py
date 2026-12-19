@@ -319,6 +319,32 @@ def tempel(kini, yoy):
             f.write(s)
         n += 1
     print(f"Nilai wajar ditempel ke {n} kartu; hasil/salah_harga.html.")
+    tempel_jelajah(kini)
+
+
+def tempel_jelajah(kini):
+    """Isi kolom golongan (mk), margin aman (ma) dan nilai wajar (mw) di data penjelajah emiten/index.html (filter fm)."""
+    p = os.path.join(HASIL, "emiten", "index.html")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as f:
+        s = f.read()
+    a = s.find("<script>var DATA=")
+    b = s.find(";</script>", a)
+    if a < 0 or b < 0:
+        return
+    data = json.loads(s[a + len("<script>var DATA="):b])
+    kode_kel = {KEL[0]: "bemo", KEL[1]: "mercy", KEL[2]: "murah", KEL[3]: "lain"}
+    for d in data:
+        v = kini.get(d["k"])
+        d["mk"] = kode_kel[v["kel"]] if v else None
+        d["ma"] = round(100 * v["mos"]) if v else None
+        d["mw"] = round(v["wajar"]) if v else None
+    baru = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    s = s[:a] + "<script>var DATA=" + baru + s[b:]
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(s)
+    print(f"Penjelajah: {sum(1 for d in data if d['mk'] == 'bemo')} saham Mercy harga bemo ditandai.")
 
 
 if __name__ == "__main__":
