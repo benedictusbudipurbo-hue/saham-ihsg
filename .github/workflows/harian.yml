@@ -59,6 +59,7 @@ jobs:
           python potensi.py || echo "Potensi gagal"
           python salah_harga.py || echo "Salah harga gagal"
           python keluar.py || echo "Mudah keluar gagal"
+          python rebound.py || echo "Rebound gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
       - uses: actions/upload-pages-artifact@v3
