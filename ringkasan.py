@@ -1073,7 +1073,7 @@ JELAJAH_HTML = """
 <div><div class="kecil">FASE HARGA (gelombang vs MA200)</div>
 <select id="ft"><option value="">Semua</option><option value="koreksi">sedang terkoreksi (di bawah MA200)</option><option value="naik">tren naik (di atas MA200)</option></select></div>
 <div><div class="kecil">REBOUND TEKNIKAL (1-4 minggu)</div>
-<select id="fr"><option value="">Semua</option><option value="terbaik">↺ jenuh jual kuat + di atas MA200 (lolos uji)</option><option value="kuat">jenuh jual kuat (semua fase)</option><option value="jual">semua jenuh jual</option><option value="beli">jenuh beli jangka pendek</option></select></div>
+<select id="fr"><option value="">Semua</option><option value="terbaik">↺ jenuh jual kuat + skor pendukung 2-3 (lolos uji)</option><option value="kuat">jenuh jual kuat (semua fase)</option><option value="jual">semua jenuh jual</option><option value="beli">jenuh beli jangka pendek</option></select></div>
 </div>
 <details id="lanjut"><summary>Filter angka</summary>
 <div class="angka4">
@@ -1149,7 +1149,7 @@ function lolos(d,q){
  if(q.fh&&d.ha!==q.fh)return false;
  if(q.fm){if(q.fm==='mutu'){if(d.mk!=='bemo'&&d.mk!=='mercy')return false}else if(q.fm==='bemokuat'){if(d.mk!=='bemo'||d.fl!=='kuat')return false}else if(d.mk!==q.fm)return false}
  if(q.ft){if(d.tr===null||d.tr===undefined)return false;if(q.ft==='koreksi'?d.tr>0:d.tr<=0)return false}
- if(q.fr){var rb=d.rb;if(q.fr==='terbaik'){if(rb!=='kuat'||!(d.tr>0))return false}else if(q.fr==='kuat'){if(rb!=='kuat')return false}else if(q.fr==='jual'){if(rb!=='kuat'&&rb!=='jenuh')return false}else if(rb!=='beli')return false}
+ if(q.fr){var rb=d.rb;if(q.fr==='terbaik'){if(rb!=='kuat'||!(d.rs>=2))return false}else if(q.fr==='kuat'){if(rb!=='kuat')return false}else if(q.fr==='jual'){if(rb!=='kuat'&&rb!=='jenuh')return false}else if(rb!=='beli')return false}
  if(q.fs&&d.sg!==q.fs)return false;
  var n=function(k){return parseFloat(String(q[k]).replace(',','.'))};
  if(q.pn!==undefined&&!(d.pn!==null&&d.pn>=n('pn')))return false;
@@ -1170,7 +1170,7 @@ function gambar(){var q=baca();tulisHash(q);
  $('jml').textContent=xs.length+' dari '+DATA.length+' saham';
  document.querySelectorAll('#tbl th').forEach(function(th){th.classList.toggle('aktif',th.dataset.k===k);
   th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===k?(urut.arah>0?' ▲':' ▼'):'')});
- $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+(d.mk==='bemo'?' <span class="bemo" title="Mercy harga bemo">🏷</span>':'')+(d.mk==='bemo'&&d.fl==='kuat'?' <span title="Gabungan: bemo + fundamental kuat">⭐</span>':'')+(d.rb==='kuat'||d.rb==='jenuh'?' <span title="'+(d.rb==='kuat'?'Jenuh jual kuat':'Jenuh jual')+' ('+d.rz+' sigma dari MA20): lihat kotak Rebound teknikal">↺</span>':'')+
+ $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+(d.mk==='bemo'?' <span class="bemo" title="Mercy harga bemo">🏷</span>':'')+(d.mk==='bemo'&&d.fl==='kuat'?' <span title="Gabungan: bemo + fundamental kuat">⭐</span>':'')+(d.rb==='kuat'||d.rb==='jenuh'?' <span title="'+(d.rb==='kuat'?'Jenuh jual kuat, skor '+d.rs+'/3':'Jenuh jual')+' ('+d.rz+' sigma dari MA20): lihat kotak Rebound teknikal">↺</span>':'')+
   '<div>'+d.n.replace(/</g,'&lt;')+'</div><div>'+d.g+' · '+d.c+'</div></a></td>'+
   '<td class="'+(d.sg[0]==='B'?'pos':d.sg[0]==='J'?'neg':'kun')+'"><b>'+d.sg.split(' ')[0]+'</b></td>'+
   '<td class="'+(d.fl==='kuat'||d.fl==='baik'?'pos':d.fl==='lemah'?'neg':'redup')+'">'+d.fl+(d.fp===null?'':'<div class="kecil2">skor '+(d.fp>0?'+':'')+d.fp+'</div>')+'</td>'+

@@ -98,7 +98,7 @@ def main():
 {a("Arah harga 3 bulan + batas harga", "emiten/index.html#fh=cenderung%20naik&u=pn-", "Lihat batas «tembus = tanda naik, tutup di bawah = tanda turun» di tiap kartu.")}
 {a("Skenario Bull/Base/Bear + rapor ketepatan", terbaru("skenario_*.html") or "", "Saham pantauan dan kandidat hari ini.")}
 {a("Saham berpotensi 3 bulan", "potensi.html#h63", "Hati-hati: untuk 3 bulan hampir setara tebakan.")}
-{a("↺ Potensi rebound teknikal (1-4 minggu)", "rebound.html", "Saham jenuh jual hari ini + uji 15 tahun. Hanya jenuh jual kuat di atas MA200 yang lolos, dan efeknya kecil (±+0,9% dalam 10 hari).")}
+{a("↺ Potensi rebound teknikal (1-4 minggu)", "rebound.html", "Saham jenuh jual hari ini + uji 15 tahun + rapor nyata harian. Hanya jenuh jual kuat dengan skor pendukung 2-3 (likuid, pasar ikut panik, di atas MA200) yang lolos; efeknya kecil (±+1% dalam 10 hari).")}
 </ul><p class="redup">Jujur dari uji mundur: arah harga jangka pendek di BEI nyaris tak bisa ditebak. Pakai batas harga dan
 perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"""
 
@@ -111,7 +111,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 <tr><td class="kiri">✅ Fundamental kuat</td><td class="kiri">Lolos, terutama untuk menghindari kerugian besar</td></tr>
 <tr><td class="kiri">✅ Suasana pasar</td><td class="kiri">Lolos: pasar takut ekstrem biasanya diikuti kenaikan</td></tr>
 <tr><td class="kiri">✅ Rentang puncak/dasar</td><td class="kiri">Lolos kalibrasi (8 dari 10 masuk rentang)</td></tr>
-<tr><td class="kiri">🟡 ↺ Rebound teknikal</td><td class="kiri">Lolos tipis: jenuh jual kuat di atas MA200 +0,9% dalam 10 hari di atas saham biasa (menang 54%), sebagian besar habis oleh biaya; yang sudah jauh di bawah MA200 tidak memantul</td></tr>
+<tr><td class="kiri">🟡 ↺ Rebound teknikal</td><td class="kiri">Lolos tipis: jenuh jual kuat dengan skor pendukung 2-3 +1,2% (2011-18) lalu +0,9% (2019-26) dalam 10 hari di atas saham biasa, sebagian besar habis oleh biaya. Dicatat tiap hari dan dinilai ulang dengan hasil nyata</td></tr>
 <tr><td class="kiri">✅ Menjelang dividen</td><td class="kiri">20 hari sebelum tanggal ex, harga rata-rata +2% di atas saham biasa (lalu turun sebesar dividen)</td></tr>
 <tr><td class="kiri">❌ Musim bulanan per saham</td><td class="kiri">Setara tebakan</td></tr>
 <tr><td class="kiri">⚠️ Arah harga 3 bulan</td><td class="kiri">Hampir setara tebakan</td></tr>

@@ -62,6 +62,12 @@ jobs:
           python rebound.py || echo "Rebound gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
+      - name: Simpan rapor nyata rebound ke repo
+        run: |
+          git add rebound_riwayat.csv
+          git diff --cached --quiet || git commit -m "rebound riwayat $(date +%F)"
+          git pull --rebase -X theirs origin main || git rebase --abort
+          git push || echo "Riwayat rebound tidak terunggah; halaman tetap diterbitkan."
       - uses: actions/upload-pages-artifact@v3
         with:
           path: situs
