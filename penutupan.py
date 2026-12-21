@@ -199,6 +199,25 @@ def tempel_kartu(data):
     return n
 
 
+def tempel_jelajah(data):
+    """Isi MA50 (m5/a5/t5/n5) dan MA200 (m2/a2/t2/n2) di DATA jelajah untuk filter m50/m200 (pengguna 21 Des)."""
+    p = os.path.join(HASIL, "emiten", "index.html")
+    with open(p, encoding="utf-8") as f:
+        s = f.read()
+    awal = s.index("<script>var DATA=") + len("<script>var DATA=")
+    akhir = s.index(";</script>", awal)
+    xs, n = json.loads(s[awal:akhir]), 0
+    for d in xs:
+        b = data.get(d["k"], (None,))[0]
+        for m, h in ((50, "5"), (200, "2")):
+            v = tembus(b, len(b) - 1, m) if b else (None,) * 4
+            d.update(zip(("m" + h, "a" + h, "t" + h, "n" + h), v))
+        n += d["m5"] is not None
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(s[:awal] + json.dumps(xs, ensure_ascii=False).replace("</", "<\\/") + s[akhir:])
+    return n
+
+
 def baca_tambahan():
     """Kolom BARU untuk hari yang arsipnya dikunci sebelum kolom itu ada (berkas arsipnya sendiri tidak disentuh)."""
     o = {}
@@ -358,6 +377,7 @@ def main():
         tanggal.append([t, 1 if a["final"] else 0, 1 if berlabel(xs) else 0])
     try:
         print(f"Tembus MA ditempel ke {tempel_kartu(data)} kartu.")
+        print(f"Penjelajah: MA50/MA200 diisi untuk {tempel_jelajah(data)} saham.")
     except Exception as ex:                     # kartu gagal tidak boleh menggagalkan arsip hari ini
         print("Tembus MA di kartu gagal:", ex)
     kartu = {p[:-5] for p in os.listdir(os.path.join(HASIL, "emiten")) if p.endswith(".html")}

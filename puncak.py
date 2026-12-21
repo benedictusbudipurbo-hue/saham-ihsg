@@ -366,7 +366,7 @@ def sekilas(isi_kartu, b, sk, infos):
         bw = sk["bawah"][0][0] if sk["bawah"] else sk["turun_t"]
         li.append(f'<li>Awasi: tembus <b class="pos">Rp{rp(a)}</b> dengan volume = tanda naik; tutup di bawah '
                   f'<b class="neg">Rp{rp(bw)}</b> = tanda turun</li>')
-    return (f'<div class="kotak"><h4>Sekilas: hal terpenting</h4><ul class="akar">{"".join(li)}</ul></div>'
+    return (f'<div class="kotak"><h4>Sekilas: hal terpenting</h4><ul class="akar">{"".join(li)}</ul></div><!--SINYAL_GRAFIK-->'
             f'<div class="kotak"><h4>Grafik harga 1 tahun + perkiraan</h4>{grafik(b, sk, infos)}</div>')
 
 
