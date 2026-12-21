@@ -91,7 +91,7 @@ def main():
 {a("Filter Mercy harga bemo di jelajah saham", "emiten/index.html#fm=bemo&u=ma-", "Bisa digabung dengan filter lain, mis. sinyal atau dividen.")}
 {a("Dividen tertinggi dan konsisten", "dividen.html", "Tekan tombol «Tinggi + konsisten». Perhatikan kolom Tanda.")}
 {a("Bisnis kuat (fundamental kuat)", "emiten/index.html#ff=kuat&u=fp-", "Sinyal BELI bertahap menurut aturan alat.")}
-{a("Pelajaran makro: The Fed, BI, rupiah, komoditas", "makro.html", "Keadaan sekarang dan saham yang peka terhadap minyak dan bunga AS. Untuk memahami risiko, bukan meramal.")}
+{a("Pelajaran makro: The Fed, BI, rupiah, komoditas", "makro.html", "Ketat atau longgarnya uang sekarang (BI-Rate dibanding inflasi), dan saham yang peka terhadap minyak. Untuk memahami risiko, bukan meramal.")}
 {a("Hindari: fundamental lemah", "emiten/index.html#ff=lemah", "Kelompok yang paling sering ambruk dalam uji.")}
 </ul></div>"""
 
@@ -115,7 +115,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 <tr><td class="kiri">🟡 ↺ Rebound teknikal</td><td class="kiri">Lolos tipis: jenuh jual kuat dengan skor pendukung 2-3 +1,2% (2011-18) lalu +0,9% (2019-26) dalam 10 hari di atas saham biasa, sebagian besar habis oleh biaya. Kedua periode ikut dilihat saat memilih aturannya, jadi bukti bersih menunggu rapor nyata yang dicatat tiap hari</td></tr>
 <tr><td class="kiri">✅ Menjelang dividen</td><td class="kiri">20 hari sebelum tanggal ex, harga rata-rata +2% di atas saham biasa (lalu turun sebesar dividen)</td></tr>
 <tr><td class="kiri">❌ Musim bulanan per saham</td><td class="kiri">Setara tebakan</td></tr>
-<tr><td class="kiri">❌ Suku bunga, kurs, komoditas sebagai peramal</td><td class="kiri">0 dari 20 uji lolos; hanya bergerak bersamaan, tidak mendahului. Tidak dipakai dalam skor</td></tr>
+<tr><td class="kiri">❌ Suku bunga, kurs, komoditas sebagai peramal</td><td class="kiri">0 dari 41 uji lolos; hanya bergerak bersamaan, tidak mendahului. Tidak dipakai dalam skor</td></tr>
 <tr><td class="kiri">🟡 Kepekaan terhadap minyak dan bunga AS</td><td class="kiri">Lolos tipis sebagai ukuran risiko (arah tepat ±56%)</td></tr>
 <tr><td class="kiri">⚠️ Arah harga 3 bulan</td><td class="kiri">Hampir setara tebakan</td></tr>
 <tr><td class="kiri">❌ Elliott, Fibonacci, jejak volume</td><td class="kiri">Setara tebakan</td></tr>
