@@ -118,6 +118,87 @@ def tambahan_harga(bar, i):
     return {"kc": kecenderungan(bar, i), "m5": m5, "a5": a5, "t5": t5, "n5": n5, "a2": a2, "t2": t2, "n2": n2}
 
 
+def sejarah_tembus(bar, n, hari=250):
+    """Semua tembus dalam setahun terakhir: [(tanggal, naik?, hari bertahan atau None bila masih berjalan, gerak % sampai tembus
+    berikutnya / sekarang)], lama ke baru; plus harga tutup BESOK yang persis di garis (tutup di atasnya = di atas MA)."""
+    c = [x["c"] for x in bar]
+    P = [0]
+    for x in c:
+        P.append(P[-1] + x)
+    atas = lambda j: c[j] > (P[j + 1] - P[j + 1 - n]) / n
+    mulai = max(n, len(c) - hari)
+    if len(c) < n + 60:
+        return None, None, None
+    j = [i for i in range(mulai, len(c)) if atas(i) != atas(i - 1)]
+    o = []
+    for q, i in enumerate(j):
+        akhir = j[q + 1] if q + 1 < len(j) else None
+        ujung = akhir if akhir is not None else len(c) - 1
+        o.append((bar[i]["t"], atas(i), akhir - i if akhir else None, 100 * (c[ujung] / c[i] - 1)))
+    return o, (P[-1] - P[-n]) / (n - 1), (P[-1] - P[-1 - n]) / n
+
+
+def tgl_id(t):
+    y, m, d = t.split("-")
+    return f"{int(d)} {'Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des'.split()[int(m) - 1]} {y}"
+
+
+def kotak_kartu(bar):
+    """(kotak, baris Sekilas) tembus MA50 / MA200 untuk kartu saham."""
+    x = tambahan_harga(bar, len(bar) - 1)
+    pc = lambda v: f"{v:+.1f}%".replace(".", ",").replace("-", "−")
+    H, M, K = "#3fb950", "#f85149", "#d29922"
+    baris, riwayat, sk = [], [], []
+    for n, a, t, h in ((50, x["a5"], x["t5"], x["n5"]), (200, x["a2"], x["t2"], x["n2"])):
+        o, besok, ma = sejarah_tembus(bar, n)
+        if o is None:
+            baris.append(f'<p><b>MA{n}</b>: data harga belum cukup.</p>')
+            continue
+        c = bar[-1]["c"]
+        naik = c > ma
+        sejak = (f'{"tembus naik" if naik else "tembus turun"} <b>{tgl_id(t)}</b>, ' + ("pada penutupan terakhir" if h == 0 else f"{h} hari bursa lalu")) if t else (
+            f'di {"atas" if naik else "bawah"} sudah lama')
+        dekat = "" if not a else ("dekat, " if a[1] == "D" else "") + f'bisa tembus {"turun" if naik else "naik"}' + ("" if a[1] == "D" else f" ±{a[1]} hari")
+        baris.append(f'<div style="background:#0d1117;border-left:4px solid {H if naik else M};border-radius:8px;padding:9px 12px;margin:8px 0">'
+                     f'<b>MA{n}</b> · Rp{RK.ribu(ma)} · harga <b style="color:{H if naik else M}">{pc(100 * (c / ma - 1))} {"di atas" if naik else "di bawah"}</b><br>'
+                     f'{sejak[0].upper() + sejak[1:]}.' + (f'<br><span style="color:{K}">{dekat[0].upper() + dekat[1:]}.</span>' if dekat else "")
+                     + f'<br><span class="redup">Hari bursa berikutnya: tembus {"turun" if naik else "naik"} bila tutup di {"bawah" if naik else "atas"} '
+                       f'<b>Rp{RK.ribu(besok)}</b> ({pc(100 * (besok / c - 1))}).</span></div>')
+        sk.append(f'MA{n}: <b style="color:{H if naik else M}">{"di atas" if naik else "di bawah"}</b>, {sejak}' + (f' (<span style="color:{K}">{dekat}</span>)' if dekat else ""))
+        if o:
+            selesai = sorted(z[2] for z in o if z[2])
+            med = selesai[len(selesai) // 2] if selesai else None
+            akhir = "".join(f'<li>{tgl_id(z[0])}: tembus <span style="color:{H if z[1] else M}">{"naik" if z[1] else "turun"}</span>, '
+                            + (f'bertahan {z[2]} hari bursa' if z[2] else 'masih berjalan') + f', harga {pc(z[3])}</li>' for z in reversed(o[-4:]))
+            riwayat.append(f'<p style="margin-bottom:2px"><b>MA{n}</b>: {len(o)} kali tembus dalam setahun terakhir'
+                           + (f', biasanya bertahan {med} hari bursa (median)' if med else '') + f'.</p><ul class="akar">{akhir}</ul>')
+        else:
+            riwayat.append(f"<p><b>MA{n}</b>: tidak pernah ditembus dalam setahun terakhir.</p>")
+    kotak = f"""<div class="kotak" id="tembus"><h4>Tembus MA50 dan MA200</h4>{''.join(baris)}
+{''.join(riwayat)}
+<p class="redup">Dihitung dari harga penutupan {tgl_id(bar[-1]["t"])}. MA50 / MA200 = rata-rata harga tutup 50 / 200 hari bursa. "Bisa tembus ±1 hari" benar menembus
+keesokan harinya sekitar 3 dari 10 kali (uji 2019–2026). Tembus naik bukan tanda beli: 43–45% kembali ke bawah dalam 2 hari, dan 20 hari berikutnya
+hasilnya 0,7% di bawah saham biasa. <a href="../penutupan.html#cari={{KODE}}" style="color:#58a6ff">Lihat di daftar penutupan</a></p></div>"""
+    return kotak, (f"<li>{' · '.join(sk)}</li>" if sk else "")
+
+
+def tempel_kartu(data):
+    n = 0
+    for k, (b, _) in data.items():
+        p = os.path.join(HASIL, "emiten", k + ".html")
+        if not os.path.exists(p):
+            continue
+        with open(p, encoding="utf-8") as f:
+            s = f.read()
+        if "<!--TEMBUS-->" not in s:
+            continue
+        kotak, sk = kotak_kartu(b)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(s.replace("<!--TEMBUS-->", kotak.replace("{KODE}", k)).replace("<!--TEMBUS_SK-->", sk))
+        n += 1
+    return n
+
+
 def baca_tambahan():
     """Kolom BARU untuk hari yang arsipnya dikunci sebelum kolom itu ada (berkas arsipnya sendiri tidak disentuh)."""
     o = {}
@@ -275,6 +356,10 @@ def main():
             f.write(teks)
         isi_akhir = isi_akhir or teks
         tanggal.append([t, 1 if a["final"] else 0, 1 if berlabel(xs) else 0])
+    try:
+        print(f"Tembus MA ditempel ke {tempel_kartu(data)} kartu.")
+    except Exception as ex:                     # kartu gagal tidak boleh menggagalkan arsip hari ini
+        print("Tembus MA di kartu gagal:", ex)
     kartu = {p[:-5] for p in os.listdir(os.path.join(HASIL, "emiten")) if p.endswith(".html")}
     meta = {k: [r["nama"], r["sektor"] or "lainnya", 1 if "Pemantauan" in (r["papan"] or "") else 0, 1 if k in kartu else 0] for k, r in emiten.items()}
     with open(os.path.join(FOLDER, "penutupan_isi.html"), encoding="utf-8") as f:

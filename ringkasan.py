@@ -946,6 +946,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <div class="kotak">{blok_pembanding(h, rekan, rs, ihsg_r3m, a)}</div></div>
 {blok_skenario(sk, h)}
 <!--PUNCAK-->
+<!--TEMBUS-->
 <!--SUASANA_KOTAK-->
 <!--DIVIDEN-->
 <!--SIKLUS-->
@@ -1010,6 +1011,7 @@ ul.akar{margin:0;padding-left:18px;font-size:13px} ul.akar li{margin:6px 0} .jem
 .analisa{border-color:#1f6feb} .analisa ul{margin:4px 0;padding-left:18px;font-size:13px} .kecil.hijau{color:#3fb950} .kecil.merah{color:#f85149}
 ol{margin:0;padding-left:20px;font-size:13px} .kaki{font-size:11px;color:var(--redup);margin:10px 0 0}
 @media (max-width:560px){.dua,.tiga{grid-template-columns:1fr} .ubin6{grid-template-columns:repeat(2,1fr)} .kepala h2{font-size:30px} .harga{font-size:24px}}
+.gulir{overflow-x:auto} .pos{color:#3fb950} .neg{color:#f85149} .kun{color:#d29922}
 """
 
 PERINGATAN = ('<p class="peringatan"><b>Alat belajar, bukan nasihat investasi.</b> Kesimpulan dan analisa '
