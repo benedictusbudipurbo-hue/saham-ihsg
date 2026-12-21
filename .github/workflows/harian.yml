@@ -62,12 +62,14 @@ jobs:
           python rebound.py || echo "Rebound gagal"
           python makro.py || echo "Makro gagal"
           python rencana.py || echo "Rencana gagal"
+          python penutupan.py || echo "Daftar penutupan gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
-      - name: Simpan rapor nyata rebound ke repo
+      - name: Simpan rapor rebound dan arsip penutupan ke repo
         run: |
           git add rebound_riwayat.csv
-          git diff --cached --quiet || git commit -m "rebound riwayat $(date +%F)"
+          git add arsip_penutupan || true
+          git diff --cached --quiet || git commit -m "arsip penutupan + rebound $(date +%F)"
           git pull --rebase -X theirs origin main || git rebase --abort
           git push || echo "Riwayat rebound tidak terunggah; halaman tetap diterbitkan."
       - uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,125 @@
+<style>
+a{color:#58a6ff}
+.isian{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.isian label{font-size:12px;color:#8b949e;display:block}
+.isian input,.isian select,.hari select{width:100%;box-sizing:border-box;font-size:16px;padding:9px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;margin-top:3px}
+.hari{display:flex;gap:8px;align-items:center}.hari select{margin:0;font-weight:600}
+button.p{border:1px solid #30363d;background:#1c2330;color:#e6edf3;border-radius:14px;padding:8px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+button.p:disabled{opacity:.4;cursor:default}button.p.on{border-color:#58a6ff;color:#58a6ff;font-weight:600}
+.pilih{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+.lebar{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:10px 0 4px;font-size:13px;font-weight:600;color:#fff}
+.lebar div{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.gulir{overflow-x:auto}#tbl{border-collapse:collapse;width:100%;font-size:14px}
+#tbl th{cursor:pointer;white-space:nowrap;user-select:none;text-align:right;padding:7px 8px;color:#8b949e;font-size:12px;border-bottom:1px solid #30363d}
+#tbl th.aktif{color:#58a6ff}#tbl td{white-space:nowrap;text-align:right;padding:6px 8px;border-bottom:1px solid #21262d;font-variant-numeric:tabular-nums}
+#tbl .kiri{text-align:left}#tbl td:first-child,#tbl th:first-child{position:sticky;left:0;background:#161b22;z-index:1}
+#tbl td:first-child a,#tbl td:first-child span{color:#e6edf3;text-decoration:none;font-weight:700}#tbl td:first-child a{border-bottom:1px dotted #58a6ff}
+.nm{font-size:11px;color:#8b949e;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.pos{color:#3fb950}.neg{color:#f85149}.kun{color:#d29922}.pudar{color:#8b949e}
+.tanda{font-size:12px}.awas{border-left:3px solid #d29922;padding:6px 10px;background:#1c2330;border-radius:4px;font-size:14px}
+details summary{cursor:pointer;color:#58a6ff;font-size:14px;margin:6px 0}
+</style>
+<nav><a href="index.html">&#8592; beranda</a> · <a href="emiten/index.html">jelajah saham</a> · <a href="petunjuk.html">cara pakai</a></nav>
+<h1>Daftar penutupan semua saham</h1>
+<p class="redup">Hasil seluruh saham BEI di tiap penutupan bursa. Setiap hari disimpan sendiri dan tidak ditimpa, jadi hari-hari lalu selalu bisa dibuka lagi.</p>
+<div class="kotak"><div class="hari"><button class="p" id="mundur" aria-label="Hari bursa sebelumnya">&#8592;</button><select id="tgl" aria-label="Tanggal penutupan"></select><button class="p" id="maju" aria-label="Hari bursa berikutnya">&#8594;</button></div>
+<div class="lebar" id="lebar"></div><div class="redup" id="ringkas">Memuat…</div><div id="catatan"></div></div>
+<div class="kotak">
+<div class="pilih" id="cepat"></div>
+<div class="isian"><label>Kode atau nama<input id="cari" autocomplete="off" placeholder="mis. BBCA"></label>
+<label>Sektor<select id="g"><option value="">Semua</option></select></label>
+<label>Sinyal aturan<select id="sg"><option value="">Semua</option><option>BELI bertahap</option><option>TAHAN / tunggu</option><option>JUAL / hindari</option></select></label>
+<label>Fundamental<select id="fl"><option value="">Semua</option><option>kuat</option><option>baik</option><option>netral</option><option>lemah</option></select></label></div>
+<details id="lanjut"><summary>Filter lain</summary><div class="isian">
+<label>Teknikal<select id="tk"><option value="">Semua</option><option>KUAT NAIK</option><option>CENDERUNG NAIK</option><option>NETRAL</option><option>CENDERUNG TURUN</option><option>KUAT TURUN</option></select></label>
+<label>Arah harga 3 bulan<select id="ha"><option value="">Semua</option><option>cenderung naik</option><option>mendatar</option><option>cenderung turun</option></select></label>
+<label>Golongan<select id="mk"><option value="">Semua</option><option value="bemo">Mercy harga bemo</option><option value="mercy">bermutu, tidak murah</option><option value="murah">murah tanpa mutu</option></select></label>
+<label>Kejadian hari itu<select id="e"><option value="">Semua</option><option value="T">tertinggi 52 minggu</option><option value="R">terendah 52 minggu</option><option value="N">naik menembus MA200</option><option value="U">turun menembus MA200</option><option value="V">volume 3x biasa atau lebih</option><option value="ub">sinyal/teknikal berubah</option></select></label>
+<label>Berubah minimal (%)<input id="d1" type="number" inputmode="decimal" step="any"></label>
+<label>Berubah maksimal (%)<input id="d2" type="number" inputmode="decimal" step="any"></label>
+<label>Transaksi minimal (Rp juta)<input id="t1" type="number" inputmode="decimal" step="any"></label>
+<label>Harga minimal (Rp)<input id="h1" type="number" inputmode="decimal" step="any"></label>
+<label>Harga maksimal (Rp)<input id="h2" type="number" inputmode="decimal" step="any"></label></div>
+<div class="pilih" style="font-size:14px"><label><input type="checkbox" id="diam"> tampilkan yang tidak bertransaksi</label><label><input type="checkbox" id="khusus"> sembunyikan papan pemantauan khusus</label></div></details>
+<div class="pilih"><b id="jml"></b><button class="p" id="nol">Hapus filter</button><button class="p" id="unduh">&#11015; Unduh untuk Excel</button></div>
+</div>
+<div class="gulir"><table id="tbl"><thead><tr><th data-k="k" class="kiri">Saham</th><th data-k="h">Tutup</th><th data-k="d">Hari itu</th><th data-k="t">Transaksi</th><th data-k="vr">Volume</th><th data-k="w">5 hari</th><th data-k="m">1 bulan</th><th data-k="ma">vs MA200</th><th data-k="dp">Dari puncak</th><th data-k="e" class="kiri">Kejadian</th><th data-k="sg" class="kiri">Sinyal</th><th data-k="fl" class="kiri">Fundamental</th><th data-k="tk" class="kiri">Teknikal</th><th data-k="ha" class="kiri">Arah 3 bln</th><th data-k="s">Skor</th></tr></thead><tbody></tbody></table></div>
+<p><button class="p" id="lagi">Tampilkan semua</button></p>
+<div class="kotak"><h4>Cara membaca</h4><ul>
+<li><b>Volume</b> = berapa kali rata-rata 20 hari sebelumnya. <b>Dari puncak</b> = jarak dari harga tertinggi 52 minggu.</li>
+<li><b>Sinyal, fundamental dan arah 3 bulan</b> hanya ada untuk saham dengan transaksi rata-rata Rp1 miliar/hari atau lebih, dan baru dicatat mulai 21 Desember 2026. Hari sebelumnya hanya berisi harga.</li>
+<li><b>Dikunci:</b> setelah penutupan, daftar hari itu tidak diubah lagi, juga bila aturan alat berubah kemudian.</li>
+<li>Naik terbanyak, volume besar atau menembus MA200 <b>bukan tanda beli</b>. Di uji mundur, arah harga jangka pendek hampir setara tebakan.</li></ul>
+<p class="redup">Semua sinyal dan skor adalah hasil hitungan aturan, bukan nasihat investasi; pembuatnya bukan penasihat berlisensi. Harga dari Yahoo Finance, bisa terlambat atau keliru; cocokkan dengan aplikasi sekuritas Anda.</p></div>
+<script>
+var TANGGAL=/*TANGGAL*/[],META=/*META*/{},AKHIR=/*AKHIR*/null;
+(function(){
+var $=function(i){return document.getElementById(i)},simpan={},data=[],hari='',urut={k:'t',a:-1},penuh=false,minta=0;
+var ISI=['cari','g','sg','fl','tk','ha','mk','e','d1','d2','t1','h1','h2'],KOTAK=['diam','khusus'],DALAM=['tk','ha','mk','e','d1','d2','t1','h1','h2'];
+var URUT={sg:['JUAL / hindari','TAHAN / tunggu','BELI bertahap'],fl:['lemah','netral','baik','kuat'],tk:['KUAT TURUN','CENDERUNG TURUN','NETRAL','CENDERUNG NAIK','KUAT NAIK'],ha:['cenderung turun','mendatar','cenderung naik']};
+var KJ={T:['▲ tertinggi 52 mgg','pos'],R:['▼ terendah 52 mgg','neg'],N:['↗ tembus MA200','pos'],U:['↘ turun dari MA200','neg'],V:['volume besar','kun'],'-':['tidak bertransaksi','pudar']};
+var CEPAT=[['Teramai',{},'t',-1],['Naik terbanyak',{t1:1000},'d',-1],['Turun terbanyak',{t1:1000},'d',1],['Volume melonjak',{e:'V',t1:1000},'vr',-1],['Tertinggi 52 mgg',{e:'T',t1:1000},'t',-1],['Terendah 52 mgg',{e:'R',t1:1000},'t',-1],['Tembus MA200 ↗',{e:'N',t1:1000},'t',-1],['Turun dari MA200 ↘',{e:'U',t1:1000},'t',-1],['Sinyal BELI bertahap',{sg:'BELI bertahap'},'s',-1],['Sinyal berubah',{e:'ub'},'t',-1]];
+var NH=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],NB=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function f(v,n){return v==null?'–':v.toLocaleString('id-ID',{minimumFractionDigits:n||0,maximumFractionDigits:n||0})}
+function pc(v,n){return v==null?'–':'<span class="'+(v>0?'pos':v<0?'neg':'pudar')+'">'+(v>0?'+':'')+f(v,n==null?1:n)+'%</span>'}
+function uang(j){return j==null?'–':j===0?'0':j>=1e6?f(j/1e6,2)+' T':j>=1000?f(j/1000,1)+' M':f(j)+' jt'}
+function tglTeks(t){var p=t.split('-');return NH[new Date(+p[0],p[1]-1,+p[2]).getDay()]+', '+(+p[2])+' '+NB[p[1]-1]+' '+p[0]}
+function bongkar(j){return j.baris.map(function(r){var o={};j.kolom.forEach(function(c,i){o[c]=r[i]});var m=META[o.k]||['','lainnya',0,0];o.n=m[0];o.g=m[1];o.pk=m[2];o.kartu=m[3];return o})}
+if(AKHIR)simpan[AKHIR.t]=bongkar(AKHIR);
+TANGGAL.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=tglTeks(x[0])+(x[1]?'':' (sementara)');$('tgl').appendChild(o)});
+var u={};Object.keys(META).forEach(function(k){u[META[k][1]]=1});Object.keys(u).sort().forEach(function(v){var o=document.createElement('option');o.value=o.textContent=v;$('g').appendChild(o)});
+CEPAT.forEach(function(c){var b=document.createElement('button');b.className='p';b.textContent=c[0];b.onclick=function(){kosong();Object.keys(c[1]).forEach(function(i){$(i).value=c[1][i]});urut={k:c[2],a:c[3]};if(DALAM.some(function(i){return $(i).value!==''}))$('lanjut').open=true;gambar()};$('cepat').appendChild(b);c.b=b});
+function kosong(){ISI.forEach(function(i){$(i).value=''});KOTAK.forEach(function(i){$(i).checked=false});penuh=false}
+function angka(i){var v=$(i).value;return v===''?null:parseFloat(v)}
+function saring(){var s=$('cari').value.trim().toLowerCase(),d1=angka('d1'),d2=angka('d2'),t1=angka('t1'),h1=angka('h1'),h2=angka('h2'),e=$('e').value;
+ return data.filter(function(x){
+  if(s&&(x.k+' '+x.n).toLowerCase().indexOf(s)<0)return false;
+  if(!$('diam').checked&&!s&&x.e==='-')return false; if($('khusus').checked&&x.pk)return false;
+  if(['g','sg','fl','tk','ha','mk'].some(function(i){return $(i).value&&x[i]!==$(i).value}))return false;
+  if(e&&(e==='ub'?!x.ub:(x.e||'').indexOf(e)<0))return false;
+  return !(d1!==null&&!(x.d!==null&&x.d>=d1)||d2!==null&&!(x.d!==null&&x.d<=d2)||t1!==null&&!(x.t>=t1)||h1!==null&&!(x.h>=h1)||h2!==null&&!(x.h<=h2))})
+ .sort(function(a,b){var x=a[urut.k],y=b[urut.k],r=URUT[urut.k];if(r){x=r.indexOf(x);y=r.indexOf(y);if(x<0)x=null;if(y<0)y=null}
+  if(x==null||x==='')return (y==null||y==='')?0:1;if(y==null||y==='')return -1;return ((typeof x==='string'?x.localeCompare(y):x-y)*urut.a)||(b.t-a.t)})}
+function warna(v,baik,buruk){return v==null?'pudar':v.indexOf(baik)>=0?'pos':v.indexOf(buruk)>=0?'neg':'kun'}
+function sel(v,b,j){return '<td class="kiri '+warna(v,b,j)+'">'+(v==null?'–':esc(v))+'</td>'}
+function hash(){var q=['t='+hari];ISI.forEach(function(i){if($(i).value!=='')q.push(i+'='+encodeURIComponent($(i).value))});KOTAK.forEach(function(i){if($(i).checked)q.push(i+'=1')});q.push('u='+urut.k+(urut.a>0?'+':'-'));try{history.replaceState(null,'','#'+q.join('&'))}catch(e){}}
+function gambar(){var xs=saring(),n=penuh?xs.length:Math.min(100,xs.length);hash();
+ $('jml').textContent=f(xs.length)+' dari '+f(data.length)+' saham';
+ document.querySelectorAll('#tbl th').forEach(function(th){var a=th.dataset.k===urut.k;th.classList.toggle('aktif',a);th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(a?(urut.a>0?' ▲':' ▼'):'')});
+ CEPAT.forEach(function(c){c.b.classList.toggle('on',urut.k===c[2]&&urut.a===c[3]&&ISI.every(function(i){return $(i).value===String(c[1][i]===undefined?'':c[1][i])}))});
+ $('tbl').tBodies[0].innerHTML=xs.length?xs.slice(0,n).map(function(x){
+  var kj=(x.e||'').split('').map(function(c){return '<span class="'+KJ[c][1]+'">'+KJ[c][0]+'</span>'});if(x.ub)kj.push('<span class="kun">'+esc(x.ub)+'</span>');
+  if(x.d!==null&&Math.abs(x.d)>36)kj.push('<span class="kun">⚠ cek data</span>');
+  return '<tr><td class="kiri">'+(x.kartu?'<a href="emiten/'+x.k+'.html">'+x.k+'</a>':'<span>'+x.k+'</span>')+(x.mk==='bemo'?' <span title="Mercy harga bemo">🏷</span>':'')+(x.rb==='kuat'||x.rb==='jenuh'?' <span title="Jenuh jual">↺</span>':'')+'<div class="nm" title="'+esc(x.n)+'">'+esc(x.n)+'</div></td>'+
+  '<td>'+f(x.h,x.h%1?2:0)+'</td><td><b>'+pc(x.d,2)+'</b></td><td>'+uang(x.t)+'</td><td class="'+(x.vr>=3?'kun':'')+'">'+(x.vr==null?'–':f(x.vr,1)+'x')+'</td><td>'+pc(x.w)+'</td><td>'+pc(x.m)+'</td><td>'+pc(x.ma)+'</td><td>'+pc(x.dp)+'</td>'+
+  '<td class="kiri tanda">'+(kj.join('<br>')||'–')+'</td>'+sel(x.sg,'BELI','JUAL')+sel(x.fl==null?null:x.fl,x.fl==='baik'?'baik':'kuat','lemah')+sel(x.tk,'NAIK','TURUN')+sel(x.ha,'naik','turun')+'<td>'+(x.s==null?'–':(x.s>0?'+':'')+x.s)+'</td></tr>'}).join(''):'<tr><td colspan="15" class="kiri" style="white-space:normal">'+($('e').value==='ub'?'Tidak ada perubahan sinyal yang tercatat. Perubahan dibandingkan dengan hari bursa sebelumnya, dan pencatatan sinyal baru dimulai 21 Desember 2026.':'Tidak ada saham yang cocok. Kurangi filternya.')+'</td></tr>';
+ $('lagi').style.display=xs.length>n?'':'none';$('lagi').textContent='Tampilkan semua ('+f(xs.length)+')'}
+function kepala(){var a=data.filter(function(x){return x.e!=='-'}),n=a.filter(function(x){return x.d>0}).length,t=a.filter(function(x){return x.d<0}).length,d=a.length-n-t,info=TANGGAL.filter(function(x){return x[0]===hari})[0]||[hari,1,1];
+ var p=function(v){return a.length?100*v/a.length:0};
+ $('lebar').innerHTML='<div style="background:#238636;width:'+p(n)+'%">'+n+' naik</div><div style="background:#484f58;width:'+p(d)+'%">'+d+' tetap</div><div style="background:#b62324;width:'+p(t)+'%">'+t+' turun</div>';
+ $('ringkas').textContent=f(a.length)+' saham bertransaksi, total '+uang(a.reduce(function(s,x){return s+x.t},0))+' rupiah. '+f(data.length-a.length)+' tidak bertransaksi.';
+ $('catatan').innerHTML=(info[1]?'':'<p class="awas">Harga sementara: daftar ini dibuat sebelum data penutupan lengkap, dan akan dilengkapi pada pembaruan berikutnya.</p>')+(info[2]?'':'<p class="awas">Hari ini hanya berisi harga. Sinyal, fundamental dan skor belum dicatat waktu itu.</p>');
+ var i=TANGGAL.findIndex(function(x){return x[0]===hari});$('mundur').disabled=i>=TANGGAL.length-1;$('maju').disabled=i<=0}
+function buka(t){var no=++minta;$('tgl').value=t;
+ var pakai=function(xs){if(no!==minta)return;hari=t;data=xs;penuh=false;kepala();gambar()};
+ if(simpan[t]){pakai(simpan[t]);return}
+ $('ringkas').textContent='Memuat '+tglTeks(t)+'…';
+ fetch('penutupan/'+t+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){simpan[t]=bongkar(j);pakai(simpan[t])}).catch(function(){if(no!==minta)return;$('tgl').value=hari;kepala();$('catatan').innerHTML='<p class="awas">Daftar '+tglTeks(t)+' gagal dimuat. Periksa internet lalu coba lagi.</p>'})}
+function geser(n){var i=TANGGAL.findIndex(function(x){return x[0]===hari})+n;if(TANGGAL[i])buka(TANGGAL[i][0])}
+$('mundur').onclick=function(){geser(1)};$('maju').onclick=function(){geser(-1)};$('tgl').onchange=function(){buka(this.value)};
+ISI.concat(KOTAK).forEach(function(i){$(i).addEventListener('input',function(){penuh=false;gambar()})});
+document.querySelectorAll('#tbl th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;if(urut.k===k)urut.a=-urut.a;else urut={k:k,a:k==='k'?1:-1};gambar()}});
+$('nol').onclick=function(){kosong();$('lanjut').open=false;urut={k:'t',a:-1};gambar()};$('lagi').onclick=function(){penuh=true;gambar()};
+function csv(){var J=[['Tanggal',function(){return hari}],['Kode','k'],['Nama','n'],['Sektor','g'],['Penutupan','h'],['Hari itu %','d'],['Transaksi Rp juta','t'],['Volume x biasa','vr'],['5 hari %','w'],['1 bulan %','m'],['vs MA200 %','ma'],['Dari puncak 52 mgg %','dp'],['Kejadian',function(x){return (x.e||'').split('').map(function(c){return KJ[c][0].replace(/^[^a-z]+/i,'')}).join(', ')}],['Perubahan label','ub'],['Sinyal aturan','sg'],['Fundamental','fl'],['Teknikal','tk'],['Arah 3 bulan','ha'],['Skor','s']];
+ var q=function(v){return v==null?'':typeof v==='number'?String(v).replace('.',','):'"'+String(v).replace(/"/g,'""')+'"'};
+ return '\ufeff'+[J.map(function(c){return q(c[0])}).join(';')].concat(saring().map(function(x){return J.map(function(c){return q(typeof c[1]==='string'?x[c[1]]:c[1](x))}).join(';')})).join('\r\n')}
+$('unduh').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));a.download='penutupan_'+hari+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)};
+window.PenutupanUji={saring:saring,csv:csv};
+var mulai=TANGGAL.length?TANGGAL[0][0]:'';
+location.hash.slice(1).split('&').forEach(function(p){var i=p.indexOf('='),k=p.slice(0,i),v='';try{v=decodeURIComponent(p.slice(i+1))}catch(e){}
+ if(k==='t'&&TANGGAL.some(function(x){return x[0]===v}))mulai=v;else if(k==='u'){if(document.querySelector('#tbl th[data-k="'+v.slice(0,-1).replace(/\W/g,'')+'"]'))urut={k:v.slice(0,-1),a:v.slice(-1)==='-'?-1:1}}else if(KOTAK.indexOf(k)>=0)$(k).checked=true;else if(ISI.indexOf(k)>=0)$(k).value=v});
+if(DALAM.some(function(i){return $(i).value!==''}))$('lanjut').open=true;
+if(mulai)buka(mulai);else $('ringkas').textContent='Belum ada data.';
+})();
+</script>

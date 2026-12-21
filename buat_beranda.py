@@ -76,6 +76,10 @@ def main():
             return ""
         return f'<li><a href="{u}">{teks}</a>' + (f'<span class="kecil3">{ket}</span>' if ket else "") + "</li>"
 
+    tutup = ('<div class="kotak"><h4>📋 Hasil penutupan bursa</h4><ul class="akar">'
+             + a("Daftar semua saham + filter, per hari bursa", "penutupan.html", "±880 saham: naik/turun, transaksi, volume, tertinggi 52 minggu, sinyal. Hari-hari sebelumnya tetap tersimpan.")
+             + "</ul></div>") if ada("penutupan.html") else ""
+
     pemula = f"""<div class="kotak analisa"><h4>🌱 Baru mulai? Ikuti 4 langkah ini</h4><ol class="langkah">
 {a("Baca petunjuk (5 menit)", "petunjuk.html", "Apa isi tiap halaman, arti sinyal, dan cara membaca kartu saham.")}
 {a("Lihat suasana pasar hari ini", "takut_serakah.html", "Pasar sedang takut atau serakah? Dulu, pasar yang takut ekstrem biasanya naik dalam 12 bulan.")}
@@ -137,7 +141,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 <dt>10% terburuk / 1 dari 10</dt><dd>Seberapa dalam harga bisa jatuh pada kejadian yang sial. Ini ukuran risiko.</dd>
 <dt>Uji mundur</dt><dd>Menguji aturan pada data lampau seolah-olah hidup di tanggal itu, tanpa mengintip masa depan.</dd></dl></details>"""
 
-    semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
+    semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Daftar penutupan semua saham, per hari", "penutupan.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
              ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"), ("Mercy harga bemo (bermutu + murah)", "salah_harga.html"),
              ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
              ("Laporan harian seluruh IHSG (semua saham, juga yang kecil)", terbaru("laporan_*.html")),
@@ -150,6 +154,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 <form class="cari" onsubmit="var k=this.k.value.trim().toUpperCase();if(KODE.indexOf(k)>=0){{location.href='emiten/'+k+'.html'}}else{{location.href='emiten/index.html#cari='+encodeURIComponent(k)}};return false">
 <input name="k" list="dk" placeholder="Cari saham, mis. BBCA" autocomplete="off" aria-label="Kode saham"><button>Buka</button></form>
 <datalist id="dk">{''.join(f'<option value="{k}">' for k in kode)}</datalist>
+{tutup}
 {pemula}
 <div class="peran">{investor}{trader}</div>
 {percaya}

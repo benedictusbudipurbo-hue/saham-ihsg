@@ -554,6 +554,11 @@ def main():
         h["total"] = h["skor"] + (h["f_skor"] or 0) + h["c_skor"] + h["k_skor"]
         h["b_skor"], h["b_alasan"], h["berita"] = 0, ["Berita tidak dicek (hanya kandidat dan pantauan)"], []
 
+    # label semua saham (juga yang tidak punya kartu) untuk arsip harian penutupan.py; skor tanpa berita
+    os.makedirs(os.path.join(FOLDER, "hasil"), exist_ok=True)
+    with open(os.path.join(FOLDER, "hasil", "skor_semua.json"), "w", encoding="utf-8") as f:
+        json.dump({h["kode"]: {"t": h["tanggal"].isoformat(), "tk": h["label"], "s": h["total"]} for h in semua}, f)
+
     kandidat = [h for h in semua if h["skor"] >= 2 and (h["f_skor"] or -9) >= 2
                 and h["nilai20"] >= min_nilai and "Pemantauan" not in (h["papan"] or "")]
     kandidat.sort(key=lambda h: (h["total"], h["terulang"], h["peluang"] or 0), reverse=True)
