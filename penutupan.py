@@ -14,6 +14,7 @@ Alat belajar, bukan nasihat investasi.
 """
 import csv
 import json
+import math
 import os
 from datetime import datetime, timedelta, timezone
 
@@ -28,7 +29,8 @@ TULIS = ARSIP if os.environ.get("GITHUB_ACTIONS") else os.path.join(HASIL, "arsi
 MUNDUR = 60                 # hari bursa yang diisi balik saat arsip masih kosong
 LENGKAP = 0.85              # porsi saham bertransaksi (dibanding median) supaya hari terakhir dianggap lengkap
 WIB = timezone(timedelta(hours=7))
-KOLOM = ["k", "h", "d", "t", "vr", "w", "m", "dp", "dr", "ma", "e", "tk", "s", "sg", "fl", "ha", "mk", "rb", "ub"]
+KOLOM = ["k", "h", "d", "t", "vr", "w", "m", "dp", "dr", "ma", "e", "tk", "s", "sg", "fl", "ha", "mk", "rb", "ub", "kc", "m5", "a5", "t5", "n5", "a2", "t2", "n2"]
+BARU = KOLOM[19:]        # kolom yang ditambahkan sesudah 60 arsip pertama dikunci
 LABEL = KOLOM[11:18]
 
 
@@ -62,6 +64,69 @@ def hitung(bar, i):
         e += "V"
     return {"h": c, "d": bulat(lalu(1), 2), "t": round(c * (bar[i]["v"] or 0) / 1e6), "vr": bulat(vr), "w": bulat(lalu(5)),
             "m": bulat(lalu(21)), "dp": bulat(dp), "dr": bulat(dr), "ma": bulat(ma), "e": e}
+
+
+def kecenderungan(bar, i):
+    """Dua huruf: arah 1 bulan (20 hari) dan 3 bulan (60 hari) sampai bar ke-i. N naik, T turun, S sideways, ? tidak dinilai.
+    Ukurannya gerak harga dibanding gejolak harian saham itu sendiri: > +0,5 / < -0,5 x gejolak x akar(hari).
+    Diuji 21 Des 2026 (ambang tidak disetel): TIDAK meramal arah berikutnya, jadi hanya gambaran keadaan sekarang."""
+    if i < 60:
+        return "??"
+    c = [math.log(x["c"]) for x in bar[i - 60:i + 1]]
+    r = [c[j] - c[j - 1] for j in range(1, 61)]
+    m = sum(r) / 60
+    s = math.sqrt(sum((x - m) ** 2 for x in r) / 59)
+    if sum(1 for x in r if x == 0) >= 30 or not s:      # jarang bergerak
+        return "??"
+    z = [(c[-1] - c[-1 - n]) / (s * math.sqrt(n)) for n in (20, 60)]
+    return "".join("N" if x > 0.5 else "T" if x < -0.5 else "S" for x in z)
+
+
+def tembus(bar, i, n):
+    """Tembus rata-rata n hari (MA50 / MA200) -> (jarak %, tanda, tanggal tembus terakhir, sudah berapa hari bursa; 0 = hari ini).
+    Tanda: N1/N2 = di bawah MA, dengan laju 3 hari terakhir menembus naik dalam ±1/±2 hari; T1/T2 sebaliknya; ND/TD = dekat
+    (jarak <= 1 gejolak harian). Uji 21 Des 2026: angkanya di penutupan_isi.html; tembus MA bukan tanda beli."""
+    if i < n + 9:
+        return None, None, None, None
+    c = [x["c"] for x in bar[:i + 1]]
+    P = [0]
+    for x in c:
+        P.append(P[-1] + x)
+    beda = lambda j: c[j] / ((P[j + 1] - P[j + 1 - n]) / n) - 1
+    jarak = beda(i)
+    atas = jarak > 0
+    tgl = lama = None
+    for j in range(i, n - 1, -1):
+        if (beda(j - 1) > 0) != atas:
+            tgl, lama = bar[j]["t"], i - j
+            break
+    m = round(100 * jarak, 1)
+    r = [math.log(c[j] / c[j - 1]) for j in range(i - 58, i + 1)]
+    rr = sum(r) / len(r)
+    s = math.sqrt(sum((x - rr) ** 2 for x in r) / (len(r) - 1))
+    if lama == 0 or sum(1 for x in r if x == 0) >= 30 or not s:
+        return m, None, tgl, lama
+    laju = (jarak - beda(i - 3)) / 3 * (-1 if atas else 1)
+    sisa = abs(jarak) / laju if laju > 0 else 99
+    a = "1" if sisa <= 1 else "2" if sisa <= 2 else "D" if abs(jarak) <= s else ""
+    return m, (("T" if atas else "N") + a if a else None), tgl, lama
+
+
+def tambahan_harga(bar, i):
+    m5, a5, t5, n5 = tembus(bar, i, 50)
+    _, a2, t2, n2 = tembus(bar, i, 200)
+    return {"kc": kecenderungan(bar, i), "m5": m5, "a5": a5, "t5": t5, "n5": n5, "a2": a2, "t2": t2, "n2": n2}
+
+
+def baca_tambahan():
+    """Kolom BARU untuk hari yang arsipnya dikunci sebelum kolom itu ada (berkas arsipnya sendiri tidak disentuh)."""
+    o = {}
+    for f in (TULIS, ARSIP):
+        p = os.path.join(f, "tambahan", "kolom_baru.json")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as g:
+                o.update(json.load(g))
+    return o
 
 
 def baca(t):
@@ -124,7 +189,7 @@ def main():
             p = os.path.join(cache, k + "_15th.json")
             unduh.append(os.path.getmtime(p))
             with open(p, encoding="utf-8") as f:
-                b = [x for x in json.load(f) if x.get("c")][-(MUNDUR + 260):]
+                b = [x for x in json.load(f) if x.get("c")][-(MUNDUR + 460):]
         except Exception:
             continue
         if not b:
@@ -163,11 +228,11 @@ def main():
             for k, (b, idx) in data.items():
                 i = idx.get(t)
                 if i is not None and b[i]["v"]:
-                    xs.append({"k": k, **hitung(b, i)})
+                    xs.append({"k": k, **hitung(b, i), **tambahan_harga(b, i)})
                 else:                           # tidak ada transaksi hari itu: harga terakhir sebelumnya
                     j = next((j for j in range(len(b) - 1, -1, -1) if b[j]["t"] <= t), None)
                     if j is not None:
-                        xs.append({"k": k, "h": b[j]["c"], "d": 0, "t": 0, "e": "-"})
+                        xs.append({"k": k, "h": b[j]["c"], "d": 0, "t": 0, "e": "-", **tambahan_harga(b, j)})
         for x in xs:
             x.update(lbl.get(x["k"], {}))
             x["ub"] = ubah(x, lama.get(x["k"]))
@@ -175,6 +240,24 @@ def main():
         baru, lengkapi = baru + (not a), lengkapi + bool(a)
         if berlabel(xs):
             lama = {x["k"]: x for x in xs}
+
+    # hari lama tanpa kolom BARU: dihitung sekali dari harga sampai hari itu, disimpan terpisah, lalu tidak diubah lagi
+    tambahan, n0 = baca_tambahan(), 0
+    for t in hari:
+        a = baca(t)
+        if t in tambahan or not a or "kc" in a["kolom"]:
+            continue
+        o = {}
+        for k, (b, _) in data.items():
+            j = next((j for j in range(len(b) - 1, -1, -1) if b[j]["t"] <= t), None)
+            if j is not None:
+                x = tambahan_harga(b, j)
+                o[k] = [x[c] for c in BARU]
+        tambahan[t], n0 = o, n0 + 1
+    if n0:
+        os.makedirs(os.path.join(TULIS, "tambahan"), exist_ok=True)
+        with open(os.path.join(TULIS, "tambahan", "kolom_baru.json"), "w", encoding="utf-8") as f:
+            json.dump(tambahan, f, separators=(",", ":"))
 
     # salin arsip ke situs + daftar tanggal
     tujuan = os.path.join(HASIL, "penutupan")
@@ -184,6 +267,9 @@ def main():
     for t in semua:
         a = baca(t)
         xs = a.pop("xs")
+        if "kc" not in a["kolom"] and t in tambahan:
+            a["kolom"] = a["kolom"] + BARU
+            a["baris"] = [r + (tambahan[t].get(r[0]) or [None] * len(BARU)) for r in a["baris"]]
         teks = json.dumps(a, separators=(",", ":"), ensure_ascii=False)
         with open(os.path.join(tujuan, t + ".json"), "w", encoding="utf-8") as f:
             f.write(teks)

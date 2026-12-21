@@ -77,7 +77,7 @@ def main():
         return f'<li><a href="{u}">{teks}</a>' + (f'<span class="kecil3">{ket}</span>' if ket else "") + "</li>"
 
     tutup = ('<div class="kotak"><h4>📋 Hasil penutupan bursa</h4><ul class="akar">'
-             + a("Daftar semua saham + filter, per hari bursa", "penutupan.html", "±880 saham: naik/turun, transaksi, volume, tertinggi 52 minggu, sinyal. Hari-hari sebelumnya tetap tersimpan.")
+             + a("Daftar semua saham + filter, per hari bursa", "penutupan.html", "±880 saham: kecenderungan naik/turun/sideways, tembus MA50/MA200, transaksi, volume, tertinggi 52 minggu, sinyal. Hari-hari sebelumnya tetap tersimpan.")
              + "</ul></div>") if ada("penutupan.html") else ""
 
     pemula = f"""<div class="kotak analisa"><h4>🌱 Baru mulai? Ikuti 4 langkah ini</h4><ol class="langkah">
