@@ -1,0 +1,142 @@
+<style>
+a{color:#58a6ff}.isian{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.isian label{font-size:13px;color:#8b949e;display:block}
+.isian input,.isian select{width:100%;box-sizing:border-box;font-size:16px;padding:9px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;margin-top:3px}
+.pilih{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center;font-size:13px}
+.pilih button{border:1px solid #30363d;background:#1c2330;color:#e6edf3;border-radius:14px;padding:7px 12px;font-size:13px;cursor:pointer}
+.batang{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0;font-weight:600;font-size:14px;color:#fff}
+.batang div{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
+.t{background:#238636}.s{background:#b62324}.w{background:#484f58}
+.angka2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}
+.angka2 div{background:#1c2330;border-radius:8px;padding:9px}.angka2 span{display:block;color:#8b949e;font-size:12px}.angka2 b{font-size:17px}
+.cek{list-style:none;padding:0;margin:0}.cek li{margin:7px 0;padding-left:26px;position:relative}
+.cek li:before{position:absolute;left:0}.cek .ok:before{content:"✅"}.cek .awas:before{content:"⚠️"}.cek .stop:before{content:"⛔"}
+.putus{font-size:17px;font-weight:700;margin:2px 0 8px}
+.kpi th.kiri,.kpi td.kiri{text-align:left}
+</style>
+<nav><a href="index.html">&#8592; beranda</a> · <a href="emiten/index.html">semua saham</a> · <a href="petunjuk.html">cara pakai</a></nav>
+<h1>Rencana transaksi</h1>
+<p>Target dulu atau stop dulu? Isi rencana Anda, lalu lihat peluang, biaya dan jumlah lotnya <b>sebelum</b> membeli. Halaman ini hanya menghitung, tidak mengirim order.</p>
+<div class="kotak"><h4>1. Saham dan harga</h4>
+<div class="isian"><label>Kode saham<input id="k" list="dk" autocomplete="off" style="text-transform:uppercase" placeholder="mis. BBCA"></label>
+<label>Harga beli (Rp)<input id="masuk" type="number" inputmode="decimal"></label>
+<label>Stop, jual rugi (Rp)<input id="stop" type="number" inputmode="decimal"></label>
+<label>Target, jual untung (Rp)<input id="target" type="number" inputmode="decimal"></label>
+<label>Batas waktu<select id="hari"><option value="5">5 hari bursa (1 minggu)</option><option value="10">10 hari bursa (2 minggu)</option><option value="20" selected>20 hari bursa (1 bulan)</option><option value="60">60 hari bursa (3 bulan)</option></select></label></div>
+<datalist id="dk"><!--OPSI--></datalist>
+<div class="pilih">Jarak stop: <button data-s="1.5">dekat</button><button data-s="2.5">sedang</button><button data-s="4">jauh</button></div>
+<div class="pilih">Target: <button data-r="1">1x risiko</button><button data-r="1.5">1,5x</button><button data-r="2">2x</button><button data-r="3">3x</button></div>
+<p class="redup" id="info">Memuat…</p></div>
+<div class="kotak"><h4>2. Modal dan batas rugi</h4><div class="isian">
+<label>Modal saham (Rp)<input id="modal" type="number" inputmode="numeric"></label>
+<label>Rugi maksimal per transaksi (% modal)<input id="rugi" type="number" step="0.1" inputmode="decimal"></label>
+<label>Satu saham maksimal (% modal)<input id="maks" type="number" inputmode="decimal"></label>
+<label>Biaya beli (%)<input id="fb" type="number" step="0.01" inputmode="decimal"></label>
+<label>Biaya jual + pajak (%)<input id="fj" type="number" step="0.01" inputmode="decimal"></label></div>
+<p class="redup">Isian ini hanya disimpan di browser Anda, tidak dikirim ke mana pun. Samakan biaya dengan tarif sekuritas Anda.</p></div>
+<div id="hasil" aria-live="polite"></div>
+<div class="kotak"><h4>Seberapa bisa dipercaya?</h4><ul class="akar">
+<li><b>Peluangnya diuji.</b> Untuk batas waktu 20 hari bursa, peluang target dan stop dibandingkan dengan kejadian nyata 2019–2026 (3 macam jarak, masing-masing ±8.000 titik).
+Selisih rata-ratanya paling besar <b>3,5 poin</b>. Batas waktu 5, 10 dan 60 hari belum diuji.</li>
+<li><b>Angka yang ekstrem berlebihan.</b> Saat simulasi berkata target 64%, kenyataannya 48%. Jangan percaya peluang target di atas 60%.</li>
+<li><b>Ini bukan ramalan arah.</b> Simulasi sengaja dibuat netral: naik dan turun sama mungkin. Tanpa keunggulan lain, hasil rata-rata transaksi = <b>minus biaya</b>.
+Gunanya untuk mengatur ukuran dan risiko, bukan untuk memilih saham.</li>
+<li><b>Stop bukan jaminan.</b> Harga bisa melompat melewati stop, terkunci di batas auto reject bawah, atau perdagangannya dihentikan. Rugi nyata bisa lebih besar.</li></ul>
+<h4>Bagaimana dengan day trading?</h4><p>Aturan populer "beli saat harga menembus rentang 15 menit pertama" diuji di 100 saham BEI teramai, 57 hari bursa (29-09 sampai 18-12-2026), 1.693 transaksi:
+35% kena target, 48% kena stop, rata-rata <b>rugi 0,58% per transaksi</b> sesudah biaya 0,4% (rugi 0,18% sebelum biaya). Karena itu tidak ada sinyal day trading di sini.</p></div>
+<p class="redup">Saya bukan penasihat berlisensi; ini keluaran aturan yang sama untuk semua saham. Alat belajar, bukan nasihat investasi. Data harga: Yahoo Finance, penutupan harian.</p>
+<script>
+(function(){
+var KODE=/*KODE*/[],D=null,N=10000,jam=0;
+function $(i){return document.getElementById(i)}
+function fraksi(c){return c<200?1:c<500?2:c<2000?5:c<5000?10:25}
+function bulat(v,arah){var t=fraksi(v),x=v/t;return t*(arah<0?Math.floor(x+1e-9):arah>0?Math.ceil(x-1e-9):Math.round(x))}
+function ang(v,d){return v.toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}).replace('-','−')}
+function rp(v){return (v<0?'−':'')+'Rp'+ang(Math.abs(Math.round(v)))}
+function pc(v,d){return (v>0?'+':'')+ang(100*v,d==null?1:d)+'%'}
+function aman(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var ISI={modal:10000000,rugi:1,maks:25,fb:0.15,fj:0.25};
+try{var sm=JSON.parse(localStorage.getItem('saham.rencana')||'{}');for(var q in ISI)if(isFinite(sm[q])&&sm[q]!==null)ISI[q]=sm[q]}catch(x){}
+for(var q in ISI)$(q).value=ISI[q];
+function simpan(){try{var o={};for(var q in ISI)o[q]=parseFloat($(q).value);localStorage.setItem('saham.rencana',JSON.stringify(o))}catch(x){}}
+// Pengacak berbenih: isian yang sama selalu memberi angka yang sama.
+function acak(b){return function(){b|=0;b=b+0x6D2B79F5|0;var t=Math.imul(b^b>>>15,1|b);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// Hari = [buka,tinggi,rendah,tutup] log terhadap penutupan kemarin.
+function hari(b){var o=[];for(var i=1;i<b.length;i++){var c=b[i-1][3];o.push(b[i].map(function(v){return Math.log(v/c)}))}return o}
+// Satu jalan dari harga masuk. Kembali [jenis, harga keluar/harga masuk]: 0 stop, 1 target, 2 waktu habis.
+function jalan(ambil,H,ls,lt){var p=0;for(var i=0;i<H;i++){var x=ambil(i);
+ if(p+x[2]<=ls)return[0,Math.exp(Math.min(ls,p+x[0]))];
+ if(p+x[1]>=lt)return[1,Math.exp(lt)];p+=x[3]}return[2,Math.exp(p)]}
+function hitung(R){
+ var E=R.masuk,fb=R.fb/100,fj=R.fj/100,ls=Math.log(R.stop/E),lt=Math.log(R.target/E),selip=fraksi(R.stop)/E;
+ function bersih(j,r){if(j===0)r=Math.max(0,r-selip);return r*(1-fj)-1-fb}
+ var h=hari(R.b),w=h.slice(-60),m=w.reduce(function(a,x){return a+x[3]},0)/w.length;
+ w=w.map(function(x){return x.map(function(v){return v-m})});
+ var rg=acak(20261221),z=[0,0,0],u=0;
+ for(var i=0;i<N;i++){var a=jalan(function(){return w[rg()*w.length|0]},R.hari,ls,lt);z[a[0]]++;if(bersih(a[0],a[1])>0)u++}
+ var s={n:0,z:[0,0,0],r:0};
+ for(var i=0;i+R.hari<=h.length;i++){(function(i){var a=jalan(function(j){return h[i+j]},R.hari,ls,lt);s.n++;s.z[a[0]]++;s.r+=bersih(a[0],a[1])})(i)}
+ var rugi1=-bersih(0,R.stop/E)*E,untung1=bersih(1,R.target/E)*E,btsR=R.modal*R.rugi/100,btsP=R.modal*R.maks/100,h1=E*(1+fb);
+ var lR=Math.floor(btsR/(rugi1*100)),lP=Math.floor(btsP/(h1*100)),lA=Math.floor(R.aman/(E*100));
+ return{p:z.map(function(v){return v/N}),u:u/N,s:s,rugi1:rugi1,untung1:untung1,lR:lR,lP:lP,lA:lA,lot:Math.max(0,Math.min(lR,lP,lA)),h1:h1,btsR:btsR,btsP:btsP,
+  impas:rugi1/(rugi1+untung1)}}
+window.RencanaHitung=hitung;
+function batang(p){var n=['t','s','w'],k=[p[1],p[0],p[2]];return '<div class="batang">'+k.map(function(v,i){return '<div class="'+n[i]+'" style="width:'+100*v+'%">'+(v>=.09?ang(100*v)+'%':'')+'</div>'}).join('')+'</div><p class="redup">'
+ +'<span style="color:#3fb950">■</span> target dulu '+ang(100*p[1])+'% · <span style="color:#f85149">■</span> stop dulu '+ang(100*p[0])+'% · <span>■</span> waktu habis '+ang(100*p[2])+'%</p>'}
+function tampil(){
+ if(!D)return;simpan();
+ var R={b:D.b,aman:D.aman};['masuk','stop','target','modal','rugi','maks','fb','fj','hari'].forEach(function(i){R[i]=parseFloat($(i).value)});
+ var salah=null;
+ for(var i in R)if(i!=='b'&&!isFinite(R[i]))salah='Lengkapi semua isian dulu.';
+ if(!salah&&!(R.stop>0&&R.stop<R.masuk))salah='Stop harus di bawah harga beli.';
+ if(!salah&&!(R.target>R.masuk))salah='Target harus di atas harga beli.';
+ if(!salah&&(R.modal<=0||R.rugi<=0||R.maks<=0||R.fb<0||R.fj<0||R.fb>5||R.fj>5))salah='Periksa isian modal, batas rugi dan biaya.';
+ if(salah){$('hasil').innerHTML='<div class="kotak"><p style="color:#d29922">'+salah+'</p></div>';return}
+ var o=hitung(R),lot=o.lot,sls=o.p[1]/(o.p[0]+o.p[1]||1),c=[];
+ function cek(j,t){c.push([j,t])}
+ var kecil=Math.min(o.lR,o.lP,o.lA),sebab=kecil===o.lR?'batas rugi':kecil===o.lP?'batas satu saham':'mudah keluar';
+ if(!lot)cek('stop','Modal atau batas rugi terlalu kecil untuk 1 lot dengan stop ini. '+(o.lR<1?'1 lot berisiko '+rp(o.rugi1*100)+', batas Anda '+rp(o.btsR)+'.':o.lP<1?'1 lot seharga '+rp(o.h1*100)+', batas Anda '+rp(o.btsP)+'.':''));
+ else cek('ok','Jumlah lot dibatasi oleh <b>'+sebab+'</b> (batas rugi '+ang(o.lR)+' lot, batas satu saham '+ang(o.lP)+' lot, mudah keluar '+ang(o.lA)+' lot).');
+ if(o.untung1<=0)cek('stop','Target terlalu dekat: untungnya habis oleh biaya.');
+ else{var rr=o.untung1/o.rugi1;cek(rr>=1?'ok':'awas','Untung dibanding rugi bersih <b>'+ang(rr,2)+' : 1</b>'+(rr<1?'. Ruginya lebih besar daripada untungnya.':'.'))}
+ var jt=(R.masuk-R.stop)/fraksi(R.masuk);
+ if(jt<3)cek('awas','Stop hanya '+ang(jt)+' fraksi dari harga beli: selisih antrean biasa saja bisa mengenainya.');
+ var js=(R.masuk-R.stop)/R.masuk/D.sig;
+ if(js<1)cek('awas','Stop lebih dekat daripada gerak satu hari biasa ('+ang(100*D.sig,1)+'%): mudah kena tanpa sebab.');
+ var beda=R.masuk/D.b[D.b.length-1][3]-1;
+ if(Math.abs(beda)>.1)cek('awas','Harga beli '+pc(beda)+' dari penutupan terakhir. Hitungan dimulai dari saat order Anda terisi, dan order ini mungkin tidak pernah terisi.');
+ if(D.fl==='lemah')cek('awas','Fundamental <b>lemah</b>: kelompok yang paling sering ambruk dalam uji mundur.');
+ else if(D.fl)cek('ok','Fundamental '+aman(D.fl)+'.');
+ if(D.diam>=.3)cek('awas','Harganya diam di '+ang(100*D.diam)+'% hari terakhir. Simulasi kurang bisa dipakai untuk saham sepi.');
+ var buruk=c.some(function(x){return x[0]==='stop'}),was=c.some(function(x){return x[0]==='awas'});
+ var h='<div class="kotak analisa"><h4>Target dulu atau stop dulu?</h4>'+batang(o.p)
+  +'<p>Dari yang selesai, <b>'+ang(100*sls)+'%</b> kena target. Supaya impas sesudah biaya perlu <b>'+ang(100*o.impas)+'%</b>. '
+  +(sls-o.impas>.05?'Selisih ini belum tentu keunggulan: cek batas kepercayaan di bawah.':sls-o.impas<-.05?'Menurut simulasi, jarak stop dan target ini kurang menguntungkan.':'Selisihnya di dalam batas kesalahan hitungan: praktis lempar koin.')
+  +'</p><p class="redup">10.000 jalan dari gerak 60 hari bursa terakhir, tanpa anggapan naik atau turun. Peluang berakhir untung sesudah biaya (termasuk saat waktu habis): '+ang(100*o.u)+'%.</p>'
+  +'<h4>Kalau dilakukan setiap hari selama 3 tahun terakhir</h4>'+batang(o.s.z.map(function(v){return v/o.s.n}))
+  +'<p>Hasil rata-rata bersih <b style="color:'+(o.s.r>0?'#3fb950':'#f85149')+'">'+pc(o.s.r/o.s.n,2)+'</b> per transaksi. <span class="redup">'+ang(o.s.n)+' hari masuk, tetapi berdempetan: setara ±'+ang(o.s.n/R.hari)+' kejadian terpisah. Ini mengikuti tren saham itu di masa lalu, bukan janji.</span></p></div>';
+ h+='<div class="kotak"><h4>Ukuran posisi dan biaya</h4><div class="angka2">'
+  +'<div><span>Jumlah</span><b>'+ang(lot)+' lot</b></div><div><span>Uang yang dipakai</span><b>'+rp(lot*100*o.h1)+'</b></div>'
+  +'<div><span>Kalau kena stop</span><b class="neg">'+rp(-lot*100*o.rugi1)+'</b></div><div><span>Kalau kena target</span><b class="'+(o.untung1>0?'pos':'neg')+'">'+rp(lot*100*o.untung1)+'</b></div>'
+  +'<div><span>Biaya beli + jual di target</span><b>'+rp(lot*100*(R.masuk*R.fb+R.target*R.fj)/100)+'</b></div></div>'
+  +'<p class="redup">Rugi dan untung sudah dipotong biaya. Rugi dihitung dengan harga jual 1 fraksi di bawah stop.</p></div>';
+ h+='<div class="kotak"><h4>Pemeriksaan risiko</h4><p class="putus" style="color:'+(buruk?'#f85149':was?'#d29922':'#3fb950')+'">'+(buruk?'Rencana ini melanggar batas':was?'Masuk batas, dengan peringatan':'Masuk batas risiko Anda')+'</p><ul class="cek">'
+  +c.map(function(x){return '<li class="'+x[0]+'">'+x[1]+'</li>'}).join('')+'</ul><p class="redup">"Masuk batas" berarti ukurannya sesuai aturan Anda, bukan berarti sahamnya layak dibeli.</p></div>';
+ $('hasil').innerHTML=h}
+function setStop(x){if(!D)return;var e=parseFloat($('masuk').value);if(!(e>0))return;var r=rasio();$('stop').value=Math.max(fraksi(1),Math.min(bulat(e*(1-Math.min(.5,x*D.sig)),-1),e-fraksi(e-1)));setTarget(r)}
+var rs=2;function rasio(){return rs}
+function setTarget(r){if(!D)return;rs=r;var e=parseFloat($('masuk').value),s=parseFloat($('stop').value);if(e>s)$('target').value=bulat(e+r*(e-s),1)}
+function muat(k){k=k.trim().toUpperCase();if(KODE.indexOf(k)<0){if(k.length>=4){D=null;$('hasil').innerHTML='';$('info').textContent=k+' tidak ada di daftar (hanya saham dengan transaksi minimal Rp1 miliar per hari).'}return}
+ if(D&&D.k===k)return;$('info').textContent='Memuat '+k+'…';var ini=++jam;
+ fetch('rencana/'+k+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(ini!==jam)return;D=d;var c=d.b[d.b.length-1][3];
+  $('k').value=k;$('masuk').value=c;setStop(2.5);
+  $('info').innerHTML='<a href="emiten/'+k+'.html">'+k+'</a> '+aman(d.n)+' · penutupan '+d.t.split('-').reverse().join('-')+' Rp'+ang(c)+' · gerak harian biasa ±'+ang(100*d.sig,1)+'%'+(d.sg?' · sinyal alat: '+aman(d.sg):'');
+  try{history.replaceState(null,'','#'+k)}catch(x){}tampil()}).catch(function(){if(ini===jam)$('info').textContent='Data '+k+' gagal dimuat. Periksa internet, lalu coba lagi.'})}
+$('k').addEventListener('input',function(){muat(this.value)});$('k').addEventListener('focus',function(){this.select()});
+var tn;['masuk','stop','target','modal','rugi','maks','fb','fj','hari'].forEach(function(i){$(i).addEventListener('input',function(){clearTimeout(tn);tn=setTimeout(tampil,250)})});
+document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){setStop(+b.dataset.s);tampil()}});
+document.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){setTarget(+b.dataset.r);tampil()}});
+window.addEventListener('hashchange',function(){muat(location.hash.slice(1))});
+muat(location.hash.slice(1)||(KODE.indexOf('BBCA')>=0?'BBCA':KODE[0]||''));
+})();
+</script>

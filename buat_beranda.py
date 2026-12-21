@@ -96,6 +96,7 @@ def main():
 </ul></div>"""
 
     trader = f"""<div class="kotak"><h4>⚡ Trader</h4><p class="redup">Hari, minggu, sampai 3 bulan.</p><ul class="akar">
+{a("🎯 Rencana transaksi: target dulu atau stop dulu", "rencana.html", "Isi harga beli, stop dan target: keluar peluangnya, biaya, dan jumlah lot sesuai batas rugi Anda. Hitungan risiko, bukan ramalan arah.")}
 {a("Arah harga 3 bulan + batas harga", "emiten/index.html#fh=cenderung%20naik&u=pn-", "Lihat batas «tembus = tanda naik, tutup di bawah = tanda turun» di tiap kartu.")}
 {a("Skenario Bull/Base/Bear + rapor ketepatan", terbaru("skenario_*.html") or "", "Saham pantauan dan kandidat hari ini.")}
 {a("Saham berpotensi 3 bulan", "potensi.html#h63", "Hati-hati: untuk 3 bulan hampir setara tebakan.")}
@@ -117,6 +118,8 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 <tr><td class="kiri">❌ Musim bulanan per saham</td><td class="kiri">Setara tebakan</td></tr>
 <tr><td class="kiri">❌ Suku bunga, kurs, komoditas sebagai peramal</td><td class="kiri">0 dari 41 uji lolos; hanya bergerak bersamaan, tidak mendahului. Tidak dipakai dalam skor</td></tr>
 <tr><td class="kiri">🟡 Kepekaan terhadap minyak dan bunga AS</td><td class="kiri">Lolos tipis sebagai ukuran risiko (arah tepat ±56%)</td></tr>
+<tr><td class="kiri">✅ Peluang target dulu / stop dulu</td><td class="kiri">Cocok dengan kejadian nyata 2019–2026 (selisih rata-rata paling besar 3,5 poin, 20 hari bursa). Ukuran risiko, bukan arah; angka ekstrem berlebihan</td></tr>
+<tr><td class="kiri">❌ Day trading tembus 15 menit pertama</td><td class="kiri">Hanya 57 hari data: rugi rata-rata 0,58% per transaksi sesudah biaya. Tidak dipakai</td></tr>
 <tr><td class="kiri">⚠️ Arah harga 3 bulan</td><td class="kiri">Hampir setara tebakan</td></tr>
 <tr><td class="kiri">❌ Elliott, Fibonacci, jejak volume</td><td class="kiri">Setara tebakan</td></tr>
 </table></div>""" + (f'<p><a href="uji_backtest.html">Lihat semua hasil uji mundur →</a></p>' if ada("uji_backtest.html") else "") + "</div>"
@@ -136,7 +139,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 
     semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
              ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"), ("Mercy harga bemo (bermutu + murah)", "salah_harga.html"),
-             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
+             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
              ("Laporan harian seluruh IHSG (semua saham, juga yang kecil)", terbaru("laporan_*.html")),
              ("Skenario arah harga + rapor", terbaru("skenario_*.html")), ("Uji mundur lengkap", "uji_backtest.html"),
              ("Panduan investasi (sejarah 15 tahun)", terbaru("panduan_*.html"))]
