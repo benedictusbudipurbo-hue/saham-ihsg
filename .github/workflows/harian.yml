@@ -60,6 +60,7 @@ jobs:
           python salah_harga.py || echo "Salah harga gagal"
           python keluar.py || echo "Mudah keluar gagal"
           python rebound.py || echo "Rebound gagal"
+          python makro.py || echo "Makro gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
       - name: Simpan rapor nyata rebound ke repo

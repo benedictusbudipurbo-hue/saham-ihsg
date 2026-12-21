@@ -952,6 +952,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <!--VOLUME-->
 <!--KELUAR-->
 <!--REBOUND-->
+<!--MAKRO-->
 <!--ELLIOTT-->
 <!--UJI_MUNDUR-->
 <div class="kotak"><h4>Yang perlu dipantau</h4><ol>{pantau(h, a, sk)}</ol></div>
