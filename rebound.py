@@ -12,7 +12,8 @@ Status:
   - "beli"  : RSI 2 hari > 95 (jenuh beli jangka pendek; sisi sebaliknya, ditampilkan sebagai catatan)
 v2 (20 Des, pengguna: perbaiki bila menambah ketepatan): SKOR PENDUKUNG 0-3 untuk jenuh kuat =
   likuid (median transaksi >= Rp10 M) + pasar ikut panik (IHSG z5 < -1,5) + masih di atas MA200.
-  Dipilih di 2011-2018, dibuktikan di 2019-2026 (10 hari vs saham biasa):
+  Angka 2011-2018 -> 2019-2026 (10 hari vs saham biasa). KOREKSI 21 Des: syarat skor dipilih sambil melihat
+  hasil KEDUA periode, jadi 2019-2026 BUKAN bukti terpisah; bukti bersih = rapor nyata harian:
     skor >= 2: +1,16% (menang 58%) -> +0,93% (54%), positif 11 dari 14 tahun; 5 hari +0,53% -> +0,52%
     skor 0   : -0,46% -> +0,20%;  v1 "kuat + di atas MA200": +0,74% -> +0,93% (sinyal hampir separuh)
   Gagal (tidak dipakai): kapitulasi volume, posisi tutup harian (clv), menunggu konfirmasi 1 hari naik (rugi:
@@ -205,7 +206,7 @@ def vonis(x):
         return "data kurang", "#8b949e"
     stabil = (x["awal"] is None or x["awal"] > 0) and (x["akhir"] is None or x["akhir"] > 0)
     if x["lebih"] >= 0.005 and x["menang"] >= 0.53 and stabil:
-        return "terbukti (efek kecil)", "#3fb950"
+        return "lolos uji lampau (efek kecil)", "#3fb950"
     if x["lebih"] > 0.001 and stabil:
         return "tipis (habis dimakan biaya)", "#d29922"
     if x["lebih"] < -0.001:
@@ -361,7 +362,7 @@ def tulis_halaman(kini, hasil, rapor=None):
 saham yang memang sudah ingin dibeli karena alasan lain (fundamental, bemo), bukan untuk mengejar pantulan.</li>
 <li><b>Skor pendukung (perbaikan v2)</b>: pantulan jauh lebih sering bila (1) sahamnya likuid, (2) <b>pasar ikut jual panik</b>
 (yang jatuh bersama pasar memantul; yang jatuh sendirian biasanya karena berita dan tidak memantul), (3) masih di atas MA200.
-Skor 2-3: +1,2% (2011-18) lalu +0,9% (2019-26); skor 0: −0,5% lalu +0,2%. Aturan dipilih di 2011-18 lalu dibuktikan di 2019-26.</li>
+Skor 2-3: +1,2% (2011-18) lalu +0,9% (2019-26); skor 0: −0,5% lalu +0,2%. <b>Catatan jujur:</b> syarat skor dipilih sambil melihat hasil KEDUA periode, jadi 2019-26 bukan bukti terpisah dan angkanya bisa terlalu bagus. Bukti bersih baru datang dari rapor nyata harian.</li>
 <li>Yang diuji dan <b>tidak</b> menambah ketepatan: lonjakan volume (kapitulasi), posisi harga penutupan dalam hari itu, dan
 menunggu satu hari naik sebagai konfirmasi (malah rugi: pantulannya sudah terlewat). Jenuh jual biasa (satu ukuran) tidak
 terbukti dengan saringan apa pun. Jenuh beli jangka pendek hanya sedikit tertinggal: bukan alasan menjual.</li>
@@ -375,7 +376,7 @@ lebih dari 1,5σ) + harga di atas MA200. Hari ini pasar {"<b>sedang panik</b>" i
 <li>Uji: tiap hari bursa sejak 2012, saham dengan transaksi ≥ Rp1 M/hari, satu kejadian per saham lalu jeda 10 hari, masuk di harga buka besoknya,
 dibanding median semua saham pada tanggal sama. Saham delisting tidak ikut (bias selamat).</li></ul></div>
 <div class="kotak" id="uji"><h4>Hasil uji mundur: selisih median vs saham biasa</h4>{tabel_uji(hasil)}
-<p class="redup">Vonis: terbukti = 10 hari ≥ +0,5%, menang ≥ 53%, positif di kedua periode. Angka belum dikurangi biaya.
+<p class="redup">Vonis: lolos uji lampau = 10 hari ≥ +0,5%, menang ≥ 53%, positif di kedua periode. Angka belum dikurangi biaya.
 Rentang harga di kartu disesuaikan dengan gejolak tiap saham (kuantil hasil dalam satuan σ×√hari).</p></div>
 {bagian_rapor(rapor, hasil) if rapor else ""}
 <div class="kotak" id="daftar"><h4>Jenuh jual hari ini ({len(jual)} saham)</h4>

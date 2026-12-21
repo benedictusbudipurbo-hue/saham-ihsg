@@ -139,6 +139,9 @@ def kotak(k, m, uji):
 <ul class="akar">{''.join(f'<li>{a}</li>' for a in alasan)}</ul>
 <div class="gulir"><table class="kpi"><tr><th class="kiri">Ukuran posisi</th><th>Waktu keluar (10%/hari)</th>
 <th>Dibanding transaksi 1 hari</th><th>Taksiran tekanan bila dijual sekaligus</th></tr>{baris}</table></div>
+<p><b style="color:#d29922">Cicil, jangan satu order.</b> Batas {rp(aman1)} itu untuk SEHARI PENUH. Antrean beli pada satu saat biasanya jauh lebih tipis:
+potret 21-12-2026 pukul 09:23 di 5 saham, antrean yang tampil (6-7 tingkat harga) hanya 6-16% transaksi harian, dan di 3 dari 5 saham lebih kecil dari batas sehari.
+Lihat antrean beli di aplikasi sekuritas dulu; satu order sebaiknya tidak lebih besar dari antrean di 1-2 harga teratas, lalu tunggu terisi lagi.</p>
 <p class="redup"><b>Cara keluar:</b> pecah penjualan per hari (≤ {rp(aman1)}), pasang harga LIMIT di antrean beli teratas atau 1 fraksi di atasnya,
 jangan menyapu antrean ke bawah; utamakan hari ramai (transaksi di atas biasa) dan hindari menjual semua di sesi pra-penutupan.
 Bila posisi sudah lebih besar dari batas, mulai mencicil lebih awal, jangan menunggu harga jatuh.</p>
