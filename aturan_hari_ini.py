@@ -158,7 +158,7 @@ border-radius:8px;padding:8px 12px;min-width:120px}.ringkas b{font-size:22px;dis
 @media(max-width:640px){.at tr:first-child{display:none}.at tr{display:block;border-bottom:1px solid #30363d;padding:6px 0}
 .at td{display:inline-block;border:0;padding:2px 10px 2px 0;text-align:left}.at td.ki{display:block}
 .at td[data-l]::before{content:attr(data-l) " ";color:#8b949e;font-size:11px}}</style>"""
-    o = [gaya, '<nav><a href="index.html">&#8962; beranda</a> · <a href="petunjuk.html">cara pakai</a> · <a href="emiten/index.html">semua saham</a></nav>',
+    o = [gaya, '<nav><a href="index.html">&#8962; beranda</a> · <a href="petunjuk.html">cara pakai</a> · <a href="emiten/index.html">semua saham</a> · <a href="rapor.html">rapor ramalan</a></nav>',
          f'<h2 style="font-size:24px;margin:8px 0">Daftar aturan hari ini · {e(tgl)}</h2>',
          '<p class="redup">Hanya aturan yang lolos uji mundur, hanya saham likuid (transaksi ≥ Rp1 M/hari). Ini keluaran aturan yang sama untuk semua saham, '
          '<b>bukan saran pribadi</b>: modal, tujuan dan risiko yang sanggup Anda tanggung tidak diketahui alat ini.</p>']
