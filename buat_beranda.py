@@ -82,12 +82,14 @@ def main():
 
     pemula = f"""<div class="kotak analisa"><h4>🌱 Baru mulai? Ikuti 4 langkah ini</h4><ol class="langkah">
 {a("Baca petunjuk (5 menit)", "petunjuk.html", "Apa isi tiap halaman, arti sinyal, dan cara membaca kartu saham.")}
+{a("Daftar aturan hari ini: beli bertahap, hindari, dan yang berubah", "aturan.html", "Hanya aturan yang lolos uji, alasan per saham dan kekuatan buktinya. Bukan saran pribadi.")}
 {a("Lihat suasana pasar hari ini", "takut_serakah.html", "Pasar sedang takut atau serakah? Dulu, pasar yang takut ekstrem biasanya naik dalam 12 bulan.")}
 {a("Lihat saham berpotensi 12 bulan", "potensi.html#h250", "20 saham dengan alasan dan perkiraan harga. Jangka 12 bulan paling teruji.")}
 {a("Buka kartu sahamnya", "emiten/index.html", "Ketik kode di kotak cari di atas. Baca Kesimpulan dan kotak Sekilas dulu.")}
 </ol><p class="redup">Aturan emas: sebar ke banyak saham, masuk bertahap, dan jangan pakai uang yang dibutuhkan dalam 1–2 tahun.</p></div>"""
 
     investor = f"""<div class="kotak"><h4>📈 Investor</h4><p class="redup">Simpan 6 bulan sampai bertahun-tahun.</p><ul class="akar">
+{a("Daftar aturan hari ini", "aturan.html", "Gabungan terbaik, beli bertahap (fundamental kuat), hindari (fundamental lemah), lonjakan gorengan, dan perubahan sejak kemarin.")}
 {a("Saham berpotensi 6 dan 12 bulan", "potensi.html#h250", "Skor dari faktor yang lolos uji 15 tahun + fundamental + perkiraan harga.")}
 {a("Mercy harga bemo (bermutu tapi murah)", "salah_harga.html#daftar", "Nilai wajar sederhana, margin aman, dan tanda jebakan nilai. Uji baru 3 tahun.")}
 {a("⭐ Gabungan terbaik: bemo + fundamental kuat", "emiten/index.html#fm=bemokuat&u=ma-", "Gabungan yang paling unggul di uji (tetapi baru 10 saham). Tombol kedua: + sedang terkoreksi.")}
@@ -144,7 +146,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 
     semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Daftar penutupan semua saham, per hari", "penutupan.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
              ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"), ("Mercy harga bemo (bermutu + murah)", "salah_harga.html"),
-             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Pola 15 tahun IHSG", "pola.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
+             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Daftar aturan hari ini", "aturan.html"), ("Pola 15 tahun IHSG", "pola.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
              ("Laporan harian seluruh IHSG (semua saham, juga yang kecil)", terbaru("laporan_*.html")),
              ("Skenario arah harga + rapor", terbaru("skenario_*.html")), ("Uji mundur lengkap", "uji_backtest.html"),
              ("Panduan investasi (sejarah 15 tahun)", terbaru("panduan_*.html"))]

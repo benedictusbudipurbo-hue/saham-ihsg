@@ -454,7 +454,7 @@ kejadian pada tanggal berdekatan saling terkait; 5 tahun terakhir sebagian besar
         f.write(RK.halaman("Uji mundur", isi))
     with open(os.path.join(FOLDER, "hasil", "uji_backtest.json"), "w", encoding="utf-8") as f:
         json.dump({"harga": dict((k, v) for k, v in g_arah), "rr": dict(g_rr), "peluang": dict(g_pn),
-                   "fundamental": dict(g_f), "hit": hit}, f, ensure_ascii=False, indent=1, default=str)
+                   "fundamental": dict(g_f), "sinyal12": dict(g_sg12), "hit": hit}, f, ensure_ascii=False, indent=1, default=str)
     print(f"Selesai: {berkas}")
     for nama, s in g_arah + g_rr + g_f:
         if s:
