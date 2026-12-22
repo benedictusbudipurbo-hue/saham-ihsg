@@ -193,7 +193,7 @@ def bagian_b(T, C, saham, peris):
         for nm, a, b in JEN:
             r[nm] = gerak(i, a, b)
         # saham besar vs kecil sesudah peristiwa (0..+20, 0..+60), dikurangi IHSG
-        if p["kategori"] in ("kejutan_global", "aturan_bursa", "msci"):
+        if p["kategori"] in ("kejutan_global", "aturan_bursa", "msci", "ekonomi_dalam"):
             pool = [(s["nilai"].get(T[i - 1], 0), s) for s in saham.values() if T[i - 1] in s["nilai"] and s["nilai"][T[i - 1]] >= 2e8]
             pool.sort(key=lambda z: -z[0])
             if len(pool) >= 60:
@@ -759,7 +759,7 @@ border-radius:10px;font-size:12px;border:1px solid #30363d}.l-ok{color:#3fb950;b
     bi = R["biasa"]
     o.append('<tr><td class="ki redup">biasa</td><td class="ki redup">rata-rata semua hari</td>' + "".join(f'<td class="redup">{pc(bi[j][0])}</td>' for j in J) + '<td></td><td></td></tr>')
     for p in R["B"]:
-        o.append(f'<tr><td class="ki">{e(p["hari0"])}</td><td class="ki" style="font-size:12px">{e(p["peristiwa"])} <span class="redup">({e(p["kategori"].replace("_", " "))}{", perlu dicek" if p["keyakinan"] != "yakin" else ""})</span></td>'
+        o.append(f'<tr><td class="ki">{e(p["hari0"])}</td><td class="ki" style="font-size:12px">{e(p["peristiwa"])} <span class="redup">({e(p["kategori"].replace("_", " "))}{", dari berita" if p["keyakinan"] == "berita" else ", perlu dicek" if p["keyakinan"] != "yakin" else ""})</span></td>'
                  + "".join(f'<td class="{kelas(p[j])}">{pc(p[j])}</td>' for j in J)
                  + f'<td class="{kelas(p.get("besar20"))}">{pc(p.get("besar20"))}</td><td class="{kelas(p.get("kecil20"))}">{pc(p.get("kecil20"))}</td></tr>')
     kat = {}

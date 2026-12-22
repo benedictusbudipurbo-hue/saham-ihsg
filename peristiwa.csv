@@ -1,47 +1,52 @@
-tanggal,kategori,arah,keyakinan,peristiwa
-2011-08-05,kejutan_global,neg,yakin,S&P menurunkan peringkat utang AS (bursa dunia jatuh Agustus 2011)
-2011-12-15,peringkat,pos,yakin,Fitch menaikkan Indonesia ke layak investasi (BBB-)
-2012-01-18,peringkat,pos,yakin,Moody's menaikkan Indonesia ke layak investasi (Baa3)
-2013-05-22,kejutan_global,neg,yakin,Bernanke mengisyaratkan pengurangan QE (taper tantrum)
-2013-06-21,kebijakan,neg,kira,BBM bersubsidi naik (Juni 2013)
-2014-01-06,aturan_bursa,?,yakin,Satuan lot 500 -> 100 saham dan fraksi harga baru
-2014-07-09,politik_dalam,pos,yakin,Pilpres 2014 (hitung cepat Jokowi)
-2014-11-18,kebijakan,?,yakin,BBM bersubsidi naik (diumumkan 17 Nov malam)
-2015-08-11,kejutan_global,neg,yakin,China mendevaluasi yuan
-2015-08-12,politik_dalam,?,yakin,Perombakan kabinet (Darmin Nasution menko perekonomian)
-2016-06-24,kejutan_global,neg,yakin,Hasil referendum Brexit
-2016-06-28,kebijakan,pos,yakin,UU Pengampunan Pajak disahkan DPR
-2016-07-27,politik_dalam,pos,yakin,Sri Mulyani kembali menjadi menteri keuangan
-2016-11-09,kejutan_global,?,yakin,Trump menang pilpres AS 2016
-2017-05-19,peringkat,pos,yakin,S&P menaikkan Indonesia ke layak investasi
-2018-03-22,kejutan_global,neg,yakin,Perang dagang AS-China dimulai (memo tarif Trump)
-2018-11-26,aturan_bursa,?,yakin,Penyelesaian transaksi T+3 -> T+2
-2019-04-17,politik_dalam,?,yakin,Pemilu 2019
-2019-05-22,politik_dalam,neg,yakin,Kerusuhan sesudah pengumuman hasil pemilu
-2019-08-05,kejutan_global,neg,yakin,Yuan menembus 7 per dolar; perang dagang memanas
-2020-01-23,kejutan_global,neg,yakin,Wuhan dikunci (awal COVID-19)
-2020-03-09,kejutan_global,neg,yakin,Perang harga minyak + kepanikan COVID
-2020-03-10,aturan_bursa,?,yakin,ARB dibuat tidak simetris (turun maksimal 10% lalu 7%) dan penghentian sementara bila IHSG -5%
-2020-03-11,kejutan_global,neg,yakin,WHO menyatakan pandemi
-2020-03-30,aturan_bursa,?,kira,Jam perdagangan dipersingkat (pandemi)
-2020-10-05,kebijakan,?,yakin,UU Cipta Kerja disahkan DPR
-2020-11-09,kejutan_global,pos,yakin,Pengumuman vaksin Pfizer efektif 90%
-2021-12-06,aturan_bursa,?,kira,Kode broker disembunyikan di perdagangan berjalan
-2022-02-24,kejutan_global,neg,yakin,Rusia menyerang Ukraina
-2022-03-16,kejutan_global,neg,yakin,The Fed menaikkan bunga pertama kali sejak 2018
-2022-09-05,kebijakan,neg,yakin,BBM bersubsidi naik (diumumkan Sabtu 3 Sep)
-2023-03-10,kejutan_global,neg,yakin,Silicon Valley Bank runtuh
-2023-10-09,kejutan_global,neg,yakin,Serangan Hamas 7 Oktober (hari bursa pertama sesudahnya)
-2024-02-14,politik_dalam,?,yakin,Pemilu 2024
-2024-03-25,aturan_bursa,neg,kira,Papan pemantauan khusus dengan full call auction mulai berlaku
-2024-08-05,kejutan_global,neg,yakin,Kejatuhan bursa dunia (yen carry trade dibongkar)
-2024-10-21,politik_dalam,?,yakin,Prabowo dilantik (Minggu 20 Okt)
-2024-11-06,kejutan_global,?,yakin,Trump menang pilpres AS 2024
-2025-02-24,kebijakan,?,yakin,Danantara diluncurkan
-2025-03-18,politik_dalam,neg,yakin,IHSG dihentikan sementara (isu fiskal dan menteri keuangan)
-2025-04-08,kejutan_global,neg,yakin,Tarif Trump 2 April; bursa buka lagi sesudah libur Lebaran dan dihentikan sementara
-2025-04-08,aturan_bursa,?,kira,Batas ARB 15% dan penghentian sementara IHSG -8%
-2025-06-23,kejutan_global,neg,kira,AS menyerang fasilitas nuklir Iran (Minggu 22 Jun)
-2025-08-29,politik_dalam,neg,yakin,Kerusuhan demonstrasi akhir Agustus 2025
-2025-09-09,politik_dalam,neg,yakin,Sri Mulyani diganti Purbaya sebagai menteri keuangan (diumumkan sore 8 Sep)
-2026-01-28,msci,neg,kira,MSCI mempersoalkan data free float Indonesia; IHSG dihentikan sementara
+tanggal,kategori,arah,keyakinan,peristiwa,sumber
+2011-08-05,kejutan_global,neg,yakin,S&P menurunkan peringkat utang AS (bursa dunia jatuh Agustus 2011),ingatan Claude (cek)
+2011-12-15,peringkat,pos,yakin,Fitch menaikkan Indonesia ke layak investasi (BBB-),ingatan Claude (cek)
+2012-01-18,peringkat,pos,yakin,Moody's menaikkan Indonesia ke layak investasi (Baa3),ingatan Claude (cek)
+2013-05-22,kejutan_global,neg,yakin,Bernanke mengisyaratkan pengurangan QE (taper tantrum),ingatan Claude (cek)
+2013-06-21,kebijakan,neg,kira,BBM bersubsidi naik (Juni 2013),ingatan Claude (cek)
+2014-01-06,aturan_bursa,?,yakin,Satuan lot 500 -> 100 saham dan fraksi harga baru,ingatan Claude (cek)
+2014-07-09,politik_dalam,pos,yakin,Pilpres 2014 (hitung cepat Jokowi),ingatan Claude (cek)
+2014-11-18,kebijakan,?,yakin,BBM bersubsidi naik (diumumkan 17 Nov malam),ingatan Claude (cek)
+2015-08-11,kejutan_global,neg,yakin,China mendevaluasi yuan,ingatan Claude (cek)
+2015-08-12,politik_dalam,?,yakin,Perombakan kabinet (Darmin Nasution menko perekonomian),ingatan Claude (cek)
+2016-06-24,kejutan_global,neg,yakin,Hasil referendum Brexit,ingatan Claude (cek)
+2016-06-28,kebijakan,pos,yakin,UU Pengampunan Pajak disahkan DPR,ingatan Claude (cek)
+2016-07-27,politik_dalam,pos,yakin,Sri Mulyani kembali menjadi menteri keuangan,ingatan Claude (cek)
+2016-11-09,kejutan_global,?,yakin,Trump menang pilpres AS 2016,ingatan Claude (cek)
+2017-05-19,peringkat,pos,yakin,S&P menaikkan Indonesia ke layak investasi,ingatan Claude (cek)
+2018-03-22,kejutan_global,neg,yakin,Perang dagang AS-China dimulai (memo tarif Trump),ingatan Claude (cek)
+2018-11-26,aturan_bursa,?,yakin,Penyelesaian transaksi T+3 -> T+2,ingatan Claude (cek)
+2019-04-17,politik_dalam,?,yakin,Pemilu 2019,ingatan Claude (cek)
+2019-05-22,politik_dalam,neg,yakin,Kerusuhan sesudah pengumuman hasil pemilu,ingatan Claude (cek)
+2019-08-05,kejutan_global,neg,yakin,Yuan menembus 7 per dolar; perang dagang memanas,ingatan Claude (cek)
+2020-01-23,kejutan_global,neg,yakin,Wuhan dikunci (awal COVID-19),ingatan Claude (cek)
+2020-03-09,kejutan_global,neg,yakin,Perang harga minyak + kepanikan COVID,ingatan Claude (cek)
+2020-03-10,aturan_bursa,?,yakin,ARB dibuat tidak simetris (turun maksimal 10% lalu 7%) dan penghentian sementara bila IHSG -5%,ingatan Claude (cek)
+2020-03-11,kejutan_global,neg,yakin,WHO menyatakan pandemi,ingatan Claude (cek)
+2020-03-30,aturan_bursa,?,kira,Jam perdagangan dipersingkat (pandemi),ingatan Claude (cek)
+2020-10-05,kebijakan,?,yakin,UU Cipta Kerja disahkan DPR,ingatan Claude (cek)
+2020-11-09,kejutan_global,pos,yakin,Pengumuman vaksin Pfizer efektif 90%,ingatan Claude (cek)
+2021-12-06,aturan_bursa,?,kira,Kode broker disembunyikan di perdagangan berjalan,ingatan Claude (cek)
+2022-02-24,kejutan_global,neg,yakin,Rusia menyerang Ukraina,ingatan Claude (cek)
+2022-03-16,kejutan_global,neg,yakin,The Fed menaikkan bunga pertama kali sejak 2018,ingatan Claude (cek)
+2022-09-05,kebijakan,neg,yakin,BBM bersubsidi naik (diumumkan Sabtu 3 Sep),ingatan Claude (cek)
+2023-03-10,kejutan_global,neg,yakin,Silicon Valley Bank runtuh,ingatan Claude (cek)
+2023-10-09,kejutan_global,neg,yakin,Serangan Hamas 7 Oktober (hari bursa pertama sesudahnya),ingatan Claude (cek)
+2024-02-14,politik_dalam,?,yakin,Pemilu 2024,ingatan Claude (cek)
+2024-03-25,aturan_bursa,neg,kira,Papan pemantauan khusus dengan full call auction mulai berlaku,ingatan Claude (cek)
+2024-08-05,kejutan_global,neg,yakin,Kejatuhan bursa dunia (yen carry trade dibongkar),ingatan Claude (cek)
+2024-10-21,politik_dalam,?,yakin,Prabowo dilantik (Minggu 20 Okt),ingatan Claude (cek)
+2024-11-06,kejutan_global,?,yakin,Trump menang pilpres AS 2024,ingatan Claude (cek)
+2025-02-24,kebijakan,?,yakin,Danantara diluncurkan,ingatan Claude (cek)
+2025-03-18,politik_dalam,neg,yakin,IHSG dihentikan sementara (isu fiskal dan menteri keuangan),ingatan Claude (cek)
+2025-04-08,kejutan_global,neg,yakin,Tarif Trump 2 April; bursa buka lagi sesudah libur Lebaran dan dihentikan sementara,ingatan Claude (cek)
+2025-04-08,aturan_bursa,?,kira,Batas ARB 15% dan penghentian sementara IHSG -8%,ingatan Claude (cek)
+2025-06-23,kejutan_global,neg,kira,AS menyerang fasilitas nuklir Iran (Minggu 22 Jun),ingatan Claude (cek)
+2025-08-29,politik_dalam,neg,yakin,Kerusuhan demonstrasi akhir Agustus 2025,ingatan Claude (cek)
+2025-09-09,politik_dalam,neg,yakin,Sri Mulyani diganti Purbaya sebagai menteri keuangan (diumumkan sore 8 Sep),ingatan Claude (cek)
+2026-01-28,msci,neg,berita,"MSCI membekukan sementara perlakuan indeks saham Indonesia (free float); IHSG -7,35% dan dihentikan sementara 28 dan 29 Januari",https://id.investing.com/news/stock-market-news/ihsg-anjlok-8-dan-kena-trading-halt-msci-usulkan-ri-turun-ke-standalone-market-3096667
+2026-01-30,aturan_bursa,?,berita,"Dirut BEI Iman Rachman dan Ketua OJK Mahendra Siregar mundur; OJK umumkan free float minimum 7,5% -> 15% (melawan saham gorengan)",https://money.kompas.com/read/2026/01/31/080442526/dirut-bei-hingga-ketua-dk-ojk-kompak-mundur-usai-ihsg-babak-belur
+2026-06-03,ekonomi_dalam,neg,berita,"Rupiah rekor terlemah (±Rp18.000/USD), IHSG terendah sejak 2021: inflasi Mei di atas perkiraan, surplus dagang terkecil 6 tahun, rebalancing FTSE, jual bersih asing",https://investasi.kontan.co.id/news/ihsg-anjlok-rabu-36-efek-pelemahan-rupiah-dan-penyusutan-surplus-neraca-dagang
+2026-10-16,msci,neg,berita,"MSCI membuka konsultasi menurunkan Indonesia dari Emerging ke Standalone Market (15 Okt); IHSG -11,57%, terburuk sejak 1998",https://jakartaglobe.id/business/indonesian-stocks-end-at-2026-low-after-losing-1157-on-msci-warning
+2026-11-18,kebijakan,neg,berita,"BI-Rate naik 25 bps ke 6,00% (RDG 17-18 Nov) untuk menjaga rupiah",https://dataindonesia.id/ekonomi/detail/bi-kerek-suku-bunga-acuan-ke-625-pada-desember-2026-ini-tren-data-historis-4-tahun-terakhir
+2026-12-16,kebijakan,neg,berita,"BI-Rate naik 25 bps ke 6,25%; total kenaikan 2026 = 150 bps",https://www.antaranews.com/berita/5923646/bi-naikkan-bi-rate-25-bps-jadi-625-persen-pada-rdg-desember-2026
