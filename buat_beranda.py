@@ -95,6 +95,7 @@ def main():
 {a("Filter Mercy harga bemo di jelajah saham", "emiten/index.html#fm=bemo&u=ma-", "Bisa digabung dengan filter lain, mis. sinyal atau dividen.")}
 {a("Dividen tertinggi dan konsisten", "dividen.html", "Tekan tombol «Tinggi + konsisten». Perhatikan kolom Tanda.")}
 {a("Bisnis kuat (fundamental kuat)", "emiten/index.html#ff=kuat&u=fp-", "Sinyal BELI bertahap menurut aturan alat.")}
+{a("Pola 15 tahun: peristiwa, asing, gorengan, ke depan", "pola.html", "Naik-turun besar IHSG dihubungkan dengan aturan BEI/OJK, MSCI, geopolitik dan kebijakan; pola yang diuji ulang tiap bulan dan sebaran sejarah ke depan.")}
 {a("Pelajaran makro: The Fed, BI, rupiah, komoditas", "makro.html", "Ketat atau longgarnya uang sekarang (BI-Rate dibanding inflasi), dan saham yang peka terhadap minyak. Untuk memahami risiko, bukan meramal.")}
 {a("Hindari: fundamental lemah", "emiten/index.html#ff=lemah", "Kelompok yang paling sering ambruk dalam uji.")}
 </ul></div>"""
@@ -143,7 +144,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 
     semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Daftar penutupan semua saham, per hari", "penutupan.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
              ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"), ("Mercy harga bemo (bermutu + murah)", "salah_harga.html"),
-             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
+             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Pola 15 tahun IHSG", "pola.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
              ("Laporan harian seluruh IHSG (semua saham, juga yang kecil)", terbaru("laporan_*.html")),
              ("Skenario arah harga + rapor", terbaru("skenario_*.html")), ("Uji mundur lengkap", "uji_backtest.html"),
              ("Panduan investasi (sejarah 15 tahun)", terbaru("panduan_*.html"))]

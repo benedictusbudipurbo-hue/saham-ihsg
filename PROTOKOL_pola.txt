@@ -1,0 +1,37 @@
+PROTOKOL UJI POLA 15 TAHUN (22 Des 2026, ditulis SEBELUM hasil)
+Pengguna: analisa pola naik/turun 15 th dihubungkan dengan strategi, perubahan aturan BEI/OJK, MSCI dan lembaga pemeringkat,
+geopolitik, kebijakan pemerintah; boleh memakai instrumen lain. Semua tanggal peristiwa di peristiwa.csv DIISI DARI INGATAN
+(Claude, pengetahuan s.d. pertengahan 2026) dan ditandai "cek": wajib dicocokkan ke sumber resmi sebelum dipakai serius.
+
+A. EPISODE IHSG (deskriptif, bukan ramalan): turun >= 10% dari puncak (selesai saat naik >= 10% dari dasar) dan naik >= 20%
+   dari dasar (selesai saat turun >= 10%). Untuk tiap episode: tanggal, besar, lama, waktu pulih ke puncak lama, peristiwa
+   di peristiwa.csv dalam [awal-10, dasar+5] hari bursa, gerak kurs/UST/VIX/S&P/EIDO selama episode, dan kelompok saham
+   (sektor) yang paling tahan / paling cepat pulih (median saham likuid per sektor).
+
+B. STUDI PERISTIWA (IHSG, tutup): untuk tiap peristiwa, hari ke-0 = hari bursa pertama >= tanggal peristiwa (hari itu sendiri bila
+   bursa buka dan peristiwa terjadi sebelum tutup; tanpa jam, dipakai hari bursa pertama >= tanggal). Ukur gerak [-20,-1], [0],
+   [+1,+5], [+1,+20], [+1,+60], [+1,+250] (masuk = tutup hari 0). Pembanding: semua hari 2011-2026 (rata-rata dan sebaran).
+   Per kategori (kejutan_global, politik_dalam, kebijakan, aturan_bursa, peringkat, msci): rata-rata, median, porsi naik.
+   Pertanyaan strategi: "beli sehari sesudah kejutan negatif besar (hari 0 <= -3%)" vs pembanding, 20/60/250 hari.
+   Peristiwa terlalu sedikit untuk uji t yang berarti: hasil = PELAJARAN SEJARAH, bukan sinyal. Tidak ada label LOLOS di B.
+   Untuk aturan bursa yang menyasar saham kecil (lot, FCA, ARB): bandingkan median 20 saham terbesar vs 20% saham terkecil
+   (nilai transaksi 60 hari) di [0,+20] dan [0,+60], minus IHSG.
+
+C. POLA YANG BISA DIUJI (latih 2011-2018, uji 2019-2026; LOLOS = kedua periode searah, |t| >= 2, galat per tanggal):
+   C1 Malam AS: gerak S&P 500 hari t (tutup AS sesudah tutup BEI) -> IHSG buka t+1 vs tutup t (gap) dan buka->tutup t+1
+       (lanjut atau balik). Kelompok: S&P <= -2% / >= +2% / biasa.
+   C2 EIDO: gerak EIDO (ETF MSCI Indonesia dolar, diperdagangkan di AS) dikurangi gerak IHSG hari yang sama dan gerak kurs
+       = "selisih asing"; apakah meramal IHSG t+1 buka->tutup dan tutup->tutup t+5? Kuintil teratas vs terbawah.
+   C3 VIX melonjak (VIX naik >= 20% sehari atau VIX >= 30): IHSG 20 / 60 hari sesudahnya vs biasa.
+   C4 Rupiah melemah cepat (USD/IDR naik >= 3% dalam 20 hari): IHSG 20/60 hari sesudahnya vs biasa; sektor ekspor (energi,
+       bahan baku) vs dalam negeri (konsumen, bank, properti) 20 hari sesudahnya.
+   C5 Kalender: (a) 5 hari bursa sebelum libur Lebaran vs biasa; (b) 5 hari sesudah; (c) Desember hari bursa 15-akhir (window
+       dressing) vs biasa; (d) hari tinjauan MSCI (hari bursa terakhir Feb/Mei/Agu/Nov): 20 saham terbesar tutup hari itu dan
+       buka->tutup besoknya vs saham kecil.
+   C6 Kemerosotan tajam: IHSG turun >= 15% dari puncak 52 minggu -> 60/250 hari sesudahnya (kejadian pertama tiap episode).
+   Ukuran: IHSG harian (C1-C3, C5a-c, C6), saham = median saham likuid minus median semua saham tanggal sama (C4, C5d).
+   Hanya yang LOLOS boleh disebut "pola"; sisanya ditulis sebagai tidak terbukti. Jangan menyetel ambang sesudah melihat hasil.
+CATATAN SEBELUM HASIL: harga buka ^JKSE di Yahoo 12-26% hari = tutup kemarin (tidak bisa dipakai). C1 memakai median 30 saham terbesar (nilai transaksi 60 hari) dari data saham, buka dan tutup masing-masing.
+TAMBAHAN SEBELUM HASIL (pengguna: IHSG banyak dipengaruhi asing): B juga mengukur 20 saham terbesar minus 20% terkecil untuk SEMUA peristiwa kejutan_global (asing = pemegang utama saham besar); C2 = wakil arus asing. Data beli/jual asing per saham tidak tersedia.
+TAMBAHAN SEBELUM HASIL (pengguna: OJK memperketat saham gorengan, bandar mencari jalan baru): bagian G deskriptif per tahun. Kejadian = naik >= 30% dalam 5 hari bursa DAN volume rata-rata 5 hari >= 5x rata-rata 60 hari sebelumnya, jeda 60 hari per saham. Ukuran saham = median nilai transaksi 60 hari sebelum kejadian: kecil < Rp1 M, sedang 1-10 M, besar >= 10 M; baru IPO = < 250 hari bursa sejak data pertama. Sesudahnya = tutup hari ke-5 -> 20 dan 60 hari kemudian (median) dan porsi turun >= 20%. Uji ulang bulanan memantau pergeseran.
+TAMBAHAN SEBELUM HASIL (pengguna: analisa optimum, akurasi maksimum): K. ANALOG k-terdekat untuk IHSG 60 hari. Ciri hari i: jarak dari puncak 52 mgg, gerak 20 dan 60 hari, gejolak 20 hari, USD/IDR 20 hari, log VIX, EIDO minus IHSG 20 hari. Skala = simpangan baku 2012-2015 (tetap). Analog = 50 hari terdekat (jarak Euclid) di antara hari j <= i-60 (hasilnya sudah diketahui), paling banyak 5 per bulan kalender (agar tidak satu masa saja). Ramalan = median hasil 60 hari mereka, rentang = persentil 10/90. Uji maju tiap 5 hari bursa 2016-2018 dan 2019-2026: korelasi ramalan vs nyata; t efektif = r*sqrt(n/12 - 2)/sqrt(1-r^2). LOLOS = r > 0 dan t efektif >= 2 di kedua periode DAN cakupan rentang 10-90 antara 70% dan 90%. Bila tidak lolos, rentang analog tetap ditampilkan sebagai sebaran sejarah, BUKAN ramalan. Bila keadaan sekarang tidak punya pembanding dekat (jarak analog ke-50 > 2x median jarak historis), ditulis 'di luar pengalaman'.

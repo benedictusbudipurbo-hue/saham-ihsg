@@ -61,6 +61,7 @@ jobs:
           python keluar.py || echo "Mudah keluar gagal"
           python rebound.py || echo "Rebound gagal"
           python makro.py || echo "Makro gagal"
+          python pola.py || echo "Pola 15 tahun gagal"
           python rencana.py || echo "Rencana gagal"
           python penutupan.py || echo "Daftar penutupan gagal"
           python grafik_sinyal.py || echo "Grafik sinyal gagal"
@@ -71,6 +72,7 @@ jobs:
         run: |
           git add rebound_riwayat.csv
           git add arsip_penutupan || true
+          git add arsip_pola || true
           git diff --cached --quiet || git commit -m "arsip penutupan + rebound $(date +%F)"
           git pull --rebase -X theirs origin main || git rebase --abort
           git push || echo "Riwayat rebound tidak terunggah; halaman tetap diterbitkan."
