@@ -64,6 +64,7 @@ jobs:
           python rencana.py || echo "Rencana gagal"
           python penutupan.py || echo "Daftar penutupan gagal"
           python grafik_sinyal.py || echo "Grafik sinyal gagal"
+          python dasbor.py || echo "Dasbor gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
       - name: Simpan rapor rebound dan arsip penutupan ke repo

@@ -927,6 +927,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <div class="kepala"><div><div class="kecil">RINGKASAN EMITEN · {tgl:%d-%m-%Y}</div><h2>{e(h['kode'])}</h2>
 <div class="redup">{e(h['nama'])} · {e(K.PROFIL[h['profil']]['nama'])}</div><!--LENCANA--></div>
 <div class="kanan"><div class="harga">Rp{ribu(h['harga'])}</div><div class="{'naik' if ubah >= 0 else 'turun'}">{ubah:+,.0f} ({pct(100 * ubah / (b[-2]['c'] or 1))})</div></div></div>
+<!--DASBOR-->
 <div class="kotak"><div class="kecil">KESIMPULAN</div><h3>{e(judul)}</h3><p>{e(kalimat)}</p></div>
 {penanda_grafik(sk)}
 <div class="ubin6">{ubin(h, a)}</div>
