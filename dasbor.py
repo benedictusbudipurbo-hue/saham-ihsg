@@ -48,6 +48,24 @@ def br(a, b):
     return f'<div class="br"><span>{a}</span><span>{b}</span></div>'
 
 
+def rincian(fp, fr):
+    """Dari mana skor itu: poin plus/minus per alasan + penggaris lemah/netral/baik/kuat."""
+    if fp is None or not fr:
+        return ""
+    x = max(0, min(100, 100 * (fp + 6) / 12))
+    garis = (f'<div style="position:relative;height:8px;border-radius:4px;margin:8px 0 2px;background:linear-gradient(90deg,{M} 0 50%,{A} 50% 66.7%,{H} 66.7% 83.3%,#2ea043 83.3%)">'
+             f'<i style="position:absolute;left:calc({x:.1f}% - 6px);top:-3px;width:12px;height:12px;border-radius:50%;background:#e6edf3;border:2px solid #0d1117"></i></div>'
+             '<div style="display:flex;font-size:10px;color:#8b949e"><span style="width:50%">lemah (&lt; 0)</span><span style="width:16.7%">netral</span>'
+             '<span style="width:16.7%">baik</span><span>kuat ≥ 4</span></div>')
+    isi = sorted((x for x in fr if x[0]), key=lambda x: -x[0])
+    nol = [x[1] for x in fr if not x[0] and not x[1].startswith("(laporan")]
+    baris = "".join(f'<div class="br"><span>{RK.e(t)}</span><b style="color:{H if p > 0 else M}">{p:+d}</b></div>' for p, t in isi)
+    return (garis + f'<details style="margin:4px 0"><summary style="cursor:pointer;color:#58a6ff;font-size:12px">{fp:+d} dari mana?</summary>'
+            + (baris or '<p class="redup">Tidak ada poin plus atau minus.</p>')
+            + (f'<p class="redup">Tidak menambah atau mengurangi: {RK.e("; ".join(nol))}.</p>' if nol else "")
+            + '<p class="redup">Tiap hal yang bagus +1, yang buruk −1 (rugi bersih −2). Hanya golongan kuat (+4 ke atas) yang di uji mundur mengalahkan saham biasa.</p></details>')
+
+
 def ukur(b):
     c = [x["c"] for x in b]
     ma = lambda n: sum(c[-n:]) / n if len(c) >= n else None
@@ -71,7 +89,8 @@ def kotak(d, u):
     mk = {"bemo": ("🏷 Mercy harga bemo (bermutu + murah)", H), "mercy": ("bermutu, harganya tidak murah", A),
           "murah": ("murah tanpa mutu: awas jebakan", K)}.get(d.get("mk"))
     bisnis = (f'<div><h5>Bisnis (fundamental) {lbl(fl.upper(), wf)}</h5>'
-              + br("Skor laporan + arah laba", "–" if d.get("fp") is None else f'{d["fp"]:+d}')
+              + br("Skor laporan + arah laba", "–" if d.get("fp") is None else f'<b>{d["fp"]:+d}</b> dari −6 sampai +6')
+              + rincian(d.get("fp"), d.get("fr"))
               + br("ROE", "–" if d.get("roe") is None else f'{d["roe"]:.1f}%'.replace(".", ","))
               + br("PER · P/BV", ("–" if d.get("per") is None else f'{d["per"]:.1f}x'.replace(".", ",")) + " · " + ("–" if d.get("pbv") is None else f'{d["pbv"]:.2f}x'.replace(".", ",")))
               + br("Dividen setahun", "–" if not d.get("y") else f'{d["y"]:.1f}%'.replace(".", ","))
@@ -114,6 +133,11 @@ def kotak(d, u):
             tanda.append((f'Tembus {"naik" if atas else "turun"} MA{n_} ' + ("hari ini" if h_ == 0 else f"{h_} hari lalu"), H if atas else M, "#tembus"))
         if a_:
             tanda.append((f'Bisa tembus {"turun" if atas else "naik"} MA{n_}' + ("" if a_[1] == "D" else f" ±{a_[1]} hari"), K, "#tembus"))
+    bq = d.get("bq")
+    if bq:
+        tanda.append(("Bollinger sedang menyempit (harga diam, pita sempit)" if bq == "sempit" else
+                      f"Bollinger menyempit lalu tembus {bq} " + (f"{d['bh']} hari lalu" if d.get("bh") else "hari ini"),
+                      K if bq == "sempit" else H if bq == "atas" else M, "#grafik-sinyal"))
     rb = d.get("rb")
     if rb:
         tanda.append(({"kuat": f"Jenuh jual kuat (skor pendukung {d.get('rs')}/3)", "jenuh": "Jenuh jual", "beli": "Jenuh beli jangka pendek"}[rb],
@@ -131,6 +155,13 @@ def main():
         s = f.read()
     a = s.index("<script>var DATA=") + len("<script>var DATA=")
     data = {d["k"]: d for d in json.loads(s[a:s.index(";</script>", a)])}
+    try:
+        with open(os.path.join(EMITEN, "_rincian_fundamental.json"), encoding="utf-8") as f:
+            for k, v in json.load(f).items():
+                if k in data:
+                    data[k]["fr"] = v
+    except OSError:
+        pass
     n = 0
     for k, d in data.items():
         p = os.path.join(EMITEN, k + ".html")

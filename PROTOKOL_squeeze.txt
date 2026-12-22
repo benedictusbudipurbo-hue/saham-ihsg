@@ -1,0 +1,13 @@
+PROTOKOL UJI BOLLINGER SQUEEZE (ditulis 22 Des 2026 SEBELUM melihat hasil; tidak boleh diubah sesudahnya)
+Pita: MA20 tutup +- 2 x simpangan baku populasi 20 tutup. Lebar w = (atas - bawah) / MA20.
+Menyempit (squeeze) pada hari j: w[j] <= kuantil 10% dari w[j-119..j] (120 hari, termasuk hari itu).
+Kejadian pada hari i: ada hari menyempit di i-5..i-1, dan tutup[i] > atas[i] (TEMBUS ATAS) atau < bawah[i] (TEMBUS BAWAH).
+Pembanding: tembus atas/bawah TANPA menyempit (tidak ada hari menyempit di i-5..i-1).
+Jeda: per saham per jenis, kejadian berikutnya paling cepat 10 hari bursa.
+Saham layak: median nilai transaksi 60 hari >= Rp1 M, volume hari i > 0, |gerak hari i| < 35%, >= 260 bar sebelumnya.
+Hasil: masuk di BUKA hari i+1, keluar di tutup hari i+h, h = 5, 10, 20. Dikurangi median semua saham layak pada tanggal yang sama (cara yang sama).
+Gagal: dalam 10 hari bursa tutup kembali ke seberang MA20 (atas: tutup < MA20; bawah: tutup > MA20).
+Periode: latih 2011-2018, uji 2019-2026 (dibuka sekali).
+LOLOS bila di KEDUA periode: rata-rata selisih 10 hari searah tembusan (atas positif, bawah negatif), |t| >= 2 (t dengan galat baku dikelompokkan per tanggal),
+DAN lebih baik daripada pembanding tanpa menyempit (selisih rata-rata searah). Selain itu = tidak lolos; tanda tetap ditampilkan dengan hasil ujinya.
+Biaya +-0,4% tidak dikurangkan di tabel, tetapi disebut.

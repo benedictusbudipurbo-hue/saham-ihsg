@@ -1081,6 +1081,8 @@ JELAJAH_HTML = """
 <select id="m50"><option value="">Semua</option><option value="N9999">di atas garis</option><option value="T9999">di bawah garis</option><optgroup label="Sudah tembus"><option value="N0">tembus naik pada penutupan terakhir</option><option value="N3">tembus naik, 3 hari terakhir</option><option value="N5">tembus naik, 5 hari terakhir</option><option value="T0">tembus turun pada penutupan terakhir</option><option value="T3">tembus turun, 3 hari terakhir</option><option value="T5">tembus turun, 5 hari terakhir</option></optgroup><optgroup label="Belum tembus"><option value="hN1">bisa tembus naik ±1 hari</option><option value="hN2">bisa tembus naik ±1-2 hari</option><option value="hND">dekat, masih di bawah</option><option value="hT1">bisa tembus turun ±1 hari</option><option value="hT2">bisa tembus turun ±1-2 hari</option><option value="hTD">dekat, masih di atas</option></optgroup></select></div>
 <div><div class="kecil">TEMBUS MA200 (tren ±10 bulan)</div>
 <select id="m200"><option value="">Semua</option><option value="N9999">di atas garis</option><option value="T9999">di bawah garis</option><optgroup label="Sudah tembus"><option value="N0">tembus naik pada penutupan terakhir</option><option value="N3">tembus naik, 3 hari terakhir</option><option value="N5">tembus naik, 5 hari terakhir</option><option value="T0">tembus turun pada penutupan terakhir</option><option value="T3">tembus turun, 3 hari terakhir</option><option value="T5">tembus turun, 5 hari terakhir</option></optgroup><optgroup label="Belum tembus"><option value="hN1">bisa tembus naik ±1 hari</option><option value="hN2">bisa tembus naik ±1-2 hari</option><option value="hND">dekat, masih di bawah</option><option value="hT1">bisa tembus turun ±1 hari</option><option value="hT2">bisa tembus turun ±1-2 hari</option><option value="hTD">dekat, masih di atas</option></optgroup></select></div>
+<div><div class="kecil">BOLLINGER (menyempit lalu tembus)</div>
+<select id="fb"><option value="">Semua</option><option value="sempit">sedang menyempit</option><option value="atas">menyempit lalu tembus atas (5 hari)</option><option value="bawah">menyempit lalu tembus bawah (5 hari)</option><option value="tembus">tembus atas atau bawah</option></select></div>
 <div><div class="kecil">REBOUND TEKNIKAL (1-4 minggu)</div>
 <select id="fr"><option value="">Semua</option><option value="terbaik">↺ jenuh jual kuat + skor pendukung 2-3 (lolos uji)</option><option value="kuat">jenuh jual kuat (semua fase)</option><option value="jual">semua jenuh jual</option><option value="beli">jenuh beli jangka pendek</option></select></div>
 </div>
@@ -1097,7 +1099,7 @@ JELAJAH_HTML = """
 <label>Mudah keluar min Rp jt<input id="kl" type="number" inputmode="decimal" step="any"></label>
 </div></details>
 <div class="chip"><button id="cepatF" type="button" class="f">Naik secara fundamental</button>
-<button id="cepatH" type="button" class="h">Potensi naik secara harga</button><button id="cepatFH" type="button">Keduanya</button><button id="cepatM" type="button" class="m">🏷 Mercy harga bemo</button><button id="cepatG" type="button" class="g">⭐ Gabungan terbaik</button><button id="cepatGK" type="button" class="g">⭐ Gabungan + sedang terkoreksi</button><button id="cepatR" type="button">↺ Rebound teknikal</button><button id="cepat50" type="button">↗ Baru tembus MA50</button><button id="cepat200" type="button">↗ Baru tembus MA200</button></div>
+<button id="cepatH" type="button" class="h">Potensi naik secara harga</button><button id="cepatFH" type="button">Keduanya</button><button id="cepatM" type="button" class="m">🏷 Mercy harga bemo</button><button id="cepatG" type="button" class="g">⭐ Gabungan terbaik</button><button id="cepatGK" type="button" class="g">⭐ Gabungan + sedang terkoreksi</button><button id="cepatR" type="button">↺ Rebound teknikal</button><button id="cepat50" type="button">↗ Baru tembus MA50</button><button id="cepat200" type="button">↗ Baru tembus MA200</button><button id="cepatBB" type="button">BB Menyempit lalu tembus</button></div>
 <div class="chip"><label><input type="checkbox" id="fa" checked> Tampilkan alasan & jangka waktu</label>
 <label><input type="checkbox" id="fx"> Pantauan & kandidat saja</label>
 <button id="cepat1" type="button">PER rendah + ROE tinggi</button><button id="cepat2" type="button">Tumbuh stabil terkoreksi</button>
@@ -1144,7 +1146,7 @@ function isi(sel,kunci){var u={};DATA.forEach(function(d){u[d[kunci]]=(u[d[kunci
 isi($('fg'),'g');isi($('fc'),'c');
 function f(v,d){if(v===null||v===undefined)return '–';return v.toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
 function pc(v){if(v===null||v===undefined)return '–';return '<span class="'+(v>=0?'pos':'neg')+'">'+(v>0?'+':'')+f(v,1)+'%</span>'}
-function baca(){var q={};['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
+function baca(){var q={};['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
  if($('fx').checked)q.fx=1;q.u=urut.k+(urut.arah>0?'+':'-');return q}
 function tulisHash(q){var s=Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&');history.replaceState(null,'','#'+s)}
 function muatHash(){var h=location.hash.slice(1);if(!h)return;h.split('&').forEach(function(p){var kv=p.split('=');var k=kv[0],v=decodeURIComponent(kv[1]||'');
@@ -1168,6 +1170,7 @@ function lolos(d,q){
  if(q.ft){if(d.tr===null||d.tr===undefined)return false;if(q.ft==='koreksi'?d.tr>0:d.tr<=0)return false}
  if(q.fr){var rb=d.rb;if(q.fr==='terbaik'){if(rb!=='kuat'||!(d.rs>=2))return false}else if(q.fr==='kuat'){if(rb!=='kuat')return false}else if(q.fr==='jual'){if(rb!=='kuat'&&rb!=='jenuh')return false}else if(rb!=='beli')return false}
  if(q.fs&&d.sg!==q.fs)return false;
+ if(q.fb&&!(q.fb==='tembus'?(d.bq==='atas'||d.bq==='bawah'):d.bq===q.fb))return false;
  if(!cocokMA(d.m5,d.a5,d.n5,q.m50)||!cocokMA(d.m2,d.a2,d.n2,q.m200))return false;
  var n=function(k){return parseFloat(String(q[k]).replace(',','.'))};
  if(q.pn!==undefined&&!(d.pn!==null&&d.pn>=n('pn')))return false;
@@ -1188,7 +1191,7 @@ function gambar(){var q=baca();tulisHash(q);
  $('jml').textContent=xs.length+' dari '+DATA.length+' saham';
  document.querySelectorAll('#tbl th').forEach(function(th){th.classList.toggle('aktif',th.dataset.k===k);
   th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===k?(urut.arah>0?' ▲':' ▼'):'')});
- $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+(d.mk==='bemo'?' <span class="bemo" title="Mercy harga bemo">🏷</span>':'')+(d.mk==='bemo'&&d.fl==='kuat'?' <span title="Gabungan: bemo + fundamental kuat">⭐</span>':'')+(d.rb==='kuat'||d.rb==='jenuh'?' <span title="'+(d.rb==='kuat'?'Jenuh jual kuat, skor '+d.rs+'/3':'Jenuh jual')+' ('+d.rz+' sigma dari MA20): lihat kotak Rebound teknikal">↺</span>':'')+
+ $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+(d.mk==='bemo'?' <span class="bemo" title="Mercy harga bemo">🏷</span>':'')+(d.mk==='bemo'&&d.fl==='kuat'?' <span title="Gabungan: bemo + fundamental kuat">⭐</span>':'')+(d.bq?' <span class="kun" title="Bollinger '+(d.bq==='sempit'?'sedang menyempit':'menyempit lalu tembus '+d.bq+(d.bh?' '+d.bh+' hari lalu':' hari ini'))+'">'+(d.bq==='sempit'?'BB=':d.bq==='atas'?'BB↑':'BB↓')+'</span>':'')+(d.rb==='kuat'||d.rb==='jenuh'?' <span title="'+(d.rb==='kuat'?'Jenuh jual kuat, skor '+d.rs+'/3':'Jenuh jual')+' ('+d.rz+' sigma dari MA20): lihat kotak Rebound teknikal">↺</span>':'')+
   '<div>'+d.n.replace(/</g,'&lt;')+'</div><div>'+d.g+' · '+d.c+'</div></a></td>'+
   '<td class="'+(d.sg[0]==='B'?'pos':d.sg[0]==='J'?'neg':'kun')+'"><b>'+d.sg.split(' ')[0]+'</b></td>'+
   '<td class="'+(d.fl==='kuat'||d.fl==='baik'?'pos':d.fl==='lemah'?'neg':'redup')+'">'+d.fl+(d.fp===null?'':'<div class="kecil2">skor '+(d.fp>0?'+':'')+d.fp+'</div>')+'</td>'+
@@ -1199,10 +1202,10 @@ function gambar(){var q=baca();tulisHash(q);
   '<td>'+(d.ma===null||d.ma===undefined?'–':'<span class="'+(d.mk==='bemo'?'bemo':d.ma>=0?'pos':'neg')+'">'+(d.ma>0?'+':'')+f(d.ma,0)+'%</span><div class="kecil2">wajar '+f(d.mw)+'</div>')+'</td>'+
   '<td>'+(d.s===null||d.s===undefined?'–':(d.s>0?'+':'')+d.s)+'</td><td>'+f(d.t,0)+(d.kl===null||d.kl===undefined?'':'<div class="kecil2" title="posisi yang bisa dijual habis dalam 3 hari tanpa merusak harga">keluar ≤ '+(d.kl>=1000?f(d.kl/1000,1)+' M':f(d.kl)+' jt')+'</div>')+'</td></tr>'+
   ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="17"><div class="isi"><b>'+d.sg+'</b>: '+d.sa+'. '+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
-function kosong(){['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
+function kosong(){['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
 document.querySelectorAll('#tbl th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;
  if(urut.k===k)urut.arah=-urut.arah;else{urut.k=k;urut.arah=(k==='k'||k==='per'||k==='pbv'||k==='dp')?1:-1}gambar()}});
-['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
+['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
 $('cepatF').onclick=function(){kosong();$('ff').value='baik+';urut={k:'fp',arah:-1};gambar()};
 $('cepatH').onclick=function(){kosong();$('fh').value='cenderung naik';urut={k:'pn',arah:-1};gambar()};
 $('cepatFH').onclick=function(){kosong();$('ff').value='baik+';$('fh').value='cenderung naik';urut={k:'fp',arah:-1};gambar()};
@@ -1212,6 +1215,7 @@ $('cepatGK').onclick=function(){kosong();$('fm').value='bemokuat';$('ft').value=
 $('cepatR').onclick=function(){kosong();$('fr').value='jual';urut={k:'rz',arah:1};gambar()};
 $('cepat50').onclick=function(){kosong();$('m50').value='N5';urut={k:'n5',arah:1};gambar()};
 $('cepat200').onclick=function(){kosong();$('m200').value='N5';urut={k:'n2',arah:1};gambar()};
+$('cepatBB').onclick=function(){kosong();$('fb').value='tembus';urut={k:'t',arah:-1};gambar()};
 $('nol').onclick=function(){kosong();gambar()};
 $('cepat1').onclick=function(){kosong();$('per').value=12;$('roe').value=12;$('lanjut').open=true;urut={k:'per',arah:1};gambar()};
 $('cepat2').onclick=function(){kosong();$('fc').value='tumbuh stabil';$('dp').value=15;urut={k:'dp',arah:1};gambar()};
@@ -1285,9 +1289,15 @@ def dua_potensi(h, sk):
     fp = h.get("f_skor")
     q = h.get("_q") or {}
     seri = q.get("OperatingIncome") or q.get("PretaxIncome") or []
+    # rincian poin untuk dasbor kartu (22 Des 2026): [poin, alasan], tidak mengubah skor
+    fr = [[p, t] for p, t in zip(h.get("f_poin") or [], h.get("f_alasan") or [])]
+    if fr and sum(p for p, _ in fr) != h.get("f_skor"):
+        fr.append([h["f_skor"] - sum(p for p, _ in fr), "Dibatasi: skor laporan paling rendah -5 dan paling tinggi +5"])
     if fp is not None and len(seri) >= 3:
         st = arah_kpi("Laba usaha", seri)["status"]
-        fp += 1 if st == "naik" else -1 if st == "turun" else 0
+        d = 1 if st == "naik" else -1 if st == "turun" else 0
+        fp += d
+        fr.append([d, f"Laba usaha per kuartal {st}" if st in ("naik", "turun") else "Laba usaha per kuartal datar"])
     fl = (None if fp is None else "kuat" if fp >= 4 else "baik" if fp >= 2 else
           "netral" if fp >= 0 else "lemah")
     ha = pn = up = None
@@ -1298,7 +1308,7 @@ def dua_potensi(h, sk):
     alasan, waktu = alasan_harga(h, sk)
     sg, sa = sinyal_aturan(fl, ha or "-")
     return {"fp": fp, "fl": fl or "-", "ha": ha or "-", "pn": pn, "up": up, "al": alasan, "wk": waktu,
-            "sg": sg, "sa": sa}
+            "sg": sg, "sa": sa, "fr": fr}
 
 
 def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8, sorot=()):
@@ -1327,8 +1337,10 @@ def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8, soro
         baris.append(h)
     def bulat(v, d=1):
         return None if v is None else round(v, d)
-    data = []
+    data, rincian = [], {}
     for h in sorted(baris, key=lambda h: h["kode"]):
+        dp_ = dua_potensi(h, sk_map.get(h["kode"]))
+        rincian[h["kode"]] = dp_.pop("fr")
         data.append({
             "k": h["kode"], "n": h["nama"][:40], "g": K.kelompok(h), "c": h["karakter"],
             "v": (h.get("_vonis") or "-").replace("Bukti ", ""), "h": h["harga"],
@@ -1337,7 +1349,7 @@ def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8, soro
             "pbv": bulat((h.get("_a") or {}).get("pbv") or h.get("pbv"), 2), "roe": bulat(h.get("roe")),
             "y": bulat(h.get("yield")), "dp": bulat(100 * (h["harga"] / h["tinggi52"] - 1)) if h.get("tinggi52") else None,
             "t": bulat(h.get("nilai20", 0) / 1e9), "s": h.get("total"),
-            "x": 1 if h["kode"] in (sorot or ()) else 0, **dua_potensi(h, sk_map.get(h["kode"]))})
+            "x": 1 if h["kode"] in (sorot or ()) else 0, **dp_})
     isi = (f'<nav><a href="../index.html">&#8592; beranda</a> · <a href="../petunjuk.html">cara pakai</a></nav>'
            f'<h2 style="font-size:24px;margin:8px 0">Jelajah saham · {date.today():%d-%m-%Y}</h2>'
            f'<p class="redup">{len(baris)} saham (likuid + pantauan + kandidat + tambahan). Filter tersimpan di alamat '
@@ -1346,4 +1358,6 @@ def tulis_semua(target, semua, kel_rs, ihsg_r3m, sk_map, folder, paralel=8, soro
            + '<script>' + JELAJAH_JS + '</script>')
     with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
         f.write(halaman("Semua saham · Ringkasan", isi))
+    with open(os.path.join(folder, "_rincian_fundamental.json"), "w", encoding="utf-8") as f:   # untuk dasbor.py
+        json.dump(rincian, f, ensure_ascii=False)
     return len(baris)

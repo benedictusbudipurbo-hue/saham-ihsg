@@ -124,112 +124,112 @@ def nilai_fundamental(f, harga, sektor, profil="umum"):
     if yld > 40:
         yld = 0
 
-    s, a = 0, []
+    s, a, poin = 0, [], []          # poin[i] = sumbangan alasan a[i] ke skor (dasbor kartu, 22 Des 2026)
+
+    def catat(teks, p=0):
+        nonlocal s
+        s += p
+        a.append(teks)
+        poin.append(p)
     if f.get("mu", "IDR") != "IDR":
-        a.append(f"Laporan keuangan dalam {f['mu']}, dikonversi ke rupiah (kurs {k:,.0f})")
+        catat(f"Laporan keuangan dalam {f['mu']}, dikonversi ke rupiah (kurs {k:,.0f})")
     if curiga:
-        a.append("PER/PBV dari data Yahoo tidak wajar (satuan/jumlah saham), tidak dipakai")
+        catat("PER/PBV dari data Yahoo tidak wajar (satuan/jumlah saham), tidak dipakai")
     sekali = g_laba is not None and g_laba > 100
     abaikan_laba = P.get("abaikan_laba")
 
     # 1. untung/rugi dan konsistensi
     if laba is not None and laba <= 0:
         if P.get("rugi_wajar") and g_pend is not None and g_pend > 15:
-            s -= 1; a.append(f"Masih rugi di {th[-1]}, tapi pendapatan tumbuh {g_pend:+.0f}% "
-                             "(umum di teknologi)")
+            catat(f"Masih rugi di {th[-1]}, tapi pendapatan tumbuh {g_pend:+.0f}% (umum di teknologi)", -1)
         elif abaikan_laba:
-            a.append(f"Rugi bersih di {th[-1]} (untuk perusahaan investasi bisa karena "
-                     "penurunan nilai investasi)")
-            s -= 1
+            catat(f"Rugi bersih di {th[-1]} (untuk perusahaan investasi bisa karena penurunan nilai investasi)", -1)
         else:
-            s -= 2; a.append(f"Rugi bersih di tahun buku {th[-1]}")
+            catat(f"Rugi bersih di tahun buku {th[-1]}", -2)
     elif untung == len(th) and len(th) >= 3:
-        s += 1; a.append(f"Selalu untung {len(th)} tahun terakhir")
+        catat(f"Selalu untung {len(th)} tahun terakhir", 1)
         if laba_naik == len(th) - 1 and not abaikan_laba:
-            s += 1; a.append(f"Laba naik setiap tahun ({th[0]}-{th[-1]}), pola tumbuh stabil")
+            catat(f"Laba naik setiap tahun ({th[0]}-{th[-1]}), pola tumbuh stabil", 1)
 
     # 2. ROE
     if roe is not None and not abaikan_laba:
         if roe >= 15 and sekali:
-            a.append(f"ROE {roe:.0f}% (terangkat lonjakan laba)")
+            catat(f"ROE {roe:.0f}% (terangkat lonjakan laba)")
         elif roe >= 15:
-            s += 1; a.append(f"ROE {roe:.0f}% tinggi (modal dipakai efisien)")
+            catat(f"ROE {roe:.0f}% tinggi (modal dipakai efisien)", 1)
         elif roe < 5:
-            s -= 1; a.append(f"ROE {roe:.1f}% rendah")
+            catat(f"ROE {roe:.1f}% rendah", -1)
         else:
-            a.append(f"ROE {roe:.0f}% sedang")
+            catat(f"ROE {roe:.0f}% sedang")
 
     # 3. pertumbuhan laba / nilai buku
     if abaikan_laba:
         if g_buku is not None:
-            a.append(f"Nilai buku tumbuh {g_buku:+.0f}%/tahun ({ek[0][0]}-{ek[-1][0]})")
-            s += 1 if g_buku > 8 else -1 if g_buku < 0 else 0
+            catat(f"Nilai buku tumbuh {g_buku:+.0f}%/tahun ({ek[0][0]}-{ek[-1][0]})", 1 if g_buku > 8 else -1 if g_buku < 0 else 0)
         if sekali:
-            a.append(f"Laba {th[-1]} melonjak {g_laba:+.0f}%: untuk holding biasanya karena "
+            catat(f"Laba {th[-1]} melonjak {g_laba:+.0f}%: untuk holding biasanya karena "
                      "revaluasi/penjualan investasi, tidak dipakai sebagai ukuran")
     elif sekali:
-        a.append(f"PERHATIAN: laba melonjak {g_laba:+.0f}%. Bisa karena keuntungan sekali "
+        catat(f"PERHATIAN: laba melonjak {g_laba:+.0f}%. Bisa karena keuntungan sekali "
                  "(jual aset, revaluasi), jadi PER/ROE tahun ini belum tentu berulang")
     elif g_laba is not None:
         if g_laba > 10:
-            s += 1; a.append(f"Laba tumbuh {g_laba:+.0f}% dari tahun sebelumnya")
+            catat(f"Laba tumbuh {g_laba:+.0f}% dari tahun sebelumnya", 1)
         elif g_laba < -10:
-            s -= 1; a.append(f"Laba turun {g_laba:+.0f}% dari tahun sebelumnya")
+            catat(f"Laba turun {g_laba:+.0f}% dari tahun sebelumnya", -1)
             if P.get("siklikal"):
-                a.append("Untuk saham komoditas, laba turun sering ikut harga komoditas")
+                catat("Untuk saham komoditas, laba turun sering ikut harga komoditas")
     if g_pend is not None and not abaikan_laba:
-        a.append(f"Pendapatan {g_pend:+.0f}% dari tahun sebelumnya")
-        if g_pend < -10 and not P.get("siklikal"):
-            s -= 1
+        catat(f"Pendapatan {g_pend:+.0f}% dari tahun sebelumnya", -1 if g_pend < -10 and not P.get("siklikal") else 0)
 
     # 4. PER sesuai profil
     if per is not None:
         if abaikan_laba:
-            a.append(f"PER {per:.1f}x tidak dipakai untuk perusahaan investasi")
+            catat(f"PER {per:.1f}x tidak dipakai untuk perusahaan investasi")
         elif sekali:
-            a.append(f"PER {per:.1f}x (dari laba yang melonjak, jangan langsung dianggap murah)")
+            catat(f"PER {per:.1f}x (dari laba yang melonjak, jangan langsung dianggap murah)")
         elif P.get("siklikal") and per < P["per_murah"]:
-            a.append(f"PER {per:.1f}x sangat rendah: di saham komoditas bisa tanda laba di "
+            catat(f"PER {per:.1f}x sangat rendah: di saham komoditas bisa tanda laba di "
                      "puncak siklus, tidak diberi nilai plus")
         elif per < P["per_murah"]:
-            s += 1; a.append(f"PER {per:.1f}x relatif murah untuk {P['nama'].lower()}")
+            catat(f"PER {per:.1f}x relatif murah untuk {P['nama'].lower()}", 1)
         elif per > 40:
-            s -= 1; a.append(f"PER {per:.0f}x mahal")
+            catat(f"PER {per:.0f}x mahal", -1)
         else:
-            a.append(f"PER {per:.1f}x wajar")
+            catat(f"PER {per:.1f}x wajar")
 
     # 5. PBV sesuai profil
     if pbv is not None:
         if pbv < 1 and abaikan_laba:
-            s += 1; a.append(f"PBV {pbv:.2f}x: harga diskon {100 * (1 - pbv):.0f}% dari nilai buku")
+            catat(f"PBV {pbv:.2f}x: harga diskon {100 * (1 - pbv):.0f}% dari nilai buku", 1)
         elif pbv < 1 and P.get("pbv_rendah_biasa"):
-            a.append(f"PBV {pbv:.2f}x (di bawah 1 sudah umum di properti)")
+            catat(f"PBV {pbv:.2f}x (di bawah 1 sudah umum di properti)")
         elif pbv < 1 and (roe or 0) > 5:
-            s += 1; a.append(f"PBV {pbv:.2f}x di bawah nilai buku")
+            catat(f"PBV {pbv:.2f}x di bawah nilai buku", 1)
         elif pbv > P["pbv_maks"] and not (profil == "bank" and (roe or 0) >= 18):
-            s -= 1; a.append(f"PBV {pbv:.1f}x tinggi untuk {P['nama'].lower()}")
+            catat(f"PBV {pbv:.1f}x tinggi untuk {P['nama'].lower()}", -1)
         else:
-            a.append(f"PBV {pbv:.2f}x")
+            catat(f"PBV {pbv:.2f}x")
 
     # 6. utang sesuai profil
     if der is not None and P["der"] is not None:
         if der > P["der"]:
-            s -= 1; a.append(f"Utang besar (DER {der:.1f}x, batas profil {P['der']}x)")
+            catat(f"Utang besar (DER {der:.1f}x, batas profil {P['der']}x)", -1)
         elif der < 0.5:
-            a.append(f"Utang kecil (DER {der:.2f}x)")
+            catat(f"Utang kecil (DER {der:.2f}x)")
     elif profil == "bank":
-        a.append("DER tidak dipakai untuk bank")
+        catat("DER tidak dipakai untuk bank")
 
     # 7. dividen
     batas_div = 4 if profil == "defensif" or profil == "bank" else 3
     if yld >= batas_div:
-        s += 1; a.append(f"Dividen 12 bulan {yld:.1f}% dari harga")
+        catat(f"Dividen 12 bulan {yld:.1f}% dari harga", 1)
     elif yld > 0:
-        a.append(f"Dividen 12 bulan {yld:.1f}%")
-    a.append(f"(laporan tahun buku {th[-1]}; sumber Yahoo, cocokkan dengan idx.co.id)")
+        catat(f"Dividen 12 bulan {yld:.1f}%")
+    catat(f"(laporan tahun buku {th[-1]}; sumber Yahoo, cocokkan dengan idx.co.id)")
     s = max(-5, min(5, s))
     riwayat = [(t, lap[t].get("TotalRevenue"), lap[t].get("NetIncome")) for t in th]
-    return {"f_skor": s, "f_alasan": a, "per": per, "pbv": pbv, "roe": roe, "der": der,
+    return {"f_skor": s, "f_alasan": a, "f_poin": poin, "per": per, "pbv": pbv, "roe": roe, "der": der,
             "g_laba": g_laba, "g_pend": g_pend, "g_buku": g_buku, "yield": yld, "mcap": mcap,
             "f_tahun": th[-1], "riwayat": riwayat}
 

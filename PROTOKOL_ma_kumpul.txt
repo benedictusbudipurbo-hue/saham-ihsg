@@ -1,0 +1,13 @@
+PROTOKOL UJI "MA BERKUMPUL" (22 Des 2026, ditulis SEBELUM hasil; pengguna: bila MA200/50/14 (atau 20) bertemu bersamaan, apakah tanda perubahan naik/turun?)
+MA = rata-rata tutup. Dua versi: pendek 14 dan pendek 20, masing-masing dengan MA50 dan MA200.
+Berkumpul pada hari i: (MA tertinggi - MA terendah dari ketiganya) / tutup[i] <= sigma60 (simpangan baku gerak log harian 60 hari, saham itu sendiri).
+Kejadian: hari pertama berkumpul (10 hari sebelumnya tidak berkumpul); jeda per saham 20 hari bursa.
+Saham layak: median nilai transaksi 60 hari >= Rp1 M, >= 260 bar, |gerak hari i| < 35%, volume > 0.
+Pertanyaan dan ukuran (masuk buka i+1):
+ A. ARAH: hasil 20 dan 60 hari minus median semua saham tanggal sama, dipisah menurut posisi tutup[i]: di atas ketiga MA / di bawah ketiga MA / di antaranya.
+ B. PERUBAHAN ARAH: tanda (tutup[i+60]/tutup[i]) berlawanan dengan tanda (tutup[i]/tutup[i-60]). Dibanding semua hari layak (pembanding).
+ C. BESARAN GERAK: |log(tutup[i+20]/tutup[i])| / (sigma60 x akar 20), dibanding semua hari layak.
+Latih 2011-2018, uji 2019-2026.
+LOLOS bila di KEDUA periode: A searah dengan posisi (atas +, bawah -) dan |t| >= 2 (galat per tanggal); B selisih >= 5 poin dari pembanding, searah; C rasio >= 1,10 atau <= 0,90, searah.
+
+CATATAN SESUDAH LARI PERTAMA: C memakai rata-rata, pembanding meledak karena sigma60 hampir nol di saham yang harganya diam. Diganti MEDIAN rasio (ambang 1,10/0,90 tetap) + porsi gerak > 2x biasa. Ambang lain tidak diubah.
