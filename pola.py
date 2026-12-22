@@ -306,6 +306,13 @@ def bagian_c(T, C, saham, sr):
                 else:
                     r[f"{h}|{p}"] = {"n": len(xs)}
         return r
+    spx_ = gabung(T, sr["spx"])
+    def ma200(x, i):
+        w = [v for v in x[i - 199:i + 1] if v]
+        return sum(w) / len(w) if len(w) > 150 else None
+    m2 = [ma200(spx_, i) if i >= 200 else None for i in range(n)]
+    out["c7"] = ringkas(kejadian(lambda i: m2[i] and spx_[i] < m2[i] and vix[i] and vix[i] >= 25))
+    out["c8"] = ringkas(kejadian(lambda i: m2[i] and spx_[i] > m2[i] and vix[i] and vix[i] < 15))
     out["c3"] = ringkas(kejadian(lambda i: vix[i] and vix[i - 1] and (vix[i] / vix[i - 1] - 1 >= 0.20 or (vix[i] >= 30 and vix[i - 1] < 30))))
     out["c4"] = ringkas(kejadian(lambda i: us[i] and us[i - 20] and us[i] / us[i - 20] - 1 >= 0.03))
     # C4b sektor ekspor vs dalam negeri 20 hari sesudah rupiah melemah cepat
@@ -397,7 +404,7 @@ def daftar_pola(Cc):
     for nm in ("besok buka->tutup", "5 hari"):
         P.append((f"c2_{nm}", f"Selisih asing EIDO (20% teratas - 20% terbawah) -> IHSG/saham besar {nm}",
                   {p: (v[nm]["selisih"], v[nm]["t"], None) for p, v in Cc["c2"].items()}))
-    for c, nm in (("c3", "VIX melonjak"), ("c4", "Rupiah melemah >= 3% dalam 20 hari"), ("c6", "IHSG >= 15% di bawah puncak 52 minggu")):
+    for c, nm in (("c7", "Tekanan global (S&P di bawah MA200 dan VIX >= 25)"), ("c8", "Tenang global (S&P di atas MA200 dan VIX < 15)"), ("c3", "VIX melonjak"), ("c4", "Rupiah melemah >= 3% dalam 20 hari"), ("c6", "IHSG >= 15% di bawah puncak 52 minggu")):
         for h in ((20, 60) if c != "c6" else (60, 250)):
             P.append((f"{c}_{h}", f"{nm} -> IHSG {h} hari sesudahnya (selisih vs biasa)",
                       {p: (v["rata"] - v["biasa"], v["t"], v["n"]) for p in ("latih", "uji", "3th")
@@ -482,6 +489,13 @@ def ke_depan(T, C, A, sr, Cc, saham):
         sel = (ei[t1] / ei[t0] - 1) - ((C[-1] / C[-2]) / (u1 / u0) - 1)
         out["eido"] = {"tgl": t1, "selisih": sel}
     vix = sr["vix"]; out["vix"] = nilai_pada(vix, T[-1])
+    glob_ = {}
+    for k, nm in (("spx", "S&P 500"), ("hsi", "Hang Seng")):
+        d = sr[k]; ks = d["_k"]; xs = [d[t] for t in ks[-200:]]
+        glob_[nm] = d[ks[-1]] / (sum(xs) / len(xs)) - 1
+    dx = sr["dxy"]; kd = dx["_k"]
+    glob_["dxy60"] = dx[kd[-1]] / dx[kd[-61]] - 1
+    out["global"] = glob_
     us = sr["usd"]; out["usd20"] = nilai_pada(us, T[-1]) / nilai_pada(us, T[-21]) - 1
     # kalender ke depan
     LEB = {"2027": "2027-03-10", "2028": "2028-02-27"}
@@ -679,7 +693,14 @@ border-radius:10px;font-size:12px;border:1px solid #30363d}.l-ok{color:#3fb950;b
         o.append(f'<p><b>Besok (saham besar dari buka ke tutup):</b> selisih asing EIDO {e(ei["tgl"])} = <b class="{kelas(ei["selisih"])}">{pc(ei["selisih"], 2)}</b>. '
                  'Saat selisih ini termasuk 20% tertinggi, saham besar esoknya rata-rata +0,2–0,3% lebih baik daripada saat termasuk 20% terendah '
                  f'(status: {e(st.get("status", "–"))}). Ukurannya lebih kecil dari biaya transaksi ±0,4%, jadi hanya petunjuk, bukan alasan transaksi.</p>')
-    o.append(f'<p><b>Sekarang:</b> VIX {D["vix"]:.1f}'.replace(".", ",") + f' · rupiah 20 hari {pc(D["usd20"])} (plus = rupiah melemah).</p>')
+    gl = D.get("global", {})
+    tek = gl and gl.get("S&P 500", 0) < 0 and D["vix"] >= 25
+    ten = gl and gl.get("S&P 500", 0) > 0 and D["vix"] < 15
+    o.append(f'<p><b>Suasana global sekarang:</b> S&amp;P 500 {pc(gl.get("S&P 500"))} dari MA200, Hang Seng {pc(gl.get("Hang Seng"))} dari MA200, '
+             f'VIX {D["vix"]:.1f}, indeks dolar 60 hari {pc(gl.get("dxy60"))}, rupiah 20 hari {pc(D["usd20"])} (plus = rupiah melemah). '.replace("VIX " + f"{D['vix']:.1f}", "VIX " + f"{D['vix']:.1f}".replace(".", ","))
+             + ('<b>Tekanan global</b> (S&amp;P di bawah MA200 dan VIX ≥ 25). ' if tek else '<b>Tenang global</b> (S&amp;P di atas MA200 dan VIX di bawah 15). ' if ten else 'Global netral. ')
+             + f'Status uji: tekanan global → IHSG 60 hari {e(R["status"].get("c7_60", {}).get("status", "–"))}; tenang global {e(R["status"].get("c8_60", {}).get("status", "–"))}. '
+             'Kejutan global satu hari (COVID, perang, tarif) dicatat di tabel peristiwa di bawah.</p>')
     nt = sum(1 for a in R["A"] if a["arah"] == "turun")
     o.append(f'<p><b>Bila turun lagi</b>, di {nt} penurunan ≥ 10% sektor Kesehatan dan Barang Konsumen Primer hampir selalu paling tahan; Properti, Energi '
              'dan Infrastruktur paling dalam. <b>Bila naik</b>, Infrastruktur, Energi, Properti dan Bahan Baku biasanya memimpin; sektor bertahan tertinggal. '
