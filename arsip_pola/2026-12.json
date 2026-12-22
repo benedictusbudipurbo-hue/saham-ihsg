@@ -1,0 +1,346 @@
+{
+"tanggal_data": "2026-12-22",
+"status": {
+"c1_siang_S&P <= -2%": {
+"nama": "Sesudah S&P <= -2% semalam: saham besar dari buka ke tutup (lanjut/balik)",
+"w": {
+"latih": [
+0.004360966806926809,
+2.430257064764243,
+35
+],
+"uji": [
+-0.0037192271019253083,
+-1.7357065559067457,
+76
+],
+"3th": [
+0.0015610227212270913,
+0.4691663231929976,
+17
+]
+},
+"status": "tidak terbukti"
+},
+"c1_siang_S&P >= +2%": {
+"nama": "Sesudah S&P >= +2% semalam: saham besar dari buka ke tutup (lanjut/balik)",
+"w": {
+"latih": [
+0.0014921459169612544,
+0.5599877364519069,
+20
+],
+"uji": [
+-0.002324035753152742,
+-0.7858427451262272,
+61
+],
+"3th": [
+-9.406962983362395e-05,
+-0.03228273118552263,
+14
+]
+},
+"status": "tidak terbukti"
+},
+"c1_gap": {
+"nama": "Gap pembukaan saham besar mengikuti S&P semalam (S&P <= -2%)",
+"w": {
+"latih": [
+-0.012261619071633395,
+-6.60318594135322,
+35
+],
+"uji": [
+-0.010339404896979192,
+-3.2163596859335652,
+76
+],
+"3th": [
+-0.022260194452988113,
+-1.7283323701920756,
+17
+]
+},
+"status": "lolos, masih berlaku"
+},
+"c2_besok buka->tutup": {
+"nama": "Selisih asing EIDO (20% teratas - 20% terbawah) -> IHSG/saham besar besok buka->tutup",
+"w": {
+"latih": [
+0.002902625760028136,
+3.4751783079444265,
+null
+],
+"uji": [
+0.002414380142652738,
+2.183658957713767,
+null
+],
+"3th": [
+0.002842736060069941,
+1.2809092160130682,
+null
+]
+},
+"status": "lolos, masih berlaku"
+},
+"c2_5 hari": {
+"nama": "Selisih asing EIDO (20% teratas - 20% terbawah) -> IHSG/saham besar 5 hari",
+"w": {
+"latih": [
+0.01054895019759746,
+2.650097877982016,
+null
+],
+"uji": [
+0.00395658614303265,
+0.7443205451835715,
+null
+],
+"3th": [
+0.00027937094759070895,
+0.029476710529383242,
+null
+]
+},
+"status": "tidak terbukti"
+},
+"c3_20": {
+"nama": "VIX melonjak -> IHSG 20 hari sesudahnya (selisih vs biasa)",
+"w": {
+"latih": [
+0.010747703744250738,
+1.2259413036807267,
+19
+],
+"uji": [
+0.0038544112540743036,
+0.3957776827600882,
+30
+],
+"3th": [
+0.02463791944312637,
+1.3142524806616125,
+11
+]
+},
+"status": "tidak terbukti"
+},
+"c3_60": {
+"nama": "VIX melonjak -> IHSG 60 hari sesudahnya (selisih vs biasa)",
+"w": {
+"latih": [
+-0.0011778899189637138,
+-0.07618178794925153,
+19
+],
+"uji": [
+0.005552198213121181,
+0.3076595502631447,
+28
+],
+"3th": [
+0.017424351994085468,
+0.4700992678343949,
+9
+]
+},
+"status": "tidak terbukti"
+},
+"c4_20": {
+"nama": "Rupiah melemah >= 3% dalam 20 hari -> IHSG 20 hari sesudahnya (selisih vs biasa)",
+"w": {
+"latih": [
+0.0043370804558046615,
+0.4947108884538792,
+19
+],
+"uji": [
+-0.006267970819762731,
+-0.4844891437752454,
+17
+],
+"3th": [
+0.00534957471216622,
+0.2433563498508918,
+8
+]
+},
+"status": "tidak terbukti"
+},
+"c4_60": {
+"nama": "Rupiah melemah >= 3% dalam 20 hari -> IHSG 60 hari sesudahnya (selisih vs biasa)",
+"w": {
+"latih": [
+0.024760161073619155,
+1.601400360196032,
+19
+],
+"uji": [
+0.03269270171112668,
+1.4115676470922498,
+17
+],
+"3th": [
+0.048599077204975,
+1.2361885046477494,
+8
+]
+},
+"status": "tidak terbukti"
+},
+"c6_60": {
+"nama": "IHSG >= 15% di bawah puncak 52 minggu -> IHSG 60 hari sesudahnya (selisih vs biasa)",
+"w": {
+"latih": [
+0.0024465921624053193,
+0.062877007370807,
+3
+],
+"uji": [
+-0.08713453449077335,
+-1.5804376455244447,
+3
+]
+},
+"status": "tidak terbukti"
+},
+"c6_250": {
+"nama": "IHSG >= 15% di bawah puncak 52 minggu -> IHSG 250 hari sesudahnya (selisih vs biasa)",
+"w": {
+"latih": [
+0.0847096239779054,
+1.356031132637729,
+3
+]
+},
+"status": "data kurang"
+},
+"c4b": {
+"nama": "Rupiah melemah cepat -> sektor ekspor minus dalam negeri 20 hari",
+"w": {
+"latih": [
+0.0013581798203710492,
+0.11961801788091544,
+19
+],
+"uji": [
+7.521746980025749e-05,
+0.008349095843737154,
+17
+],
+"3th": [
+-0.003330840024855862,
+-0.26835715674740335,
+8
+]
+},
+"status": "tidak terbukti"
+},
+"c5_5 hari sebelum Lebaran": {
+"nama": "5 hari sebelum Lebaran: IHSG per hari vs biasa",
+"w": {
+"latih": [
+0.0008979246631015364,
+0.5504926351415713,
+35
+],
+"uji": [
+-0.00012193950320320668,
+-0.06640856314449764,
+40
+],
+"3th": [
+-0.0013322823808562412,
+-0.38241827605800194,
+15
+]
+},
+"status": "tidak terbukti"
+},
+"c5_5 hari sesudah Lebaran": {
+"nama": "5 hari sesudah Lebaran: IHSG per hari vs biasa",
+"w": {
+"latih": [
+-0.002116004875176675,
+-1.3693881266203372,
+39
+],
+"uji": [
+-0.0025243993682026356,
+-1.3747943073529443,
+40
+],
+"3th": [
+-0.0033616779715943852,
+-0.9649358972480501,
+15
+]
+},
+"status": "tidak terbukti"
+},
+"c5_Desember 15-akhir": {
+"nama": "Desember 15-akhir: IHSG per hari vs biasa",
+"w": {
+"latih": [
+0.0017494845036959083,
+1.5168293046820644,
+70
+],
+"uji": [
+-6.337591129285636e-05,
+-0.04788717818987896,
+77
+],
+"3th": [
+-0.0003306336110001481,
+-0.14288386328698854,
+34
+]
+},
+"status": "tidak terbukti"
+},
+"c5d": {
+"nama": "Hari tinjauan MSCI: saham besar minus kecil (tutup hari itu)",
+"w": {
+"latih": [
+-0.0003517428228622309,
+-0.17121539057213997,
+28
+],
+"uji": [
+0.0026315739937992806,
+1.396681726282416,
+32
+],
+"3th": [
+-0.0006531492742105285,
+-0.2691874475822532,
+13
+]
+},
+"status": "tidak terbukti"
+}
+},
+"analog": {
+"2016-18": {
+"n": 145,
+"r": 0.243655451924907,
+"t": 0.797752761347972,
+"cakupan": 0.8137931034482758,
+"arah": 0.6275862068965518
+},
+"2019-26": {
+"n": 373,
+"r": -0.007651409457254552,
+"t": -0.041264467672512566,
+"cakupan": 0.675603217158177,
+"arah": 0.4906166219839142
+}
+},
+"uji_lain": {
+"uji_squeeze.py": "latih biasa_atas 5h: rata +0.43% t +3.0 med -0.26% n 2685 naik 46% 10h: rata +1.01% t +5.0 med -0.04% n 2685 naik 49% 20h: rata +1.88% t +6.4 med +0.18% n 2685 naik 51% gagal 36%\nlatih biasa_bawah 5h: rata +0.08% t +0.6 med +0.00% n 2613 naik 49% 10h: rata +0.29% t +1.7 med +0.21% n 2613 naik 52% 20h: rata +0.72% t +2.8 med +0.19% n 2613 naik 51% gagal 35%\nlatih sq_atas 5h: rata +0.63% t +3.7 med +0.00% n 1316 naik 49% 10h: rata +0.98% t +4.1 med -0.00% n 1316 naik 49% 20h: rata +1.57% t +4.6 med +0.15% n 1316 naik 51% gagal 48%\nlatih sq_bawah 5h: rata -0.20% t -1.4 med -0.17% n 1472 naik 47% 10h: rata -0.41% t -2.1 med -0.50% n 1472 naik 44% 20h: rata -0.32% t -1.1 med -0.65% n 1472 naik 46% gagal 41%\nuji biasa_atas 5h: rata +1.19% t +7.3 med -0.40% n 6585 naik 46% 10h: rata +2.08% t +9.2 med -0.44% n 6578 naik 48% 20h: rata +3.69% t +10.7 med -0.32% n 6541 naik 49% gagal 39%\nuji biasa_bawah 5h: rata +0.54% t +4.3 med +0.27% n 6157 naik 52% 10h: rata +0.89% t +5.2 med +0.32% n 6114 naik 52% 20h: rata +1.61% t +6.9 med +0.36% n 6101 naik 52% gagal 33%\nuji sq_atas 5h: rata +0.52% t +3.1 med -0.55% n 3091 naik 46% 10h: rata +1.24% t +5.0 med -0.36% n 3090 naik 47% 20h: rata +2.59% t +7.0 med +0.00% n 3072 naik 50% gagal 52%\nuji sq_bawah 5h: rata -0.24% t -1.9 med +0.00% n 3501 naik 49% 10h: rata -0.20% t -1.2 med -0.14% n 3451 naik 48% 20h: rata +0.55% t +2.1 med -0.23% n 3439 naik 48% gagal 39%\n",
+"uji_ma_kumpul.py": "PEMBANDING latih: berbalik arah 60h 48.7%  besaran median 0.588  n 167190\nPEMBANDING uji: berbalik arah 60h 49.0%  besaran median 0.568  n 402498\nMA14/50/200 latih: n 445  berbalik 51.5% (pembanding 48.7%)  besaran 0.522 (rasio median 0.89; |gerak| > 2x biasa 6.7% vs 7.2%)\n    atas   n   188  20h rata +1.36% t +1.4 med -0.44%  60h rata +2.47% t +1.7 med -0.27%\n    antara n    93  20h rata +0.92% t +0.9 med +0.19%  60h rata -1.72% t -1.0 med -1.63%\n    bawah  n   164  20h rata +1.31% t +1.6 med -0.29%  60h rata +1.68% t +1.4 med +0.39%\nMA14/50/200 uji: n 1115  berbalik 50.3% (pembanding 49.0%)  besaran 0.533 (rasio median 0.94; |gerak| > 2x biasa 6.2% vs 7.4%)\n    atas   n   487  20h rata +1.49% t +1.8 med -0.19%  60h rata +4.41% t +2.4 med -0.10%\n    antara n   220  20h rata +1.32% t +1.2 med -0.50%  60h rata +5.57% t +2.2 med -0.29%\n    bawah  n   408  20h rata -0.14% t -0.2 med -0.31%  60h rata +2.82% t +2.2 med +0.00%\nMA20/50/200 latih: n 433  berbalik 51.5% (pembanding 48.7%)  besaran 0.573 (rasio median 0.97; |gerak| > 2x biasa 6.0% vs 7.2%)\n    atas   n   185  20h rata +1.89% t +1.9 med -0.10%  60h rata +2.14% t +1.3 med -1.53%\n    antara n    68  20h rata +1.05% t +1.0 med +0.13%  60h rata +1.28% t +0.6 med +2.29%\n    bawah  n   180  20h rata +1.84% t +2.3 med +0.70%  60h rata +2.82% t +2.1 med +0.27%\nMA20/50/200 uji: n 1140  berbalik 49.3% (pembanding 49.0%)  besaran 0.572 (rasio median 1.01; |gerak| > 2x biasa 6.8% vs 7.4%)\n    atas   n   521  20h rata +2.40% t +3.1 med +0.28%  60h rata +6.92% t +3.8 med +0.28%\n    antara n   180  20h rata -0.04% t -0.0 med -0.69%  60h rata +2.37% t +1.1 med -0.93%\n    bawah  n   439  20h rata +0.05% t +0.1 med -0.84%  60h rata +3.56% t +2.6 med +0.00%\n"
+}
+}
