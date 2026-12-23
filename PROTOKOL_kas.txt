@@ -1,0 +1,25 @@
+PROTOKOL UJI KAS & KEWAJIBAN PER INDUSTRI (23 Des 2026, ditulis SEBELUM hasil; pengguna: "tambahkan cash on hand ... dalam pertimbangan fundamental dalam industri terkait", "juga liabilities/hutang")
+Data: laporan tahunan Yahoo (tahun buku 2022-2025, hanya 4 tahun). Tanggal nilai: hari bursa pertama Mei tahun berikutnya (2023, 2024, 2025, 2026). Saham: median transaksi 60 hari >= Rp1 M PADA tanggal itu.
+BANK DINILAI TERPISAH, hanya terhadap sesama bank (pengguna 23 Des, sebelum hasil: "hutang dalam industri bank sangat dominan"): simpanan nasabah tercatat sebagai kewajiban tetapi
+ merupakan bahan baku usahanya, jadi K1-K5 TIDAK dipakai. Ukuran bank: B1 ekuitas / total aset (bantalan modal), B2 utang berbunga di luar simpanan / ekuitas (kebalikannya), B3 kas / total aset.
+ NPL, CAR, LDR, CASA lebih tepat tetapi tidak ada di Yahoo: tulis keterbatasan ini di kartu. Bank hanya informasi (terlalu sedikit untuk lolos uji), hasilnya dilaporkan terpisah.
+ Lembaga pembiayaan/asuransi/sekuritas (sektor keuangan bukan bank): kewajiban juga bagian usaha, ditandai "bandingkan sesama lembaga keuangan", tidak diberi skor.
+5 ukuran, masing-masing peringkat persentil DI DALAM profil industri (PROFIL sektor.py) pada tahun yang sama, tinggi = sehat:
+ K1 kas + investasi jangka pendek dibanding utang jatuh tempo <= 1 tahun (tanpa utang jangka pendek = terbaik)
+ K2 (utang berbunga - kas) / ekuitas, kebalikannya        K3 aset lancar / kewajiban lancar
+ K4 total kewajiban / ekuitas, kebalikannya                K5 laba usaha (EBIT) / beban bunga (tanpa bunga = terbaik)
+Skor = rata-rata yang tersedia (minimal 3). Ekuitas <= 0 -> K2 dan K4 terburuk. Kelompok: sehat = sepertiga atas, rapuh = sepertiga bawah.
+Hasil: imbal 63/126/250 hari dikurangi median semua saham layak pada tanggal sama; rata-rata, median, 10% terburuk, porsi rugi > 30%.
+Ditanyakan: (a) sehat - rapuh; (b) 10% terburuk rapuh lebih dalam; (c) apakah masih menambah sesudah skor fundamental sekarang diketahui (di dalam kelompok skor yang sama).
+MASUK SKOR hanya bila selisih median sehat - rapuh >= +3 poin (126 dan 250 hari) DAN searah di semua tahun yang tersedia DAN (c) searah. Bila tidak: tampil sebagai informasi/peringatan risiko, skor tidak berubah.
+Keterbatasan yang sudah diketahui: hanya 3-4 tanggal, saham yang sudah delisting tidak ada.
+TAMBAHAN 23 Des, masih SEBELUM hasil (pengguna: "beberapa industri kas on hand sangat menunjukkan sesuatu yang berharga, juga kadang inventory"):
+ Pembanding diubah dari profil ke SEKTOR (kelompok() di sektor.py: bank sendiri, holding sendiri, sisanya per sektor), minimal 5 saham per sektor per tahun.
+ Ukuran terpisah, TIDAK masuk skor sehat, diuji sendiri:
+ P1 kas bersih / nilai pasar (kas + investasi pendek - utang berbunga; tinggi = harga ditopang kas)
+ P2 kas + investasi pendek / total aset
+ P3 persediaan: pertumbuhan persediaan - pertumbuhan pendapatan setahun (tinggi = barang menumpuk; diduga buruk). Hanya bila persediaan >= 5% aset (ritel, konsumen, otomotif, logam, properti).
+ P4 hari persediaan dibanding tahun sebelumnya (persediaan / pendapatan), arah sama dengan P3, hanya deskriptif.
+ Tiap ukuran juga dilaporkan PER SEKTOR sebagai petunjuk (sampel sangat kecil, banyak percobaan -> tidak boleh dipakai sebagai aturan).
+PERBAIKAN SESUDAH HASIL PERTAMA (bukan penyetelan): holding bersektor keuangan (PNLF, PNIN, ...) dipindah ke "lembaga keuangan", karena kas konsolidasinya dana nasabah. Kesimpulan diuji ulang di bawah aturan yang sama.
+HASIL: TIDAK LOLOS masuk skor (selisih median 126 hari berganti tanda antar tahun; 250 hari di bawah +3 poin). Persediaan juga tidak. Ditampilkan sebagai kelincahan/ruang ekspansi, bukan sinyal harga.

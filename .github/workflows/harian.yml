@@ -61,6 +61,7 @@ jobs:
           python potensi.py || echo "Potensi gagal"
           python salah_harga.py || echo "Salah harga gagal"
           python keluar.py || echo "Mudah keluar gagal"
+          python kas.py || echo "Kas gagal"
           python rebound.py || echo "Rebound gagal"
           python makro.py || echo "Makro gagal"
           python pola.py || echo "Pola 15 tahun gagal"

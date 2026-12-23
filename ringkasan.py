@@ -953,6 +953,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <!--SIKLUS-->
 <!--VOLUME-->
 <!--KELUAR-->
+<!--KAS-->
 <!--REBOUND-->
 <!--MAKRO-->
 <!--RENCANA-->
@@ -1083,6 +1084,10 @@ JELAJAH_HTML = """
 <select id="m200"><option value="">Semua</option><option value="N9999">di atas garis</option><option value="T9999">di bawah garis</option><optgroup label="Sudah tembus"><option value="N0">tembus naik pada penutupan terakhir</option><option value="N3">tembus naik, 3 hari terakhir</option><option value="N5">tembus naik, 5 hari terakhir</option><option value="T0">tembus turun pada penutupan terakhir</option><option value="T3">tembus turun, 3 hari terakhir</option><option value="T5">tembus turun, 5 hari terakhir</option></optgroup><optgroup label="Belum tembus"><option value="hN1">bisa tembus naik ±1 hari</option><option value="hN2">bisa tembus naik ±1-2 hari</option><option value="hND">dekat, masih di bawah</option><option value="hT1">bisa tembus turun ±1 hari</option><option value="hT2">bisa tembus turun ±1-2 hari</option><option value="hTD">dekat, masih di atas</option></optgroup></select></div>
 <div><div class="kecil">BOLLINGER (menyempit lalu tembus)</div>
 <select id="fb"><option value="">Semua</option><option value="sempit">sedang menyempit</option><option value="atas">menyempit lalu tembus atas (5 hari)</option><option value="bawah">menyempit lalu tembus bawah (5 hari)</option><option value="tembus">tembus atas atau bawah</option></select></div>
+<div><div class="kecil">KELINCAHAN KEUANGAN vs industri</div>
+<select id="fk"><option value="">Semua</option><option value="sehat">ruang gerak lebih luas</option><option value="tengah">rata-rata</option><option value="rapuh">ruang gerak lebih sempit</option><option value="kaya">kas bersih ≥ 30% nilai pasar</option></select></div>
+<div><div class="kecil">FREE FLOAT (data sebagian)</div>
+<select id="fw"><option value="">Semua</option><option value="kecil">tercatat di bawah 15%</option><option value="tanpa">sembunyikan yang di bawah 15%</option></select></div>
 <div><div class="kecil">REBOUND TEKNIKAL (1-4 minggu)</div>
 <select id="fr"><option value="">Semua</option><option value="terbaik">↺ jenuh jual kuat + skor pendukung 2-3 (lolos uji)</option><option value="kuat">jenuh jual kuat (semua fase)</option><option value="jual">semua jenuh jual</option><option value="beli">jenuh beli jangka pendek</option></select></div>
 </div>
@@ -1146,7 +1151,7 @@ function isi(sel,kunci){var u={};DATA.forEach(function(d){u[d[kunci]]=(u[d[kunci
 isi($('fg'),'g');isi($('fc'),'c');
 function f(v,d){if(v===null||v===undefined)return '–';return v.toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
 function pc(v){if(v===null||v===undefined)return '–';return '<span class="'+(v>=0?'pos':'neg')+'">'+(v>0?'+':'')+f(v,1)+'%</span>'}
-function baca(){var q={};['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
+function baca(){var q={};['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fk','fw'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
  if($('fx').checked)q.fx=1;q.u=urut.k+(urut.arah>0?'+':'-');return q}
 function tulisHash(q){var s=Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&');history.replaceState(null,'','#'+s)}
 function muatHash(){var h=location.hash.slice(1);if(!h)return;h.split('&').forEach(function(p){var kv=p.split('=');var k=kv[0],v=decodeURIComponent(kv[1]||'');
@@ -1170,6 +1175,8 @@ function lolos(d,q){
  if(q.ft){if(d.tr===null||d.tr===undefined)return false;if(q.ft==='koreksi'?d.tr>0:d.tr<=0)return false}
  if(q.fr){var rb=d.rb;if(q.fr==='terbaik'){if(rb!=='kuat'||!(d.rs>=2))return false}else if(q.fr==='kuat'){if(rb!=='kuat')return false}else if(q.fr==='jual'){if(rb!=='kuat'&&rb!=='jenuh')return false}else if(rb!=='beli')return false}
  if(q.fs&&d.sg!==q.fs)return false;
+ if(q.fk&&(q.fk==="kaya"?!(d.kp>=30):d.kd!==q.fk))return false;
+ if(q.fw){var kc=d.ff!=null&&d.ff<15;if(q.fw==='kecil'?!kc:kc)return false}
  if(q.fb&&!(q.fb==='tembus'?(d.bq==='atas'||d.bq==='bawah'):d.bq===q.fb))return false;
  if(!cocokMA(d.m5,d.a5,d.n5,q.m50)||!cocokMA(d.m2,d.a2,d.n2,q.m200))return false;
  var n=function(k){return parseFloat(String(q[k]).replace(',','.'))};
@@ -1202,10 +1209,10 @@ function gambar(){var q=baca();tulisHash(q);
   '<td>'+(d.ma===null||d.ma===undefined?'–':'<span class="'+(d.mk==='bemo'?'bemo':d.ma>=0?'pos':'neg')+'">'+(d.ma>0?'+':'')+f(d.ma,0)+'%</span><div class="kecil2">wajar '+f(d.mw)+'</div>')+'</td>'+
   '<td>'+(d.s===null||d.s===undefined?'–':(d.s>0?'+':'')+d.s)+'</td><td>'+f(d.t,0)+(d.kl===null||d.kl===undefined?'':'<div class="kecil2" title="posisi yang bisa dijual habis dalam 3 hari tanpa merusak harga">keluar ≤ '+(d.kl>=1000?f(d.kl/1000,1)+' M':f(d.kl)+' jt')+'</div>')+'</td></tr>'+
   ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="17"><div class="isi"><b>'+d.sg+'</b>: '+d.sa+'. '+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
-function kosong(){['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
+function kosong(){['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fk','fw'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
 document.querySelectorAll('#tbl th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;
  if(urut.k===k)urut.arah=-urut.arah;else{urut.k=k;urut.arah=(k==='k'||k==='per'||k==='pbv'||k==='dp')?1:-1}gambar()}});
-['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
+['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fk','fw','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
 $('cepatF').onclick=function(){kosong();$('ff').value='baik+';urut={k:'fp',arah:-1};gambar()};
 $('cepatH').onclick=function(){kosong();$('fh').value='cenderung naik';urut={k:'pn',arah:-1};gambar()};
 $('cepatFH').onclick=function(){kosong();$('ff').value='baik+';$('fh').value='cenderung naik';urut={k:'fp',arah:-1};gambar()};

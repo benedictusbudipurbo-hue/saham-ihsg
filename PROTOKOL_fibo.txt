@@ -1,0 +1,6 @@
+PROTOKOL UJI FIBONACCI RETRACEMENT (23 Des 2026, ditulis SEBELUM hasil; pengguna sedang mencoba Fibonacci di ANJT)
+Ayunan A->B: zigzag tinggi/rendah, ambang = max(6%, 25% gejolak tahunan 60 hari). B dianggap sah hanya SESUDAH harga berbalik sejauh ambang (tidak mengintip).
+Sesudah B sah, tiap level koreksi p = 0,15..0,90 (langkah 0,01) dari jarak AB yang BELUM terlewati diawasi sampai tersentuh pertama kali, selama B belum ditembus / ayunan baru belum sah.
+Hasil di level: MEMANTUL bila harga bergerak 10% jarak AB ke arah B sebelum menembus 10% jarak AB lebih dalam; hari sentuh ikut diperiksa untuk tembus; keduanya di hari sama = dibuang; batas 60 hari.
+Pembanding = rata-rata level biasa di sekitarnya (jarak 0,03-0,06), jadi hanya letaknya yang berbeda. Fibonacci: 0,236 0,382 0,5 0,618 0,786 (dibulatkan ke 0,01).
+Saham: rata-rata transaksi >= Rp1 M (60 hari). Latih < 2019, uji >= 2019. LOLOS bila selisih >= +2 poin di kedua masa dan t uji >= 2 (kelompok per bulan). ANJT dilaporkan terpisah, sampelnya kecil.

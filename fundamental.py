@@ -20,7 +20,11 @@ from datetime import date, datetime
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 JENIS = ["annualTotalRevenue", "annualNetIncome", "annualStockholdersEquity",
-         "annualTotalDebt", "annualOrdinarySharesNumber", "annualOperatingCashFlow"]
+         "annualTotalDebt", "annualOrdinarySharesNumber", "annualOperatingCashFlow",
+         # neraca untuk kas.py (23 Des 2026), tidak dipakai skor
+         "annualCashAndCashEquivalents", "annualCashCashEquivalentsAndShortTermInvestments", "annualTotalAssets", "annualCurrentAssets",
+         "annualCurrentLiabilities", "annualTotalLiabilitiesNetMinorityInterest", "annualCurrentDebt", "annualInterestExpense", "annualEBIT",
+         "annualInventory", "annualOperatingRevenue"]
 BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
 
 

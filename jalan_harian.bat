@@ -21,6 +21,7 @@ rem Uji mundur (halaman gabungan + rapor di tiap kartu saham)
 "C:\Espressif\tools\python\python.exe" potensi.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" salah_harga.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" keluar.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
+"C:\Espressif\tools\python\python.exe" kas.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" rebound.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" makro.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" pola.py >> "hasil\log_laporan_%TGL%.txt" 2>&1

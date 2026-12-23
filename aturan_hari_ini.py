@@ -210,6 +210,10 @@ border-radius:8px;padding:8px 12px;min-width:120px}.ringkas b{font-size:22px;dis
                 catat.append('<span class="kun">baru melonjak seperti gorengan</span>')
             if jenis != "reb" and d.get("rb") in ("kuat", "jenuh"):
                 catat.append("sedang jenuh jual (harga jatuh cepat)")
+            if d.get("ff") is not None and d["ff"] < 15:
+                catat.append(f'<span class="neg">free float hanya {angka(d["ff"], 1)}%</span>')
+            if d.get("kd") == "rapuh":
+                catat.append('<span class="kun">ruang gerak keuangan lebih sempit dari industrinya</span>')
             if (d.get("tr") or 0) < -40:
                 catat.append("jauh di bawah MA200")
             if d.get("lk") and d["lk"] != "likuid":
