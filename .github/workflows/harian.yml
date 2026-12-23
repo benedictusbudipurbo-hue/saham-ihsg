@@ -90,4 +90,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: situs
-      - uses: actions/deploy-pages@v4
+      # GitHub kadang belum menemukan berkas yang baru diunggah (23 Des 2026): coba lagi sampai 3 kali
+      - name: Terbitkan (percobaan 1)
+        id: terbit1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Tunggu sebelum mencoba lagi
+        if: steps.terbit1.outcome == 'failure'
+        run: sleep 45
+      - name: Terbitkan (percobaan 2)
+        id: terbit2
+        if: steps.terbit1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Tunggu lebih lama
+        if: steps.terbit2.outcome == 'failure'
+        run: sleep 120
+      - name: Terbitkan (percobaan 3)
+        if: steps.terbit2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
