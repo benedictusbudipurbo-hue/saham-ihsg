@@ -1,0 +1,77 @@
+{
+"mulai": "2026-12-22",
+"modal": 100000000,
+"kas": 100000000,
+"pos": {},
+"order": [
+{
+"k": "INDF",
+"a": "beli",
+"rp": 10000000,
+"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+},
+{
+"k": "ACES",
+"a": "beli",
+"rp": 10000000,
+"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+},
+{
+"k": "MARK",
+"a": "beli",
+"rp": 10000000,
+"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+},
+{
+"k": "ASII",
+"a": "beli",
+"rp": 10000000,
+"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+},
+{
+"k": "POWR",
+"a": "beli",
+"rp": 10000000,
+"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+},
+{
+"k": "ABMM",
+"a": "beli",
+"rp": 10000000,
+"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+},
+{
+"k": "AALI",
+"a": "beli",
+"rp": 10000000,
+"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+},
+{
+"k": "MPMX",
+"a": "beli",
+"rp": 10000000,
+"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+},
+{
+"k": "PWON",
+"a": "beli",
+"rp": 10000000,
+"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+},
+{
+"k": "ERAA",
+"a": "beli",
+"rp": 10000000,
+"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+}
+],
+"nav": [
+[
+"2026-12-22",
+100000000
+]
+],
+"log": [],
+"terakhir": "2026-12-22",
+"pilih": "2026-12-22"
+}
