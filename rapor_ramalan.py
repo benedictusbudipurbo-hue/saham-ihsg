@@ -253,6 +253,14 @@ def main():
                 o.append(f'<tr><td class="ki">{e(nm)}</td><td data-l="Dinilai">{n_} saham</td><td data-l="Tepat"><b>{pc(tp / n_)}</b></td><td data-l="Pembanding" class="redup">{pc(pb)}</td></tr>')
             o.append('</table></div><p class="redup">Satu hari bursa sangat sedikit dan dipengaruhi suasana pasar hari itu; lihat tabel di bawah yang mengumpulkan semua tanggal.</p></div>')
 
+    try:        # skor baru (skor_baru.py jalan sebelum ini)
+        sb = json.load(open(os.path.join(HASIL, "skor_baru.json")))
+        o.append('<div class="kotak"><h3>Skor baru (pengganti skor teknikal, saham likuid)</h3><div class="gulir"><table class="rp"><tr><th class="ki">Jangka</th><th>Hari dinilai</th><th>20% teratas unggul</th><th>Pembanding</th><th>20% terbawah tertinggal</th><th>Pembanding</th></tr>'
+                 + "".join(f'<tr><td class="ki">{h} hari bursa</td><td data-l="Hari">{r["tgl"]}</td><td data-l="Teratas"><b>{pc(r["atas"])}</b></td><td data-l="Pembanding" class="redup">{pc(r["atas_biasa"])}</td><td data-l="Terbawah"><b>{pc(r["bawah"])}</b></td><td data-l="Pembanding" class="redup">{pc(r["bawah_biasa"])}</td></tr>' for h, r in sb["nyata"].items() if r)
+                 + '</table></div><p class="redup">Rumusnya dibekukan dari data 2011–2018, jadi hari-hari terakhir ini bisa dinilai mundur. Rincian: <a href="skor_baru.html">halaman Skor baru</a>.</p></div>')
+    except Exception:
+        pass
+
     o.append('<div class="kotak"><h3>Semua ramalan menurut jangka waktu</h3><div class="gulir"><table class="rp"><tr><th class="ki">Ramalan</th><th>Jangka</th>'
              '<th>Tanggal dinilai</th><th>Kejadian</th><th>Tepat</th><th>Pembanding</th><th>Selisih</th><th class="ki">Catatan</th></tr>')
     for kd, nm, hs, ket in NAMA:

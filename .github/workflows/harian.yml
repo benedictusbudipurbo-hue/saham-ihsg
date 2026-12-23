@@ -68,6 +68,7 @@ jobs:
           python grafik_sinyal.py || echo "Grafik sinyal gagal"
           python dasbor.py || echo "Dasbor gagal"
           python aturan_hari_ini.py || echo "Daftar aturan gagal"
+          python skor_baru.py || echo "Skor baru gagal"
           python rapor_ramalan.py || echo "Rapor ramalan gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
@@ -77,6 +78,7 @@ jobs:
           git add arsip_penutupan || true
           git add arsip_pola || true
           git add arsip_aturan || true
+          git add arsip_skor || true
           git diff --cached --quiet || git commit -m "arsip penutupan + rebound $(date +%F)"
           git pull --rebase -X theirs origin main || git rebase --abort
           git push || echo "Riwayat rebound tidak terunggah; halaman tetap diterbitkan."

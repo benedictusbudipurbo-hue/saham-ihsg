@@ -1,0 +1,16 @@
+PROTOKOL UJI AKURASI SKOR HARIAN (ditulis 23 Des 2026 SEBELUM melihat hasil; tidak diubah sesudahnya, tambahan dicatat di bawah)
+Pertanyaan: mengapa skor teknikal harian setara tebakan, dan adakah skor yang lebih tepat?
+Data: cache 15 tahun, tiap 5 hari bursa IHSG. Saham layak: median nilai transaksi 60 hari >= Rp1 M, >= 260 bar, volume hari itu > 0, |gerak hari itu| < 35%.
+Latih = tanggal < 2019-01-01, uji = sesudahnya (dibuka SEKALI). Tanggal latih yang hasil 20 harinya melewati batas dibuang.
+Hasil: tutup i -> tutup i+h, h = 1, 5, 20 (cara Rapor ramalan) dan versi bisa ditransaksikan: buka i+1 -> tutup i+h (h=1: buka->tutup besok).
+A. DIAGNOSIS (deskriptif): tiap komponen skor lama (harga vs MA50, MA20 vs MA50, MACD, RSI, volume), skor total, porsi saham diam,
+   korelasi antar komponen, porsi gerak yang ditentukan pasar.
+B. SKOR BARU: 13 ciri (gerak 1/5/20/60 hari, 12 bulan tanpa bulan terakhir, jarak puncak 52 minggu, gejolak 60 hari, posisi tutup di rentang hari,
+   volume vs rata-rata 20 hari, jarak MA50, jarak MA200, nilai transaksi, harga). Tiap ciri diubah jadi peringkat -0,5..+0,5 per tanggal.
+   Bobot = regresi linear ridge (lambda 1% x n) terhadap peringkat hasil h hari, HANYA dari latih, satu model per h. Tidak ada penyetelan lain.
+C. UKURAN: IC = korelasi peringkat per tanggal; ketepatan 20% teratas "mengalahkan median" dan 20% terbawah "kalah dari median", dibanding pembanding
+   (porsi semua saham di atas/bawah median tanggal itu). Skor lama dinilai dengan cara yang sama (label NAIK / TURUN).
+   h=20 dihitung dari tanggal berjarak 20 hari bursa.
+LOLOS per h bila di periode UJI: IC > 0 dengan t >= 3, ketepatan 20% teratas DAN terbawah masing-masing >= 3 poin di atas pembanding,
+dan lebih tinggi daripada skor lama. "Bisa ditransaksikan" hanya bila versi buka->tutup juga t >= 2 dan 20% teratas unggul > 0,4% (biaya).
+Bias yang diketahui: hanya saham yang masih tercatat sekarang (saham yang sudah dihapus tidak ada).

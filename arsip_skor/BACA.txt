@@ -1,0 +1,1 @@
+Label skor baru per hari bursa (skor_baru.py), ditulis awan sekali dan tidak diubah. Tiga huruf = jangka 1/5/20 hari: A = 20% teratas, B = 20% terbawah, - = tengah.
