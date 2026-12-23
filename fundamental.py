@@ -97,6 +97,9 @@ def nilai_fundamental(f, harga, sektor, profil="umum"):
     k = kurs(f.get("mu", "IDR"))
     lap = {t: {j: (v if j == "OrdinarySharesNumber" else v * k) for j, v in x.items()}
            for t, x in f["lap"].items()}
+    for x in lap.values():                 # Yahoo mengosongkan TotalRevenue tahunan emiten BEI (temuan 23 Des 2026); yang terisi OperatingRevenue
+        if x.get("TotalRevenue") is None and x.get("OperatingRevenue") is not None:
+            x["TotalRevenue"] = x["OperatingRevenue"]
     th = sorted(t for t in lap if lap[t].get("NetIncome") is not None)
     if not th:
         return None
