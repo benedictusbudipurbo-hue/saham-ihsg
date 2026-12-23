@@ -159,6 +159,9 @@ def musiman(b):
             "rata": 100 * sum(x) / len(x)}
 
 
+NB = {"A": "unggul", "B": "tertinggal", "-": "tengah"}      # skor baru, 5 hari
+
+
 def label_skor(s):
     return ("KUAT NAIK" if s >= 3 else "CENDERUNG NAIK" if s >= 1 else
             "NETRAL" if s == 0 else "CENDERUNG TURUN" if s >= -2 else "KUAT TURUN")
@@ -310,7 +313,8 @@ def buat_kartu(daftar):
     <span class="nama">{html.escape(h['nama'])} · {html.escape(h['sektor'])}</span>
     <span class="harga">{h['harga']:,.0f}</span>
     <span class="pil kuat">total {h['total']:+d}</span>
-    <span class="pil">teknikal {h['skor']:+d}</span>
+    <span class="pil">tren {h['skor']:+d}</span>
+    {f'<span class="pil">skor 5 hari: {NB[h["nb"][1]]}</span>' if h.get("nb") else ''}
     <span class="pil">fundamental {fmt_skor(h['f_skor'])}</span>
     <span class="pil">siklus {h['c_skor']:+d}</span>
     <span class="pil">sektor {h['k_skor']:+d}</span>
@@ -400,11 +404,12 @@ def tulis_html(semua, kandidat, gagal, berkas, min_nilai, sektor_rs, ihsg_r3m, i
             f'<td data-v="{h["r3m"] or 0}">{persen(h["r3m"])}</td>'
             f'<td data-v="{h["rsi"]:.0f}">{h["rsi"]:.0f}</td>'
             f'<td data-v="{h["nilai20"]}">{rp(h["nilai20"])}</td>'
-            f'<td data-v="{h["bt"]}">{persen(h["bt"])}</td></tr>')
+            f'<td data-v="{h["bt"]}">{persen(h["bt"])}</td>'
+            f'<td data-v="{"B-A".find(h["nb"][1]) if h.get("nb") else -1}">{NB[h["nb"][1]] if h.get("nb") else "–"}</td></tr>')
 
-    jumlah = {lbl: sum(1 for h in semua if h["label"] == lbl) for lbl in
-              ("KUAT NAIK", "CENDERUNG NAIK", "NETRAL", "CENDERUNG TURUN", "KUAT TURUN")}
-    ringkas = " · ".join(f"{k.lower()} <b>{v}</b>" for k, v in jumlah.items())
+    nb = [h["nb"][1] for h in semua if h.get("nb")]        # skor baru 5 hari (skor_baru.py); label lama setara tebakan, diganti 23 Des 2026
+    ringkas = (f'<a href="skor_baru.html">Skor baru</a> 5 hari untuk {len(nb)} saham likuid: cenderung unggul <b>{nb.count("A")}</b> · tengah <b>{nb.count("-")}</b> · '
+               f'cenderung tertinggal <b>{nb.count("B")}</b> (dibanding saham biasa, bukan arah naik/turun)' if nb else "Skor baru belum tersedia")
     pk = [h["peluang"] for h in kandidat if h["peluang"] is not None]
     rata_kandidat = sum(pk) / len(pk) if pk else 0
 
@@ -450,6 +455,7 @@ input{{padding:6px 10px;width:220px;border:1px solid #d0d7de;border-radius:6px}}
 5 aturan teknikal (tren MA50, MA20 vs MA50, MACD, RSI, lonjakan volume). "Peluang" =
 seberapa sering, di {semua[0]['tahun']} tahun data, saham itu naik 5 hari bursa setelah hari dengan skor
 yang sama. Angka di sekitar 50% berarti tidak lebih baik dari lempar koin.
+Angka "tren" ini hanya menggambarkan keadaan sekarang; perkiraan jangka pendek memakai <a href="skor_baru.html">Skor baru</a> (kolom Skor 5 hari).
 <b>Total</b> = teknikal (-5..+5) + fundamental (-5..+5: laba, ROE, pertumbuhan, PER, PBV,
 utang, dividen; aturannya berbeda per industri: bank, investasi/holding, komoditas, properti,
 infrastruktur, teknologi, defensif) + siklus (-2..+2: musiman bulan ini dan depan) + sektor
@@ -481,7 +487,7 @@ historis 5 hari kandidat: <b>{rata_kandidat:.0f}%</b>.</p>
 <div class="tabel"><table id="t"><thead><tr><th class="kiri">Kode</th><th class="kiri">Nama</th>
 <th class="kiri">Sektor</th><th class="kiri">Karakter</th><th>Harga</th><th>60 hari</th><th>Total</th>
 <th>Tekn</th><th>Fund</th><th>Siklus</th><th>Sektor</th><th>PER</th><th>PBV</th><th>ROE</th><th>Yield</th><th>Peluang 5h</th>
-<th>1 bln</th><th>3 bln</th><th>RSI</th><th>Nilai/hari</th><th>Backtest</th></tr></thead>
+<th>1 bln</th><th>3 bln</th><th>RSI</th><th>Nilai/hari</th><th>Backtest</th><th>Skor 5 hari</th></tr></thead>
 <tbody>{''.join(baris)}</tbody></table></div>
 <p style="color:#656d76;font-size:12px">Data: Yahoo Finance (bisa telat/keliru, cocokkan
 dengan aplikasi sekuritas). Biaya backtest: beli 0,15%, jual 0,25%. Dibuat {date.today()}.</p>
@@ -558,6 +564,14 @@ def main():
     os.makedirs(os.path.join(FOLDER, "hasil"), exist_ok=True)
     with open(os.path.join(FOLDER, "hasil", "skor_semua.json"), "w", encoding="utf-8") as f:
         json.dump({h["kode"]: {"t": h["tanggal"].isoformat(), "tk": h["label"], "s": h["total"]} for h in semua}, f)
+
+    try:
+        import skor_baru
+        nb = skor_baru.tulis_label(skor_baru.hitung())["l"]
+    except Exception as ex:
+        print(f"Skor baru gagal: {ex}"); nb = {}
+    for h in semua:
+        h["nb"] = nb.get(h["kode"])
 
     kandidat = [h for h in semua if h["skor"] >= 2 and (h["f_skor"] or -9) >= 2
                 and h["nilai20"] >= min_nilai and "Pemantauan" not in (h["papan"] or "")]

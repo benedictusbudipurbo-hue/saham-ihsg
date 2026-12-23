@@ -49,6 +49,7 @@ jobs:
           git push || echo "Riwayat tidak terunggah (repo berubah di tengah jalan); halaman tetap diterbitkan."
       - name: Siapkan halaman
         run: |
+          python skor_baru.py || echo "Skor baru gagal"
           python uji_backtest.py || echo "Uji mundur gagal"
           python puncak.py || echo "Perkiraan puncak gagal"
           python elliott.py || echo "Elliott gagal"
@@ -68,7 +69,6 @@ jobs:
           python grafik_sinyal.py || echo "Grafik sinyal gagal"
           python dasbor.py || echo "Dasbor gagal"
           python aturan_hari_ini.py || echo "Daftar aturan gagal"
-          python skor_baru.py || echo "Skor baru gagal"
           python rapor_ramalan.py || echo "Rapor ramalan gagal"
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/

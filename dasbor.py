@@ -114,6 +114,14 @@ def kotak(d, u):
             + br("Peluang skenario naik", "–" if d.get("pn") is None else f'{d["pn"]}%')
             + br("Target naik", pc(d.get("up")))
             + f'<p class="redup">{d.get("wk") or ""}</p><p class="redup">Di uji mundur, arah 3 bulan hampir setara tebakan; dipakai hanya untuk cara masuk.</p></div>')
+    # skor baru: perkiraan jangka pendek dibanding saham biasa (hanya saham likuid)
+    skor = ""
+    if d.get("nb"):
+        S = {"A": ("cenderung unggul", H), "B": ("cenderung tertinggal", M), "-": ("tengah", A)}
+        skor = ('<div><h5><a href="../skor_baru.html">Dibanding saham lain</a></h5>'
+                + "".join(br(f"{h} hari", f'<b style="color:{S[x][1]}">{S[x][0]}</b>') for h, x in zip((1, 5, 20), d["nb"]))
+                + f'<p class="redup">Skor baru, penutupan {d["nb_t"]}. Di uji 2019–2026 benar 53–57% (tebakan 47–50%). Unggul = lebih baik dari saham biasa, '
+                  'bukan pasti naik; keunggulannya di bawah biaya jual-beli.</p></div>')
     # hari ini
     rasio = u["v"] / u["v20"] if u["v20"] else None
     ramai = ("SEPI", A) if rasio is not None and rasio < 0.5 else ("RAMAI", B) if rasio is not None and rasio >= 2 else ("BIASA", A)
@@ -146,7 +154,7 @@ def kotak(d, u):
               + ("".join(f'<div class="br"><a href="{h}" style="color:{w};text-decoration:none">● {t}</a></div>' for t, w, h in tanda)
                  or '<p class="redup">Tidak ada tanda tembus MA atau jenuh jual/beli saat ini.</p>')
               + '<p class="redup">Tanda pendek hampir tidak meramal; baca keterangannya di kotak masing-masing.</p></div>')
-    return (f'{GAYA}<div class="dsb" id="dasbor">{keputusan}{bisnis}{harga}{arah}{hari}{pendek}</div>')
+    return (f'{GAYA}<div class="dsb" id="dasbor">{keputusan}{bisnis}{harga}{arah}{skor}{hari}{pendek}</div>')
 
 
 def main():
@@ -161,6 +169,14 @@ def main():
                 if k in data:
                     data[k]["fr"] = v
     except OSError:
+        pass
+    try:
+        with open(os.path.join(os.path.dirname(EMITEN), "skor_baru_label.json"), encoding="utf-8") as f:
+            nb = json.load(f)
+        for k, v in nb["l"].items():
+            if k in data:
+                data[k].update(nb=v, nb_t=nb["t"])
+    except (OSError, ValueError):
         pass
     n = 0
     for k, d in data.items():

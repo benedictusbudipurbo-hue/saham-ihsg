@@ -29,9 +29,10 @@ TULIS = ARSIP if os.environ.get("GITHUB_ACTIONS") else os.path.join(HASIL, "arsi
 MUNDUR = 60                 # hari bursa yang diisi balik saat arsip masih kosong
 LENGKAP = 0.85              # porsi saham bertransaksi (dibanding median) supaya hari terakhir dianggap lengkap
 WIB = timezone(timedelta(hours=7))
-KOLOM = ["k", "h", "d", "t", "vr", "w", "m", "dp", "dr", "ma", "e", "tk", "s", "sg", "fl", "ha", "mk", "rb", "ub", "kc", "m5", "a5", "t5", "n5", "a2", "t2", "n2"]
-BARU = KOLOM[19:]        # kolom yang ditambahkan sesudah 60 arsip pertama dikunci
-LABEL = KOLOM[11:18]
+KOLOM = ["k", "h", "d", "t", "vr", "w", "m", "dp", "dr", "ma", "e", "tk", "s", "sg", "fl", "ha", "mk", "rb", "ub", "kc", "m5", "a5", "t5", "n5", "a2", "t2", "n2",
+         "nb"]              # nb = skor_baru.py: 3 huruf A (cenderung unggul) / B (cenderung tertinggal) / - untuk 1, 5, 20 hari (sejak 23 Des 2026)
+BARU = KOLOM[19:27]        # kolom yang ditambahkan sesudah 60 arsip pertama dikunci
+LABEL = KOLOM[11:18] + ["nb"]
 
 
 def bulat(v, n=1):
@@ -268,14 +269,27 @@ def label_kini(t):
     return o
 
 
+def skor_kini():
+    """(tanggal, {kode: 3 huruf}) dari skor_baru.py. Tanggalnya selalu penutupan terakhir, jadi saat bursa buka = hari bursa sebelumnya."""
+    try:
+        with open(os.path.join(HASIL, "skor_baru_label.json"), encoding="utf-8") as f:
+            d = json.load(f)
+        return d["t"], d["l"]
+    except (OSError, ValueError, KeyError):
+        return None, {}
+
+
 def ubah(x, lama):
     """Kalimat perubahan label terhadap hari bursa berlabel sebelumnya."""
     if not lama:
         return None
     p = []
-    for c in ("sg", "tk"):
-        if x.get(c) and lama.get(c) and x[c] != lama[c]:
-            p.append(f"{lama[c].split(' /')[0]} → {x[c].split(' /')[0]}")
+    if x.get("sg") and lama.get("sg") and x["sg"] != lama["sg"]:
+        p.append(f"{lama['sg'].split(' /')[0]} → {x['sg'].split(' /')[0]}")
+    a, b = (lama.get("nb") or "")[1:2], (x.get("nb") or "")[1:2]
+    if a and b and a != b:
+        nm = {"A": "unggul", "B": "tertinggal", "-": "tengah"}
+        p.append(f"skor 5 hari: {nm[a]} → {nm[b]}")
     return "; ".join(p) or None
 
 
@@ -307,6 +321,7 @@ def main():
     # yang menentukan final = saat harga DIUNDUH, bukan saat program ini jalan (cache pagi bisa dipakai sore hari)
     kini = datetime.fromtimestamp(min(unduh), WIB)
     baru = lengkapi = 0
+    t_nb, nb = skor_kini()
     lama = {}                                   # label hari bursa berlabel sebelumnya
     for t in hari:
         a = baca(t)
@@ -335,6 +350,8 @@ def main():
                         xs.append({"k": k, "h": b[j]["c"], "d": 0, "t": 0, "e": "-", **tambahan_harga(b, j)})
         for x in xs:
             x.update(lbl.get(x["k"], {}))
+            if t == t_nb and not x.get("nb"):
+                x["nb"] = nb.get(x["k"])
             x["ub"] = ubah(x, lama.get(x["k"]))
         tulis(t, final, xs)
         baru, lengkapi = baru + (not a), lengkapi + bool(a)

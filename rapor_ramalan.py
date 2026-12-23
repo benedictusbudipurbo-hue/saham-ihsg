@@ -184,10 +184,10 @@ def main():
     def pc(x, d=0):
         return "–" if x is None else f"{100 * x:.{d}f}".replace(".", ",") + "%"
     NAMA = [
-        ("tk_naik", "Skor teknikal harian: label NAIK → harga naik", (1, 5, 20), "arah mutlak; pembanding = porsi semua saham yang naik"),
-        ("tk_naik_rel", "Skor teknikal harian: label NAIK → mengalahkan median semua saham", (1, 5, 20), "relatif; pembanding = porsi saham di atas median"),
-        ("tk_turun", "Skor teknikal harian: label TURUN → harga turun", (1, 5, 20), "arah mutlak; pembanding = porsi semua saham yang turun"),
-        ("tk_turun_rel", "Skor teknikal harian: label TURUN → kalah dari median", (1, 5, 20), "relatif; pembanding = porsi saham di bawah median"),
+        ("tk_naik", "Skor teknikal lama: label NAIK → harga naik", (1, 5, 20), "arah mutlak; pembanding = porsi semua saham yang naik"),
+        ("tk_naik_rel", "Skor teknikal lama: label NAIK → mengalahkan median semua saham", (1, 5, 20), "relatif; pembanding = porsi saham di atas median"),
+        ("tk_turun", "Skor teknikal lama: label TURUN → harga turun", (1, 5, 20), "arah mutlak; pembanding = porsi semua saham yang turun"),
+        ("tk_turun_rel", "Skor teknikal lama: label TURUN → kalah dari median", (1, 5, 20), "relatif; pembanding = porsi saham di bawah median"),
         ("tembus50_N1", "Bisa tembus naik MA50 ±1 hari", (1,), "pembanding = saham di bawah MA50 yang tembus naik besoknya"),
         ("tembus50_T1", "Bisa tembus turun MA50 ±1 hari", (1,), "pembanding = saham di atas MA50 yang tembus turun besoknya"),
         ("tembus50_N2", "Bisa tembus naik MA50 ±2 hari", (2,), "pembanding sama, 2 hari"),

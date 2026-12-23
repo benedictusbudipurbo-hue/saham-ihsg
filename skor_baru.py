@@ -109,6 +109,15 @@ def hitung():
     return out
 
 
+def tulis_label(H):
+    """hasil/skor_baru_label.json {t, l: {kode: 3 huruf A/B/- untuk 1/5/20 hari}}; dibaca laporan_ihsg, penutupan dan dasbor."""
+    t = max(H); d = {"t": t, "l": {z["k"]: "".join(z["l"][h] or "-" for h in HS) for z in H[t]}}
+    os.makedirs(HASIL, exist_ok=True)
+    with open(os.path.join(HASIL, "skor_baru_label.json"), "w") as f:
+        json.dump(d, f)
+    return d
+
+
 def nilai(H, h, ts):
     n = [0, 0, 0, 0]; pa, pb, tg, ua = [], [], 0, []
     for t in ts:
@@ -139,7 +148,7 @@ def alasan(z, h, W):
 
 
 def main():
-    H = hitung(); ts = sorted(H); akhir = ts[-1]; W = json.load(open(os.path.join(FOLDER, "bobot_skor.json")))
+    H = hitung(); lbl = tulis_label(H); ts = sorted(H); akhir = ts[-1]; W = json.load(open(os.path.join(FOLDER, "bobot_skor.json")))
     pc = lambda x: f"{100 * x:.0f}%"; pk = lambda x, d=1: f"{x:.{d}f}".replace(".", ",")
     nm = {1: "1 hari", 5: "5 hari", 20: "20 hari"}
     nyata = {h: nilai(H, h, ts) for h in HS}
@@ -149,7 +158,7 @@ def main():
     os.makedirs(f, exist_ok=True); p = os.path.join(f, akhir + ".json")
     if not os.path.exists(p):
         json.dump({"t": akhir, "dibuat": datetime.now().isoformat(timespec="minutes"),
-                   "label": {z["k"]: "".join(z["l"][h] or "-" for h in HS) for z in H[akhir]}}, open(p, "w"), indent=0)
+                   "label": lbl["l"]}, open(p, "w"), indent=0)
     o = ["""<style>.sb{border-collapse:collapse;width:100%}.sb td,.sb th{padding:6px 8px;border-bottom:1px solid #30363d;text-align:right;font-size:13px}.sb .ki{text-align:left}
 .gulir{overflow-x:auto}.redup{color:#8b949e}.kotak{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;margin:14px 0}.kotak h3{margin:0 0 6px;font-size:18px}</style>""",
          '<nav><a href="index.html">&#8962; beranda</a> · <a href="rapor.html">rapor ramalan</a> · <a href="petunjuk.html">cara pakai</a></nav>',
