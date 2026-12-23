@@ -115,6 +115,8 @@ def tulis_label(H):
     os.makedirs(HASIL, exist_ok=True)
     with open(os.path.join(HASIL, "skor_baru_label.json"), "w") as f:
         json.dump(d, f)
+    with open(os.path.join(HASIL, "skor_baru_nilai.json"), "w") as f:      # skor 20 hari untuk urutan portofolio program (latihan.py)
+        json.dump({z["k"]: round(z["s"][20], 5) for z in H[t]}, f)
     return d
 
 

@@ -181,7 +181,10 @@ border-radius:8px;padding:8px 12px;min-width:120px}.ringkas b{font-size:22px;dis
         o.append('<p class="redup">Saham keluar dari daftar = alasan awalnya hilang (mis. skor turun sesudah laporan baru). Aturan keluar ini belum diuji terpisah.</p></div>')
 
     o.append('<div class="kotak"><h3>Cara memakai</h3><ol style="margin:4px 0 0 18px;padding:0">'
-             '<li><b>Beli bertahap</b>, bukan sekaligus: misalnya 3 kali dalam 1–3 bulan. Uji memakai pegangan 12 bulan, jadi ini bukan untuk jual-beli harian.</li>'
+             '<li><b>Jangka</b>: uji memakai pegangan 12 bulan, jadi ini bukan untuk jual-beli harian. Membeli bertahap meredam ayunan, tetapi di <a href="paket.html">uji paket lengkap</a> tidak menaikkan hasil.</li>'
+             '<li><b>Keluar</b>: untuk saham yang dibeli di atas MA200, menjual saat tutup di bawah MA200 adalah satu-satunya aturan keluar yang membantu di semua ujian 3 dan 6 bulan. Target untung +20% justru menurunkan hasil.</li>'
+             '<li><b>Batas bukti</b>: dibanding saham acak pada masa yang sama, fundamental kuat belum terbukti untung lebih besar; yang terlihat adalah kasus rugi besar yang lebih ringan (sejak April 2025, sampel sedikit).</li>'
+             '<li><b>Latih dulu</b> dengan uang pura-pura di <a href="latihan.html">Latihan trading</a>.</li>'
              '<li><b>Ukuran</b>: jangan melebihi kolom "Mudah keluar" (perkiraan nilai yang bisa dijual dalam 3 hari tanpa merusak harga), dan sebar ke beberapa saham/sektor.</li>'
              '<li><b>Batas rugi dan target</b>: hitung di halaman Rencana (tautan tiap saham): peluang target dulu atau stop dulu, biaya dan jumlah lot.</li>'
              '<li><b>Tinjau</b> saat laporan kuartal keluar: bila saham keluar dari daftar, alasan awalnya hilang.</li>'

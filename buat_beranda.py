@@ -83,6 +83,8 @@ def main():
     pemula = f"""<div class="kotak analisa"><h4>🌱 Baru mulai? Ikuti 4 langkah ini</h4><ol class="langkah">
 {a("Baca petunjuk (5 menit)", "petunjuk.html", "Apa isi tiap halaman, arti sinyal, dan cara membaca kartu saham.")}
 {a("Daftar aturan hari ini: beli bertahap, hindari, dan yang berubah", "aturan.html", "Hanya aturan yang lolos uji, alasan per saham dan kekuatan buktinya. Bukan saran pribadi.")}
+{a("Jangka mana yang masuk akal? Paket lengkap 1 hari sampai 12 bulan", "paket.html", "Pilih, masuk dan keluar diuji bersama, sesudah biaya, dibanding IHSG. Baca ini sebelum memakai daftar mana pun.")}
+{a("Latihan trading dengan uang pura-pura", "latihan.html", "Dipandu aturan program, lalu dibandingkan dengan portofolio program dan IHSG. Ada juga latihan cepat memakai grafik masa lalu.")}
 {a("Skor baru: saham yang cenderung unggul 1 / 5 / 20 hari", "skor_baru.html", "Lebih tepat dari skor teknikal lama (uji 2019–2026: 54–57% dibanding tebakan 47–50%), tetapi keunggulannya di bawah biaya jual-beli.")}
 {a("Rapor ramalan: seberapa tepat kemarin, dan per jangka waktu", "rapor.html", "Label tiap sore dicocokkan dengan harga sesudahnya (1 hari, 5 hari, 20 hari, 3 bulan, 12 bulan), selalu dibanding tebakan biasa.")}
 {a("Lihat suasana pasar hari ini", "takut_serakah.html", "Pasar sedang takut atau serakah? Dulu, pasar yang takut ekstrem biasanya naik dalam 12 bulan.")}
@@ -148,7 +150,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 
     semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Daftar penutupan semua saham, per hari", "penutupan.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
              ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"), ("Mercy harga bemo (bermutu + murah)", "salah_harga.html"),
-             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Daftar aturan hari ini", "aturan.html"), ("Rapor ramalan", "rapor.html"), ("Skor baru", "skor_baru.html"), ("Pola 15 tahun IHSG", "pola.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
+             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Daftar aturan hari ini", "aturan.html"), ("Rapor ramalan", "rapor.html"), ("Skor baru", "skor_baru.html"), ("Paket lengkap semua jangka", "paket.html"), ("Latihan trading", "latihan.html"), ("Pola 15 tahun IHSG", "pola.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
              ("Laporan harian seluruh IHSG (semua saham, juga yang kecil)", terbaru("laporan_*.html")),
              ("Skenario arah harga + rapor", terbaru("skenario_*.html")), ("Uji mundur lengkap", "uji_backtest.html"),
              ("Panduan investasi (sejarah 15 tahun)", terbaru("panduan_*.html"))]

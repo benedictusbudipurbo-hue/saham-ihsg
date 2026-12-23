@@ -1,0 +1,18 @@
+PROTOKOL UJI PAKET LENGKAP DI SEMUA JANGKA (ditulis 23 Des 2026 SEBELUM melihat hasil; tambahan dicatat di bawah)
+Pertanyaan: pilih + cara masuk + aturan keluar sebagai SATU paket, untuk 1, 5, 20, 63, 126, 250 hari bursa: apakah mengalahkan IHSG sesudah biaya?
+Saham layak pada tanggal t: seperti skor_baru.ciri (median transaksi 60 hari >= Rp1 M waktu itu, >= 260 bar).
+PILIHAN  ACAK  = 40 saham layak diambil merata menurut abjad (pembanding tanpa keahlian)
+         SKOR  = 20 skor baru tertinggi (model 1, 5 atau 20 hari; jangka > 20 hari memakai model 20 hari). Latih <2019, uji >=2019.
+         FUND  = fundamental kuat (skor >= 4, hanya laporan yang sudah terbit waktu itu). Baru ada sejak April 2023.
+         PAKET = FUND dan skor baru 20 hari tidak di 20% terbawah. Sejak April 2023.
+MASUK    sekaligus = buka hari berikutnya; cicil = 1/3 di hari 0, 21, 42 (jangka >= 63 hari), uang yang belum dipakai 0%.
+KELUAR   waktu (tutup hari ke-h) | rugi 10% | rugi 20% | trailing 20% dari tutup tertinggi | target +20% atau rugi 10% | tutup di bawah MA200 (bila semula di atas).
+         Pemicu = harga tutup, jual di buka hari berikutnya; sesudah keluar uang diam 0%.
+BIAYA    beli 0,15% + jual 0,25%. Selisih harga jual-beli dan dividen TIDAK dihitung (IHSG juga tanpa dividen, tanpa biaya).
+UKURAN   hasil keranjang sama rata per tanggal mulai (tiap 5 hari untuk jangka 1 dan 5, tiap 10 hari untuk sisanya), dikurangi IHSG jendela yang sama;
+         t dikoreksi tumpang tindih (n efektif = n x langkah / h); setahun = rata-rata log x 250/h; 10% keranjang terburuk; porsi menang dari IHSG.
+LOLOS    pilihan pada jangka h: selisih bersih vs IHSG > 0 dengan t >= 2 DAN > ACAK. SKOR harus juga positif di latih.
+         Aturan keluar "membantu" bila di ACAK dan SKOR, di latih DAN uji: hasil rata-rata tidak turun dan 10% terburuk membaik.
+Bias: saham yang sudah dihapus dari bursa tidak ada; FUND/PAKET hanya ±3,5 tahun (paling banyak 3 jendela 12 bulan yang tidak tumpang tindih).
+TAMBAHAN SESUDAH LARI PERTAMA: FUND/PAKET ternyata baru punya >= 5 saham kuat sejak April 2025 (skor >= 4 butuh beberapa tahun laporan), saat IHSG jatuh dalam.
+Karena itu ditambah pembanding ACAK pada tanggal mulai yang sama dan selisih berpasangan; syarat lolos FUND/PAKET memakai pembanding ini. Aturan lain tidak berubah.

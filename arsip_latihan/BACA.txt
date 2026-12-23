@@ -1,0 +1,1 @@
+program.json = portofolio program (lawan latihan), ditulis awan tiap penutupan. Aturannya dibekukan 23 Des 2026, lihat latihan.py.
