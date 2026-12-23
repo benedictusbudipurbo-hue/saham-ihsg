@@ -1,0 +1,11 @@
+PROTOKOL UJI "TREND - LOCATION - CONFIRMATION" (23 Des 2026, SEBELUM hasil). Sumber: video pengguna "How to Read Candlesticks Like a Pro" (12 menit, dibaca dari gambar tiap 6 detik, TANPA suara).
+SETUP A (inti video): 1 TREND: dua puncak ayunan terakhir naik (H1 < H2) dan dua dasar terakhir naik (L1 < L2); ayunan = tertinggi/terendah dari 5 hari di kiri dan kanan, baru dianggap ada 5 hari kemudian.
+ 2 LOCATION: sesudah H2 harga koreksi ke H1 (puncak lama yang sudah ditembus): terendah hari itu dalam H1 +- 1 gejolak harian, tutup >= H1 - 1 gejolak.
+ 3 LILIN penolakan: hammer / doji / bullish engulfing (ukuran sama dengan uji_candle, tanpa syarat turun dulu). 4 KONFIRMASI: dalam 3 hari tutup di atas tertinggi lilin itu, sebelum ada tutup di bawah terendahnya.
+ Masuk buka besok + 1 fraksi; stop = terendah lilin - 1 fraksi; target = masuk + 2 x risiko; batas 60 hari (jual di tutup). Stop didahulukan bila keduanya kena; gap di bawah stop = jual di harga buka. Biaya 0,4%.
+ Risiko harus 1%-15% dari harga masuk. Diuji bertahap: T, T+L, T+L+lilin, lengkap (T dan T+L memakai lilin apa pun: stop di terendah hari itu).
+SETUP B (momentum breakout): 20 hari sebelumnya sempit (tinggi-rendah <= 6 gejolak harian), hari ini tutup di atas tertinggi 20 hari, badan >= 0,6 rentang dan >= 1 gejolak. Stop = terendah hari itu.
+SETUP C (inside bar): lilin induk badan >= 1 gejolak dan >= 0,6 rentang, naik; besoknya seluruhnya di dalam induk; dalam 5 hari tutup di atas tertinggi induk. Stop = terendah induk.
+Pembanding: 10 saham layak lain, dipilih acak (benih tetap), masuk di TANGGAL yang sama dengan jarak stop dan target % yang sama. Jeda 10 hari per saham per setup.
+Saham layak: median transaksi 60 hari >= Rp1 M. Latih 2015-2018, uji 2019-2026. LOLOS: hasil bersih rata-rata > 0 DAN lebih baik dari pembanding di kedua masa, t selisih uji >= 2,5 (kelompok per tanggal).
+HASIL: TIDAK ADA yang lolos. A4 lengkap uji n 752: bersih -1,55% vs acak -1,61% (t 0,1), kena target 27% vs 25%. B breakout selisih +0,46% (t 2,2) tetapi tetap rugi bersih -1,06%.

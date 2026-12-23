@@ -152,6 +152,21 @@ function bacaLilin(){var i=R.i,x=R.b[i],s=gejolak(R.b,i),t=[],rg=x[1]-x[2],bd=Ma
  if(!rg)t.push('Harga tidak bergerak hari itu.');else t.push((bd>=.6*rg?(x[3]>x[0]?'Pembeli menguasai: badan hijau panjang.':'Penjual menguasai: badan merah panjang.'):bw>=.55*rg?'Ekor bawah panjang: sempat dijual lalu dibeli kembali.':at>=.55*rg?'Ekor atas panjang: sempat naik lalu dijual.':'Seimbang: tidak ada pihak yang jelas menguasai.'));
  [1,-1].forEach(function(d){pola(R.b,i,s,d).forEach(function(k){var c=CANDLE&&CANDLE[d][k];if(c)t.push('Pola <b>'+c[0]+'</b> (diajarkan: tanda '+(d>0?'naik':'turun')+'). Hasil uji BEI: <b>'+c[2]+'</b>, 5 hari '+pc(c[1],2)+' dibanding saham lain.')})});return t.join('<br>')}
 
+/* ---- Trend - Location - Confirmation; aturan sama dengan alat_uji/uji_tlk.py ---- */
+function tlk(b,i){
+ var P=[],Q=[],j,k;for(j=Math.max(5,i-250);j<=i-5;j++){var hi=true,lo=true;for(k=j-5;k<=j+5;k++){if(b[k][1]>b[j][1])hi=false;if(b[k][2]<b[j][2])lo=false}if(hi&&b[j][1]>b[j-1][1])P.push([j,b[j][1]]);if(lo&&b[j][2]<b[j-1][2])Q.push([j,b[j][2]])}
+ var n=P.length,m=Q.length,o={trend:0,h1:null,lokasi:false,lilin:false,konf:false};if(n<2||m<2)return o;
+ var c=b[i][3];if(P[n-2][1]<P[n-1][1]&&Q[m-2][1]<Q[m-1][1]&&c>Q[m-1][1])o.trend=1;else if(P[n-2][1]>P[n-1][1]&&Q[m-2][1]>Q[m-1][1])o.trend=-1;
+ if(o.trend<1)return o;var H1=P[n-2][1],H2=P[n-1];o.h1=H1;
+ function lok(i){var s=gejolak(b,i);return i>H2[0]&&b[i][1]<H2[1]&&Math.abs(b[i][2]-H1)<=s&&b[i][3]>=H1-s}
+ function lil(i){var x=b[i],s=gejolak(b,i),R=x[1]-x[2],B=Math.abs(x[3]-x[0]),at=x[1]-Math.max(x[0],x[3]),bw=Math.min(x[0],x[3])-x[2],y=b[i-1];if(R<.5*s||R<4*fraksi(x[3]))return false;
+  return (B<=.35*R&&bw>=2*B&&bw>=.55*R&&at<=.15*R)||B<=.08*R||(y[3]<y[0]&&x[3]>x[0]&&x[0]<=y[3]&&x[3]>=y[0]&&B>y[0]-y[3]&&B>=.5*R)}
+ o.lokasi=lok(i);o.lilin=o.lokasi&&lil(i);
+ for(j=i-1;j>=i-3&&!o.konf;j--){if(!lok(j)||!lil(j))continue;var ok=c>b[j][1];for(k=j+1;k<i;k++)if(b[k][3]>b[j][1]||b[k][3]<b[j][2])ok=false;if(ok){o.konf=true;o.stop=b[j][2]-fraksi(b[j][2])}}return o}
+function bacaTlk(){var o=tlk(R.b,R.i),y='<span class="pos">✓</span> ',t='<span class="redup">–</span> ',d=R.b[R.a][3];
+ return (o.trend>0?y+'Trend naik':o.trend<0?'<span class="neg">✗</span> Trend turun':t+'Trend tidak jelas')+' · '+(o.lokasi?y:t)+'Location'+(o.h1&&o.trend>0?' (puncak lama di '+f(100*o.h1/d,1)+')':'')+' · '+(o.konf?y+'Confirmation':o.lilin?'<span class="kun">lilin penolakan, tunggu konfirmasi</span>':t+'Confirmation')+
+  (o.konf?'<br>Setup lengkap. Menurut metode ini: stop di '+f(100*o.stop/d,1)+', target 2× risiko. Di uji BEI hanya 27% yang kena target, saham acak 25%.':'')}
+
 /* ---- latihan cepat: grafik masa lalu, nama dan tanggal disembunyikan ---- */
 var R=null,LAMA=120,KR='saham.latihan.cepat';
 function skorCepat(){try{return JSON.parse(localStorage.getItem(KR)||'[]')}catch(e){return []}}
@@ -169,7 +184,7 @@ function gambarCepat(){
   R.tr.filter(function(z){return z[0]>=i0}).map(function(z){return '<text x="'+(X(z[0])-5)+'" y="'+(Y(z[2])+(z[1]>0?16:-8))+'" style="fill:'+(z[1]>0?'#3fb950':'#f85149')+';font-size:15px">'+(z[1]>0?'▲':'▼')+'</text>'}).join('')+'</svg><p class="redup">'+(LILIN?'Lilin 60 hari terakhir.':'Biru = harga tutup, 150 hari.')+' Oranye = MA200. ▲ beli, ▼ jual. <button class="tb kecil" id="gl">'+(LILIN?'Tampilkan garis':'Tampilkan lilin')+'</button></p>';
  var h='<div class="kotak"><h3>'+(habis?esc(R.k)+' · '+esc(R.n):'Saham rahasia')+' · hari '+(i-R.a)+' dari '+LAMA+'</h3>'+g+'<div class="angka"><div><span>Harga</span><b>'+f(100*c/dasar,1)+'</b></div><div><span>Vs MA200</span><b>'+pc(c/m-1)+'</b></div><div><span>Posisi Anda</span><b>'+(R.lbr?'memegang':'uang')+'</b></div><div><span>Hasil Anda</span><b>'+pc(nil/100-1)+'</b></div></div>';
  if(!habis){
-  h+='<p><b>Lilin hari ini:</b> '+bacaLilin()+' <a href="candle.html">pelajari</a></p><p><b>Panduan program:</b> '+(R.lbr?(c<m?'<span class="neg">tutup di bawah MA200, aturan keluar terpicu.</span>':'masih di atas MA200, tidak ada alasan keluar.'):(c>m?'di atas MA200, aturan keluar bisa dipakai bila membeli.':'<span class="kun">di bawah MA200, program tidak membeli.</span>'))+'</p><div class="baris"><button class="tb utama" id="aks">'+(R.sinyal?'Batalkan order':R.lbr?'Jual di pembukaan besok':'Beli di pembukaan besok')+'</button><button class="tb" data-m="1">Maju 1 hari</button><button class="tb" data-m="5">5 hari</button><button class="tb" data-m="20">20 hari</button></div>'+(R.sinyal?'<p class="kun">Order menunggu. Tekan Maju.</p>':'')}
+  h+='<p><b>Lilin hari ini:</b> '+bacaLilin()+' <a href="candle.html">pelajari</a></p><p><b>Metode video:</b> '+bacaTlk()+'</p><p><b>Panduan program:</b> '+(R.lbr?(c<m?'<span class="neg">tutup di bawah MA200, aturan keluar terpicu.</span>':'masih di atas MA200, tidak ada alasan keluar.'):(c>m?'di atas MA200, aturan keluar bisa dipakai bila membeli.':'<span class="kun">di bawah MA200, program tidak membeli.</span>'))+'</p><div class="baris"><button class="tb utama" id="aks">'+(R.sinyal?'Batalkan order':R.lbr?'Jual di pembukaan besok':'Beli di pembukaan besok')+'</button><button class="tb" data-m="1">Maju 1 hari</button><button class="tb" data-m="5">5 hari</button><button class="tb" data-m="20">20 hari</button></div>'+(R.sinyal?'<p class="kun">Order menunggu. Tekan Maju.</p>':'')}
  else{
   var tahan=100*(1-BB-BJ)*c/(R.b[R.a+1][0]+fraksi(R.b[R.a+1][0])),at=hasilAturan();
   if(!R.catat){R.catat=true;var s=skorCepat();s.push([+(nil-100).toFixed(1),+(tahan-100).toFixed(1),+(at-100).toFixed(1),R.tr.length]);try{localStorage.setItem(KR,JSON.stringify(s.slice(-200)))}catch(e){}}
@@ -183,6 +198,6 @@ function gambarCepat(){
 function tab(b){$('A').style.display=b?'none':'';$('B').style.display=b?'':'none';$('tA').classList.toggle('on',!b);$('tB').classList.toggle('on',b);if(b&&!R)$('B').innerHTML='<div class="kotak"><h3>Latihan cepat</h3><p>Anda melihat grafik saham sungguhan dari 3 tahun terakhir, tetapi nama dan tanggalnya disembunyikan. Putuskan beli atau jual, lalu majukan harinya. Sesudah 120 hari, hasil Anda dibandingkan dengan membeli lalu diam, dan dengan aturan MA200.</p><button class="tb utama" id="go">Mulai</button></div>',$('go').onclick=mulaiCepat}
 $('tA').onclick=function(){tab(false)};$('tB').onclick=function(){tab(true)};
 fetch('latihan.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D=j;S=baca();if(S){if(S.terakhir<D.hari[0])S.berita=(S.berita||[]).concat('Kunjungan terakhir lebih dari '+D.hari.length+' hari bursa lalu; sebagian hari dilewati.');proses()}gambar();
- window.LatihanUji={D:D,pola:pola,gejolak:gejolak,get S(){return S},proses:proses,gambar:gambar,bolehMulai:bolehMulai,panduan:panduan}}).catch(function(e){$('A').innerHTML='<div class="kotak">Harga gagal dimuat. Muat ulang halaman ini. '+esc(e&&e.message||'')+'</div>'});
+ window.LatihanUji={D:D,pola:pola,tlk:tlk,gejolak:gejolak,get S(){return S},proses:proses,gambar:gambar,bolehMulai:bolehMulai,panduan:panduan}}).catch(function(e){$('A').innerHTML='<div class="kotak">Harga gagal dimuat. Muat ulang halaman ini. '+esc(e&&e.message||'')+'</div>'});
 })();
 </script>

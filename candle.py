@@ -1,5 +1,5 @@
 """BACA CANDLESTICK + HASIL UJINYA (pengguna 23 Des 2026: foto video "How to Read Candlesticks Like a Pro", "pelajari, apply algoritma").
-Videonya tidak bisa dibuka (hanya foto layar), jadi isinya definisi umum pola + uji_candle.json (alat_uji/uji_candle.py, PROTOKOL_candle.txt, manual) -> hasil/candle.html.
+Rekaman layarnya dibaca dari gambar (tanpa suara) sore harinya -> setup Trend-Location-Confirmation, uji_tlk.json (PROTOKOL_tlk.txt). Pola: definisi umum + uji_candle.json (alat_uji/uji_candle.py, PROTOKOL_candle.txt, manual) -> hasil/candle.html.
 ringkas() juga dipakai latihan.py untuk pengenal pola di Latihan cepat. Alat belajar, bukan nasihat investasi."""
 import json, os
 FOLDER = os.path.dirname(os.path.abspath(__file__))
@@ -43,6 +43,23 @@ def gambar(b):
         for i, (o, h, l, c) in enumerate(b) for w in ["#3fb950" if c >= o else "#f85149"]) + "</svg>"
 
 
+def video():
+    U = json.load(open(os.path.join(FOLDER, "uji_tlk.json")))
+    p = lambda v, d=1: f"{100 * v:.{d}f}%".replace(".", ",").replace("-", "−")
+    def b(nm, k):
+        x = U[k + "|uji"]
+        return f'<tr><td class="ki">{nm}</td><td>{x["n"]:,}</td>'.replace(",", ".") + f'<td>{p(x["target"], 0)}</td><td>{p(x["target_acak"], 0)}</td><td class="neg">{p(x["bersih"])}</td><td>{p(x["acak"])}</td></tr>'
+    return ("""<div class="kotak"><h3>Metode dari video: Trend, Location, Confirmation</h3>
+<p>Pesan utamanya: <b>bentuk lilin saja tidak berarti</b>. Bentuk yang sama bisa berarti pantulan atau peringatan, tergantung tempatnya. Jadi baca berurutan:</p>
+<ol style="margin:4px 0 0 18px;padding:0"><li><b>Trend</b>: puncak dan dasar makin tinggi (naik) atau makin rendah (turun).</li><li><b>Location</b>: harga kembali ke tempat penting, misalnya puncak lama yang sudah ditembus.</li>
+<li><b>Confirmation</b>: tunggu hari berikutnya ditutup di atas lilin penolakan. Lilinnya sendiri belum cukup.</li><li><b>Rencana sebelum masuk</b>: stop di bawah lilin, target 2 kali risiko. Setup bagus pun bisa salah.</li><li><b>Catat 40 transaksi</b>, lalu nilai hasilnya sebagai kumpulan, bukan satu per satu.</li></ol>
+<h3 style="margin-top:14px">Apakah berhasil di BEI? Uji 2019–2026</h3><div class="gulir"><table class="cd"><tr><th class="ki">Langkah yang dipakai</th><th>Transaksi</th><th>Kena target</th><th>Saham acak</th><th>Hasil bersih</th><th>Saham acak</th></tr>"""
+            + b("Trend saja", "A1 trend saja") + b("Trend + location", "A2 trend+lokasi") + b("+ lilin penolakan", "A3 +lilin") + b("<b>Lengkap dengan konfirmasi</b>", "A4 LENGKAP") + b("Breakout dari rentang sempit", "B breakout") + b("Inside bar ditembus", "C inside bar")
+            + """</table></div><p>Dengan target 2 kali risiko, harus kena target <b>lebih dari 33%</b> hanya untuk impas sebelum biaya. Tidak ada yang mencapainya, dan setup lengkap hampir sama dengan membeli saham acak pada hari yang sama dengan stop dan target yang sama.</p>
+<p><b>Yang tetap berharga:</b> kebiasaannya, yaitu menentukan stop sebelum masuk, menunggu, dan mencatat. Itu bisa dilatih di <a href="latihan.html">Latihan cepat</a>, lengkap dengan pemeriksa Trend, Location, Confirmation.</p>
+<p class="redup">Hasil bersih = rata-rata per transaksi sesudah biaya 0,4% dan selisih 1 fraksi. Aturan ditulis sebelum hasilnya dilihat. Video memakai contoh saham dan emas luar negeri; hasil ini hanya untuk harga harian saham likuid BEI.</p></div>""")
+
+
 def main():
     D = json.load(open(os.path.join(FOLDER, "uji_candle.json"))); R = ringkas()
     p = lambda v: f"{100 * v:+.2f}%".replace(".", ",").replace("-", "−")
@@ -63,7 +80,7 @@ def main():
 <li><b>Hammer dan bullish engulfing justru terbalik di BEI</b>: sesudah muncul, saham rata-rata tertinggal dari saham lain dalam 5 hari, di kedua periode.</li>
 <li><b>Marubozu merah</b> satu-satunya yang arahnya sesuai ajaran di kedua periode, tetapi selisihnya lebih kecil daripada biaya jual-beli.</li>
 <li>Menunggu pola muncul di dekat titik terendah atau tertinggi 60 hari juga tidak menolong.</li></ul></div>
-<div class="kotak"><h3>Cara membaca satu lilin</h3><ul style="margin:4px 0 0 18px;padding:0"><li><b>Badan</b> = jarak harga buka ke harga tutup. Hijau: tutup di atas buka. Merah: tutup di bawah buka.</li><li><b>Ekor</b> = harga tertinggi dan terendah hari itu.</li>
+""" + video() + """<div class="kotak"><h3>Cara membaca satu lilin</h3><ul style="margin:4px 0 0 18px;padding:0"><li><b>Badan</b> = jarak harga buka ke harga tutup. Hijau: tutup di atas buka. Merah: tutup di bawah buka.</li><li><b>Ekor</b> = harga tertinggi dan terendah hari itu.</li>
 <li><b>Badan panjang</b>: satu pihak menguasai. <b>Badan kecil</b>: seimbang atau ragu.</li><li><b>Ekor bawah panjang</b>: sempat dijual dalam lalu dibeli kembali. <b>Ekor atas panjang</b>: sempat naik lalu dijual.</li>
 <li>Di saham murah, satu fraksi harga sudah tampak seperti badan besar, jadi lilinnya sering menipu.</li></ul></div>
 <div class="kotak"><h3>Pola yang diajarkan sebagai tanda naik</h3>""" + tabel(1) + '</div><div class="kotak"><h3>Pola yang diajarkan sebagai tanda turun</h3>' + tabel(-1) + """</div>
