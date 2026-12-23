@@ -60,6 +60,27 @@ def video():
 <p class="redup">Hasil bersih = rata-rata per transaksi sesudah biaya 0,4% dan selisih 1 fraksi. Aturan ditulis sebelum hasilnya dilihat. Video memakai contoh saham dan emas luar negeri; hasil ini hanya untuk harga harian saham likuid BEI.</p></div>""")
 
 
+def ai5():
+    """Lima 'indikator AI' dari video Seputarforex; angka dari uji_ai5.json (PROTOKOL_ai5.txt)."""
+    U = json.load(open(os.path.join(FOLDER, "uji_ai5.json")))
+    p = lambda v, d=1: f"{100 * v:.{d}f}%".replace(".", ",").replace("-", "−")
+    def b(nm, isi, k):
+        x = U[k + "|uji"]
+        return f'<tr><td class="ki"><b>{nm}</b><br><span class="redup">{isi}</span></td><td>{x["n"]:,}</td>'.replace(",", ".") + f'<td class="neg">{p(x["bersih"])}</td><td>{p(x["acak"])}</td></tr>'
+    q = U["kalibrasi"]["uji|8"]
+    return ("""<div class="kotak" id="ai5"><h3>Lima “indikator AI”: apakah lebih pintar?</h3>
+<p>Dari video tentang indikator TradingView dengan contoh emas 1 menit. Kode aslinya tidak kami lihat; yang diuji adalah tiruan dari cara kerja yang dijelaskan, pada harga harian BEI 2019–2026, hanya sisi beli.</p>
+<div class="gulir"><table class="cd"><tr><th class="ki">Indikator</th><th>Transaksi</th><th>Hasil bersih</th><th>Saham acak</th></tr>"""
+            + b("AI Adaptive MFI", "arus uang, batas jenuh dicari sendiri", "1 MFI adaptif")
+            + b("Logistic Regression", "beli di support dengan persentase tertinggi", "2 Support, peluang tertinggi")
+            + b("SuperTrend biasa", "tanpa AI, sebagai pembanding", "3 SuperTrend biasa")
+            + b("SuperTrend KNN", "hanya bila mirip kejadian naik di masa lalu", "3 SuperTrend + KNN")
+            + b("Pattern Scanner", "double bottom yang menembus leher", "5 Double bottom")
+            + f"""</table></div><p>Tidak ada yang lolos. Tambahan KNN malah lebih buruk daripada SuperTrend biasa. AI Trend Detector (neural network) tidak diuji karena isinya tertutup.</p>
+<p><b>Hati-hati dengan persentase tinggi.</b> Support yang diberi angka {p(q["kata"], 0)} memang bertahan {p(q["nyata"], 0)}. Tetapi garis khayal pada jarak yang sama juga bertahan {p(q["khayal"], 0)}: angkanya tinggi terutama karena garisnya jauh di bawah harga, bukan karena support itu kuat.</p>
+<p class="redup">Pembanding: saham acak yang dibeli hari itu dan dipegang sama lama (Pattern Scanner: stop dan target yang sama). Hasil bersih = rata-rata per transaksi sesudah biaya 0,4% dan selisih 1 fraksi. Belum diuji di grafik menit.</p></div>""")
+
+
 def main():
     D = json.load(open(os.path.join(FOLDER, "uji_candle.json"))); R = ringkas()
     p = lambda v: f"{100 * v:+.2f}%".replace(".", ",").replace("-", "−")
@@ -80,7 +101,7 @@ def main():
 <li><b>Hammer dan bullish engulfing justru terbalik di BEI</b>: sesudah muncul, saham rata-rata tertinggal dari saham lain dalam 5 hari, di kedua periode.</li>
 <li><b>Marubozu merah</b> satu-satunya yang arahnya sesuai ajaran di kedua periode, tetapi selisihnya lebih kecil daripada biaya jual-beli.</li>
 <li>Menunggu pola muncul di dekat titik terendah atau tertinggi 60 hari juga tidak menolong.</li></ul></div>
-""" + video() + """<div class="kotak"><h3>Cara membaca satu lilin</h3><ul style="margin:4px 0 0 18px;padding:0"><li><b>Badan</b> = jarak harga buka ke harga tutup. Hijau: tutup di atas buka. Merah: tutup di bawah buka.</li><li><b>Ekor</b> = harga tertinggi dan terendah hari itu.</li>
+""" + video() + ai5() + """<div class="kotak"><h3>Cara membaca satu lilin</h3><ul style="margin:4px 0 0 18px;padding:0"><li><b>Badan</b> = jarak harga buka ke harga tutup. Hijau: tutup di atas buka. Merah: tutup di bawah buka.</li><li><b>Ekor</b> = harga tertinggi dan terendah hari itu.</li>
 <li><b>Badan panjang</b>: satu pihak menguasai. <b>Badan kecil</b>: seimbang atau ragu.</li><li><b>Ekor bawah panjang</b>: sempat dijual dalam lalu dibeli kembali. <b>Ekor atas panjang</b>: sempat naik lalu dijual.</li>
 <li>Di saham murah, satu fraksi harga sudah tampak seperti badan besar, jadi lilinnya sering menipu.</li></ul></div>
 <div class="kotak"><h3>Pola yang diajarkan sebagai tanda naik</h3>""" + tabel(1) + '</div><div class="kotak"><h3>Pola yang diajarkan sebagai tanda turun</h3>' + tabel(-1) + """</div>

@@ -1,0 +1,14 @@
+PROTOKOL UJI "5 INDIKATOR AI" (23 Des 2026, SEBELUM hasil). Sumber: video Seputarforex kiriman pengguna (10 menit, dibaca dari gambar tiap 5 detik, TANPA suara; contoh video XAU/USD 1 menit).
+Kode asli indikatornya tidak dilihat. Yang diuji = tiruan dari cara kerja yang dijelaskan di video, pada harga HARIAN BEI, hanya sisi beli.
+1 AI ADAPTIVE MFI: MFI 14; batas jenuh = pusat kelompok bawah/atas dari k-means 3 kelompok atas 250 nilai MFI terakhir. Beli saat MFI naik melewati batas bawah, jual saat turun melewati batas atas (maks 60 hari). Pembanding cara: batas tetap 20/80.
+2 LOGISTIC REGRESSION (support): dasar ayunan 5 hari kiri-kanan jadi support, berlaku 250 hari. Sentuhan = terendah hari ini <= support + 0,5 gejolak dan tutup di atas support, sedikitnya 10 hari sesudah dasar, jeda 10 hari per support.
+   "Bertahan" = 10 hari berikutnya tidak pernah tutup di bawah support. Peluang dari regresi logistik (RSI, volume relatif, jarak, umur, jumlah sentuhan bertahan sebelumnya, arah 20 hari) dilatih HANYA 2015-2018.
+   Pembanding: saham acak hari sama dengan garis khayal pada jarak yang sama (satuan gejolak). Dilihat juga: apakah persentase tinggi benar-benar lebih sering bertahan. Hasil 20 hari.
+3 SUPERTREND KNN: ATR 10, faktor 2 (bawaan di video). Beli saat berbalik naik, jual saat berbalik turun. Saringan KNN: 10 tetangga dari riwayat saham itu (1000 hari, langkah 10; RSI, jarak ke MA20, arah 10 hari, gejolak relatif), ambil bila >= 60% tetangga naik 10 hari berikutnya.
+4 AI TREND DETECTOR (neural network): tidak bisa ditiru, isinya tertutup. TIDAK diuji.
+5 PATTERN SCANNER: double bottom = dua dasar ayunan berjarak 10-60 hari, beda <= 1 gejolak, leher >= 3 gejolak di atas dasar; tutup di atas leher <= 30 hari sesudah dasar kedua. Stop di bawah dasar, target = leher + tinggi pola, maks 60 hari. Varian: hanya bila imbal/risiko >= 1.
+Masuk buka besok + 1 fraksi, biaya 0,4%. Pembanding: 10 saham layak acak, tanggal masuk sama, lama pegang (1,2,3) atau stop/target % (5) sama. Layak: median transaksi 60 hari >= Rp1 M. Latih 2015-2018, uji 2019-2026.
+LOLOS: bersih rata-rata > 0 dan di atas pembanding di kedua masa, t selisih uji >= 2,5 (kelompok per tanggal masuk).
+HASIL: TIDAK ADA yang lolos. Uji 2019-2026 bersih vs acak: MFI adaptif -0,95 vs -0,73% (t -0,6); sentuh support -1,90 vs -1,08% (t -7,4); support peluang tertinggi -2,33 vs -1,31% (t -4,0);
+SuperTrend -0,09 vs -0,29% (t 0,7); +KNN -0,69 vs -0,50% (latih +0,97, tidak bertahan); double bottom -1,65 vs -1,63%, dengan RR>=1 hanya 22 kejadian.
+Kalibrasi regresi logistik tepat (kata 84% -> nyata 82%), tetapi garis khayal pada jarak sama juga 80%: persentase tinggi terutama karena garisnya jauh di bawah harga.
