@@ -1,10 +1,11 @@
 # Analisa Saham IHSG harian di awan (GitHub Actions), tidak tergantung laptop.
-# Jalan Senin-Jumat 16:30 WIB, atau manual dari tab Actions -> "Run workflow"
+# Jalan Senin-Jumat 17:15 WIB + cadangan 19:07 WIB, atau manual dari tab Actions -> "Run workflow"
 # (isi "kode" untuk saham tambahan, mis. BBRI,TLKM). Hasil terbit di GitHub Pages.
 name: Analisa Saham Harian
 on:
   schedule:
     - cron: "15 10 * * 1-5"       # 10:15 UTC = 17:15 WIB (harga penutupan Yahoo baru lengkap ±16:15-16:45; jadwal GitHub juga sering terlambat)
+    - cron: "7 12 * * 1-5"        # 12:07 UTC = 19:07 WIB, CADANGAN: 22 Des 2026 jadwal 17:15 baru mulai 00:34; jalan dua kali aman (antre, berkas final tidak ditulis ulang)
   workflow_dispatch:
     inputs:
       kode:
