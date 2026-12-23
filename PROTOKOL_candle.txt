@@ -1,0 +1,15 @@
+PROTOKOL UJI POLA CANDLESTICK (ditulis 23 Des 2026 SEBELUM melihat hasil; pemicu: video "How to Read Candlesticks Like a Pro" yang dikirim pengguna;
+videonya sendiri tidak bisa diputar, jadi yang diuji adalah definisi umum pola candlestick, bukan isi video itu)
+Saham layak: skor_baru.ciri (median transaksi 60 hari >= Rp1 M, >= 260 bar, volume > 0, |gerak| < 35%). Buka/tertinggi/terendah harus ada dan masuk akal.
+Ukuran: s = gejolak harian 60 hari x harga; R = tinggi - rendah; B = |tutup - buka|. Lilin dinilai hanya bila R >= 0,5 s dan R >= 4 fraksi harga (supaya bukan derau fraksi).
+Besar = B >= 0,6 R dan B >= 0,6 s. Kecil = B <= 0,3 R. Turun dulu / naik dulu = gerak 5 hari SEBELUM pola <= -1 s*akar5*0,5 / >= +nya.
+BULLISH (sesudah turun): hammer (B <= 0,35 R, ekor bawah >= 2 B dan >= 0,55 R, ekor atas <= 0,15 R); hammer terbalik (cerminnya); engulfing (lilin merah lalu lilin hijau yang
+ menutup badan kemarin, B > B kemarin); piercing (merah besar, buka <= tutup kemarin, tutup di atas tengah badan kemarin tetapi di bawah bukanya); harami (merah besar, badan hari ini di dalamnya, B <= 0,5 kemarin);
+ morning star (merah besar, kecil, hijau besar tutup di atas tengah badan pertama); doji (B <= 0,08 R). Tanpa syarat turun dulu: tiga prajurit putih (3 hijau besar naik beruntun); marubozu hijau (B >= 0,9 R, besar).
+BEARISH = cerminnya (sesudah naik): hanging man, shooting star, engulfing, dark cloud, harami, evening star, doji; tiga gagak hitam; marubozu merah.
+TEMPAT: "di tepi" = terendah pola dalam 1 s dari terendah 60 hari (bullish) / tertinggi pola dalam 1 s dari tertinggi 60 hari (bearish), karena ajaran umum: pola hanya berarti di support/resistance.
+Hasil: masuk BUKA besok, keluar tutup hari ke 1, 5, 10, 20; dikurangi rata-rata semua saham layak tanggal yang sama. Jeda 5 hari per saham per pola. t dikelompokkan per tanggal.
+Latih 2011-2018, uji 2019-2026. Ukuran utama 5 hari. LOLOS: arah sesuai ajaran di KEDUA periode, |t| >= 2 di latih dan >= 3 di uji (18 pola x 2 tempat = banyak percobaan).
+BISA DIPAKAI bila juga selisih uji > 0,4% (biaya). Pola bearish hanya untuk menghindari/keluar (tidak ada short).
+PERUBAHAN 23 Des 2026 (SESUDAH hasil pertama terlihat, alasannya mutu data, bukan hasil): harga buka Yahoo 2011-2014 rusak (2012: 98% buka = tutup; 2014: 60%; sejak 2015 9-17%).
+Masa latih menjadi 2015-2018. Masa uji dan semua syarat lain tetap.

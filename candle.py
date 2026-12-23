@@ -1,0 +1,79 @@
+"""BACA CANDLESTICK + HASIL UJINYA (pengguna 23 Des 2026: foto video "How to Read Candlesticks Like a Pro", "pelajari, apply algoritma").
+Videonya tidak bisa dibuka (hanya foto layar), jadi isinya definisi umum pola + uji_candle.json (alat_uji/uji_candle.py, PROTOKOL_candle.txt, manual) -> hasil/candle.html.
+ringkas() juga dipakai latihan.py untuk pengenal pola di Latihan cepat. Alat belajar, bukan nasihat investasi."""
+import json, os
+FOLDER = os.path.dirname(os.path.abspath(__file__))
+# urutan = indeks pola di alat_uji/uji_candle.py: (kunci, nama, arti menurut ajaran, contoh lilin [buka, tinggi, rendah, tutup])
+BULL = [("hammer", "Hammer", "Sempat dijual dalam lalu dibeli kembali. Diajarkan: tanda naik sesudah turun.", [[60, 62, 48, 50], [50, 52, 38, 40], [40, 43.5, 20, 43]]),
+        ("hammer terbalik", "Hammer terbalik", "Pembeli mencoba naik sesudah turun.", [[60, 62, 48, 50], [50, 52, 38, 40], [37, 58, 36.5, 40]]),
+        ("engulfing", "Bullish engulfing", "Lilin hijau menutup seluruh badan lilin merah kemarin.", [[60, 62, 48, 50], [46, 48, 36, 38], [35, 54, 33, 52]]),
+        ("piercing", "Piercing line", "Hijau menembus lebih dari setengah badan merah besar.", [[62, 64, 53, 55], [54, 56, 30, 32], [29, 49, 27, 47]]),
+        ("harami", "Bullish harami", "Lilin kecil di dalam badan merah besar: tekanan jual mereda.", [[62, 64, 53, 55], [54, 56, 28, 30], [38, 46, 36, 43]]),
+        ("morning star", "Morning star", "Merah besar, lilin kecil, lalu hijau besar.", [[62, 64, 36, 38], [33, 37, 28, 34], [38, 60, 36, 58]]),
+        ("doji", "Doji sesudah turun", "Buka hampir sama dengan tutup: ragu-ragu.", [[60, 62, 48, 50], [50, 52, 38, 40], [38, 48, 28, 38.5]]),
+        ("tiga prajurit", "Tiga prajurit putih", "Tiga lilin hijau besar beruntun.", [[25, 38, 23, 36], [35, 48, 33, 46], [45, 60, 43, 58]]),
+        ("marubozu", "Marubozu hijau", "Badan penuh tanpa ekor: pembeli menguasai seharian.", [[30, 36, 27, 34], [34, 38, 30, 33], [33, 60, 33, 60]])]
+BEAR = [("hanging man", "Hanging man"), ("shooting star", "Shooting star"), ("engulfing", "Bearish engulfing"), ("dark cloud", "Dark cloud cover"), ("harami", "Bearish harami"),
+        ("evening star", "Evening star"), ("doji", "Doji sesudah naik"), ("tiga gagak", "Tiga gagak hitam"), ("marubozu", "Marubozu merah")]
+ARTI_BEAR = ["Bentuk hammer, tetapi muncul sesudah naik.", "Sempat naik tinggi lalu dijual habis.", "Lilin merah menutup seluruh badan hijau kemarin.", "Merah masuk lebih dari setengah badan hijau besar.",
+             "Lilin kecil di dalam badan hijau besar.", "Hijau besar, lilin kecil, lalu merah besar.", "Ragu-ragu sesudah kenaikan.", "Tiga lilin merah besar beruntun.", "Badan merah penuh tanpa ekor: penjual menguasai seharian."]
+
+
+def putusan(d, L, U):
+    s = d * U["rata"]
+    if d * L["rata"] > 0 and s > 0 and abs(L["t"]) >= 2 and abs(U["t"]) >= 3:
+        return "arah benar, lebih kecil dari biaya" if s < .004 else "lolos"
+    if d * L["rata"] < 0 and s < 0 and L["t"] * -d >= 2 and U["t"] * -d >= 2:
+        return "terbalik dari ajaran"
+    return "tidak terbukti"
+
+
+def ringkas():
+    """{"1": [[nama, selisih 5 hari uji, putusan] x 9], "-1": ...}"""
+    D = json.load(open(os.path.join(FOLDER, "uji_candle.json"))); o = {}
+    for d, w, nm in ((1, "bull", BULL), (-1, "bear", BEAR)):
+        o[str(d)] = [[x[1], round(D[f"{w}|{x[0]}|semua|uji|5"]["rata"], 5), putusan(d, D[f"{w}|{x[0]}|semua|latih|5"], D[f"{w}|{x[0]}|semua|uji|5"])] for x in nm]
+    return o
+
+
+def gambar(b):
+    y = lambda v: 78 - v
+    return '<svg viewBox="0 0 74 64" width="74" height="64">' + "".join(
+        f'<g stroke="{w}" fill="{w}"><line x1="{13 + 22 * i}" x2="{13 + 22 * i}" y1="{y(h):.1f}" y2="{y(l):.1f}" stroke-width="1.5"/><rect x="{7 + 22 * i}" y="{y(max(o, c)):.1f}" width="12" height="{max(1.2, abs(c - o)):.1f}" stroke="none"/></g>'
+        for i, (o, h, l, c) in enumerate(b) for w in ["#3fb950" if c >= o else "#f85149"]) + "</svg>"
+
+
+def main():
+    D = json.load(open(os.path.join(FOLDER, "uji_candle.json"))); R = ringkas()
+    p = lambda v: f"{100 * v:+.2f}%".replace(".", ",").replace("-", "−")
+    def tabel(d):
+        w = "bull" if d > 0 else "bear"; o = []
+        for i, x in enumerate(BULL if d > 0 else BEAR):
+            u = lambda h, tm="semua": D.get(f"{w}|{x[0]}|{tm}|uji|{h}")
+            b = BULL[i][3] if d > 0 else [[98 - a, 98 - l, 98 - h, 98 - c] for a, h, l, c in BULL[i][3]]
+            j = R[str(d)][i][2]; t5 = u(5, "tepi")
+            o.append(f'<tr><td class="ki">{gambar(b)}</td><td class="ki"><b>{x[1]}</b><br><span class="redup">{x[2] if d > 0 else ARTI_BEAR[i]}</span></td><td>{u(5)["n"]:,}</td><td>{p(u(1)["rata"])}</td><td>{p(u(5)["rata"])}</td><td>{p(u(20)["rata"])}</td><td>{p(t5["rata"]) if t5 else "–"}</td><td>{100 * u(5)["menang"]:.0f}%</td><td class="ki {"kun" if j[0] == "a" else "neg" if j.startswith("terbalik") else "redup"}">{j}</td></tr>'.replace(f'{u(5)["n"]:,}', f'{u(5)["n"]:,}'.replace(",", ".")))
+        return ('<div class="gulir"><table class="cd"><tr><th class="ki">Bentuk</th><th class="ki">Pola</th><th>Kejadian</th><th>1 hari</th><th>5 hari</th><th>20 hari</th><th>5 hari, di tepi 60 hari</th><th>Di atas saham tengah</th><th class="ki">Hasil uji</th></tr>' + "".join(o) + "</table></div>")
+    isi = ("""<style>.cd{border-collapse:collapse;width:100%}.cd td,.cd th{padding:6px 8px;border-bottom:1px solid #30363d;text-align:right;font-size:13px}.cd .ki{text-align:left}.gulir{overflow-x:auto}.redup{color:#8b949e}.neg{color:#f85149}.kun{color:#d29922}
+.kotak{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;margin:14px 0}.kotak h3{margin:0 0 6px;font-size:18px}.kotak li{margin:5px 0}</style>
+<nav><a href="index.html">&#8962; beranda</a> · <a href="latihan.html">latihan trading</a> · <a href="paket.html">paket lengkap</a></nav>
+<h2 style="font-size:24px;margin:8px 0">Membaca candlestick, dan apakah polanya terbukti di BEI</h2>
+<div class="kotak"><h3>Kesimpulan</h3><ul style="margin:4px 0 0 18px;padding:0"><li><b>Candlestick berguna untuk membaca apa yang sudah terjadi hari itu</b>, bukan untuk meramal besok.</li>
+<li><b>Tidak ada satu pun dari 18 pola yang bisa dijadikan alasan beli atau jual sendirian.</b></li>
+<li><b>Hammer dan bullish engulfing justru terbalik di BEI</b>: sesudah muncul, saham rata-rata tertinggal dari saham lain dalam 5 hari, di kedua periode.</li>
+<li><b>Marubozu merah</b> satu-satunya yang arahnya sesuai ajaran di kedua periode, tetapi selisihnya lebih kecil daripada biaya jual-beli.</li>
+<li>Menunggu pola muncul di dekat titik terendah atau tertinggi 60 hari juga tidak menolong.</li></ul></div>
+<div class="kotak"><h3>Cara membaca satu lilin</h3><ul style="margin:4px 0 0 18px;padding:0"><li><b>Badan</b> = jarak harga buka ke harga tutup. Hijau: tutup di atas buka. Merah: tutup di bawah buka.</li><li><b>Ekor</b> = harga tertinggi dan terendah hari itu.</li>
+<li><b>Badan panjang</b>: satu pihak menguasai. <b>Badan kecil</b>: seimbang atau ragu.</li><li><b>Ekor bawah panjang</b>: sempat dijual dalam lalu dibeli kembali. <b>Ekor atas panjang</b>: sempat naik lalu dijual.</li>
+<li>Di saham murah, satu fraksi harga sudah tampak seperti badan besar, jadi lilinnya sering menipu.</li></ul></div>
+<div class="kotak"><h3>Pola yang diajarkan sebagai tanda naik</h3>""" + tabel(1) + '</div><div class="kotak"><h3>Pola yang diajarkan sebagai tanda turun</h3>' + tabel(-1) + """</div>
+<p class="redup">Angka = selisih dari rata-rata semua saham likuid pada tanggal yang sama, uji 2019 sampai Desember 2026, masuk di harga buka besok, belum dikurangi biaya ±0,4%. Lolos berarti arahnya sesuai ajaran di masa latih 2015–2018 dan masa uji.
+Data 2011–2014 tidak dipakai karena harga buka Yahoo pada tahun-tahun itu banyak yang sama dengan harga tutup. Aturan pola ditulis sebelum hasilnya dilihat; masa latih digeser sesudahnya karena mutu data itu, dan kesimpulannya tidak berubah.
+Definisi pola adalah definisi umum. Alat belajar, bukan nasihat investasi.</p>""")
+    import ringkasan as RK
+    open(os.path.join(FOLDER, "hasil", "candle.html"), "w", encoding="utf-8").write(RK.halaman("Membaca candlestick", isi))
+    print("hasil/candle.html selesai.", {k: [(x[0], x[2]) for x in v if x[2] != "tidak terbukti"] for k, v in R.items()})
+
+
+if __name__ == "__main__":
+    main()

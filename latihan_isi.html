@@ -135,6 +135,23 @@ function gambar(){
  var yakin=false;$('ulang').onclick=function(){if(!yakin){yakin=true;this.textContent='Yakin? Semua catatan dihapus';return}S=null;try{localStorage.removeItem(KUNCI)}catch(e){}gambar()};pasangPulih()}
 function pasangPulih(){$('pulih').onchange=function(){var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(!x||typeof x.kas!=='number'||!x.pos||!Array.isArray(x.order)||!Array.isArray(x.nav)||!Array.isArray(x.log))throw 0;S=x;proses();gambar()}catch(e){alert('Berkas ini bukan cadangan latihan.')}};if(this.files[0])r.readAsText(this.files[0])}}
 
+/* ---- pengenal pola candlestick; aturan SAMA dengan pola() di alat_uji/uji_candle.py ---- */
+var CANDLE=/*CANDLE*/null,LILIN=true;
+function pola(b,i,s,d){
+ function L(j){var x=b[j];return d>0?[x[0],x[1],x[2],x[3]]:[-x[0],-x[2],-x[1],-x[3]]}
+ var x=L(i),o=x[0],h=x[1],l=x[2],c=x[3],R=h-l,B=Math.abs(c-o),out=[];if(R<.5*s||R<4*fraksi(b[i][3]))return out;
+ var y=L(i-1),o1=y[0],c1=y[3],B1=Math.abs(c1-o1),R1=y[1]-y[2],z=L(i-2),o2=z[0],c2=z[3],B2=Math.abs(c2-o2),R2=z[1]-z[2];
+ function bes(p,q){return p>=.6*s&&p>=.6*q}function turun(k){return L(k)[3]-L(k-5)[3]<=-.5*s*Math.sqrt(5)}
+ var at=h-Math.max(o,c),bw=Math.min(o,c)-l;
+ if(turun(i-1)){if(B<=.35*R&&bw>=2*B&&bw>=.55*R&&at<=.15*R)out.push(0);if(B<=.35*R&&at>=2*B&&at>=.55*R&&bw<=.15*R)out.push(1);if(B<=.08*R)out.push(6)}
+ if(turun(i-2)){if(c1<o1&&c>o&&o<=c1&&c>=o1&&B>B1&&B>=.5*R)out.push(2);if(c1<o1&&bes(B1,R1)&&c>o&&o<=c1&&(o1+c1)/2<c&&c<o1)out.push(3);if(c1<o1&&bes(B1,R1)&&Math.max(o,c)<=o1&&Math.min(o,c)>=c1&&B<=.5*B1)out.push(4)}
+ if(turun(i-3)&&c2<o2&&bes(B2,R2)&&B1<=.5*B2&&c>o&&bes(B,R)&&c>(o2+c2)/2)out.push(5);
+ if(c>o&&c1>o1&&c2>o2&&bes(B,R)&&bes(B1,R1)&&bes(B2,R2)&&c>c1&&c1>c2)out.push(7);if(c>o&&B>=.9*R&&bes(B,R))out.push(8);return out}
+function gejolak(b,i){var a=0,q=0;for(var j=i-59;j<=i;j++){var g=b[j][3]/b[j-1][3]-1;a+=g;q+=g*g}return Math.sqrt(Math.max(0,q/60-a*a/3600))*b[i][3]}
+function bacaLilin(){var i=R.i,x=R.b[i],s=gejolak(R.b,i),t=[],rg=x[1]-x[2],bd=Math.abs(x[3]-x[0]),bw=Math.min(x[0],x[3])-x[2],at=x[1]-Math.max(x[0],x[3]);
+ if(!rg)t.push('Harga tidak bergerak hari itu.');else t.push((bd>=.6*rg?(x[3]>x[0]?'Pembeli menguasai: badan hijau panjang.':'Penjual menguasai: badan merah panjang.'):bw>=.55*rg?'Ekor bawah panjang: sempat dijual lalu dibeli kembali.':at>=.55*rg?'Ekor atas panjang: sempat naik lalu dijual.':'Seimbang: tidak ada pihak yang jelas menguasai.'));
+ [1,-1].forEach(function(d){pola(R.b,i,s,d).forEach(function(k){var c=CANDLE&&CANDLE[d][k];if(c)t.push('Pola <b>'+c[0]+'</b> (diajarkan: tanda '+(d>0?'naik':'turun')+'). Hasil uji BEI: <b>'+c[2]+'</b>, 5 hari '+pc(c[1],2)+' dibanding saham lain.')})});return t.join('<br>')}
+
 /* ---- latihan cepat: grafik masa lalu, nama dan tanggal disembunyikan ---- */
 var R=null,LAMA=120,KR='saham.latihan.cepat';
 function skorCepat(){try{return JSON.parse(localStorage.getItem(KR)||'[]')}catch(e){return []}}
@@ -146,13 +163,13 @@ function maju(n){for(;n>0&&R.i<R.a+LAMA;n--){R.i++;var o=R.b[R.i][0],s=fraksi(o)
   if(R.sinyal===1&&!R.lbr){R.lbr=R.kas/((o+s)*(1+BB));R.kas=0;R.tr.push([R.i,1,o])}else if(R.sinyal===-1&&R.lbr){R.kas=R.lbr*Math.max(1,o-s)*(1-BJ);R.lbr=0;R.tr.push([R.i,-1,o])}R.sinyal=0}gambarCepat()}
 function hasilAturan(){var kas=100,l=0;for(var i=R.a;i<R.a+LAMA;i++){var c=R.b[i][3],m=R.m[i],o=R.b[i+1][0],s=fraksi(o);if(c>m&&!l){l=kas/((o+s)*(1+BB));kas=0}else if(c<m&&l){kas=l*Math.max(1,o-s)*(1-BJ);l=0}}return kas+l*R.b[R.a+LAMA][3]*(l?1-BJ:1)}
 function gambarCepat(){
- var i=R.i,c=R.b[i][3],m=R.m[i],nil=R.kas+R.lbr*c*(1-BJ),habis=i>=R.a+LAMA,i0=Math.max(0,i-150),x=[],W=700,H=260,dt=R.b.slice(i0,i+1),ms=R.m.slice(i0,i+1);
- var v=dt.map(function(z){return z[3]}).concat(ms.filter(function(z){return z!=null})),lo=Math.min.apply(0,v)*.98,hi=Math.max.apply(0,v)*1.02,X=function(j){return (W-10)*(j-i0)/Math.max(1,i-i0)},Y=function(p){return 10+(H-20)*(hi-p)/(hi-lo)},dasar=R.b[R.a][3];
- var g='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%"><polyline fill="none" stroke="#58a6ff" stroke-width="1.8" points="'+dt.map(function(z,j){return X(i0+j).toFixed(1)+','+Y(z[3]).toFixed(1)}).join(' ')+'"/><polyline fill="none" stroke="#d29922" stroke-width="1.5" points="'+ms.map(function(z,j){return z==null?'':X(i0+j).toFixed(1)+','+Y(z).toFixed(1)}).join(' ')+'"/>'+
-  R.tr.filter(function(z){return z[0]>=i0}).map(function(z){return '<text x="'+(X(z[0])-5)+'" y="'+(Y(z[2])+(z[1]>0?16:-8))+'" style="fill:'+(z[1]>0?'#3fb950':'#f85149')+';font-size:15px">'+(z[1]>0?'▲':'▼')+'</text>'}).join('')+'</svg><p class="redup">Biru = harga (hari mulai = 100). Oranye = MA200. ▲ beli, ▼ jual.</p>';
+ var i=R.i,c=R.b[i][3],m=R.m[i],nil=R.kas+R.lbr*c*(1-BJ),habis=i>=R.a+LAMA,i0=Math.max(0,i-(LILIN?60:150)),x=[],W=700,H=260,dt=R.b.slice(i0,i+1),ms=R.m.slice(i0,i+1);
+ var v=(LILIN?dt.map(function(z){return z[1]}).concat(dt.map(function(z){return z[2]})):dt.map(function(z){return z[3]})).concat(ms.filter(function(z){return z!=null})),lo=Math.min.apply(0,v)*.98,hi=Math.max.apply(0,v)*1.02,X=function(j){return (W-10)*(j-i0)/Math.max(1,i-i0)},Y=function(p){return 10+(H-20)*(hi-p)/(hi-lo)},dasar=R.b[R.a][3];
+ var g='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%">'+(LILIN?dt.map(function(z,j){var w=z[3]>=z[0]?'#3fb950':'#f85149',q=X(i0+j)+4,a=Y(Math.max(z[0],z[3]));return '<line stroke="'+w+'" x1="'+q+'" x2="'+q+'" y1="'+Y(z[1])+'" y2="'+Y(z[2])+'"/><rect fill="'+w+'" x="'+(q-3.5)+'" width="7" y="'+a+'" height="'+Math.max(1.2,Y(Math.min(z[0],z[3]))-a)+'"/>'}).join(''):'<polyline fill="none" stroke="#58a6ff" stroke-width="1.8" points="'+dt.map(function(z,j){return X(i0+j).toFixed(1)+','+Y(z[3]).toFixed(1)}).join(' ')+'"/>')+'<polyline fill="none" stroke="#d29922" stroke-width="1.5" points="'+ms.map(function(z,j){return z==null?'':X(i0+j).toFixed(1)+','+Y(z).toFixed(1)}).join(' ')+'"/>'+
+  R.tr.filter(function(z){return z[0]>=i0}).map(function(z){return '<text x="'+(X(z[0])-5)+'" y="'+(Y(z[2])+(z[1]>0?16:-8))+'" style="fill:'+(z[1]>0?'#3fb950':'#f85149')+';font-size:15px">'+(z[1]>0?'▲':'▼')+'</text>'}).join('')+'</svg><p class="redup">'+(LILIN?'Lilin 60 hari terakhir.':'Biru = harga tutup, 150 hari.')+' Oranye = MA200. ▲ beli, ▼ jual. <button class="tb kecil" id="gl">'+(LILIN?'Tampilkan garis':'Tampilkan lilin')+'</button></p>';
  var h='<div class="kotak"><h3>'+(habis?esc(R.k)+' · '+esc(R.n):'Saham rahasia')+' · hari '+(i-R.a)+' dari '+LAMA+'</h3>'+g+'<div class="angka"><div><span>Harga</span><b>'+f(100*c/dasar,1)+'</b></div><div><span>Vs MA200</span><b>'+pc(c/m-1)+'</b></div><div><span>Posisi Anda</span><b>'+(R.lbr?'memegang':'uang')+'</b></div><div><span>Hasil Anda</span><b>'+pc(nil/100-1)+'</b></div></div>';
  if(!habis){
-  h+='<p><b>Panduan program:</b> '+(R.lbr?(c<m?'<span class="neg">tutup di bawah MA200, aturan keluar terpicu.</span>':'masih di atas MA200, tidak ada alasan keluar.'):(c>m?'di atas MA200, aturan keluar bisa dipakai bila membeli.':'<span class="kun">di bawah MA200, program tidak membeli.</span>'))+'</p><div class="baris"><button class="tb utama" id="aks">'+(R.sinyal?'Batalkan order':R.lbr?'Jual di pembukaan besok':'Beli di pembukaan besok')+'</button><button class="tb" data-m="1">Maju 1 hari</button><button class="tb" data-m="5">5 hari</button><button class="tb" data-m="20">20 hari</button></div>'+(R.sinyal?'<p class="kun">Order menunggu. Tekan Maju.</p>':'')}
+  h+='<p><b>Lilin hari ini:</b> '+bacaLilin()+' <a href="candle.html">pelajari</a></p><p><b>Panduan program:</b> '+(R.lbr?(c<m?'<span class="neg">tutup di bawah MA200, aturan keluar terpicu.</span>':'masih di atas MA200, tidak ada alasan keluar.'):(c>m?'di atas MA200, aturan keluar bisa dipakai bila membeli.':'<span class="kun">di bawah MA200, program tidak membeli.</span>'))+'</p><div class="baris"><button class="tb utama" id="aks">'+(R.sinyal?'Batalkan order':R.lbr?'Jual di pembukaan besok':'Beli di pembukaan besok')+'</button><button class="tb" data-m="1">Maju 1 hari</button><button class="tb" data-m="5">5 hari</button><button class="tb" data-m="20">20 hari</button></div>'+(R.sinyal?'<p class="kun">Order menunggu. Tekan Maju.</p>':'')}
  else{
   var tahan=100*(1-BB-BJ)*c/(R.b[R.a+1][0]+fraksi(R.b[R.a+1][0])),at=hasilAturan();
   if(!R.catat){R.catat=true;var s=skorCepat();s.push([+(nil-100).toFixed(1),+(tahan-100).toFixed(1),+(at-100).toFixed(1),R.tr.length]);try{localStorage.setItem(KR,JSON.stringify(s.slice(-200)))}catch(e){}}
@@ -160,11 +177,12 @@ function gambarCepat(){
  h+='</div>';var z=skorCepat();
  if(z.length){var rt=function(j){return z.reduce(function(a,v){return a+v[j]},0)/z.length/100},mn=z.filter(function(v){return v[0]>v[1]}).length;h+='<div class="kotak"><h3>Rekap '+z.length+' latihan cepat</h3><div class="angka"><div><span>Rata-rata Anda</span><b>'+pc(rt(0))+'</b></div><div><span>Beli lalu diam</span><b>'+pc(rt(1))+'</b></div><div><span>Aturan MA200</span><b>'+pc(rt(2))+'</b></div><div><span>Anda menang dari diam</span><b>'+mn+' dari '+z.length+'</b></div></div>'+(z.length<30?'<p class="redup">Baru berarti setelah ±30 latihan.</p>':'')+'</div>'}
  $('B').innerHTML=h;
+ $('gl').onclick=function(){LILIN=!LILIN;gambarCepat()};
  if($('aks'))$('aks').onclick=function(){R.sinyal=R.sinyal?0:R.lbr?-1:1;gambarCepat()};if($('baru'))$('baru').onclick=mulaiCepat;
  document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){maju(+b.dataset.m)}})}
 function tab(b){$('A').style.display=b?'none':'';$('B').style.display=b?'':'none';$('tA').classList.toggle('on',!b);$('tB').classList.toggle('on',b);if(b&&!R)$('B').innerHTML='<div class="kotak"><h3>Latihan cepat</h3><p>Anda melihat grafik saham sungguhan dari 3 tahun terakhir, tetapi nama dan tanggalnya disembunyikan. Putuskan beli atau jual, lalu majukan harinya. Sesudah 120 hari, hasil Anda dibandingkan dengan membeli lalu diam, dan dengan aturan MA200.</p><button class="tb utama" id="go">Mulai</button></div>',$('go').onclick=mulaiCepat}
 $('tA').onclick=function(){tab(false)};$('tB').onclick=function(){tab(true)};
 fetch('latihan.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D=j;S=baca();if(S){if(S.terakhir<D.hari[0])S.berita=(S.berita||[]).concat('Kunjungan terakhir lebih dari '+D.hari.length+' hari bursa lalu; sebagian hari dilewati.');proses()}gambar();
- window.LatihanUji={D:D,get S(){return S},proses:proses,gambar:gambar,bolehMulai:bolehMulai,panduan:panduan}}).catch(function(e){$('A').innerHTML='<div class="kotak">Harga gagal dimuat. Muat ulang halaman ini. '+esc(e&&e.message||'')+'</div>'});
+ window.LatihanUji={D:D,pola:pola,gejolak:gejolak,get S(){return S},proses:proses,gambar:gambar,bolehMulai:bolehMulai,panduan:panduan}}).catch(function(e){$('A').innerHTML='<div class="kotak">Harga gagal dimuat. Muat ulang halaman ini. '+esc(e&&e.message||'')+'</div>'});
 })();
 </script>

@@ -70,6 +70,7 @@ jobs:
           python dasbor.py || echo "Dasbor gagal"
           python aturan_hari_ini.py || echo "Daftar aturan gagal"
           python paket.py || echo "Paket gagal"
+          python candle.py || echo "Candle gagal"
           python latihan.py || echo "Latihan gagal"
           python rapor_ramalan.py || echo "Rapor ramalan gagal"
           python buat_beranda.py

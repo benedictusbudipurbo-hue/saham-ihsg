@@ -133,7 +133,8 @@ def main():
     import ringkasan as RK
     isi = open(os.path.join(FOLDER, "latihan_isi.html"), encoding="utf-8").read()
     kode = [k for k in s if os.path.exists(os.path.join(HASIL, "rencana", k + ".json"))]
-    isi = isi.replace("/*KODE*/[]", json.dumps(kode)).replace("<!--OPSI-->", "".join(f'<option value="{k}">' for k in sorted(s)))
+    import candle
+    isi = isi.replace("/*CANDLE*/null", json.dumps(candle.ringkas(), ensure_ascii=False)).replace("/*KODE*/[]", json.dumps(kode)).replace("<!--OPSI-->", "".join(f'<option value="{k}">' for k in sorted(s)))
     open(os.path.join(HASIL, "latihan.html"), "w", encoding="utf-8").write(RK.halaman("Latihan trading", isi))
     print(f"Latihan: {len(s)} saham, {hari[0]} s.d. {hari[-1]}; program: {len(P['pos'])} saham, {len(P['order'])} order, nilai Rp{P['nav'][-1][1]:,.0f}")
 
