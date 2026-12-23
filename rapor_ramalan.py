@@ -20,7 +20,7 @@ import html
 import json
 import os
 import statistics
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 HASIL = os.path.join(FOLDER, "hasil")
@@ -58,8 +58,13 @@ def harga_cache():
             k = os.path.basename(p)[:-10]
             try:
                 b = [x for x in json.load(open(p)) if x.get("c")]
+                unduh = datetime.fromtimestamp(os.path.getmtime(p))
             except Exception:
                 continue
+            # bar hari ini yang diunduh sebelum 16:45 WIB = harga SIANG, bukan penutupan: jangan dipakai menilai
+            # (22 Des 2026: rapor sempat menilai label 21 Des dengan harga pukul 11.15 dan dilaporkan sebagai penutupan)
+            while b and b[-1]["t"] >= unduh.date().isoformat() and (unduh.hour, unduh.minute) < (16, 45):
+                b.pop()
             if b and (k not in terbaik or b[-1]["t"] >= terbaik[k][0][-1]):
                 terbaik[k] = ([x["t"] for x in b], [x["c"] for x in b])
     return terbaik
