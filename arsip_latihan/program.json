@@ -1,77 +1,162 @@
 {
 "mulai": "2026-12-22",
 "modal": 100000000,
-"kas": 100000000,
-"pos": {},
-"order": [
-{
-"k": "INDF",
-"a": "beli",
-"rp": 10000000,
-"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+"kas": 2053500.299999997,
+"pos": {
+"INDF": {
+"lot": 13,
+"harga": 7275.0,
+"t": "2026-12-23"
 },
-{
-"k": "ACES",
-"a": "beli",
-"rp": 10000000,
-"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+"ACES": {
+"lot": 262,
+"harga": 380.0,
+"t": "2026-12-23"
 },
-{
-"k": "MARK",
-"a": "beli",
-"rp": 10000000,
-"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+"MARK": {
+"lot": 100,
+"harga": 990.0,
+"t": "2026-12-23"
 },
-{
-"k": "ASII",
-"a": "beli",
-"rp": 10000000,
-"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+"ASII": {
+"lot": 17,
+"harga": 5625.0,
+"t": "2026-12-23"
 },
-{
-"k": "POWR",
-"a": "beli",
-"rp": 10000000,
-"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+"POWR": {
+"lot": 116,
+"harga": 855.0,
+"t": "2026-12-23"
 },
-{
-"k": "ABMM",
-"a": "beli",
-"rp": 10000000,
-"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+"ABMM": {
+"lot": 34,
+"harga": 2870.0,
+"t": "2026-12-23"
 },
-{
-"k": "AALI",
-"a": "beli",
-"rp": 10000000,
-"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+"AALI": {
+"lot": 10,
+"harga": 9375.0,
+"t": "2026-12-23"
 },
-{
-"k": "MPMX",
-"a": "beli",
-"rp": 10000000,
-"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+"MPMX": {
+"lot": 93,
+"harga": 1070.0,
+"t": "2026-12-23"
 },
-{
-"k": "PWON",
-"a": "beli",
-"rp": 10000000,
-"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+"PWON": {
+"lot": 313,
+"harga": 318.0,
+"t": "2026-12-23"
 },
-{
-"k": "ERAA",
-"a": "beli",
-"rp": 10000000,
-"w": "fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal"
+"ERAA": {
+"lot": 213,
+"harga": 468.0,
+"t": "2026-12-23"
 }
-],
+},
+"order": [],
 "nav": [
 [
 "2026-12-22",
 100000000
+],
+[
+"2026-12-23",
+99516600
 ]
 ],
-"log": [],
-"terakhir": "2026-12-22",
-"pilih": "2026-12-22"
+"log": [
+[
+"2026-12-23",
+"beli",
+"INDF",
+13,
+7275.0,
+"fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal",
+null
+],
+[
+"2026-12-23",
+"beli",
+"ACES",
+262,
+380.0,
+"fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal",
+null
+],
+[
+"2026-12-23",
+"beli",
+"MARK",
+100,
+990.0,
+"fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal",
+null
+],
+[
+"2026-12-23",
+"beli",
+"ASII",
+17,
+5625.0,
+"fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal",
+null
+],
+[
+"2026-12-23",
+"beli",
+"POWR",
+116,
+855.0,
+"fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal",
+null
+],
+[
+"2026-12-23",
+"beli",
+"ABMM",
+34,
+2870.0,
+"fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal",
+null
+],
+[
+"2026-12-23",
+"beli",
+"AALI",
+10,
+9375.0,
+"fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal",
+null
+],
+[
+"2026-12-23",
+"beli",
+"MPMX",
+93,
+1070.0,
+"fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal",
+null
+],
+[
+"2026-12-23",
+"beli",
+"PWON",
+313,
+318.0,
+"fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal",
+null
+],
+[
+"2026-12-23",
+"beli",
+"ERAA",
+213,
+468.0,
+"fundamental kuat, di atas MA200, skor 20 hari tidak tertinggal",
+null
+]
+],
+"terakhir": "2026-12-23",
+"pilih": "2026-12-23"
 }
