@@ -1,0 +1,25 @@
+PUTARAN KE-39 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Pertanyaan: saat aturan "dekat puncak setahun" sedang buruk, lebih baik berhenti dulu atau tetap jalan? Aturan dekat puncak yang terkunci TIDAK diubah oleh uji ini.
+Data: Indonesia 2004-2026 (bedah.json) dan 11 bursa lain dari putaran 24 dan 34 (Thailand, Malaysia, Singapura, India, Korea, Taiwan, Hong Kong, Turki, Brasil, Polandia, Afrika Selatan). Portofolio = seluruh daftar (20% teratas), sama berat, bulanan, 4 geseran.
+Biaya per sisi 0,67% (Indonesia), 0,30% (lain). Selama berhenti: uang di deposito 0,35%/bulan (Indonesia), 0,20% (lain). Keluar dan masuk lagi membayar satu sisi penuh. Keputusan hanya memakai bulan-bulan yang sudah selesai.
+Tiga aturan berhenti, ditetapkan sekarang, tidak dicari angkanya:
+ A. Nilai turun >=20% dari puncaknya -> berhenti 6 bulan, lalu masuk lagi (puncak dihitung ulang).
+ B. Tiga bulan rugi berturut-turut -> berhenti sampai portofolio di atas kertas untung satu bulan.
+ C. Rata-rata semua saham di bawah rata-rata 10 bulannya -> berhenti, masuk lagi saat di atasnya.
+Pembanding: tetap jalan, dan BERHENTI ACAK = pola berhenti yang sama digeser melingkar 12..n-12 bulan (lama dan jumlah berhenti sama, waktunya sembarang).
+LEBIH BAIK bila semua: hasil per tahun Indonesia >= tetap jalan; mengalahkan >=95% geseran acak; lebih baik di >=8 dari 11 bursa lain.
+PEREDAM bila semua: penurunan terdalam Indonesia menyusut >=1/4; lebih dangkal daripada >=90% geseran acak; menyusut di >=8 dari 11 bursa lain; hasil per tahun Indonesia berkurang paling banyak 1 poin.
+Selain itu: tidak berguna. Dilaporkan juga: dua paruh waktu Indonesia, porsi waktu berhenti, dan hasil 6 bulan sesudah pemicu dibanding biasa.
+Batas: saham yang hilang dari bursa sebagian besar tidak ada; tanpa dividen.
+HASIL:
+ Indonesia, tetap jalan +15,6%/th terdalam -51%. A +15,9 / -36 (mengalahkan acak: hasil 81%, kedalaman 91%); B +17,0 / -36 (91%, 94%); C +18,3 / -31 (98%, 84%).
+ 11 bursa lain: hasil lebih baik A 5, B 7, C 6; penurunan lebih dangkal A 9, B 9, C 11.
+ Menurut syarat: LEBIH BAIK tidak ada yang lolos (C gagal di bursa lain: 6, perlu 8). PEREDAM: A dan B lolos, C tidak (84%, perlu 90%).
+UJI TEKAN (ditulis sesudah hasil utama, SEBELUM hasil uji tekan; hanya boleh menurunkan). A/B tetap PEREDAM bila semua:
+ T1 terlambat sebulan (tanda dipakai satu bulan kemudian): penurunan terdalam Indonesia tetap menyusut >=1/4 dan hasil berkurang paling banyak 1 poin.
+ T2 tanpa krisis 2008 (Januari 2008-Desember 2009 dibuang): penurunan Indonesia tetap menyusut >=1/4 dan menyusut di >=8 dari 11 bursa lain.
+ T3 orang dengan 10 saham acak dari daftar, tanda dari nilai portofolionya sendiri, 25 undian x 4 geseran: tengah penurunan terdalam menyusut >=1/4.
+HASIL UJI TEKAN (hasil per tahun / terdalam):
+ T1 GAGAL: terlambat sebulan A +14,2/-40 (menyusut 22%), B +16,3/-43 (16%); syarat 25%.
+ T2 GAGAL: tanpa 2008-2009 tetap jalan +18,1/-36; A +16,1/-36; B +17,8/-35. Lebih dangkal di bursa lain: A 5, B 6 dari 11.
+ T3 lolos: 10 saham, tengah terdalam -52 menjadi A -38, B -39.
+KEPUTUSAN: A dan B turun menjadi PEMBANDING. C juga PEMBANDING (gagal di uji utama). Aturan dekat puncak tidak diubah.
