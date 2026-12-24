@@ -6,6 +6,7 @@ Bukan saran pribadi: daftar ini hanya memakai aturan yang LOLOS uji mundur, deng
   3. Rebound: jenuh jual kuat + skor pendukung >= 2                                     -> jangka 10 hari (bukti lebih lemah)
   4. Fundamental lemah (skor < 0)                                                       -> hindari / pertimbangkan jual (RISIKO ambruk,
                                                                                            rata-rata tidak lebih buruk)
+  0. Sehari sesudah lonjakan (naik >= 7%, volume >= 5x; lonjakan.py)                    -> jangan membeli di harga buka besok (bukti paling akurat)
   5. Lonjakan gorengan 5 hari terakhir (>= +30%, volume >= 5x)                          -> hindari mengejar
 Perubahan sejak hari bursa sebelumnya dari arsip satu berkas per hari (`arsip_aturan/<tgl>.json`, ditulis awan saja;
 laptop menulis ke hasil/arsip_aturan_lokal agar git pull tidak bentrok). Halaman: hasil/aturan.html.
@@ -111,6 +112,8 @@ def main():
     hindar = [d for d in likuid if d.get("fl") == "lemah"]
     gor = lonjakan(cache, nama) if cache else []
     kode_gor = {g["k"] for g in gor}
+    import lonjakan as LJ
+    akhir, lj, lj_lalu = LJ.hitung(cache, nama) if cache else (tgl, [], []); kode_lj = {x["k"] for x in lj}
     for xs in (gab, beli, hindar):
         xs.sort(key=lambda d: (-(d.get("fp") or 0), d["k"]))
 
@@ -119,7 +122,7 @@ def main():
     folder_ars = os.path.join(FOLDER, "arsip_aturan") if awan else os.path.join(HASIL, "arsip_aturan_lokal")
     os.makedirs(folder_ars, exist_ok=True)
     kini = {"gabungan": [d["k"] for d in gab], "beli": [d["k"] for d in beli], "rebound": [d["k"] for d in reb],
-            "hindari": [d["k"] for d in hindar], "gorengan": [g["k"] for g in gor]}
+            "hindari": [d["k"] for d in hindar], "gorengan": [g["k"] for g in gor], "lonjakan": [x["k"] for x in lj]}
     json.dump({"tanggal": tgl, **kini}, open(os.path.join(folder_ars, f"{tgl}.json"), "w", encoding="utf-8"), ensure_ascii=False)
     semua_ars = set(glob.glob(os.path.join(FOLDER, "arsip_aturan", "20*.json"))) | set(glob.glob(os.path.join(HASIL, "arsip_aturan_lokal", "20*.json")))
     lama = sorted((p for p in semua_ars if os.path.basename(p)[:10] < tgl), key=os.path.basename)
@@ -163,7 +166,7 @@ border-radius:8px;padding:8px 12px;min-width:120px}.ringkas b{font-size:22px;dis
          '<p class="redup">Hanya aturan yang lolos uji mundur, hanya saham likuid (transaksi ≥ Rp1 M/hari). Ini keluaran aturan yang sama untuk semua saham, '
          '<b>bukan saran pribadi</b>: modal, tujuan dan risiko yang sanggup Anda tanggung tidak diketahui alat ini.</p>']
     o.append('<div class="ringkas">' + "".join(f'<div><b>{len(x)}</b>{nm}</div>' for x, nm in
-             ((gab, "gabungan terbaik"), (beli, "beli bertahap"), (reb, "rebound 10 hari"), (hindar, "hindari"), (gor, "lonjakan gorengan"))) + '</div>')
+             ((gab, "gabungan terbaik"), (beli, "beli bertahap"), (reb, "rebound 10 hari"), (hindar, "hindari"), (gor, "lonjakan gorengan"), (lj, "baru melonjak"))) + '</div>')
 
     # perubahan
     if sebelum:
@@ -206,6 +209,8 @@ border-radius:8px;padding:8px 12px;min-width:120px}.ringkas b{font-size:22px;dis
             if jenis == "reb":
                 al = [f"jatuh jauh di bawah rata-rata 20 hari ({angka(d.get('rz') or 0, 1)} σ), skor pendukung {d.get('rs')} dari 3"]
             catat = []
+            if d["k"] in kode_lj:
+                catat.append('<span class="neg">baru melonjak: jangan beli di harga buka besok</span>')
             if d["k"] in kode_gor:
                 catat.append('<span class="kun">baru melonjak seperti gorengan</span>')
             if jenis != "reb" and d.get("rb") in ("kuat", "jenuh"):
@@ -226,6 +231,7 @@ border-radius:8px;padding:8px 12px;min-width:120px}.ringkas b{font-size:22px;dis
         r.append('</table></div>')
         return "".join(r)
 
+    o.append(LJ.bagian(lj, lj_lalu, akhir, e, angka))
     o.append('<div class="kotak"><h3>1. Gabungan terbaik: bermutu + murah + fundamental kuat</h3>'
              '<div class="bukti"><b>Bukti:</b> di uji (laporan 2022–2025, mulai April 2023) golongan ini 12 bulan kemudian rata-rata +31% di atas saham biasa, '
              'menang 83%, <b>tetapi hanya ±10 saham</b> dan sebagian hasil dari beberapa saham yang naik ratusan persen. Bukti terkuat, sampel terkecil.</div>'
@@ -256,7 +262,7 @@ border-radius:8px;padding:8px 12px;min-width:120px}.ringkas b{font-size:22px;dis
     import ringkasan as RK
     with open(os.path.join(HASIL, "aturan.html"), "w", encoding="utf-8") as f:
         f.write(RK.halaman("Daftar aturan hari ini", "".join(o)))
-    print(f"Daftar aturan {tgl}: gabungan {len(gab)}, beli {len(beli)}, rebound {len(reb)}, hindari {len(hindar)}, gorengan {len(gor)}.")
+    print(f"Daftar aturan {tgl}: gabungan {len(gab)}, beli {len(beli)}, rebound {len(reb)}, hindari {len(hindar)}, gorengan {len(gor)}, baru melonjak {len(lj)} (dinilai {len(lj_lalu)}).")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,31 @@
+PROTOKOL PENCARIAN POLA NICHE (24 Des 2026, ditulis SEBELUM hasil). Pengguna: "pasti ada pola yang membuat beberapa saham mudah terlacak naik/turun dengan keakuratan tinggi ... meskipun niche sekali".
+TIGA MASA: CARI 2015-2019, SARING 2020-2022, BRANKAS 2023 s.d. 21 Des 2026 (dibuka SEKALI, hanya untuk pola yang lolos CARI + SARING). (Catatan: sebagian data brankas pernah dipakai uji lain; pola-pola ini belum.)
+Saham: median transaksi 60 hari >= Rp1 M, volume hari sinyal dan hari masuk > 0. Sinyal pada tutup hari t (+ bursa AS malam itu), masuk BUKA hari t+1, keluar TUTUP hari t+h, h = 1, 3, 5, 10, 20. Dividen ditambahkan kembali.
+NAIK  = untung bersih > 0 sesudah masuk 1 fraksi lebih mahal dan biaya 0,4%. TURUN = harga tutup t+h lebih rendah > 0,4% daripada buka t+1 (berguna untuk menjual / tidak membeli).
+A. GABUNGAN: +-95 keadaan (gerak, MA, RSI, volume, posisi tutup, batas auto-reject, puncak/dasar, harga, likuiditas, sektor, IHSG, S&P/EIDO/komoditas/rupiah malam itu, hari, bulan, dividen, libur panjang); semua 1, 2 dan 3 keadaan.
+   CARI: tepat >= 65%, n >= 60, >= 30 tanggal, >= 10 saham, satu bulan <= 25% kejadian. SARING: tepat >= 62%, n >= 25, >= 12 tanggal, >= 6 bulan.
+B. PER SAHAM: tiap saham x (1-2 keadaan) dan tiap saham x penggerak (komoditas, S&P, EIDO, rupiah, IHSG, 150 saham besar lain; gerak di atas 1,5 simpangan baku). CARI: tepat >= 72%, n >= 25, >= 8 bulan. SARING: >= 66%, n >= 12, >= 5 bulan.
+C. PASANGAN sesektor: log rasio menyimpang >= 2 simpangan baku 120 hari, kejadian berjarak >= 20 hari; yang murah mengungguli yang mahal > 0,8% dalam 20 hari. CARI: >= 72%, n >= 10. SARING: >= 66%, n >= 5.
+KEBETULAN: seluruh pencarian diulang 5 kali dengan hasil yang digeser waktunya (sinyal dipasangkan dengan hasil saham yang sama pada hari lain). Jumlah pola "lolos" di sana = jumlah yang diharapkan dari kebetulan.
+TERBUKTI di BRANKAS: tepat >= 60%, n >= 30 (A) / 12 (B) / 5 (C), >= 10 poin di atas semua saham pada tanggal yang sama (B: di atas kebiasaan saham itu sendiri), dan untuk NAIK rata-rata bersih > 0.
+Pola yang mirip (irisan kejadian > 50%) dihitung satu. Tidak ada ambang yang diubah sesudah hasil dilihat; yang gagal dilaporkan gagal.
+HASIL A/B/C (24 Des 2026, brankas dibuka sekali): NAIK 15 pola lolos CARI+SARING (kebetulan 0-3) -> 0 terbukti di brankas (51% vs biasa 45%). TURUN 256 (kebetulan 136-278) -> 77 terbukti (kebetulan 5-15): hampir semua satu keluarga,
+ "sesudah lonjakan bervolume": besoknya tutup < buka 65-75% vs biasa 49%. B per saham 849 lolos (kebetulan 559-1006), 152 terbukti (kebetulan 65-122): sebagian besar kebetulan, TIDAK dipakai. C pasangan: 2 lolos (kebetulan 1-3), 0 terbukti.
+TAMBAHAN D: DATA ASING (ditulis 24 Des SEBELUM hasil). Sumber: github.com/risan/saham-id data/idx/prices (ringkasan harian BEI 2020-2026: beli/jual asing, frekuensi, antrean penutupan, nego), hanya dipakai lokal, data mentah tidak diterbitkan.
+ Masa: CARI 2020-2022, SARING 2023-2024, BRANKAS 2025 s.d. 21 Des 2026. 20 keadaan baru (net asing 1/5/20 hari, beruntun, porsi asing, nilai per transaksi, frekuensi, antrean tutup, nego); hanya gabungan yang memuat sedikitnya satu keadaan baru.
+ (Volume antrean tidak ada di sumber; diganti: tanpa antrean jual, tanpa antrean beli, tutup di harga jual, jarak beli-jual >= 3 fraksi.)
+ Ambang, kebetulan (5 geseran), dan syarat TERBUKTI sama dengan keluarga A.
+HASIL D (24 Des 2026): NAIK 8 lolos, 2 terbukti (kebetulan 0) tetapi TIDAK kokoh saat ambang digeser: "asing memborong saham besar yang jatuh" 62% vs asing justru menjual 57% (jadi bukan karena asing), dan tanpa data asing 2013-2026 +0,8% (t bulan 0,8);
+ "nego besar sesudah naik" hanya di transaksi Rp1-3 M (236 kejadian, 58%), hilang di Rp1-10 M -> catatan pantauan, bukan aturan. TURUN 302 lolos, 87 terbukti (kebetulan 7-21): lagi-lagi lonjakan (frekuensi >=5x). Data resmi BEI 2025-2026: tutup<buka 72-73% vs 51%.
+TAMBAHAN E: AKURASI TINGGI "HARGA SEMPAT MENYENTUH" (ditulis 24 Des SEBELUM hasil; hipotesis turun -2% sudah terlihat di data BEI 2025-2026, jadi yang menentukan di sini adalah 2015-2022 dari Yahoo yang belum dilihat untuk sasaran ini).
+ Mesin & keadaan sama dengan keluarga A (tanpa data asing). Masuk buka t+1.
+ NAIK-S: harga tertinggi menyentuh +g% dari harga beli (g=2,3,5) dalam h hari (1,3,5,10,20); untung bersih = g-0,4% bila tersentuh, selain itu tutup hari ke-h -0,4%. TERBUKTI bila tepat >=80% DAN rata-rata bersih >0 DAN selisih >=8 dari biasa, di ketiga masa.
+ TURUN-S: harga terendah menyentuh -g% dari buka dalam h hari. TERBUKTI bila tepat >=85% dan selisih >=15 dari biasa, di ketiga masa (CARI n>=60, SARING/BRANKAS n>=25/30).
+ Peringatan yang harus ikut dilaporkan: "sempat menyentuh" yang akurat belum tentu untung; rugi yang jarang bisa lebih besar dari untung yang sering. Kebetulan = geseran waktu yang sama.
+HASIL E (24 Des 2026). Catatan: brankas dipakai untuk kedua kalinya (sasaran baru), jadi rapor nyata sesudah 24 Des yang menentukan.
+ TURUN-S: 208 pola lolos, 106 terbukti (kebetulan 0-1). Hampir semua = lonjakan + volume. Aturan paling sederhana (naik >=7%, volume >=5x; 2.462 kejadian, 497 saham): harga -2% di bawah buka besok muncul dalam 1/3/5/10 hari pada 84/90/92/94%
+  (semua hari 41/61/69/78), -5% dalam 10 hari 83% (51), -10% 57% (25); tiap tahun 2015-2026 10 hari = 89-97%; menang juga lawan saham segejolak (91-97 vs 71-88). 6% yang tidak pernah turun: 20 hari kemudian rata +35%.
+  Beli di buka rata +0,45% (tengah -6,4%), antre di -5% rata 0,00% (tengah -0,8%): menunggu = harga lebih murah hampir selalu, BUKAN rata-rata untung lebih besar.
+ NAIK-S: 192 lolos, 21 terbukti (kebetulan 0-3), tepat 85-93% menyentuh +2/+3% dalam 20 hari, TETAPI rata-rata bersih hanya +0,0..0,5% per 20 hari (untung kecil sering, rugi besar jarang; saham delisting tidak ada di Yahoo = angka terlalu bagus). Tidak dipasang.
+  Pantauan saja: naik >=50% 60 hari + volume 5 hari >=2x + sektor Energy -> +5% dalam 20 hari 93/83/89% vs 52/67/63, rata +3,0/+0,2/+1,9% (34 saham).
+KESIMPULAN: pola NAIK berakurasi tinggi yang juga menguntungkan BELUM ditemukan (harga, volume, sektor, global, asing, nego). Pola TURUN sesudah lonjakan nyata -> lonjakan.py, aturan dikunci 24 Des 2026.

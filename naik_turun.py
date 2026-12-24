@@ -42,6 +42,9 @@ def kotak(tk, sg, own, U):
 
 def main():
     J = json.load(open(os.path.join(HASIL, "gejolak_tingkat.json"))); U = json.load(open(os.path.join(FOLDER, "gejolak5.json"), encoding="utf-8")); n = kosong = 0
+    import lonjakan as LJ
+    from aturan_hari_ini import cache_terbaru
+    ch = cache_terbaru(); lj = {x["k"]: x for x in LJ.hitung(ch, hari=1)[1]} if ch else {}
     for p in glob.glob(os.path.join(HASIL, "emiten", "*.html")):
         h = open(p, encoding="utf-8").read()
         if "<!--NAIKTURUN-->" not in h:
@@ -52,9 +55,11 @@ def main():
         except Exception as g:
             print("  gagal", k, repr(g)); isi = ""
         n += bool(isi); kosong += not isi
+        if k in lj:
+            isi = LJ.kotak_kartu(lj[k]) + isi
         with open(p, "w", encoding="utf-8") as f:
             f.write(h.replace("<!--NAIKTURUN-->", isi))
-    print(f"Naik besar vs turun besar: {n} kartu terisi, {kosong} tanpa tingkat gejolak (tidak likuid atau riwayat kurang).")
+    print(f"Naik besar vs turun besar: {n} kartu terisi, {kosong} tanpa tingkat gejolak (tidak likuid atau riwayat kurang), {len(lj)} baru melonjak.")
 
 
 if __name__ == "__main__":
