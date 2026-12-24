@@ -169,7 +169,7 @@ POLA = [("gerak", "Batas gerak harga besok (semua saham likuid)", "besok harga t
         ("ara", "Tutup terkunci di batas atas (ARA)", "besok sempat ≥ 2% lebih tinggi daripada harga tutup", "97 / 94 / 93; harga resmi BEI 95 (1.723 kejadian)", "55 / 60 / 57", "terbukti", "naik"),
         ("arb", "Tutup terkunci di batas bawah (ARB)", "besok sempat ≥ 2% lebih rendah daripada harga tutup", "harga resmi BEI 2020–2026: 94 (8.816 kejadian), tiap tahun 90–98", "50", "terbukti", "turun"),
         ("arb_dalam", "ARB dengan volume ≤ 0,3 kali biasa, atau sudah 3 hari ARB beruntun (harga ≥ Rp124)", "besok sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 94 / 94 / 93 (2.007 kejadian)", "ARB lain 78 / 76 / 84", "terbukti", "turun"),
-        ("ipo", "Saham IPO baru: hari pertama tidak lagi terkunci ARA", "dalam 5 hari sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 89 / 88 / 91 (233 saham); bila hari itu tutup turun 98 / 92 / 92. Dalam 20 hari sempat ≥ 10% lebih rendah: 83 / 81 / 81 (biasa 37 / 46 / 50)", "60 (saham sama, hari lain)", "terbukti", "turun"),
+        ("ipo", "Saham IPO baru: hari pertama tidak lagi terkunci ARA", "dalam 5 hari sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 89 / 88 / 91 (233 saham); bila hari itu tutup turun 98 / 92 / 92. Dalam 20 hari sempat ≥ 10% lebih rendah: 83 / 81 / 81 (biasa 37 / 46 / 50)", "60 (saham sama, hari lain)", "calon", "turun"),
         ("lonjakan", "Naik ≥ 7% dengan volume ≥ 5 kali", "dalam 10 hari ada harga 2% di bawah harga buka besok", "92 / 94 / 96", "78", "terbukti", "turun"),
         ("calon", "Naik ≥ 15% sehari, volume < 5 kali", "dalam 10 hari ada harga 2% di bawah harga buka besok", "94 / 90 / 95", "82 / 86 / 87", "calon", "turun"),
         ("lepas", "Kemarin ARA, hari ini tutup turun", "dalam 5 hari sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 79 / 83 / 81 (727 kejadian; 2020–21 / 2022–23 / 2024–26)", "39 / 37 / 46", "calon", "turun"),
@@ -179,7 +179,7 @@ POLA = [("gerak", "Batas gerak harga besok (semua saham likuid)", "besok harga t
         ("luas", "Hanya ≤ 19% saham naik dalam sehari (panik)", "60 hari kemudian IHSG lebih tinggi", "71 / 73 / 67 (hanya 40 kejadian)", "56 / 62 / 53", "pembanding", "naik")]
 # hasil di harga sebelum 2011 yang tidak pernah dipakai mencari pola (PROTOKOL_buta.txt): (lulus True/False/None = sampel kecil, teks)
 BUTA = {"radar": (True, "90 (biasa 20), 448 kejadian"), "tenang": (True, "94 (biasa 52), 2.011 kejadian"), "gerak": (True, "95,0 / 95,0 tiap sisi, 2001–2010"), "ara": (True, "84 (biasa 44), 58 kejadian; hanya 38 dari 8 kejadian pada 2000–2005"), "arb": (None, "70, hanya 10 kejadian"), "arb_dalam": (None, "60, hanya 5 kejadian"),
-        "ipo": (None, "belum bisa diuji"), "lonjakan": (True, "86 (biasa 74), 446 kejadian"), "calon": (True, "92 (biasa 82), 247 kejadian; lulus tipis"), "lepas": (None, "58, hanya 26 kejadian"),
+        "ipo": (False, "78 (biasa 41), 95 saham IPO 2011–2019; 2 poin di bawah syarat"), "lonjakan": (True, "86 (biasa 74), 446 kejadian"), "calon": (True, "92 (biasa 82), 247 kejadian; lulus tipis"), "lepas": (None, "58, hanya 26 kejadian"),
         "pantul": (False, "69 (biasa 48), 2.011 kejadian; di bawah 80 tetapi jauh di atas biasa"), "energi": (False, "76 (biasa 73), 266 kejadian"), "ihsg": (False, "66 (biasa 56), 404 kejadian 1990–2010"), "luas": (None, "belum diuji")}
 MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembukaan Yahoo salah. Dengan harga resmi BEI hanya 38."),
         ("Asing memborong saham besar yang jatuh", "62", "Saat asing justru menjual pun 57; jadi bukan karena asing."),
@@ -205,6 +205,8 @@ MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembuk
         ("Ditutup di harga antrean jual dengan jarak antrean lebar: besok sempat −2%", "65 / 58 / 65", "Biasa 43 / 38 / 45. Wajar karena antreannya renggang; belum 80."),
         ("Anak usaha melonjak, induk yang diam menyusul (dan sebaliknya)", "setara biasa", "Sekitar 50 pasangan, 3.386 kejadian."),
         ("Bulan purnama dan bulan baru", "49–61", "Pembanding konyol, sengaja diuji. IHSG setara biasa, seperti seharusnya."),
+        ("Sesudah lonjakan, ARA, ARB, atau naik 2 kali lipat: kalah dari IHSG 3–12 bulan kemudian", "50–85", "Bergantung masanya. Kuat pada 2022–2023, tetapi hampir setara biasa pada masa lain."),
+        ("Saham paling tenang tidak pernah turun 30% dalam 6 bulan", "91 / 77 / 96", "Bagus kecuali saat krisis: yang dibeli pada 2020 hanya 24."),
         ("Saham bangun dari Rp50: besok sempat +2%", "65 / 53 / 71", "Jauh di atas biasa (26 / 21 / 44), tetapi belum 80 dan sulit diperjualbelikan."),
         ("Satu saham grup konglomerat melonjak, saudaranya menyusul", "setara biasa", "10 grup diuji; saudaranya tidak ikut naik di hari-hari berikutnya."),
         ("Harga pasar nego jauh di atas atau di bawah harga pasar", "setara biasa", "Tidak memberi petunjuk arah."),
@@ -368,6 +370,18 @@ def bagian_rights(cache, ang, akhir):
             '<p class="redup">Jadwal dari berita dan masih bisa berubah; cek pengumuman resmi di BEI. Hanya 17–24 kejadian per masa, di bawah syarat 30, jadi buktinya kuat tetapi sampelnya kecil. Pemegang saham yang tidak menebus haknya terdilusi; hitungan ini tidak memasukkan nilai haknya. Bukan saran.</p></div>')
 
 
+def bagian_jauh():
+    """risiko 1 tahun menurut gejolak + nasib IPO (PROTOKOL_jauh.txt); angka tetap, bukan hitungan harian"""
+    isi = "".join(f'<tr><td class="ki">{a}</td><td data-l="Sempat turun 30%">{x}</td><td data-l="Sempat turun 50%">{y}</td><td data-l="Sempat naik 50%">{z}</td></tr>' for a, x, y, z in (("Paling tenang (gejolak harian ≤ 3,1%)", "33 / 48 / 20", "7 / 21 / 4", "13 / 11 / 14"), ("Sedang (3,7–4,3%)", "39 / 44 / 41", "12 / 25 / 11", "20 / 26 / 24"), ("Paling liar (≥ 5,3%)", "47 / 49 / 64", "23 / 24 / 32", "38 / 41 / 40")))
+    ipo = "".join(f'<tr><td class="ki">{a}</td><td data-l="Kalah dari IHSG">{x}</td><td data-l="Nilai tengah">{y}</td><td data-l="Jatuh > 50%">{z}</td></tr>' for a, x, y, z in (("2003–2010 (72 saham)", "71", "−22%", "21"), ("2011–2019 (237 saham)", "56", "−9%", "10"), ("2020–2025 (270 saham)", "66", "−26%", "29")))
+    return ('<div class="kotak" id="jauh"><h3>Lebih jauh ke depan: 1 tahun</h3><p><b>Seberapa sering saham likuid sempat turun atau naik sejauh ini dalam setahun?</b> Dari 100 kejadian, dibeli pada 2012–2017 / 2018–2021 / 2022–2025:</p>'
+            f'<div class="gulir"><table class="at"><tr><th class="ki">Jenis saham</th><th>Sempat turun 30%</th><th>Sempat turun 50%</th><th>Sempat naik 50%</th></tr>{isi}</table></div>'
+            '<p>Bahkan saham paling tenang bisa jatuh 30% bila pasar krisis: dari yang dibeli pada 2020, hanya 24 dari 100 yang bertahan selama 6 bulan.</p>'
+            '<p><b>Membeli saham IPO di penutupan hari pertama, setahun kemudian</b> (dibanding IHSG):</p>'
+            f'<div class="gulir"><table class="at"><tr><th class="ki">Tahun IPO</th><th>Kalah dari IHSG (dari 100)</th><th>Nilai tengah</th><th>Jatuh lebih dari 50%</th></tr>{ipo}</table></div>'
+            '<p class="redup">Mirip lotere: sebagian besar kalah, segelintir melonjak sangat besar sehingga rata-ratanya tetap positif. Tidak ada pola 3–12 bulan yang lolos syarat; tabel ini hanya gambaran risiko. Saham yang sudah dihapus dari bursa tidak terhitung, jadi risiko sebenarnya lebih besar. Bukan saran.</p></div>')
+
+
 def belum_tutup(cache, akhir):
     """True bila harga hari terakhir diambil sebelum 16.15 WIB hari itu juga (24 Des 2026: data lokal 09.20 pernah terbaca sebagai penutupan)"""
     from datetime import datetime, timedelta, timezone
@@ -424,7 +438,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache))
+        o.append(bagian_kalender(cache)); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
