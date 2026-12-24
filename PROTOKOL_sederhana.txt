@@ -1,0 +1,17 @@
+PUTARAN KE-36 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna menyetujui: "Ya, bandingkan". Apakah "dekat puncak setahun" lebih baik daripada pilihan sederhana sesudah biaya, pajak dan dividen?
+PILIHAN:
+ P  dekat puncak terkunci, tiap bulan.
+ D  saham besar berdividen: dari 80 saham dengan nilai transaksi terbesar, yang membayar dividen di tiap 3 periode 12 bulan terakhir; sama berat; disusun sekali setahun.
+ B  80 saham terbesar, sama berat, disusun sekali setahun.
+ W  dekat puncak dengan HARAPAN WAJAR (putaran 35): rata-rata saham likuid + dividen + 0,08% per bulan.
+ DP deposito: bunga = BI Rate, pajak 20%.  SB SBN ritel: kupon = BI Rate + 0,75%, pajak 10% (sebelum 2021 15%).
+ I  IHSG tanpa dividen (hanya pembanding).
+ANGGAPAN: patokan yang ditemukan: deposito 12 bulan 6,61% (akhir 2017, BI Rate 4,25), 5,74% (Des 2023, BI Rate 6,00), bank besar paling tinggi 3,50% (Sep 2025, BI Rate 4,75); ORI027 6,65% dan ORI028 5,35% (BI Rate 5,75 dan 4,75). Jadi DP = BI Rate adalah nilai tengah, bukan data resmi. Dividen Yahoo, dipotong pajak 10%, dibelanjakan lagi; imbal satu kali >30% dibuang.
+MASA: BEI Mar 2021-2026 (bid/offer nyata + 0,15%/0,25%, termasuk delisting) dan Yahoo 2012-2026 (biaya tiap sisi 0,67% untuk P, 0,57% untuk D dan B, dari putaran 35; saham yang hilang sebagian besar tidak ada). 4 geseran.
+LEBIH BAIK bila P di atas D, DP dan SB di 4 dari 4 geseran pada KEDUA masa, DAN di atas SB pada >=70% jendela 36 bulan di masa 2012-2026. Dilaporkan juga: hasil per tahun, 12 bulan terburuk, penurunan terdalam.
+HASIL:
+KESALAHAN HITUNG: jalan pertama memberi D -100% di 2012-26 karena dividen sebelum harga tersedia ikut terbuang dari syarat 3 tahun, sehingga daftar kosong. Diperbaiki dan dijalankan ulang; hanya D yang berubah (BEI -3,0 -> -3,2).
+HASIL (24 Des 2026), per tahun bersih, 2012-26 (166 bulan) / BEI 2021-26 (69 bulan):
+ P +14,1/+19,4; W +5,3/+2,6; SB +5,6/+5,3; DP +4,5/+4,1; D +1,1/-3,2; B -0,1/-4,3; I (tanpa dividen) +1,3/-3,0.
+ 12 bulan terburuk 2012-26: P -36, W -48, D -50, B -52, I -42. P di atas D, DP, SB 4/4 geseran di kedua masa; di atas SBN 79% jendela 36 bulan (12 bulan 63%).
+ PUTUSAN: P LEBIH BAIK menurut syarat yang ditulis. TETAPI versi harapan wajar (W) di bawah SBN di kedua masa (36 bulan 52% dan 39%). Status aturan tetap PEMBANDING.

@@ -597,6 +597,17 @@ def bagian_wajar():
             '<p class="redup">Pembanding luar negeri berisi saham besar dan menengah, jadi taksiran ini cenderung hati-hati untuk saham kecil. Bukan saran.</p></div>')
 
 
+def bagian_sederhana():
+    """dekat puncak lawan deposito, SBN, saham berdividen (PROTOKOL_sederhana.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="sederhana"><h3>Lebih baik daripada deposito, SBN, atau saham berdividen?</h3><p>Hasil <b>per tahun</b> sesudah biaya, pajak, dan dividen:</p>'
+            + tb(("Pilihan", "2012–2026", "BEI 2021–2026, biaya nyata", "12 bulan terburuk"), (("\"Dekat puncak\", <b>hasil uji</b>", "+14,1%", "+19,4%", "−36%"), ("\"Dekat puncak\", <b>harapan wajar</b>", "+5,3%", "+2,6%", "−48%"), ("SBN ritel (perkiraan)", "+5,6%", "+5,3%", "+4%"), ("Deposito (perkiraan)", "+4,5%", "+4,1%", "+3%"), ("Saham besar rajin dividen", "+1,1%", "−3,2%", "−50%"), ("80 saham terbesar", "−0,1%", "−4,3%", "−52%"), ("IHSG, tanpa dividen", "+1,3%", "−3,0%", "−42%")))
+            + '<p><b>Dalam uji, aturan ini menang</b> atas semua pilihan di kedua masa, dan mengalahkan SBN pada 79 dari 100 masa 3 tahun sejak 2012.</p>'
+            '<p><b>Dengan <a href="#wajar">harapan yang wajar</a>, ia tidak lebih baik daripada SBN,</b> padahal pernah turun hampir separuh dalam setahun. Jadi seluruh keunggulannya bergantung pada apakah hasil uji itu berulang, dan itu belum terbukti.</p>'
+            '<p><b>Memegang saham besar begitu saja kalah dari deposito</b> pada kedua masa, termasuk yang rajin membayar dividen. Masa ini berakhir saat pasar jatuh, jadi hasilnya akan tampak lebih baik bila pasar pulih.</p>'
+            '<p class="redup">Anggapan: deposito = BI Rate dipotong pajak 20%; SBN ritel = BI Rate + 0,75% dipotong pajak 10% (15% sebelum 2021); dividen dipotong 10% lalu dibelanjakan lagi. Bukan data resmi tiap bulan. Data 2012–2026 tidak memuat sebagian besar saham yang sudah hilang dari bursa. Bukan saran.</p></div>')
+
+
 def bagian_kebetulan():
     """peluang kebetulan + lama pembuktian dekat puncak (PROTOKOL_kebetulan.txt); angka tetap, batas gugur DIKUNCI 24 Des 2026"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -714,7 +725,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_bedah()); o.append(bagian_negara2()); o.append(bagian_wajar()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_pilih5()); o.append(bagian_cicil()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_bedah()); o.append(bagian_negara2()); o.append(bagian_wajar()); o.append(bagian_sederhana()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_pilih5()); o.append(bagian_cicil()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
