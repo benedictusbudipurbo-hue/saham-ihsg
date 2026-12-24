@@ -1,0 +1,10 @@
+UJIAN BUTA (ditulis 24 Des 2026 SEBELUM data diambil). Semua pola saham dicari dan diuji pada 2011-2026. Harga sebelum 2011 belum pernah dilihat.
+Data: Yahoo range penuh, saham yang sudah tercatat sebelum 2010, tanggal kejadian s.d. 31 Des 2010; pemecahan saham dikembalikan agar fraksi dan batas harian benar. Saham yang sudah dihapus dari bursa tidak ada (bias).
+Definisi TIDAK diubah: ara, arb, arb_dalam, lepas (batas 35/25/20 simetris; 1 Sep 2008 - 31 Jan 2009 dibuang untuk pola ARA/ARB karena batas berubah-ubah), lonjakan, calon, pantul, energi, batas gerak (q dari 12 bulan sebelumnya), transaksi tengah 60 hari >= Rp1 M.
+Ambang lulus: ketepatan >= ambang asli (80%) DAN >= 10 poin di atas biasa (semua saham likuid pada tanggal yang sama). Batas gerak: 95 +-2 tiap sisi. n >= 30; kurang = "sampel kecil". Dilaporkan apa pun hasilnya, dan pola yang tidak lulus diberi tanda.
+HASIL (24 Des 2026): 340 saham, 92.390 hari-saham likuid, 2000-2010.
+ LULUS: batas gerak besok 95,0/95,0 (per tahun 92,8-96,9; terburuk bulan 82, Sep 2008), 5 hari 94,9/94,2 (terburuk 65); ara 84,5 vs 44,0 (n58; 2000-05 hanya 38% dari 8); lonjakan 86,3 vs 74,0 (n446); calon 91,9 vs 81,9 (n247, tipis).
+ GAGAL: energi 76 vs 73; pantul 69 vs 48 (ambang 80 tidak tercapai); IHSG +1,8%: 66 vs 56 (n404, 1990-2010).
+ SAMPEL KECIL: arb 70% n10; arb_dalam 60% n5; lepas 58% n26.
+ Batas IHSG 1996-2010: besok 95,8/94,7; 5 hari 96,8/95,5: lulus.
+ Belum diuji: ipo, luas, rights, IPO anak.
