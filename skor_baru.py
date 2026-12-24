@@ -151,18 +151,47 @@ def alasan(z, h, W):
     return ", ".join(ALASAN[c][1 if r > 0 else 0] for _, c, r in x)
 
 
+def pasar_biasa(H):
+    """Skor pasar biasa (calon, bobot_biasa.json dikunci 24 Des 2026, PROTOKOL_anomali.txt HD): hanya untuk hari ketika pasar TIDAK tegang.
+    -> (halaman, data arsip). Nilai nyata = 20% teratas dikurangi rata-rata saham likuid, 20 hari, hanya hari sejak dikunci."""
+    import pasar_tegang as PT
+    I = [x for x in json.load(open(max(glob.glob(os.path.join(FOLDER, "cache", "20*", "IHSG_15th.json"))))) if x.get("c")]; c = [x["c"] for x in I]; ix = {x["t"]: i for i, x in enumerate(I)}
+    w = list(json.load(open(os.path.join(FOLDER, "bobot_biasa.json")))["20"].values()); akhir = max(H); tg, g, b, d = PT.rinci(c, ix.get(akhir, len(c) - 1))
+    atas = lambda t: sorted(H[t], key=lambda z: -sum(p * q for p, q in zip(w, z["r"])))[:len(H[t]) // 5]; R = {True: [], False: []}
+    for t in H:
+        if t >= "2026-12-24" and t in ix:
+            y = [z["y"][20] for z in H[t] if z["y"][20] is not None]; a = [z["y"][20] for z in atas(t) if z["y"][20] is not None]
+            if len(y) >= 50 and a:
+                R[PT.rinci(c, ix[t])[0]].append(sum(a) / len(a) - sum(y) / len(y))
+    pk = lambda x, n=1: f"{x:+.{n}f}".replace(".", ",").replace("-", "−"); xs = atas(akhir)
+    o = [f'<div class="kotak" id="biasa"><h3>Keadaan pasar: {"tegang" if tg else "biasa"}</h3><p>Gejolak IHSG 20 hari {pk(g).lstrip("+")}% per hari (batas tegang {pk(b).lstrip("+")}%), dan IHSG {pk(d, 0)}% dari puncak setahun (batas −15%).</p>'
+         '<p><b>Skor pasar biasa (calon).</b> Belajar hanya dari hari ketika pasar tidak tegang. Dalam uji 2019–2026, 20% saham teratas unggul rata-rata 1,3% dalam 20 hari dari saham likuid lain saat pasar biasa, atau ±0,7% sesudah biaya. '
+         'Itu belum cukup kuat untuk disebut terbukti. Saat pasar tegang keunggulannya hilang (0,1%).</p>']
+    if tg:
+        o.append('<p><b>Sekarang pasar tegang, jadi daftar sahamnya tidak ditampilkan.</b> Daftar muncul sendiri bila keadaan kembali biasa.</p>')
+    else:
+        o.append('<p>20% teratas hari ini: ' + ", ".join(f'<a href="emiten/{e(z["k"])}.html">{e(z["k"])}</a>' for z in xs) + '. "Unggul" dibanding saham lain, bukan pasti naik.</p>')
+    n = {k: (f"{pk(100 * sum(v) / len(v))}% dari {len(v)} hari" if v else "belum ada hasil") for k, v in R.items()}
+    o.append(f'<p class="redup">Rapor nyata sejak 24 Des 2026: pasar biasa {n[False]}; pasar tegang {n[True]}. <a href="pembanding.html#anomali">Hasil uji</a>. Bukan saran.</p></div>')
+    return "".join(o), {"tegang": tg, "atas": [z["k"] for z in xs]}
+
+
 def main():
     H = hitung(); lbl = tulis_label(H); ts = sorted(H); akhir = ts[-1]; W = json.load(open(os.path.join(FOLDER, "bobot_skor.json")))
     pc = lambda x: f"{100 * x:.0f}%"; pk = lambda x, d=1: f"{x:.{d}f}".replace(".", ",")
     nm = {1: "1 hari", 5: "5 hari", 20: "20 hari"}
     nyata = {h: nilai(H, h, ts) for h in HS}
     kem = {h: next(((t, r) for t in reversed(ts) for r in [nilai(H, h, [t])] if r), None) for h in HS}
+    try:
+        hal_b, ars_b = pasar_biasa(H)
+    except Exception as x:
+        hal_b, ars_b = "", None; print("Pasar biasa gagal:", x)
     # arsip dikunci
     f = os.path.join(FOLDER, "arsip_skor") if os.environ.get("GITHUB_ACTIONS") else os.path.join(HASIL, "arsip_skor_lokal")
     os.makedirs(f, exist_ok=True); p = os.path.join(f, akhir + ".json")
     if not os.path.exists(p):
         json.dump({"t": akhir, "dibuat": datetime.now().isoformat(timespec="minutes"),
-                   "label": lbl["l"]}, open(p, "w"), indent=0)
+                   "label": lbl["l"], "biasa": ars_b}, open(p, "w"), indent=0)
     o = ["""<style>.sb{border-collapse:collapse;width:100%}.sb td,.sb th{padding:6px 8px;border-bottom:1px solid #30363d;text-align:right;font-size:13px}.sb .ki{text-align:left}
 .gulir{overflow-x:auto}.redup{color:#8b949e}.kotak{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;margin:14px 0}.kotak h3{margin:0 0 6px;font-size:18px}</style>""",
          '<nav><a href="index.html">&#8962; beranda</a> · <a href="rapor.html">rapor ramalan</a> · <a href="petunjuk.html">cara pakai</a></nav>',
@@ -177,6 +206,7 @@ def main():
         o.append(f'<tr class="redup"><td class="ki"></td><td>{pk(l[0])}%</td><td>{pk(l[1])}%</td><td>{pk(l[2])}%</td><td>{pk(l[3])}%</td><td class="ki">skor teknikal lama, uji yang sama</td></tr>')
     o.append('</table></div><p><b>Lebih tepat bukan berarti untung.</b> Rata-rata keunggulan 20% teratas di uji hanya '
              + ", ".join(f'+{pk(UJI[h][4], 2)}% ({nm[h]})' for h in HS) + ', di bawah biaya jual-beli ±0,4%. Pakai sebagai pertimbangan waktu untuk saham yang memang sudah dipilih, bukan alasan jual-beli harian.</p></div>')
+    o.append(hal_b)
     if kem[1]:
         t, r = kem[1]
         o.append(f'<div class="kotak"><h3>Label {t} → penutupan sesudahnya</h3><p>20% teratas ({r["n_atas"]} saham): <b>{pc(r["atas"])}</b> unggul, tebakan {pc(r["atas_biasa"])}. '

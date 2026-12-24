@@ -419,6 +419,18 @@ def bagian_gabungan():
             '<p class="redup">Saham yang dihapus dari bursa tidak terhitung. Bukan saran.</p></div>')
 
 
+def bagian_anomali():
+    """apakah uji gagal karena masa anomali (PROTOKOL_anomali.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="anomali"><h3>Bagaimana bila masa anomali diabaikan?</h3><p>Keunggulan 20% saham dengan skor teratas dibanding saham likuid lain, uji 2019–2026, sebelum biaya ±0,6%:</p>'
+            + tb(("Belajar dan diuji pada", "5 hari", "20 hari", "60 hari"), (("Semua hari", "+0,1%", "+0,3%", "+0,8%"), ("Tanpa jendela MSCI, FTSE/S&amp;P, LQ45", "+0,1%", "+0,2%", "+1,2%"), ("<b>Tanpa pasar tegang</b>", "+0,5%", "+1,3%", "+3,1%"), ("Skor yang sama, saat pasar tegang", "0,0%", "+0,1%", "−1,2%")))
+            + '<p><b>Ya, sebagian uji melemah karena masa anomali.</b> Penyebabnya terutama pasar tegang, bukan tanggal peninjauan indeks. Belajar tanpa masa tegang lebih baik daripada 96–100% percobaan yang membuang masa acak. Sesudah biaya hasilnya +0,7% (20 hari) dan +2,5% (60 hari), belum cukup kuat untuk disebut terbukti: <b>calon</b>. <a href="skor_baru.html#biasa">Keadaan pasar hari ini</a></p>'
+            '<p><b>Sejak MSCI membekukan Indonesia (28 Januari 2026), pola naik berbalik.</b> Rata-rata 20 hari sesudahnya:</p>'
+            + tb(("Pola", "Sebelum", "Sejak 28 Jan 2026"), (("Terkunci ARA", "+4,1%", "−11,3%"), ("Lonjakan volume besar", "+3,2%", "−9,6%"), ("Naik ≥ 15%", "−1,0%", "−10,2%"), ("ARB lanjutan", "−8,8%", "−13,9%")))
+            + '<p>Pola turun tetap bekerja di kedua masa. Pada masa biasa pun, tidak ada pola harga tunggal yang layak dibeli sesudah biaya.</p>'
+            '<p class="redup">Tegang = gejolak IHSG 20 hari termasuk 20% tertinggi dari 3 tahun sebelumnya, atau IHSG 15% di bawah puncak setahun. Pada 2026, 93% hari bursa tergolong tegang. Bukan saran.</p></div>')
+
+
 def bagian_jauh():
     """risiko 1 tahun menurut gejolak + nasib IPO (PROTOKOL_jauh.txt); angka tetap, bukan hitungan harian"""
     isi = "".join(f'<tr><td class="ki">{a}</td><td data-l="Sempat turun 30%">{x}</td><td data-l="Sempat turun 50%">{y}</td><td data-l="Sempat naik 50%">{z}</td></tr>' for a, x, y, z in (("Paling tenang (gejolak harian ≤ 3,1%)", "33 / 48 / 20", "7 / 21 / 4", "13 / 11 / 14"), ("Sedang (3,7–4,3%)", "39 / 44 / 41", "12 / 25 / 11", "20 / 26 / 24"), ("Paling liar (≥ 5,3%)", "47 / 49 / 64", "23 / 24 / 32", "38 / 41 / 40")))
@@ -487,7 +499,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
