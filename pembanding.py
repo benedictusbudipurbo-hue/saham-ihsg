@@ -249,6 +249,13 @@ def kotak_rights(r):
             f'Jadwal dari <a href="{e(r["sumber"])}">berita</a> dan bisa berubah. Sampelnya kecil dan ini bukan saran. <a href="../pembanding.html#rights">Rincian</a></p></div>')
 
 
+def awas_gerak(b, i, ex):
+    """batas 95% tidak berlaku sesudah kejadian besar (PROTOKOL_untung.txt EC)"""
+    z = kunci(b, i); g = b[i]["c"] / b[i - 1]["c"] - 1; v = sum(x.get("v") or 0 for x in b[i - 19:i + 1]) / 20
+    s = ("terkunci ARA", 61, 89) if z > 0 else ("terkunci ARB", 96, 84) if z < 0 else ("melonjak dengan volume besar", 82, 88) if .07 <= g < .36 and v and (b[i].get("v") or 0) >= 5 * v else ("ex rights issue", 98, 85) if ex == b[i]["t"] else None
+    return f'<div class="kotak"><h3 class="turun">Awas: batas gerak di bawah kurang bisa dipegang</h3><p>Hari ini saham ini {s[0]}. Sesudah kejadian seperti ini, besok harga tetap di bawah batas atas hanya pada <b>{s[1]} dari 100</b> kejadian, dan di atas batas bawah pada <b>{s[2]} dari 100</b> (hari biasa 95).</p></div>' if s else ""
+
+
 def kartu(cache, BG=None):
     n = 0; T = [x["t"] for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; aw = T[-11]      # kotak tampil sejak terjadwal sampai 10 hari bursa sesudah ex
     RI = {r["kode"]: r for r in csv.DictReader(open(os.path.join(F, "rights.csv"), encoding="utf-8")) if r["status"] == "jadwal" and r["tanggal_ex"] >= aw}
@@ -257,11 +264,12 @@ def kartu(cache, BG=None):
         h = open(p, encoding="utf-8").read(); k = os.path.basename(p)[:-5]
         if "<!--BATAS-->" not in h:
             continue
-        isi = ""
+        isi = aw_g = ""
         try:
             b = [x for x in json.load(open(os.path.join(cache, k + "_15th.json"))) if x.get("c")][-62:]; z = kunci(b, len(b) - 1) if len(b) > 60 and nilai_tr(b, len(b) - 1) >= 1e9 else 0
             if z:
                 isi = kotak_batas(z, {"t": b[-1]["t"], "r": b[-1]["c"] / b[-2]["c"] - 1}, k, z < 0 and arb_dalam(b, len(b) - 1)); n += 1
+            aw_g = awas_gerak(b, len(b) - 1, RI.get(k, {}).get("tanggal_ex")) if len(b) > 30 else ""
         except Exception:
             pass
         if k in RI:
@@ -269,7 +277,7 @@ def kartu(cache, BG=None):
         if BG and k in BG[1] and BG[1][k][0] == T[-1]:
             w = BGR.batas_saham(BG[0], BG[1][k])
             if w:
-                isi += kotak_gerak(BG[1][k], w, PP.get(k, ""))
+                isi += aw_g + kotak_gerak(BG[1][k], w, PP.get(k, ""))
         with open(p, "w", encoding="utf-8") as f:
             f.write(h.replace("<!--BATAS-->", isi))
     return n
@@ -370,6 +378,17 @@ def bagian_rights(cache, ang, akhir):
             '<p class="redup">Jadwal dari berita dan masih bisa berubah; cek pengumuman resmi di BEI. Hanya 17–24 kejadian per masa, di bawah syarat 30, jadi buktinya kuat tetapi sampelnya kecil. Pemegang saham yang tidak menebus haknya terdilusi; hitungan ini tidak memasukkan nilai haknya. Bukan saran.</p></div>')
 
 
+def bagian_untung():
+    """akurat belum tentu untung (PROTOKOL_untung.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="untung"><h3>Akurat belum tentu untung</h3><p>Data resmi BEI 2020–21 / 2022–23 / 2024–26, beli di harga rata-rata besoknya. Di BEI ritel tidak bisa mengambil untung dari harga turun, jadi pola turun dipakai untuk <b>tidak membeli</b> dan untuk <b>memikirkan keluar</b>.</p>'
+            '<p><b>Contoh: saham jatuh ≥ 15%, dibeli, dijual saat +8% atau pada hari ke-20.</b> Untung pada 70 / 66 / 76 dari 100 kejadian, tetapi rata-rata bersihnya −2,6 / −2,6 / 0,0%. Banyak untung kecil habis oleh sedikit rugi besar (5% terburuk: −35 sampai −41%).</p>'
+            '<p><b>Bila tetap dibeli atau dipegang 20 hari sesudah pola turun</b> (rata-rata, sebelum biaya):</p>'
+            + tb(("Pola", "Hasil", "Saham likuid biasa"), (("ARB lanjutan", "−10,1 / −9,7 / −9,8%", "+3,2 / −0,1 / −0,3%"), ("Terkunci ARB", "−2,8 / −6,2 / −2,7%", "+2,9 / −0,4 / −0,1%"), ("Jatuh ≥ 15% dalam 5 hari", "−3,4 / −4,2 / −0,8%", "+3,5 / −0,1 / −0,6%")))
+            + '<p><b>Sebagai tanda keluar:</b> sesudah ARB lanjutan, 45 dari 100 pemegang harus menunggu lebih dari sehari sampai ada pembeli. Bila baru bisa keluar saat itu, 20 hari berikutnya saham itu rata-rata +0,2 / −3,9 / −0,8%. Jadi sebagian besar kerugian sudah terjadi sebelum bisa keluar; tidak ada tanda keluar yang lolos syarat.</p>'
+            '<p class="redup">Per jam (215 saham, Des 2023–Des 2026): tidak ada jam yang harganya lebih baik secara berarti (beda kurang dari 0,1%), dan arah jam pertama tidak menentukan sisa hari. Bukan saran.</p></div>')
+
+
 def bagian_jauh():
     """risiko 1 tahun menurut gejolak + nasib IPO (PROTOKOL_jauh.txt); angka tetap, bukan hitungan harian"""
     isi = "".join(f'<tr><td class="ki">{a}</td><td data-l="Sempat turun 30%">{x}</td><td data-l="Sempat turun 50%">{y}</td><td data-l="Sempat naik 50%">{z}</td></tr>' for a, x, y, z in (("Paling tenang (gejolak harian ≤ 3,1%)", "33 / 48 / 20", "7 / 21 / 4", "13 / 11 / 14"), ("Sedang (3,7–4,3%)", "39 / 44 / 41", "12 / 25 / 11", "20 / 26 / 24"), ("Paling liar (≥ 5,3%)", "47 / 49 / 64", "23 / 24 / 32", "38 / 41 / 40")))
@@ -438,7 +457,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
