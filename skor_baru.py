@@ -99,7 +99,7 @@ def hitung():
         if len(xs) < 100:
             continue
         R = list(zip(*[rank([x[3][j] for x in xs]) for j in range(len(CIRI))]))
-        rows = [{"k": x[1], "c": x[2], "s": {}, "l": {}, "y": dict(zip(HS, x[4])), "r": r} for x, r in zip(xs, R)]
+        rows = [{"k": x[1], "c": x[2], "s": {}, "l": {}, "y": dict(zip(HS, x[4])), "r": r, "sg": x[3][6]} for x, r in zip(xs, R)]
         for h in HS:
             w = [W[str(h)][c] for c in CIRI]
             s = [sum(a * b for a, b in zip(w, r)) for r in R]; u = sorted(s); q = len(s) // 5
@@ -117,6 +117,8 @@ def tulis_label(H):
         json.dump(d, f)
     with open(os.path.join(HASIL, "skor_baru_nilai.json"), "w") as f:      # skor 20 hari untuk urutan portofolio program (latihan.py)
         json.dump({z["k"]: round(z["s"][20], 5) for z in H[t]}, f)
+    with open(os.path.join(HASIL, "gejolak_tingkat.json"), "w") as f:      # tingkat gejolak 0-4 antar saham likuid + gejolak harian (naik_turun.py)
+        json.dump({"t": t, "l": {z["k"]: [min(4, int((z["r"][6] + .5) * 5)), round(z["sg"], 5)] for z in H[t]}}, f)
     return d
 
 

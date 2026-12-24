@@ -946,6 +946,7 @@ def kartu(h, a, rs, rekan, ihsg_r3m, sk, anak=""):
 <div class="dua"><div class="kotak"><h4>Karakter dari sejarah harganya</h4>{blok_karakter(h)}</div>
 <div class="kotak">{blok_pembanding(h, rekan, rs, ihsg_r3m, a)}</div></div>
 {blok_skenario(sk, h)}
+<!--NAIKTURUN-->
 <!--PUNCAK-->
 <!--TEMBUS-->
 <!--SUASANA_KOTAK-->
