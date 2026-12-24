@@ -84,6 +84,7 @@ jobs:
           python kerja_bulanan.py || echo "Kerja bulanan gagal"
           python rapor_ramalan.py || echo "Rapor ramalan gagal"
           python buat_beranda.py
+          python menu.py || echo "Menu gagal"
           python label_halus.py || echo "Label halus gagal"
           mkdir -p situs && cp -r hasil/* situs/
       - name: Simpan rapor rebound dan arsip penutupan ke repo

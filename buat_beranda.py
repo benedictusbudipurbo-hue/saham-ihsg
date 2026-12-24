@@ -46,6 +46,16 @@ a{color:#58a6ff}
 .langkah a{font-weight:600}.kecil3{color:#8b949e;font-size:13px;display:block}
 .istilah dt{font-weight:600;margin-top:6px}.istilah dd{margin:0 0 4px 0;color:#c9d1d9}
 .lolos td:first-child{white-space:nowrap}
+.tanya{font-size:20px;margin:22px 0 10px}.pilihan{display:grid;gap:10px}
+.pilih{background:#161b22;border:1px solid #30363d;border-radius:12px;scroll-margin-top:10px}
+.pilih>summary{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;list-style:none;min-height:44px}
+.pilih>summary::-webkit-details-marker{display:none}.pilih>summary>i{font-style:normal;font-size:24px;width:32px;text-align:center}
+.pilih>summary>span{flex:1}.pilih>summary b{display:block;font-size:17px}.pilih>summary small{color:#8b949e;font-size:13.5px}
+.pilih>summary:after{content:"";width:9px;height:9px;border-right:2px solid #8b949e;border-bottom:2px solid #8b949e;transform:rotate(45deg);margin:0 6px 4px}
+.pilih[open]>summary:after{transform:rotate(-135deg);margin-bottom:-4px}.pilih[open]{border-color:#1f6feb}
+.dalam{padding:0 14px 14px}.dalam .akar{list-style:none;padding:0;margin:0}.dalam .akar li{border-top:1px solid #21262d;padding:10px 0}.dalam .akar a{font-weight:600;font-size:16px;display:inline-block;padding:2px 0}
+.dalam details{border-top:1px solid #21262d;padding:12px 0 0;margin-top:4px}.dalam details>summary{cursor:pointer;color:#58a6ff;font-weight:600}
+@media(min-width:900px){.pilihan{grid-template-columns:1fr 1fr;align-items:start}}
 """
 
 
@@ -76,50 +86,44 @@ def main():
             return ""
         return f'<li><a href="{u}">{teks}</a>' + (f'<span class="kecil3">{ket}</span>' if ket else "") + "</li>"
 
-    tutup = ('<div class="kotak"><h4>📋 Hasil penutupan bursa</h4><ul class="akar">'
-             + a("Daftar semua saham + filter, per hari bursa", "penutupan.html", "±880 saham: kecenderungan naik/turun/sideways, tembus MA50/MA200, transaksi, volume, tertinggi 52 minggu, sinyal. Hari-hari sebelumnya tetap tersimpan.")
-             + "</ul></div>") if ada("penutupan.html") else ""
+    def kelompok(id_, ikon, judul, ket, isi, buka=False):
+        """satu pilihan di beranda: ditekan, lalu isinya terbuka"""
+        return (f'<details class="pilih" id="{id_}"{" open" if buka else ""}><summary><i aria-hidden="true">{ikon}</i><span><b>{judul}</b><small>{ket}</small></span></summary>'
+                f'<div class="dalam">{isi}</div></details>')
 
-    pemula = f"""<div class="kotak analisa"><h4>🌱 Baru mulai? Ikuti 4 langkah ini</h4><ol class="langkah">
-{a("Baca petunjuk (5 menit)", "petunjuk.html", "Apa isi tiap halaman, arti sinyal, dan cara membaca kartu saham.")}
-{a("Daftar aturan hari ini: bisnis kuat, risiko tinggi, dan yang berubah", "aturan.html", "Hanya aturan yang lolos uji, alasan per saham dan kekuatan buktinya. Bukan saran pribadi.")}
-{a("Jangka mana yang masuk akal? Paket lengkap 1 hari sampai 12 bulan", "paket.html", "Pilih, masuk dan keluar diuji bersama, sesudah biaya, dibanding IHSG. Baca ini sebelum memakai daftar mana pun.")}
-{a("Latihan trading dengan uang pura-pura", "latihan.html", "Dipandu aturan program, lalu dibandingkan dengan portofolio program dan IHSG. Ada juga latihan cepat memakai grafik masa lalu.")}
-{a("Kerja bulanan: menjalankan aturan dekat puncak", "kerja_bulanan.html", "Isi modal dan jumlah saham, lalu lihat apa yang ditahan, dijual, dan dibeli beserta jumlah lotnya. Untuk latihan; aturannya belum terbukti.")}
-{a("Membaca candlestick, dan apakah polanya terbukti", "candle.html", "18 pola lilin dengan gambar dan hasil uji di BEI. Hammer ternyata terbalik.")}
-{a("Skor baru: saham yang cenderung unggul 1 / 5 / 20 hari", "skor_baru.html", "Lebih tepat dari skor teknikal lama (uji 2019–2026: 54–57% dibanding tebakan 47–50%), tetapi keunggulannya di bawah biaya jual-beli.")}
-{a("Rapor ramalan: seberapa tepat kemarin, dan per jangka waktu", "rapor.html", "Label tiap sore dicocokkan dengan harga sesudahnya (1 hari, 5 hari, 20 hari, 3 bulan, 12 bulan), selalu dibanding tebakan biasa.")}
-{a("Lihat suasana pasar hari ini", "takut_serakah.html", "Pasar sedang takut atau serakah? Dulu, pasar yang takut ekstrem biasanya naik dalam 12 bulan.")}
-{a("Lihat saham berpotensi 12 bulan", "potensi.html#h250", "20 saham dengan alasan dan perkiraan harga. Jangka 12 bulan paling teruji.")}
-{a("Buka kartu sahamnya", "emiten/index.html", "Ketik kode di kotak cari di atas. Baca Kesimpulan dan kotak Sekilas dulu.")}
-</ol><p class="redup">Aturan emas: sebar ke banyak saham, masuk bertahap, dan jangan pakai uang yang dibutuhkan dalam 1–2 tahun.</p></div>"""
+    def ul(*xs):
+        return '<ul class="akar">' + "".join(xs) + "</ul>"
 
-    investor = f"""<div class="kotak"><h4>📈 Investor</h4><p class="redup">Simpan 6 bulan sampai bertahun-tahun.</p><ul class="akar">
-{a("Daftar aturan hari ini", "aturan.html", "Gabungan terbaik, beli bertahap (fundamental kuat), hindari (fundamental lemah), lonjakan gorengan, dan perubahan sejak kemarin.")}
-{a("Saham berpotensi 6 dan 12 bulan", "potensi.html#h250", "Skor dari faktor yang lolos uji 15 tahun + fundamental + perkiraan harga.")}
-{a("Mercy harga bemo (bermutu tapi murah)", "salah_harga.html#daftar", "Nilai wajar sederhana, margin aman, dan tanda jebakan nilai. Uji baru 3 tahun.")}
-{a("⭐ Gabungan terbaik: bemo + fundamental kuat", "emiten/index.html#fm=bemokuat&u=ma-", "Gabungan yang paling unggul di uji (tetapi baru 10 saham). Tombol kedua: + sedang terkoreksi.")}
-{a("Mudah keluar: ukuran posisi per saham", "emiten/index.html#u=t-", "Di tiap kartu: berapa besar posisi yang bisa dijual habis dalam 3 hari tanpa merusak harga, plus cara keluarnya. Di jelajah: filter «Mudah keluar min Rp jt».")}
-{a("Filter Mercy harga bemo di jelajah saham", "emiten/index.html#fm=bemo&u=ma-", "Bisa digabung dengan filter lain, mis. sinyal atau dividen.")}
-{a("Dividen tertinggi dan konsisten", "dividen.html", "Tekan tombol «Tinggi + konsisten». Perhatikan kolom Tanda.")}
-{a("Bisnis kuat (fundamental kuat)", "emiten/index.html#ff=kuat&u=fp-", "Lebih jarang jatuh dalam menurut uji; belum terbukti lebih untung.")}
-{a("Pola 15 tahun: peristiwa, asing, gorengan, ke depan", "pola.html", "Naik-turun besar IHSG dihubungkan dengan aturan BEI/OJK, MSCI, geopolitik dan kebijakan; pola yang diuji ulang tiap bulan dan sebaran sejarah ke depan.")}
-{a("Pelajaran makro: The Fed, BI, rupiah, komoditas", "makro.html", "Ketat atau longgarnya uang sekarang (BI-Rate dibanding inflasi), dan saham yang peka terhadap minyak. Untuk memahami risiko, bukan meramal.")}
-{a("Hindari: fundamental lemah", "emiten/index.html#ff=lemah", "Kelompok yang paling sering ambruk dalam uji.")}
-</ul></div>"""
+    mulai = ('<div class="kotak analisa"><h4>Baru pertama kali?</h4><ol class="langkah">'
+             + a("Baca petunjuk", "petunjuk.html", "Sekitar 5 menit.")
+             + '<li><b>Ketik kode saham yang Anda kenal</b><span class="kecil3">Di kotak cari di atas. Baca dulu bagian Kesimpulan dan Sekilas.</span></li>'
+             + a("Coba dengan uang pura-pura", "latihan.html", "Jangan mulai dengan uang sungguhan.") + "</ol></div>")
 
-    trader = f"""<div class="kotak"><h4>⚡ Trader</h4><p class="redup">Hari, minggu, sampai 3 bulan.</p><ul class="akar">
-{a("🎯 Rencana transaksi: target dulu atau stop dulu", "rencana.html", "Isi harga beli, stop dan target: keluar peluangnya, biaya, dan jumlah lot sesuai batas rugi Anda. Hitungan risiko, bukan ramalan arah.")}
-{a("Ramalan pagi dari pasar AS semalam", "pagi.html", "ELSA, INCO, MEDC, ANTM dan IHSG: dihitung tiap subuh, hanya menyala saat pasar AS bergerak tajam. Ada rapor nyata.")}
-{a("Rapor semua pola + efek aturan pemerintah", "pembanding.html", "Pola terbukti, calon, dan pembanding dinilai tiap hari. Ada kalender aturan yang akan berlaku.")}
-{a("Arah harga 3 bulan + batas harga", "emiten/index.html#fh=cenderung%20naik&u=pn-", "Lihat batas «tembus = tanda naik, tutup di bawah = tanda turun» di tiap kartu.")}
-{a("Skenario Bull/Base/Bear + rapor ketepatan", terbaru("skenario_*.html") or "", "Saham pantauan dan kandidat hari ini.")}
-{a("Saham berpotensi 3 bulan", "potensi.html#h63", "Hati-hati: untuk 3 bulan hampir setara tebakan.")}
-{a("↺ Potensi rebound teknikal (1-4 minggu)", "rebound.html", "Saham jenuh jual hari ini + uji 15 tahun + rapor nyata harian. Hanya jenuh jual kuat dengan skor pendukung 2-3 (likuid, pasar ikut panik, di atas MA200) yang lolos; efeknya kecil (±+1% dalam 10 hari).")}
-</ul><p class="redup">Jujur dari uji mundur: arah harga jangka pendek di BEI nyaris tak bisa ditebak. Pakai batas harga dan
-perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"""
+    cari = ul(a("Semua saham", "emiten/index.html", "Saring sendiri menurut industri, harga, dividen, dan lainnya."),
+              a("Dividen tinggi dan rajin", "dividen.html", "Tekan tombol «Tinggi + konsisten»."),
+              a("Bagus tapi murah", "salah_harga.html#daftar", "«Saham mercy harga bemo»: bisnis bermutu dengan harga di bawah taksiran wajarnya."),
+              a("Bagus, murah, dan keuangannya kuat", "emiten/index.html#fm=bemokuat&u=ma-", "Gabungan terbaik di uji, tetapi baru dari 10 saham."),
+              a("Keuangan kuat", "emiten/index.html#ff=kuat&u=fp-", "Lebih jarang jatuh dalam. Belum terbukti lebih untung."),
+              a("Berpotensi 6 sampai 12 bulan", "potensi.html#h250", "20 saham dengan alasan dan perkiraan harga."),
+              a("Dekat harga tertinggi setahun", "skor_baru.html#puncak", "Pola naik terbaik di uji kita. Belum terbukti sesudah biaya."),
+              a("Sebaiknya dihindari", "emiten/index.html#ff=lemah", "Keuangan lemah: kelompok yang paling sering ambruk."))
+    pasar = ul(a("Hasil bursa hari ini", "penutupan.html", "Semua saham: naik atau turun, tembus MA50 dan MA200, volume. Hari sebelumnya juga tersimpan."),
+               a("Yang berubah hari ini", "aturan.html", "Saham yang bisnisnya kuat, yang berisiko tinggi, dan perubahannya sejak kemarin."),
+               a("Pasar sedang takut atau serakah?", "takut_serakah.html", "Satu angka dari 0 sampai 100."),
+               a("Kabar pagi dari pasar Amerika", "pagi.html", "Pengaruhnya ke IHSG, ELSA, INCO, MEDC, dan ANTM."),
+               a("Suku bunga, rupiah, dan komoditas", "makro.html", "Untuk memahami risiko, bukan meramal."),
+               a("Peristiwa besar 15 tahun", "pola.html", "Apa yang membuat IHSG naik dan turun."))
+    hitung = ul(a("Hitung untung, rugi, dan jumlah lot", "rencana.html", "Isi harga beli, batas rugi, dan target. Keluar peluang dan lotnya."),
+                a("Berapa lama sebaiknya dipegang?", "paket.html", "Dari 1 hari sampai 12 bulan, sesudah biaya, dibanding IHSG."),
+                a("Berapa banyak yang mudah dijual lagi?", "emiten/index.html#u=t-", "Batas aman per saham supaya tidak terjebak."),
+                a("Perkiraan naik, biasa, dan turun", terbaru("skenario_*.html") or "", "Tiga kemungkinan harga untuk saham pilihan."),
+                a("Saham yang jatuh berlebihan", "rebound.html", "Kemungkinan memantul 1 sampai 4 minggu. Efeknya kecil."),
+                a("Arah harga 3 bulan", "emiten/index.html#fh=cenderung%20naik&u=pn-", "Hati-hati: hampir setara tebakan."))
+    latih = ul(a("Kerja bulanan", "kerja_bulanan.html", "Sekali sebulan: apa yang ditahan, dijual, dan dibeli, beserta lotnya. Paling mudah diikuti."),
+               a("Latihan trading", "latihan.html", "Beli dan jual kapan saja dengan uang pura-pura."),
+               a("Belajar membaca lilin (candlestick)", "candle.html", "18 bentuk dengan gambar, dan mana yang tidak terbukti."))
 
-    percaya = """<div class="kotak"><h4>🔍 Seberapa bisa dipercaya?</h4><div class="gulir"><table class="kpi lolos">
+    percaya = """<details><summary>Ringkasan hasil uji tiap alat</summary><div class="gulir"><table class="kpi lolos">
 <tr><th class="kiri">Alat</th><th class="kiri">Hasil uji 15 tahun</th></tr>
 <tr><td class="kiri">✅ Dividen tinggi</td><td class="kiri">Lolos: dividen ≥ 10% sekitar +8%/tahun di atas saham biasa</td></tr>
 <tr><td class="kiri">✅ Skor potensi 12 bln</td><td class="kiri">Lolos: +6% di atas saham biasa, risiko jatuh dalam lebih kecil</td></tr>
@@ -137,9 +141,15 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 <tr><td class="kiri">❌ Day trading tembus 15 menit pertama</td><td class="kiri">Hanya 57 hari data: rugi rata-rata 0,58% per transaksi sesudah biaya. Tidak dipakai</td></tr>
 <tr><td class="kiri">⚠️ Arah harga 3 bulan</td><td class="kiri">Hampir setara tebakan</td></tr>
 <tr><td class="kiri">❌ Elliott, Fibonacci, jejak volume</td><td class="kiri">Setara tebakan</td></tr>
-</table></div>""" + (f'<p><a href="uji_backtest.html">Lihat semua hasil uji mundur →</a></p>' if ada("uji_backtest.html") else "") + "</div>"
+</table></div></details>"""
+    bukti = ("<p><b>Tidak ada alat di sini yang bisa memastikan untung.</b> Bagian ini menunjukkan mana yang pernah lolos uji dan mana yang tidak.</p>"
+             + ul(a("Rapor semua pola", "pembanding.html", "Pola mana yang terbukti, calon, atau hanya pembanding. Ada juga kalender aturan pemerintah."),
+                  a("Lebih baik daripada deposito?", "pembanding.html#sederhana", "Dibandingkan dengan deposito, SBN, dan saham berdividen."),
+                  a("Seberapa tepat ramalan kemarin?", "rapor.html", "Dicocokkan dengan harga sebenarnya, tiap hari."),
+                  a("Skor harian saham", "skor_baru.html", "Cenderung unggul 1, 5, atau 20 hari. Keunggulannya di bawah biaya jual-beli."),
+                  a("Semua hasil uji mundur", "uji_backtest.html", "Untuk yang ingin memeriksa angkanya.")) + percaya)
 
-    istilah = """<details class="kotak"><summary><b>📖 Kamus singkat</b> (istilah yang sering muncul)</summary><dl class="istilah">
+    istilah = """<details><summary>Kamus singkat: arti istilah yang sering muncul</summary><dl class="istilah">
 <dt>Saham biasa</dt><dd>Median semua saham pada tanggal yang sama. "Lebih dari saham biasa" = lebih baik dari rata-rata pasar.</dd>
 <dt>MA200</dt><dd>Rata-rata harga 200 hari bursa (±10 bulan). Harga di atasnya = tren besar naik.</dd>
 <dt>Dividen 12 bulan (yield)</dt><dd>Dividen yang dibayar setahun terakhir dibagi harga sekarang.</dd>
@@ -154,7 +164,7 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 
     semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Daftar penutupan semua saham, per hari", "penutupan.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
              ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"), ("Mercy harga bemo (bermutu + murah)", "salah_harga.html"),
-             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Daftar aturan hari ini", "aturan.html"), ("Ramalan pagi dari pasar AS", "pagi.html"), ("Rapor semua pola + aturan pemerintah", "pembanding.html"), ("Rapor ramalan", "rapor.html"), ("Skor baru", "skor_baru.html"), ("Paket lengkap semua jangka", "paket.html"), ("Latihan trading", "latihan.html"), ("Membaca candlestick", "candle.html"), ("Pola 15 tahun IHSG", "pola.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
+             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Daftar aturan hari ini", "aturan.html"), ("Ramalan pagi dari pasar AS", "pagi.html"), ("Rapor semua pola + aturan pemerintah", "pembanding.html"), ("Rapor ramalan", "rapor.html"), ("Skor baru", "skor_baru.html"), ("Paket lengkap semua jangka", "paket.html"), ("Latihan trading", "latihan.html"), ("Kerja bulanan", "kerja_bulanan.html"), ("Potensi rebound teknikal", "rebound.html"), ("Membaca candlestick", "candle.html"), ("Pola 15 tahun IHSG", "pola.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
              ("Laporan harian seluruh IHSG (semua saham, juga yang kecil)", terbaru("laporan_*.html")),
              ("Skenario arah harga + rapor", terbaru("skenario_*.html")), ("Uji mundur lengkap", "uji_backtest.html"),
              ("Panduan investasi (sejarah 15 tahun)", terbaru("panduan_*.html"))]
@@ -165,12 +175,18 @@ perkiraan dasar/puncak untuk mengatur risiko, bukan untuk yakin arah.</p></div>"
 <form class="cari" onsubmit="var k=this.k.value.trim().toUpperCase();if(KODE.indexOf(k)>=0){{location.href='emiten/'+k+'.html'}}else{{location.href='emiten/index.html#cari='+encodeURIComponent(k)}};return false">
 <input name="k" list="dk" placeholder="Cari saham, mis. BBCA" autocomplete="off" aria-label="Kode saham"><button>Buka</button></form>
 <datalist id="dk">{''.join(f'<option value="{k}">' for k in kode)}</datalist>
-{tutup}
-{pemula}
-<div class="peran">{investor}{trader}</div>
-{percaya}
-{istilah}
-<details class="kotak"><summary><b>🗂 Semua halaman</b></summary><ul class="akar">{li}</ul></details>
+{mulai}
+<h2 class="tanya">Mau apa hari ini?</h2>
+<div class="pilihan">
+{kelompok("cari", "🔎", "Mencari saham", "Menurut dividen, harga murah, atau keuangan kuat", cari)}
+{kelompok("pasar", "📋", "Melihat kabar pasar", "Hasil bursa hari ini dan apa yang berubah", pasar)}
+{kelompok("hitung", "🧮", "Menghitung sebelum membeli atau menjual", "Risiko, jumlah lot, dan lama memegang", hitung)}
+{kelompok("latihan", "🎓", "Berlatih dengan uang pura-pura", "Tidak terhubung ke sekuritas", latih)}
+{kelompok("bukti", "⚖️", "Memeriksa seberapa bisa dipercaya", "Hasil uji yang jujur, termasuk yang gagal", bukti)}
+{kelompok("bantuan", "❓", "Bantuan", "Petunjuk, arti istilah, dan daftar semua halaman", ul(a("Petunjuk cara pakai", "petunjuk.html")) + istilah + f'<details><summary>Semua halaman</summary><ul class="akar">{li}</ul></details>')}
+</div>
+<p class="redup">Sebar ke banyak saham, masuk bertahap, dan jangan pakai uang yang dibutuhkan dalam 1–2 tahun.</p>
+<script>(function(){{function buka(){{var d=document.getElementById(location.hash.slice(1));if(d&&d.classList.contains('pilih')){{d.open=true;d.scrollIntoView()}}}}window.addEventListener('hashchange',buka);buka()}})();</script>
 <script>var KODE={json.dumps(kode)};</script>"""
     with open(os.path.join(HASIL, "index.html"), "w", encoding="utf-8") as f:
         f.write(RK.halaman("Analisa Saham IHSG", f"<style>{GAYA_B}</style>" + isi))
