@@ -518,6 +518,18 @@ def bagian_hemat():
             '<p class="redup">Biaya luar Indonesia dianggap 0,3% tiap sisi. Bukan saran.</p></div>')
 
 
+def bagian_kebetulan():
+    """peluang kebetulan + lama pembuktian dekat puncak (PROTOKOL_kebetulan.txt); angka tetap, batas gugur DIKUNCI 24 Des 2026"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="kebetulan"><h3>Apakah "dekat puncak" cuma kebetulan?</h3><p>Bila banyak aturan dicoba, selalu ada satu yang tampak hebat karena beruntung. Peluang keberuntungan murni menghasilkan pemenang sekuat ini, dari data Indonesia 2004–2026:</p>'
+            + tb(("Dihitung terhadap", "Sebelum biaya", "Sesudah biaya"), (("26 aturan sejenis", "0,5%", "<b>6,1%</b>"), ("100 aturan bebas (perkiraan kasar)", "5%", "21%")))
+            + '<p><b>Polanya sendiri kemungkinan nyata, tetapi untungnya sesudah biaya belum pasti.</b> Syaratnya di bawah 5% sesudah biaya dengan 26 aturan; hasilnya 6,1%, jadi belum lolos.</p>'
+            '<h3>Berapa lama sampai catatan nyata membuktikannya?</h3><p>Lama sekali: <b>sekitar 3 sampai 7 tahun</b>, bila keunggulannya sebesar di uji. Dalam jangka pendek hasilnya sebagian besar keberuntungan. Bahkan ketika aturan ini bekerja, sejarahnya kalah dari rata-rata saham pada:</p>'
+            + tb(("Sesudah", "Tampak kalah", "Batas gugur"), (("1 bulan", "36 dari 100", "belum dinilai"), ("3 bulan", "28", "−9,9%"), ("6 bulan", "23", "−11,8%"), ("12 bulan", "16", "−16,8%"), ("24 bulan", "11", "−15,4%")))
+            + '<p><b>Batas gugur dikunci 24 Des 2026.</b> Bila hasil nyata kumulatif terhadap rata-rata saham likuid lebih buruk daripada batas itu, aturan dinyatakan gugur. Batasnya adalah 5% hasil terburuk dalam sejarah. Jadi hasil pertama di akhir Januari belum bisa membuktikan maupun menggugurkan apa pun.</p>'
+            '<p class="redup">Dihitung sebelum biaya, sama seperti rapor nyatanya. Bukan saran.</p></div>')
+
+
 def bagian_anomali():
     """apakah uji gagal karena masa anomali (PROTOKOL_anomali.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -623,7 +635,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_kebetulan()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '

@@ -1,0 +1,14 @@
+PUTARAN KE-28 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Tidak mencari pola baru; mengukur seberapa besar temuan "dekat puncak" mungkin hanya kebetulan, dan berapa lama catatan nyata diperlukan.
+TA. PELUANG KEBETULAN SESUDAH BANYAK PERCOBAAN: 26 aturan sejenis (13 ciri x 20% teratas atau terbawah, tiap bulan, tanpa keluar), Indonesia Nov 2004-2011 + 2013-2018 + 2019-2026 (251 bulan, rata-rata 4 geseran). Ukuran: t selisih log bulanan lawan rata-rata saham likuid, bersih (biaya 0,3% tiap sisi) dan kotor.
+    Pembanding: 5000 ulangan bootstrap blok 6 bulan dari selisih yang rata-ratanya dibuat nol (bulan yang sama untuk semua aturan, supaya hubungan antar aturan terjaga); tiap ulangan diambil t TERTINGGI dari 26 aturan. p = porsi ulangan yang t tertingginya >= t dekat puncak.
+    Dihitung juga dengan 100 aturan bebas (perkiraan kasar semua percobaan putaran 20-27): p kasar = 1-(1-p tunggal)^100.
+    BUKAN KEBETULAN bila p bersih 26 aturan < 5%.
+TB. LAMA PEMBUKTIAN: dari sebaran selisih bulanan (kotor, seperti yang dinilai di situs): bulan yang diperlukan supaya t = 2 bila keunggulannya sama dengan uji, dan bila hanya separuhnya. Peluang aturan yang BENAR tampak kalah sesudah 1/3/6/12/24 bulan.
+TC. BATAS GUGUR untuk catatan nyata, dikunci sekarang: hasil kumulatif lawan likuid sesudah 3/6/12/24 bulan yang lebih buruk daripada 5% terburuk sejarah (jendela bergulir, semua geseran) = aturan dinyatakan GUGUR.
+HASIL:
+HASIL (24 Des 2026), 236 bulan yang ada di keempat geseran:
+ TA bersih: dekat puncak t 3,14 (+0,77%/bulan), t tertinggi acak 95% di bawah 3,22 -> p 26 aturan 6,1%: BELUM LOLOS (syarat <5%). p tunggal 0,24% -> 100 aturan bebas 21%. MA200 p 7,9%.
+ TA kotor: t 4,21 (+1,04%/bulan), p 26 aturan 0,5%, 100 aturan bebas 5%. Pola kemungkinan nyata; keuntungan sesudah biaya belum pasti.
+ TB: simpangan 4,8%/bulan; t=2 perlu 87 bulan (7,3 tahun; sejak 2013 39 bulan = 3,3 tahun), bila keunggulan separuh 13-29 tahun. Aturan yang benar tampak kalah (nyata bergulir) 36/28/23/16/11% sesudah 1/3/6/12/24 bulan.
+ TC BATAS GUGUR DIKUNCI (kumulatif lawan likuid, kotor): 3 bulan -9,9%, 6 bulan -11,8%, 12 bulan -16,8%, 24 bulan -15,4%.
+ KOREKSI: pernyataan putaran 20-27 bahwa hasil akhir Januari "yang menentukan" TERLALU KUAT; satu-dua bulan tidak membuktikan atau menggugurkan apa pun.
