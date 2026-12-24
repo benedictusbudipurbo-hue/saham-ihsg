@@ -422,7 +422,7 @@ def bagian_gabungan():
 def bagian_portofolio():
     """portofolio utuh skor pasar biasa (PROTOKOL_portofolio.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
-    return ('<div class="kotak" id="portofolio"><h3>Portofolio utuh: skor pasar biasa, tunai saat tegang</h3><p>Status: <b>calon kuat</b>. Tiap awal bulan pegang 20% saham likuid dengan skor teratas; bila pasar tegang, semuanya uang tunai. Sesudah biaya 0,3% tiap beli dan tiap jual:</p>'
+    return ('<div class="kotak" id="portofolio"><h3>Portofolio utuh: skor pasar biasa, tunai saat tegang</h3><p>Status: skornya <b>calon kuat</b>; aturan tunainya hanya <b>pembanding</b>, peredam risiko (<a href="#jumlah">koreksi</a>). Tiap awal bulan pegang 20% saham likuid dengan skor teratas; bila pasar tegang, semuanya uang tunai. Sesudah biaya 0,3% tiap beli dan tiap jual:</p>'
             + tb(("Cara", "Apr 2004–2011", "2019–21", "2022–23", "2024–26", "Turun terdalam 2019–26"), (("<b>Aturan portofolio</b>", "+628%", "+10%", "+15%", "+52%", "−25%"), ("Semua saham likuid, tunai saat tegang", "+274%", "−15%", "−8%", "+23%", "−41%"), ("IHSG dipegang", "+405%", "+6%", "+11%", "−28%", "−46%")))
             + '<p>Mengalahkan semua portofolio acak yang dicoba. Skornya belajar dari 2012–2018, jadi 2004–2011 belum pernah dipakainya. Tetap di atas IHSG saat biaya dinaikkan menjadi 1% tiap sisi (+19%), saham murah dibuang (+78%), atau 10 penyumbang terbesar dibuang (+31%); IHSG −16%.</p>'
             '<p><b>Kelemahannya:</b></p><ul style="margin:4px 0 8px 18px;padding:0"><li>Hasil sangat bergantung pada tanggal transaksi: +92%, +21%, +80%, atau +171% bila digeser 0, 5, 10, atau 15 hari bursa.</li><li>Keunggulan terhadap IHSG belum meyakinkan secara statistik (t 1,5; syarat 2). Pada 2004–2007 hanya setara IHSG.</li><li>Sekitar 45% isinya berganti tiap bulan, dan isinya bisa 40–50 saham.</li></ul>'
@@ -446,6 +446,19 @@ def bagian_terbawah():
             '<p>Aturan ini hanya untuk pasar biasa. Saat pasar tegang pada 2019–2021, saham skor terbawah justru memantul lebih tinggi daripada saham lain.</p>'
             '<p><b>Dana asing, jumlah transaksi, dan pasar nego (data BEI 2021–2026):</b> 0 dari 30 susunan lolos di pasar biasa. Yang terdekat, nilai per transaksi yang membesar, sebagian besar sudah tercakup dalam skor.</p>'
             '<p class="redup">Bukan saran jual atau beli.</p></div>')
+
+
+def bagian_jumlah():
+    """berapa saham perlu dipegang + kerapuhan aturan tunai (PROTOKOL_jumlah.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="jumlah"><h3>Berapa saham yang perlu dipegang?</h3><p>1.000 pemegang tiruan masing-masing memilih acak dari 20% skor teratas, 2019–2026, tunai saat pasar tegang, sesudah biaya:</p>'
+            + tb(("Jumlah saham", "Mengalahkan IHSG", "Tetap rugi", "Hasil tengah", "10% paling sial"), (("1 saham", "46 dari 100", "60 dari 100", "−25%", "−83%"), ("3 saham", "71", "37", "+27%", "−50%"), ("5 saham", "82", "28", "+40%", "−36%"), ("10 saham", "91", "16", "+56%", "−15%"), ("20 saham", "98", "8", "+71%", "+5%")))
+            + '<p>Dengan skor yang sama, satu saham lebih sering rugi daripada untung. <b>Dalam jendela 12 bulan, 20 saham pun hanya mengalahkan IHSG pada 57 dari 100</b> (saham likuid acak: 35). Pada 2004–2011 polanya lebih lemah: 5–20 saham mengalahkan IHSG pada 49–64 dari 100 di seluruh masa.</p>'
+            '<h3>Koreksi: tunai saat tegang meredam, bukan menambah hasil</h3>'
+            + tb(("Cara", "Hasil Nov 2004–2011", "Turun terdalam", "Hasil 2019–2026", "Turun terdalam"), (("Skor teratas, tidak pernah keluar", "+448%", "−45 s.d. −53%", "+107%", "−39 s.d. −44%"), ("<b>Skor teratas, tunai saat tegang</b>", "+307%", "−15 s.d. −32%", "+85%", "−23 s.d. −44%"), ("IHSG dipegang", "+310%", "−53 s.d. −58%", "−17%", "−42 s.d. −45%")))
+            + '<p>Rata-rata 4 tanggal beli, penurunan dihitung per bulan. Aturan tunai mengurangi hasil di kedua masa karena ikut melewatkan pantulan. Dibanding keluar pada bulan acak, ia lebih baik daripada 93 dan 86 dari 100 percobaan (syarat 90 di keduanya). Pada IHSG 1991–2003, yang belum pernah dipakai menyusun aturan ini, 82 dari 100.</p>'
+            '<p><b>Aturannya juga peka.</b> Dari 9 batas "tegang" yang dicoba, semuanya mengalahkan IHSG pada 2019–2026, tetapi hanya 3 pada 2004–2011. Jadi yang masih calon kuat adalah <b>skornya</b>; aturan tunai statusnya <b>pembanding</b> sebagai peredam risiko. Aturan yang dikunci tidak diganti supaya catatan nyatanya tetap jujur.</p>'
+            '<p class="redup">Hasil masa lalu dari data Yahoo. Bukan saran.</p></div>')
 
 
 def bagian_anomali():
@@ -553,7 +566,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_portofolio()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '

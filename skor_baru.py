@@ -166,7 +166,7 @@ def pasar_biasa(H):
     pk = lambda x, n=1: f"{x:+.{n}f}".replace(".", ",").replace("-", "−"); xs = atas(akhir)
     o = [f'<div class="kotak" id="biasa"><h3>Keadaan pasar: {"tegang" if tg else "biasa"}</h3><p>Gejolak IHSG 20 hari {pk(g).lstrip("+")}% per hari (batas tegang {pk(b).lstrip("+")}%), dan IHSG {pk(d, 0)}% dari puncak setahun (batas −15%).</p>'
          '<p><b>Skor pasar biasa (calon kuat).</b> Belajar hanya dari hari ketika pasar tidak tegang. Dalam uji 2019–2026, 20% saham teratas unggul rata-rata 1,3% dalam 20 hari dari saham likuid lain saat pasar biasa, atau ±0,7% sesudah biaya. '
-         'Saat pasar tegang keunggulannya hilang (0,1%). Aturan portofolionya: tiap awal bulan, pegang 20% teratas bila pasar biasa, uang tunai bila tegang (<a href="pembanding.html#portofolio">hasil uji dan kelemahannya</a>).</p>']
+         'Saat pasar tegang keunggulannya hilang (0,1%). Aturan portofolionya: tiap awal bulan, pegang 20% teratas bila pasar biasa, uang tunai bila tegang (<a href="pembanding.html#portofolio">hasil uji dan kelemahannya</a>). Uang tunai di sini meredam penurunan, bukan menambah hasil (<a href="pembanding.html#jumlah">rinciannya</a>).</p>']
     if tg:
         o.append('<p><b>Sekarang pasar tegang: menurut aturan ini posisinya uang tunai, jadi daftar sahamnya tidak ditampilkan.</b> Daftar muncul sendiri bila keadaan kembali biasa.</p>')
     else:

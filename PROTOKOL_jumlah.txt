@@ -1,0 +1,14 @@
+PUTARAN KE-22 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Aturan terkunci TIDAK diubah; yang diuji kerapuhannya dan cara memakainya.
+Semua dihitung bulanan (4 geseran tanggal 0/5/10/15), biaya 0,3% tiap sisi, tunai 0%. Masa Nov 2004-2011 dan 2019-2026.
+MA. BERAPA SAHAM? 1000 pemegang tiruan, tiap orang memegang N = 1, 3, 5, 10, 20 saham yang dipilih ACAK dari 20% skor teratas; saham dipertahankan selama masih di 20% teratas, sisanya diganti acak; tunai saat tegang. Ukuran: % orang yang mengalahkan IHSG dalam tiap jendela 12 bulan dan seluruh masa, % orang rugi seluruh masa, nilai 10% terburuk. Pembanding: N saham acak dari semua saham likuid, aturan sama. Deskriptif, tanpa lolos/gagal.
+MB. KERAPUHAN ARTI TEGANG: batas gejolak 70/80/90% x jarak puncak 10/15/20% (9 susunan; yang dikunci 80/15), ditambah hanya gejolak 80 dan hanya jarak 15. KOKOH bila >=8 dari 9 mengalahkan IHSG di KEDUA masa. Waktu keluar: susunan terkunci dibanding bulan tunai ACAK dengan jumlah sama (500 kali, saham tetap skor teratas); BERARTI bila mengalahkan >=90% di kedua masa.
+    Hasil susunan lain TIDAK dipakai untuk mengganti yang dikunci.
+MC. LUAR SAMPEL MURNI: IHSG 1991-2003 (belum pernah dipakai memilih arti tegang): pegang IHSG hanya saat tidak tegang lawan dipegang terus dan lawan bulan tunai acak (2000 kali), 4 geseran. BERARTI bila mengalahkan >=90% acak pada rata-rata 4 geseran; juga penurunan terdalam.
+HASIL:
+ TAMBAHAN MD (ditulis sesudah melihat bahwa "tanpa keluar" +448/+107 di atas aturan +307/+85; deskriptif): untuk skor teratas tanpa keluar, dengan tunai saat tegang, dan IHSG: hasil, penurunan terdalam bulanan, hasil per masa, dan menang tiap geseran.
+HASIL (24 Des 2026), rata-rata 4 geseran:
+ MA (2019-26) N=1/3/5/10/20: mengalahkan IHSG seluruh masa 46/71/82/91/98%, rugi 60/37/28/16/8%, 12 bulan 46/50/52/54/57%. 2004-11: 34/42/49/64/50%, 12 bulan 45-48%. Acak likuid 12 bulan 27-37%.
+ MB TIDAK KOKOH: 9 susunan mengalahkan IHSG 9/9 di 2019-26 tetapi hanya 3/9 di 2004-11 (yang dikunci +307 vs +310). Waktu keluar vs bulan acak 93% dan 86%: TIDAK LOLOS.
+ MC TIDAK LOLOS: IHSG 1991-2003, 82% vs acak; hasil di bawah dipegang terus di 4 geseran, penurunan lebih ringan (-27..-45 vs -59..-64).
+ MD: skor TANPA keluar +448 (dd -45..-53) dan +107 (-39..-44); dengan tunai +307 (-15..-32) dan +85 (-23..-44).
+ KESIMPULAN: keunggulan ada di SKOR, bukan di waktu keluar. Status: skor = CALON KUAT; tunai saat tegang = PEMBANDING (peredam risiko). Yang dikunci tidak diganti. Pernyataan putaran 16-17 "tunai saat tegang" sebagai sumber keunggulan DIKOREKSI.
