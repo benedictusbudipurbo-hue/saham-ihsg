@@ -39,7 +39,11 @@ jobs:
         env:
           KODE: ${{ inputs.kode }}
         run: python laporan_ihsg.py --tahun 15 --kode "$KODE"
+      - name: Data lebih baru daripada arsip?
+        id: segar
+        run: python cek_segar.py || echo "Pemeriksaan gagal, lanjut seperti biasa"
       - name: Simpan riwayat prediksi ke repo
+        if: steps.segar.outputs.segar != 'tidak'
         run: |
           git config user.name "analisa-harian"
           git config user.email "actions@users.noreply.github.com"
@@ -48,6 +52,7 @@ jobs:
           git pull --rebase -X theirs origin main || git rebase --abort
           git push || echo "Riwayat tidak terunggah (repo berubah di tengah jalan); halaman tetap diterbitkan."
       - name: Siapkan halaman
+        if: steps.segar.outputs.segar != 'tidak'
         run: |
           python skor_baru.py || echo "Skor baru gagal"
           python uji_backtest.py || echo "Uji mundur gagal"
@@ -77,6 +82,7 @@ jobs:
           python buat_beranda.py
           mkdir -p situs && cp -r hasil/* situs/
       - name: Simpan rapor rebound dan arsip penutupan ke repo
+        if: steps.segar.outputs.segar != 'tidak'
         run: |
           git add rebound_riwayat.csv
           git add arsip_penutupan || true
@@ -88,11 +94,13 @@ jobs:
           git pull --rebase -X theirs origin main || git rebase --abort
           git push || echo "Riwayat rebound tidak terunggah; halaman tetap diterbitkan."
       - uses: actions/upload-pages-artifact@v3
+        if: steps.segar.outputs.segar != 'tidak'
         with:
           path: situs
       # GitHub kadang belum menemukan berkas yang baru diunggah (23 Des 2026): coba lagi sampai 3 kali
       - name: Terbitkan (percobaan 1)
         id: terbit1
+        if: steps.segar.outputs.segar != 'tidak'
         continue-on-error: true
         uses: actions/deploy-pages@v4
       - name: Tunggu sebelum mencoba lagi

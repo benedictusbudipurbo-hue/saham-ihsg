@@ -1,0 +1,11 @@
+PROTOKOL UJI AKURASI KE-2 (24 Des 2026, ditulis SEBELUM hasil). Pertanyaan pengguna: "ada yang bisa diperbaiki keakuratannya?"
+Data, saham layak, hasil (tutup->tutup 1/5/20 hari), pembanding: sama dengan PROTOKOL_akurasi.txt. Periode 2019-2026 SUDAH pernah dibuka untuk skor sekarang, jadi bukan data yang benar-benar baru;
+karena itu semua model dilatih maju (bobot tahun Y hanya dari tanggal yang hasilnya selesai sebelum 1 Jan Y) dan syaratnya harus menang di sebagian besar tahun.
+M0 skor sekarang (13 ciri, bobot 2011-2018 beku). M1 = 13 ciri, bobot dilatih ulang tiap tahun. M2 = M1 + 12 ciri baru: gerak 2 hari, gerak 5 dan 20 hari dikurangi rata-rata sektornya, gerak harian tertinggi 20 hari,
+ gejolak 10/60 hari, porsi hari diam 60 hari, beta 120 hari ke IHSG, celah buka hari ini, jarak puncak 20 hari, jarak dasar 20 hari, transaksi 5/60 hari, kemencengan 60 hari.
+M3 = M2 + kuadrat semua peringkat + 5 interaksi dengan keadaan pasar (arah IHSG 20 hari x r5, r20, mom12, vol60, beta).
+Ridge 1% x n, tidak ada penyetelan. Urutan keputusan per jangka: M3, lalu M2, lalu M1; yang pertama lolos dipakai, sisanya tidak dicoba lagi.
+LOLOS bila 2019-2026: selisih IC berpasangan terhadap M0 t >= 2,5; rata-rata ketepatan (20% atas + 20% bawah) naik >= 1 poin; dan ketepatan lebih baik di >= 6 dari 8 tahun.
+Dilaporkan juga: 10% teratas/terbawah (lebih sedikit saham, lebih yakin) untuk M0 dan pemenang; selisih hasil rata-rata 20% teratas vs biaya 0,4%.
+HASIL: TIDAK ADA yang lolos, skor TIDAK diganti. M3 (55 ciri): ketepatan +0,6/+0,3/+0,5 poin (1/5/20 hari), t selisih IC 1,9/1,4/0,6. M2: +0,6/+0,3/+0,3, t 2,5/1,7/1,7. M1 (latih ulang tiap tahun): +0,5/+0,4/+0,7, t 2,1/1,9/3,1,
+menang 7/5/6 dari 8 tahun; semua di bawah syarat +1 poin. Kesimpulan: ciri harga/volume harian sudah mendekati batasnya (±53-57%); perbaikan berikutnya perlu data JENIS LAIN (broker/asing, free float), bukan rumus lain.
