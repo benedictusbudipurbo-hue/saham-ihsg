@@ -1,0 +1,16 @@
+PUTARAN KE-33 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam". Membedah dari mana untung "dekat puncak setahun" berasal. Aturan terkunci tidak diubah.
+Masa: 2004-2011, 2012-2018, 2019-2026 (Yahoo), dan BEI Mar 2021-2026 (termasuk saham delisting). 4 geseran, tiap bulan, hasil KOTOR lawan rata-rata saham likuid.
+UA. SEGELINTIR SAHAM? Buang dari SELURUH pasar (daftar dan pembanding) 5, 10, 20 saham yang paling naik di masa itu (dengan melihat ke belakang), susun daftar ulang. MENYEBAR bila sesudah membuang 20 saham unggulnya masih positif di 4 dari 4 masa DAN di atas >=95% dari 300 daftar acak yang sama besar dari pasar yang sama di >=3 dari 4 masa.
+    Dilaporkan juga: berapa saham menyumbang separuh keunggulan.
+UB. MENANGKAP YANG NAIK ATAU MENGHINDARI YANG JATUH? Porsi saham-bulan naik >=30% dan turun >=20% di daftar lawan di luar daftar; keunggulan bila hasil tiap saham-bulan dibatasi di -20..+30%; porsi yang mengalahkan rata-rata dan selisih tengah.
+UC. SAHAM BARU ATAU LAMA DI DAFTAR? Keunggulan menurut umur di daftar: bulan ke-1, 2-3, 4 ke atas.
+UD. DI SAHAM JENIS APA? Keunggulan di dalam tiap sepertiga gejolak 60 hari dan tiap sepertiga nilai transaksi (20% teratas dekat puncak di dalam kelompok lawan rata-rata kelompok).
+UB-UD deskriptif, tidak dipakai mengubah aturan. Status aturan TIDAK naik apa pun hasilnya; UA gagal = ditulis sebagai kelemahan utama.
+HASIL:
+HASIL (24 Des 2026), kotor per bulan lawan likuid, masa 2004-11 / 2012-18 / 2019-26 / BEI 21-26:
+ UA semua saham +0,61/+0,98/+1,29/+1,69 (t 0,8/2,7/3,0/3,8); tanpa 20 saham paling naik +1,05/+0,66/+1,14/+1,51 (t 1,2/1,9/2,8/3,6), di atas acak 100% di 4 dari 4. LOLOS = MENYEBAR.
+   Separuh keunggulan bersih dari 3/7/16/17 saham dari 149/235/521/513 (penyumbang saling meniadakan; angka ini wajar kecil).
+ UB jatuh >=20%: daftar 3,9/1,9/6,1/6,4% lawan luar 5,7/3,8/8,1/8,2%; naik >=30%: 3,7/2,4/5,6/5,7% lawan 4,2/2,3/4,5/4,3%. Dibatasi -20..+30%: +0,85/+0,86/+1,06/+1,38. Di atas rata-rata 49/50/48/48% lawan 43/44/41/41%.
+ UC umur 1 / 2-3 / 4+ bulan: +1,19/+1,33/-1,34; +1,63/+0,96/-0,02; +1,95/+1,52/+0,84; +2,12/+1,60/+1,29. Melemah searah 4 dari 4 (masa 3 dan 4 tumpang tindih). PEMBANDING, dilihat sesudah membedah.
+ UD gejolak rendah/tinggi: +0,08/+1,30; +0,52/+1,79; +0,68/+1,81; +0,95/+2,22. Nilai transaksi rendah/tinggi: +0,71/+0,14; +1,73/+0,57; +1,79/+0,63; +2,21/+0,89.
+ STATUS aturan tidak berubah (PEMBANDING, terkunci).
