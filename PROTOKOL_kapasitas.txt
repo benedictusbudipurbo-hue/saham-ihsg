@@ -1,0 +1,14 @@
+PUTARAN KE-37 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "dalami". Berapa rupiah yang bisa dipakai menjalankan "dekat puncak setahun" sebelum pesanan sendiri menghabiskan untungnya?
+Data: BEI resmi Mar 2021-2026 (delisting ikut), bid/offer penutupan + 0,15%/0,25%, 4 geseran. Kelompok: semua saham likuid; sisanya di luar 80 terbesar.
+Dampak pesanan (ANGGAPAN, bukan diukur; kedalaman antrean tidak ada di data): tiap beli dan jual menambah biaya c x gejolak harian 60 hari x akar(uang per saham / nilai transaksi harian tengah 60 hari). Bentuk akar lazim dipakai di pustaka; c = 1 sebagai dasar, 0,5 dan 2 sebagai batas. Pesanan selesai dalam 1 hari.
+Uang per saham: Rp1, 5, 10, 25, 50, 100, 250, 500 juta, 1 miliar.
+Ukuran: unggul bersih per bulan lawan rata-rata kelompok; hasil bersih per tahun (tanpa dividen). SBN sebagai patokan 5,3%/tahun (putaran 36).
+KAPASITAS (c=1) = uang per saham terbesar dengan unggul bersih positif di 4 dari 4 geseran dan t rata-rata >= 2. Dilaporkan juga uang per saham saat unggul bersih menjadi nol, dan porsi pesanan yang melebihi 10% transaksi sehari.
+Tambahan: unggul bersih yang sama bila keunggulan kotornya dipotong menjadi harapan wajar (kotor 0,59%, putaran 35).
+HASIL:
+HASIL (24 Des 2026), unggul bersih per bulan pada c=1, uang per saham Rp1/10/50/100/250/500/1000 juta:
+ Semua (50 saham, kotor 1,65, biaya tetap 0,51): +1,10/+1,03/+0,89/+0,78/+0,58/+0,34/+0,01 (t 2,6/2,4/2,1/1,8/1,3/0,8/0,0).
+ Di luar 80 terbesar (34 saham, kotor 2,04, biaya tetap 0,59): +1,39/+1,28/+1,08/+0,93/+0,63/+0,29/-0,19 (t 2,8/2,6/2,2/1,9/1,3/0,6/-0,4).
+ KAPASITAS c=1: Rp50 juta per saham di kedua kelompok; c=0,5: Rp100 / 250 juta; c=2: Rp10 juta. Nol pada Rp1.020 / 783 juta.
+ Harapan wajar (kotor 0,59): nol pada Rp4,7 juta per saham (semua); di luar 80 terbesar sudah rugi sebelum dampak.
+ BATAS: rumus dampak anggapan, satu masa, harga penutupan.
