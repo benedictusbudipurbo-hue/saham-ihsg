@@ -81,6 +81,7 @@ jobs:
           python paket.py || echo "Paket gagal"
           python candle.py || echo "Candle gagal"
           python latihan.py || echo "Latihan gagal"
+          python kerja_bulanan.py || echo "Kerja bulanan gagal"
           python rapor_ramalan.py || echo "Rapor ramalan gagal"
           python buat_beranda.py
           python label_halus.py || echo "Label halus gagal"

@@ -1,0 +1,68 @@
+<style>
+.lt{border-collapse:collapse;width:100%}.lt td,.lt th{padding:7px 5px;border-bottom:1px solid #30363d;text-align:right;font-size:14px}.ki{text-align:left!important}.gulir{overflow-x:auto}
+.redup{color:#8b949e}.pos{color:#3fb950}.neg{color:#f85149}.kun{color:#d29922}.kotak{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;margin:14px 0}.kotak h3{margin:0 0 8px;font-size:18px}.awas{border-color:#d29922}
+.tb{background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}.tb.utama{background:#1f6feb;border-color:#1f6feb}.tb.kecil{padding:5px 8px;font-size:12.5px;white-space:nowrap}
+.isian{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.isian label{font-size:12.5px;color:#8b949e;display:block}.isian input{width:100%;box-sizing:border-box;margin-top:3px;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:7px;padding:8px;font:inherit}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.angka div{background:#0d1117;border-radius:8px;padding:8px 10px}.angka span{display:block;font-size:11.5px;color:#8b949e}.angka b{font-size:17px}.baris{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+</style>
+<nav><a href="index.html">&#8962; beranda</a> · <a href="skor_baru.html#puncak">daftar dekat puncak</a> · <a href="pembanding.html#sederhana">hasil dan kelemahannya</a> · <a href="latihan.html">latihan trading</a></nav>
+<h2 style="font-size:24px;margin:8px 0">Kerja bulanan: menjalankan "dekat puncak setahun"</h2>
+<p class="redup">Untuk latihan. Tidak terhubung ke sekuritas dan tidak mengirim order. Catatan Anda hanya tersimpan di browser ini.</p>
+<div id="isi"></div>
+<p class="redup">Aturan ini belum terbukti: dalam uji ia menang, tetapi dengan harapan yang wajar hasilnya hanya setara SBN dengan risiko jauh lebih besar. Alat belajar, bukan saran membeli saham; program ini bukan penasihat berlisensi.</p>
+<script>
+(function(){
+var D=/*DATA*/null,KUNCI='saham.bulanan',BB=.0015,BJ=.0025,S=null,$=function(i){return document.getElementById(i)},gagalSimpan=false,yakin=false,pesan='';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function f(v,n){return (+v).toLocaleString('id-ID',{maximumFractionDigits:n||0})}
+function rp(v){return (v<0?'−':'')+'Rp'+f(Math.abs(Math.round(v)))}
+function tgl(t){var b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],x=t.split('-');return +x[2]+' '+b[x[1]-1]+' '+x[0]}
+function fraksi(h){return h<200?1:h<500?2:h<2000?5:h<5000?10:25}
+function simpan(){try{localStorage.setItem(KUNCI,JSON.stringify(S))}catch(e){gagalSimpan=true}}
+function sah(x){return x&&x.kas>=0&&x.n>=1&&x.pos&&typeof x.pos==='object'&&Array.isArray(x.log)}
+var mentah=null;try{mentah=localStorage.getItem(KUNCI)}catch(e){gagalSimpan=true}
+try{S=JSON.parse(mentah||'null')}catch(e){S=null}
+if(!sah(S)){S=null;if(mentah)pesan='Catatan lama tidak terbaca, jadi mulai dari awal.'}
+/* urutan acak tetap per pengguna per bulan: tidak bisa dikocok ulang sampai keluar saham yang disukai */
+function acak(k){var s=S.benih+'|'+D.kunci.slice(0,7)+'|'+k,h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return h>>>0}
+function nilai(){return S.kas+Object.keys(S.pos).reduce(function(a,k){return a+S.pos[k]*100*(D.s[k]?D.s[k][0]:0)},0)}
+function lewat(){return (S.lewati&&S.lewati.b===D.kunci.slice(0,7)&&S.lewati.k)||[]}
+/* rencana: sama dengan simulasi uji (tahan selama di daftar, kas dibagi rata ke tempat kosong) */
+function rencana(){
+ var di={},r={tahan:[],jual:[],beli:[],mahal:[],macet:[]},kas=S.kas;D.daftar.forEach(function(k){di[k]=1});
+ Object.keys(S.pos).sort().forEach(function(k){var x=D.s[k],lot=S.pos[k];if(di[k])r.tahan.push([k,lot]);else if(!x||!x[1]){r.macet.push([k,lot])}else{var h=Math.max(1,x[0]-fraksi(x[0])),u=lot*100*h*(1-BJ);kas+=u;r.jual.push([k,lot,h,u])}});
+ var kosong=Math.max(0,S.n-r.tahan.length-r.macet.length),lw=lewat(),C=D.daftar.filter(function(k){return !S.pos[k]&&lw.indexOf(k)<0&&D.s[k][1]}).sort(function(a,b){return acak(a)-acak(b)||(a<b?-1:1)});
+ r.kosong=kosong;
+ for(var i=0;i<C.length&&kosong>0;i++){var h=D.s[C[i]][0]+fraksi(D.s[C[i]][0]),lot=Math.floor(kas/kosong/(100*h*(1+BB)));if(lot<1){r.mahal.push(C[i]);continue}var u=lot*100*h*(1+BB);kas-=u;kosong--;r.beli.push([C[i],lot,h,u])}
+ r.kas=kas;r.sisa=kosong;return r}
+function tabel(j,B){return '<div class="gulir"><table class="lt"><tr>'+j.map(function(x,i){return '<th'+(i?'':' class="ki"')+'>'+x+'</th>'}).join('')+'</tr>'+B.join('')+'</table></div>'}
+function nm(k){return '<td class="ki"><b>'+esc(k)+'</b><br><span class="redup" style="font-size:12px">'+esc(D.s[k]?D.s[k][2]:'harga tidak tersedia')+'</span></td>'}
+function gambar(){
+ var h='';
+ if(D.gugur)h+='<div class="kotak awas"><h3 class="neg">Aturan ini sudah GUGUR</h3><p>Hasil nyatanya melewati batas gugur. Jangan dijalankan lagi. <a href="pembanding.html#penilai">Lihat penilaiannya</a>.</p></div>';
+ if(D.tegang)h+='<div class="kotak awas"><h3 class="kun">Pasar sedang tegang</h3><p>Dalam uji, keunggulan aturan ini hampir hilang pada masa seperti ini.</p></div>';
+ h+='<div class="kotak"><h3>'+(D.contoh?'Daftar contoh, '+tgl(D.kunci):'Daftar bulan ini, dikunci '+tgl(D.kunci))+'</h3><p>'+(D.contoh?'Daftar resmi pertama dikunci pada hari bursa pertama Januari 2027. Sampai saat itu daftarnya masih berubah tiap hari, jadi pakai halaman ini hanya untuk mengenal caranya, lalu mulai lagi pada Januari.':'Dikerjakan pada hari bursa berikutnya menjelang tutup. Sesudah itu biarkan sampai bulan depan.')+' Isinya '+D.daftar.length+' saham. Harga penutupan '+tgl(D.harga)+'.</p></div>';
+ if(gagalSimpan)h+='<p class="kun">Browser ini tidak mengizinkan penyimpanan, jadi catatan hilang bila halaman ditutup.</p>';
+ if(pesan)h+='<p class="pos">'+esc(pesan)+'</p>';
+ if(!S){h+='<div class="kotak"><h3>Mulai</h3><div class="isian"><label>Modal latihan (juta rupiah)<input id="modal" type="number" min="1" step="1" value="10"></label><label>Jumlah saham<input id="n" type="number" min="1" max="30" step="1" value="10"></label></div><p class="redup">Dalam uji, 5 saham adalah jumlah terkecil yang memenuhi syarat dan 10 lebih aman. Satu saham saja hampir seperti melempar koin.</p><p id="salah" class="neg"></p><div class="baris"><button class="tb utama" id="mulai">Buat rencana</button></div></div>';$('isi').innerHTML=h;
+  $('mulai').onclick=function(){var m=+$('modal').value,n=Math.floor(+$('n').value);if(!(m>=1&&m<=1e6)||!(n>=1&&n<=30)){$('salah').textContent='Isi modal minimal 1 juta dan jumlah saham 1 sampai 30.';return}S={modal:m*1e6,kas:m*1e6,n:n,pos:{},benih:Math.floor(Math.random()*1e9),lewati:null,log:[],mulai:D.harga};simpan();pesan='';gambar()};return}
+ var v=nilai(),r=rencana(),ada=r.jual.length+r.beli.length;
+ h+='<div class="kotak"><div class="angka"><div><span>Nilai sekarang</span><b>'+rp(v)+'</b></div><div><span>Sejak mulai</span><b class="'+(v>=S.modal?'pos':'neg')+'">'+(v>=S.modal?'+':'−')+Math.abs(100*(v/S.modal-1)).toFixed(1).replace('.',',')+'%</b></div><div><span>Kas</span><b>'+rp(S.kas)+'</b></div><div><span>Saham dipegang</span><b>'+Object.keys(S.pos).length+' dari '+S.n+'</b></div></div></div>';
+ h+='<div class="kotak"><h3>1. Jual: sudah keluar dari daftar</h3>'+(r.jual.length?tabel(['Saham','Lot','Perkiraan harga','Uang diterima'],r.jual.map(function(x){return '<tr>'+nm(x[0])+'<td>'+f(x[1])+'</td><td>'+f(x[2])+'</td><td>'+rp(x[3])+'</td></tr>'})):'<p class="redup">Tidak ada yang perlu dijual.</p>')+(r.macet.length?'<p class="kun">Tidak ada transaksi, belum bisa dijual: '+r.macet.map(function(x){return esc(x[0])}).join(', ')+'.</p>':'')+'</div>';
+ h+='<div class="kotak"><h3>2. Tahan: masih di daftar</h3>'+(r.tahan.length?tabel(['Saham','Lot','Nilai'],r.tahan.map(function(x){return '<tr>'+nm(x[0])+'<td>'+f(x[1])+'</td><td>'+rp(x[1]*100*D.s[x[0]][0])+'</td></tr>'})):'<p class="redup">Belum ada.</p>')+'</div>';
+ h+='<div class="kotak"><h3>3. Beli: mengisi '+r.kosong+' tempat kosong</h3>'+(r.beli.length?tabel(['Saham','Lot','Perkiraan harga','Uang dipakai'],r.beli.map(function(x){return '<tr>'+nm(x[0]).replace('</td>','<br><button class="tb kecil" data-lewat="'+esc(x[0])+'">Lewati</button></td>')+'<td><b>'+f(x[1])+'</b></td><td>'+f(x[2])+'</td><td>'+rp(x[3])+'</td></tr>'})):'<p class="redup">Tidak ada yang perlu dibeli.</p>')+
+  (r.beli.length?'<p class="redup">Dipilih acak dari daftar, seperti di uji. Pilihannya tetap sepanjang bulan. Tombol "Lewati" hanya untuk saham tanpa penjual, bukan untuk memilih yang disukai.</p>':'')+(r.mahal.length?'<p class="redup">Dilewati karena 1 lot melebihi jatah: '+r.mahal.map(esc).join(', ')+'.</p>':'')+(r.sisa?'<p class="kun">'+r.sisa+' tempat tidak terisi karena uangnya tidak cukup untuk 1 lot atau daftarnya habis.</p>':'')+'<p>Sisa kas sesudahnya: '+rp(r.kas)+'</p></div>';
+ if(ada)h+='<div class="kotak"><h3>4. Catat</h3><p>Mencatat semua jual dan beli di atas pada perkiraan harganya, termasuk biaya 0,15% beli dan 0,25% jual serta selisih 1 fraksi.</p><div class="baris"><button class="tb utama" id="catat">Catat sudah dikerjakan</button></div></div>';
+ else h+='<p class="pos"><b>Selesai untuk bulan ini.</b> Tidak perlu melihat harga setiap hari.</p>';
+ h+='<div class="kotak"><details><summary>Betulkan kas atau lot</summary><p class="redup">Bila hasil sebenarnya berbeda. Isi lot 0 untuk menghapus saham.</p><div class="isian"><label>Kas (rupiah)<input id="bkas" type="number" min="0" value="'+Math.round(S.kas)+'"></label><label>Jumlah saham<input id="bn" type="number" min="1" max="30" value="'+S.n+'"></label>'+Object.keys(S.pos).sort().map(function(k){return '<label>'+esc(k)+' (lot)<input data-lot="'+esc(k)+'" type="number" min="0" step="1" value="'+S.pos[k]+'"></label>'}).join('')+'<label>Tambah kode saham<input id="tk" maxlength="5" autocomplete="off"></label><label>Lot saham itu<input id="tl" type="number" min="1" step="1"></label></div><p id="bsalah" class="neg"></p><div class="baris"><button class="tb" id="betul">Simpan pembetulan</button></div></details>'+
+  '<details style="margin-top:10px"><summary>Riwayat ('+S.log.length+')</summary>'+(S.log.length?tabel(['Tanggal harga','Kerja','Lot','Harga'],S.log.slice().reverse().map(function(x){return '<tr><td class="ki">'+esc(x.t)+'</td><td>'+(x.a==='beli'?'Beli ':'Jual ')+esc(x.k)+'</td><td>'+f(x.lot)+'</td><td>'+f(x.h)+'</td></tr>'})):'<p class="redup">Belum ada.</p>')+'</details><div class="baris"><button class="tb kecil" id="ulang">Hapus dan mulai lagi</button></div></div>';
+ $('isi').innerHTML=h;yakin=false;
+ if(ada)$('catat').onclick=function(){r.jual.forEach(function(x){delete S.pos[x[0]];S.log.push({t:D.harga,a:'jual',k:x[0],lot:x[1],h:x[2]})});r.beli.forEach(function(x){S.pos[x[0]]=x[1];S.log.push({t:D.harga,a:'beli',k:x[0],lot:x[1],h:x[2]})});S.kas=Math.max(0,r.kas);simpan();pesan='Tercatat: '+r.jual.length+' jual, '+r.beli.length+' beli.';gambar();window.scrollTo(0,0)};
+ document.querySelectorAll('[data-lewat]').forEach(function(b){b.onclick=function(){S.lewati={b:D.kunci.slice(0,7),k:lewat().concat(b.dataset.lewat)};simpan();pesan=b.dataset.lewat+' dilewati bulan ini dan diganti.';gambar()}});
+ $('betul').onclick=function(){var ks=+$('bkas').value,n=Math.floor(+$('bn').value),P={},ok=ks>=0&&$('bkas').value!==''&&n>=1&&n<=30;document.querySelectorAll('[data-lot]').forEach(function(i){var l=+i.value;if(!(l>=0)||l%1)ok=false;else if(l)P[i.dataset.lot]=l});
+  var k=$('tk').value.trim().toUpperCase(),l=+$('tl').value;if(k){if(!Object.prototype.hasOwnProperty.call(D.s,k)||!(l>=1)||l%1){$('bsalah').textContent='Kode saham tidak dikenal atau lotnya belum benar.';return}P[k]=l}
+  if(!ok){$('bsalah').textContent='Periksa lagi angkanya: kas dan lot tidak boleh minus, jumlah saham 1 sampai 30.';return}S.kas=ks;S.n=n;S.pos=P;simpan();pesan='Pembetulan disimpan.';gambar()};
+ $('ulang').onclick=function(){if(!yakin){yakin=true;this.textContent='Yakin? Semua catatan halaman ini dihapus';return}S=null;try{localStorage.removeItem(KUNCI)}catch(e){}pesan='';gambar()}}
+gambar();
+})();
+</script>

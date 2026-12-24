@@ -85,6 +85,7 @@ def main():
 {a("Daftar aturan hari ini: bisnis kuat, risiko tinggi, dan yang berubah", "aturan.html", "Hanya aturan yang lolos uji, alasan per saham dan kekuatan buktinya. Bukan saran pribadi.")}
 {a("Jangka mana yang masuk akal? Paket lengkap 1 hari sampai 12 bulan", "paket.html", "Pilih, masuk dan keluar diuji bersama, sesudah biaya, dibanding IHSG. Baca ini sebelum memakai daftar mana pun.")}
 {a("Latihan trading dengan uang pura-pura", "latihan.html", "Dipandu aturan program, lalu dibandingkan dengan portofolio program dan IHSG. Ada juga latihan cepat memakai grafik masa lalu.")}
+{a("Kerja bulanan: menjalankan aturan dekat puncak", "kerja_bulanan.html", "Isi modal dan jumlah saham, lalu lihat apa yang ditahan, dijual, dan dibeli beserta jumlah lotnya. Untuk latihan; aturannya belum terbukti.")}
 {a("Membaca candlestick, dan apakah polanya terbukti", "candle.html", "18 pola lilin dengan gambar dan hasil uji di BEI. Hammer ternyata terbalik.")}
 {a("Skor baru: saham yang cenderung unggul 1 / 5 / 20 hari", "skor_baru.html", "Lebih tepat dari skor teknikal lama (uji 2019–2026: 54–57% dibanding tebakan 47–50%), tetapi keunggulannya di bawah biaya jual-beli.")}
 {a("Rapor ramalan: seberapa tepat kemarin, dan per jangka waktu", "rapor.html", "Label tiap sore dicocokkan dengan harga sesudahnya (1 hari, 5 hari, 20 hari, 3 bulan, 12 bulan), selalu dibanding tebakan biasa.")}
