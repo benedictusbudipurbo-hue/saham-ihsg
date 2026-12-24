@@ -5,6 +5,7 @@ nilai transaksi tengah 60 hari >= Rp1 M. Yang diramal, untuk hari bursa BERIKUTN
   A. harga sempat turun >= 2% di bawah harga buka    B. tutup lebih rendah daripada harga buka (selisih > 0,4%)
   C. dalam 10 hari harga menyentuh >= 2% di bawah harga buka itu (alat_uji/uji_tunggu.py: 94%, tiap tahun 2015-2026 89-97%; hari biasa 78%)
 Dipakai aturan_hari_ini.py (bagian + rapor) dan naik_turun.py (kotak merah di kartu).
+CALON (bukan terbukti, PROTOKOL_niche2.txt L): naik >= 15% sehari dengan volume < 5x dan tanpa lonjakan terkunci 10 hari terakhir. Dipantau saja (calon=True), juga dikunci.
 Bukan sinyal jual kosong: gunanya menahan diri agar tidak membeli di harga buka. Alat belajar, bukan nasihat investasi.
 """
 import glob, json, os, statistics as st
@@ -12,7 +13,7 @@ MULAI = "2026-12-24"
 UJI = {"n1": 1232, "a1": 81, "b1": 67, "n2": 1243, "a2": 87, "b2": 70, "ba": 45, "bb": 49, "c": 94, "bc": 78, "c5": 83, "bc5": 51, "sisa": 6, "naiksisa": 35}      # 2015-2022, 2023-2026, hari biasa (data BEI)
 
 
-def hitung(cache, nama=None, hari=60):
+def hitung(cache, nama=None, hari=60, calon=False):
     """(sinyal di bar terakhir, hasil sinyal `hari` hari bursa terakhir yang hari berikutnya sudah ada)"""
     kal = [x["t"] for x in json.load(open(os.path.join(cache, "IHSG_15th.json")))]; akhir, batas = kal[-1], kal[-min(len(kal), hari + 1)]
     kini, lalu = [], []
@@ -24,12 +25,13 @@ def hitung(cache, nama=None, hari=60):
             b = [x for x in json.load(open(p)) if x.get("c")][-(hari + 90):]
         except Exception:
             continue
+        kunci = -99
         for i in range(60, len(b)):
             z = b[i]; v = z.get("v") or 0; naik = z["c"] / b[i - 1]["c"] - 1
-            if z["t"] < batas or not v or not .07 <= naik < .36:
+            if not v or not .07 <= naik < .36:
                 continue
-            v20 = sum(q.get("v") or 0 for q in b[i - 19:i + 1]) / 20
-            if v < 5 * v20 or st.median((q.get("v") or 0) * q["c"] for q in b[i - 59:i + 1]) < 1e9:
+            v20 = sum(q.get("v") or 0 for q in b[i - 19:i + 1]) / 20; kunci = i if v >= 5 * v20 else kunci
+            if z["t"] < batas or (naik < .15 or i - kunci <= 10 if calon else v < 5 * v20) or st.median((q.get("v") or 0) * q["c"] for q in b[i - 59:i + 1]) < 1e9:
                 continue
             x = {"k": k, "n": (nama or {}).get(k, ""), "t": z["t"], "naik": naik, "kali": v / v20, "h": z["c"]}
             if i + 1 < len(b):
@@ -56,6 +58,15 @@ def kotak_kartu(x):
             f'<p>Pada {x["t"]} saham ini naik {pc(x["naik"])} dengan volume {x["kali"]:.0f} kali biasa. {KALIMAT}</p>'
             f'<p class="redup">{SISA} '
             '<a href="../aturan.html#lonjakan">Lihat rapor aturan ini</a></p></div>')
+
+
+def bagian_calon(cache, nama, e):
+    akhir, kini, lalu = hitung(cache, nama, calon=True); U = [x for x in lalu if x["usai"]]; N = [x for x in U if x["t"] >= MULAI]
+    n = lambda L: f'{100 * sum(x["lo10"] <= -.02 for x in L) / len(L):.0f}% dari {len(L)} kejadian'
+    return ('<div class="kotak" id="calon"><h3>Calon pola turun: naik 15% atau lebih dalam sehari</h3><div class="bukti"><b>Belum terbukti, hanya dipantau.</b> Volumenya kurang dari 5 kali biasa, jadi tidak masuk aturan di atas. '
+            'Dalam uji, harga 2% di bawah harga buka besok muncul dalam 10 hari pada 94 / 90 / 95 dari 100 kejadian (2015–2019 / 2020–2022 / 2023–2026). Saham yang sama bergejolaknya: 82 / 86 / 87, jadi keunggulannya kecil.</div>'
+            f'<p><b>{akhir}:</b> ' + (" ".join(f'<a class="cip keluar" href="emiten/{e(x["k"])}.html">{e(x["k"])} {pc(x["naik"], 0)}</a>' for x in kini) or "tidak ada") + '</p>'
+            f'<p class="redup">Rapor sejak dikunci ({MULAI}): {n(N) if N else "belum ada yang genap 10 hari"}.' + (f' 60 hari bursa terakhir: {n(U)}.' if U else '') + '</p></div>')
 
 
 def bagian(kini, lalu, akhir, e, angka):

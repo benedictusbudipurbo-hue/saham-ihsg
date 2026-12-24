@@ -1,0 +1,28 @@
+PENCARIAN PUTARAN KEDUA (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "saya meminta anda melakukan terus", cari opsi turun & naik akurat lain.
+Peringatan: masa 2023-2026 sudah pernah dilihat, jadi "terbukti" di sini = calon kuat; penentunya rapor nyata sesudah 24 Des 2026.
+
+J. DI LUAR LONJAKAN (mesin niche_sentuh.cs mode 2). Baris dibuang bila: naik >=3% hari itu, ARA, volume >=3x, atau naik >=15% dalam 5 hari. Sasaran menyentuh 3/5/8% dalam 1/3/5/10/20 hari dari harga buka besok.
+   Dasar pembanding = saham lain pada TANGGAL SAMA dan TINGKAT GEJOLAK SAMA (4 tingkat: <2, 2-3, 3-5, >=5% harian), supaya "akurat karena bergejolak" tidak lolos.
+   TURUN: tepat >=85% dan selisih >=10. NAIK: tepat >=75%, selisih >=8, dan rata-rata bersih >= +1%. Ketiga masa (2015-19, 2020-22, 2023-26) harus memenuhi. n >=60/25/30. Kebetulan = 5 geseran.
+G. JENIS PEMILIK (KSEI bulanan Jan-Nov 2026, 11 bulan). Ciri: perubahan porsi asing, reksa dana, dana pensiun, asuransi, perorangan lokal dalam 1 dan 3 bulan. Beli di buka hari bursa pertama sesudah tanggal 10 bulan berikutnya. Saham transaksi >=Rp1 M.
+   Hasil 20 dan 60 hari, lebih vs rata-rata tanggal sama. Lima kelompok peringkat. CARI = masuk Mar-Jul, BUKTI = Agu-Des. Calon bila kelompok teratas/terbawah searah di kedua masa, selisih menang >=8 poin, dan >=75% bulan searah.
+H. KEJUTAN LAPORAN. Kuartal dipisahkan dari kumulatif; tumbuh YoY laba & pendapatan kuartal Q1-Q3 2026, rugi->laba, laba->rugi, percepatan; juga reaksi harga di hari pertama sesudah terbit. Beli di buka hari bursa ke-2 sesudah tanggal terbit.
+   Hasil 5/20/60 hari, lebih vs tanggal sama. CARI = laporan terbit s.d. Agu 2026, BUKTI = terbit sejak Sep 2026. Syarat calon sama seperti G (tanpa syarat bulan), n >=30 per masa.
+I. BROKER (Figshare 28771079, 45 saham LQ45, 2 Okt 2023 - 11 Okt 2024, bersih per broker per hari). Ciri 1/5/10/20 hari dibagi volume: bersih broker asing, bersih broker ritel (YP PD XL CC NI KK XC), 1 dan 3 pembeli terbesar dikurangi 3 penjual terbesar, selisih jumlah broker pembeli-penjual.
+   Hasil 1/5/10/20 hari dari buka besok, lebih vs rata-rata 45 saham tanggal sama. CARI = s.d. Mar 2024, BUKTI = sejak Apr 2024. t dikelompokkan per minggu masuk (jendela tumpang tindih -> blok 20 hari).
+   Calon bila searah di kedua masa dan |t| >=2,5 di CARI dan >=2 di BUKTI. 45 saham dan 1 tahun terlalu sedikit untuk dipasang; hanya menentukan apakah data broker layak dikejar.
+Data KSEI/BEI dari github.com/risan/saham-id dan Figshare: hanya analisis lokal, data mentah tidak diterbitkan.
+PEMERIKSAAN KOKOH J (ditulis sesudah melihat daftar J, sebelum pemeriksaan ini): NAIK "jatuh lalu memantul" (jatuh >=X% 5 hari, RSI14<30, tembus dasar 60 hari) dianggap kokoh bila (a) rata-rata bersih > 0 dan lebih dari dasar tanggal+gejolak sama di >=8 dari 12 tahun,
+ (b) bertahan di harga >100 maupun <=100, (c) bertahan saat ambang digeser, (d) t per bulan >=2, (e) tetap >0 bila biaya 1% (saham murah, 2 fraksi). TURUN menjelang ex dividen: harus tetap terlihat sesudah dividen ditambahkan kembali.
+K. TINGKAT LONJAKAN (ditulis sebelum hasil). Di dalam aturan terkunci (naik >=7%, volume >=5x): golongan tambahan dipakai sebagai "sangat kuat" bila harga -5% dalam 10 hari lebih sering >=5 poin daripada lonjakan lain di TIGA masa (2015-19, 2020-22, 2023-26), n >=40 per masa, dan -2% >=94% di tiap masa.
+   Golongan yang dicoba (8): tren turun MA20<MA50<MA200; di bawah MA200; naik >=15% 5 hari; gejolak >=4%; harga <=100... ; transaksi <Rp3 M; IHSG di bawah MA200; sering diam. Gabungan dua yang lolos boleh dicoba sekali.
+L. SAUDARA LONJAKAN (ditulis sebelum hasil): 14 aturan sederhana yang TIDAK memenuhi aturan terkunci (dan 10 hari terakhir tidak ada lonjakan terkunci). Sasaran: harga -2% di bawah buka besok dalam 10 hari.
+   LOLOS bila tepat >=90% dan >=8 poin di atas saham pada tanggal + tingkat gejolak sama, di ketiga masa, n >=100 per masa, dan tepat >=88% di >=10 dari 12 tahun. Yang lolos dan bukan himpunan bagian aturan lain dipasang sebagai aturan kedua, dikunci hari ini.
+HASIL (24 Des 2026)
+ G pemilik saham: tidak ada calon yang memenuhi syarat (11 bulan data saja). Pantauan: perusahaan lokal mengurangi kepemilikan -> 60 hari -3,0/-4,6% vs rata-rata (6 dari 7 bulan minus), 20 hari tidak konsisten.
+ H laporan: tidak lolos. Laba YoY >=50% justru kalah (menang 40-46%): kabar baik sudah dihargai. Pantauan: laba YoY +20..+50% -> 5 hari menang 55/63%, +1,3/+3,3%, 7 dari 7 bulan plus, tetapi hanya 58+27 laporan.
+ I broker (45 saham LQ45, 1 tahun): 0 dari 80 lolos. Akumulasi broker terbesar 20 hari justru diikuti hasil LEBIH BURUK (5 teratas -2,9/-2,1% dalam 20 hari), t CARI -1,0 / BUKTI -3,4: belum terbukti, dan berlawanan dengan anggapan umum. Bersih broker asing: tidak berarti.
+ J di luar lonjakan: 12 pola naik + 8 pola turun lolos (kebetulan 0+0), tetapi GUGUR di pemeriksaan kokoh: pantulan jatuh >=15% menyentuh +8% 73% (biasa 63) dengan rata-rata -0,8% (gagal rata -24%); hanya harga <=100 yang plus dan biaya 2% menghapusnya.
+   Turun menjelang ex dividen = dividennya sendiri: akurasi 83-89% menjadi 54-64% bila dividen ditambahkan.
+ K tingkat lonjakan: 0 dari 8 lolos. Gejolak >=4%: turun lebih DALAM (-10%: 61/66/69 vs 37/44/50) tetapi tidak lebih pasti.
+ L saudara lonjakan: 0 dari 14 lolos penuh. Calon dipantau: naik >=15% sehari, volume <5x: 94/90/95, tiap tahun >=88%, selisih 12/4/8 (syarat 8 di semua masa).

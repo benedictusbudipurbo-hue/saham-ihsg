@@ -1,7 +1,7 @@
 // Keluarga E (harga sempat menyentuh), PROTOKOL_niche.txt; dibuat dari niche.cs bagian A. csc /o+ /platform:x64 niche.cs ; niche.exe data.bin <geser hari> <buka brankas 0/1> <keluar.tsv>
 using System; using System.Collections.Generic; using System.IO; using System.Linq; using System.Text; using System.Threading; using System.Threading.Tasks; using System.Globalization;
 class Saham { public string k; public int sek, n; public int[] t; public double[] o,h,l,c,v; public int[] dt; public double[] dv; public double[][] e; }
-class Baris { public int s, t; public bool[] f; public float[] y; }          // y: 5 bersih naik, 5 mentah
+class Baris { public int s, t, tk; public bool[] f; public float[] y; }          // y: 5 bersih naik, 5 mentah
 class Isi { public List<bool> b=new List<bool>(); public void K(int g,string nm,bool v){ if(P.NK.Count<=b.Count){ P.NK.Add(nm); P.GK.Add(g); } b.Add(v); } }
 class Nil { public int n, tgl, bln, shm; public double tepat, biasa, rata, maxbln, t; }
 class P {
@@ -20,7 +20,8 @@ class P {
  static int Masa(int t){ return t<BM[0]?-1:t<BM[1]?0:t<BM[2]?1:2; }
  static int Cr(int[] a,int t){ int i=Array.BinarySearch(a,t); return i>=0?i:~i-1; }
  static double Ser(Dictionary<int,double> d,int s,int t){ int i=Cr(ST[s],t); if(i<0||(Tg(t)-Tg(ST[s][i])).TotalDays>4) return 0; double v; return d.TryGetValue(ST[s][i],out v)?v:0; }
- static readonly double[] GS={.02,.03,.05}; static bool B(double x,int j){ double u=GS[j%15/5]; return j<15?x>=u-.004-1e-6:x<=-u+1e-6; }          // j 0-4 NAIK, 5-9 TURUN
+ static bool dua=false; static double[] GS={.02,.03,.05};      // argumen ke-5 "dua" = PROTOKOL_niche2.txt J (di luar lonjakan)
+  static bool B(double x,int j){ double u=GS[j%15/5]; return j<15?x>=u-.004-1e-6:x<=-u+1e-6; }          // j 0-4 NAIK, 5-9 TURUN
  static float[] Hasil(Saham a,int i){
   var y=new float[30]; for(int q=0;q<30;q++) y[q]=float.NaN; if(i+1>=a.n||a.v[i+1]<=0||(Tg(a.t[i+1])-Tg(a.t[i])).TotalDays>14) return y;
   double o=a.o[i+1], m=o+Fr(o), dv=0, hi=0, lo=1e18; if(Math.Abs(o/a.c[i]-1)>.36) return y; int di=Cr(a.dt,a.t[i+1])+1, j=i+1; bool rusak=Math.Abs(a.c[i+1]/a.c[i]-1)>.36;
@@ -41,6 +42,7 @@ class P {
    double v5=0,v20=0; for(int j=i-19;j<=i;j++){ v20+=a.v[j]/20; if(j>i-5) v5+=a.v[j]/5; } double m20=Rt(a.c,i,20),m50=Rt(a.c,i,50),m200=Rt(a.c,i,200),x250=Mx(a.c,i,250),n250=Mn(a.c,i,250),x60=Mx(a.c,i-1,60),n60=Mn(a.c,i-1,60);
    double pos=h>l?(c-l)/(h-l):.5, vx=v20>0?a.v[i]/v20:1, r5=c/a.c[i-5]-1,r20=c/a.c[i-20]-1,r60=c/a.c[i-60]-1,r250=c/a.c[i-250]-1; int st=0; if(g[i]>0) for(int j=i;j>0&&g[j]>0;j--) st++; else if(g[i]<0) for(int j=i;j>0&&g[j]<0;j--) st--;
    int diam=0; for(int j=i-59;j<=i;j++) if(g[j]==0) diam++; double sd20=0; for(int j=i-19;j<=i;j++) sd20+=(a.c[j]-m20)*(a.c[j]-m20)/20; sd20=Math.Sqrt(sd20); double lim=p<=200?.35:p<=5000?.25:.20; bool ara=c==h&&g[i]>=lim-1.3*Fr(p)/p; bool arb=c==l&&g[i]<=-(t>=20200313&&t<20230904?.055:t>=20250408?.135:lim-1.3*Fr(p)/p);
+   if(dua&&(g[i]>=.03||ara||vx>=3||r5>=.15)) continue;
    var q=new Isi(); 
    q.K(1,"turun >=7% hari ini",g[i]<=-.07); q.K(1,"turun 3-7%",g[i]<=-.03&&g[i]>-.07); q.K(1,"naik 3-7%",g[i]>=.03&&g[i]<.07); q.K(1,"naik >=7%",g[i]>=.07&&!ara); q.K(1,"tutup di ARA",ara); q.K(1,"tutup di ARB",arb); q.K(1,"harga diam",g[i]==0);
    q.K(2,"jatuh >=15% 5 hari",r5<=-.15); q.K(2,"turun 7-15% 5 hari",r5<=-.07&&r5>-.15); q.K(2,"naik 7-15% 5 hari",r5>=.07&&r5<.15); q.K(2,"naik >=15% 5 hari",r5>=.15);
@@ -66,29 +68,30 @@ class P {
     q.K(52,"asing beli bersih >=10% 20 hari",(fb-fs)/vv>=.1); q.K(52,"asing jual bersih >=10% 20 hari",(fb-fs)/vv<=-.1); q.K(53,"asing beli >=5 hari beruntun",bs>=5); q.K(53,"asing jual >=5 hari beruntun",bs<=-5); q.K(54,"porsi asing >=50%",pa>=.5); q.K(54,"porsi asing <=2%",pa<=.02);
     q.K(55,"nilai per transaksi >=3x biasa",u1>=3); q.K(55,"nilai per transaksi <=0,4x biasa",u1<=.4); q.K(56,"frekuensi >=5x biasa",q1>=5); q.K(56,"frekuensi 2-5x biasa",q1>=2&&q1<5); q.K(56,"frekuensi <=0,3x biasa",q1<=.3);
     q.K(57,"tanpa antrean jual",e[i][6]<=0&&e[i][5]>0); q.K(57,"tanpa antrean beli",e[i][5]<=0&&e[i][6]>0); q.K(57,"jarak beli-jual >=3 fraksi",e[i][5]>0&&e[i][6]-e[i][5]>=3*Fr(e[i][5])); q.K(58,"nego >= nilai reguler",e[i][7]>=e[i][1]&&e[i][7]>0); }
-   outp[ms].Add(new Baris{s=s,t=t,f=q.b.ToArray(),y=y}); } }
+   outp[ms].Add(new Baris{s=s,t=t,tk=sg<.02?0:sg<.03?1:sg<.05?2:3,f=q.b.ToArray(),y=y}); } }
  static ulong[] Bit(List<Baris> r,Func<Baris,bool> f){ var b=new ulong[(r.Count+63)/64]; for(int i=0;i<r.Count;i++) if(f(r[i])) b[i>>6]|=1UL<<(i&63); return b; }
  static int Pc(ulong x){ x-=(x>>1)&0x5555555555555555UL; x=(x&0x3333333333333333UL)+((x>>2)&0x3333333333333333UL); x=(x+(x>>4))&0x0f0f0f0f0f0f0f0fUL; return (int)((x*0x0101010101010101UL)>>56); }
  static Nil Ukur(IEnumerable<Baris> e,int o,int ms,Func<Baris,double> dasar){
   var L=e.Where(x=>!float.IsNaN(x.y[o])).ToList(); var z=new Nil{n=L.Count}; if(L.Count==0) return z; z.tgl=L.Select(x=>x.t).Distinct().Count(); var bl=L.GroupBy(x=>x.t/100).Select(x=>x.Count()).ToList(); z.bln=bl.Count; z.maxbln=(double)bl.Max()/L.Count; z.shm=L.Select(x=>x.s).Distinct().Count();
-  z.tepat=L.Count(x=>B(x.y[o],o))/(double)L.Count; z.rata=L.Average(x=>(double)x.y[o]); z.biasa=L.Average(x=>dasar!=null?dasar(x):BD[ms][x.t][o]); double d=z.tepat-z.biasa, se=0;
-  foreach(var gr in L.GroupBy(x=>x.t)){ double u=gr.Sum(x=>(B(x.y[o],o)?1:0)-(dasar!=null?dasar(x):BD[ms][x.t][o])-d); se+=u*u; } se=Math.Sqrt(se)/L.Count; z.t=se>0?d/se:0; return z; }
+  z.tepat=L.Count(x=>B(x.y[o],o))/(double)L.Count; z.rata=L.Average(x=>(double)x.y[o]); z.biasa=L.Average(x=>dasar!=null?dasar(x):BD[ms][Kd(x)][o]); double d=z.tepat-z.biasa, se=0;
+  foreach(var gr in L.GroupBy(x=>x.t)){ double u=gr.Sum(x=>(B(x.y[o],o)?1:0)-(dasar!=null?dasar(x):BD[ms][Kd(x)][o])-d); se+=u*u; } se=Math.Sqrt(se)/L.Count; z.t=se>0?d/se:0; return z; }
  static string Hs(int o){ return (o<15?"NAIK":"TURUN")+(100*GS[o%15/5]).ToString("F0",CI)+"\t"+HS[o%5]; }
  static void Tulis(string fam,string nm,int o,Nil a,Nil b,Nil c){ foreach(var z in new[]{a,b,c}) if(z==null) nm+=""; SB.Append(fam+"\t"+nm+"\t"+Hs(o)); foreach(var z in new[]{a,b,c}) if(z!=null) SB.AppendFormat(CI,"\t{0}\t{1}\t{2}\t{3}\t{4:F4}\t{5:F4}\t{6:F5}\t{7:F2}",z.n,z.tgl,z.bln,z.shm,z.tepat,z.biasa,z.rata,z.t); else SB.Append("\t\t\t\t\t\t\t\t"); SB.Append("\n"); }
  static bool R0(List<Baris>[][] h){ return h.All(x=>x.All(y=>y.Count==0)); }
- static double[,] DS=new double[2,30]; static bool Lls(Nil c,int o){ return o<15?c.tepat>=.80&&c.rata>0&&c.tepat-c.biasa>=.08:c.tepat>=.85&&c.tepat-c.biasa>=.15; }
+static int Kd(Baris x){ return dua?x.t*10+x.tk:x.t; }
+ static double[,] DS=new double[2,30]; static bool Lls(Nil c,int o){ if(dua) return o<15?c.tepat>=.75&&c.rata>=.01&&c.tepat-c.biasa>=.08:c.tepat>=.85&&c.tepat-c.biasa>=.10; return o<15?c.tepat>=.80&&c.rata>0&&c.tepat-c.biasa>=.08:c.tepat>=.85&&c.tepat-c.biasa>=.15; }
  static void Main(string[] A){
-  geser=int.Parse(A[1]); buka=A[2]=="1"; var sw=System.Diagnostics.Stopwatch.StartNew();
+  if(A.Length>4&&A[4]=="dua"){ dua=true; GS=new[]{.03,.05,.08}; } geser=int.Parse(A[1]); buka=A[2]=="1"; var sw=System.Diagnostics.Stopwatch.StartNew();
   using(var r=new BinaryReader(new BufferedStream(File.OpenRead(A[0]),1<<20))){ int n=r.ReadInt32(); for(int i=0;i<n;i++){ NS.Add(Str(r)); int m=r.ReadInt32(); ST.Add(I(r,m)); SV.Add(D(r,m)); } n=r.ReadInt32(); for(int i=0;i<n;i++) SEK.Add(Str(r)); n=r.ReadInt32();
    for(int i=0;i<n;i++){ var a=new Saham{k=Str(r),sek=r.ReadInt32(),n=r.ReadInt32()}; int d=r.ReadInt32(); a.t=I(r,a.n); var b=D(r,a.n*5); a.o=new double[a.n]; a.h=new double[a.n]; a.l=new double[a.n]; a.c=new double[a.n]; a.v=new double[a.n]; for(int j=0;j<a.n;j++){ a.o[j]=b[5*j]; a.h[j]=b[5*j+1]; a.l[j]=b[5*j+2]; a.c[j]=b[5*j+3]; a.v[j]=b[5*j+4]; } a.dt=I(r,d); a.dv=D(r,d); X.Add(a); } }
-  if(A.Length>4){ asing=true; BM=new[]{20200201,20230101,20250101}; var ik=X.ToDictionary(x=>x.k); using(var r=new BinaryReader(new BufferedStream(File.OpenRead(A[4]),1<<20))){ int n=r.ReadInt32(); for(int i=0;i<n;i++){ string k=Str(r); int m=r.ReadInt32(); var t=I(r,m); var b=D(r,m*8); Saham a; if(!ik.TryGetValue(k,out a)) continue; a.e=new double[a.n][]; var im=new Dictionary<int,int>(); for(int j=0;j<m;j++) im[t[j]]=j; for(int j=0;j<a.n;j++){ int w; if(im.TryGetValue(a.t[j],out w)){ var z=new double[8]; Array.Copy(b,8*w,z,0,8); if(z[0]>0) a.e[j]=z; } } } } }
+  if(A.Length>4&&!dua){ asing=true; BM=new[]{20200201,20230101,20250101}; var ik=X.ToDictionary(x=>x.k); using(var r=new BinaryReader(new BufferedStream(File.OpenRead(A[4]),1<<20))){ int n=r.ReadInt32(); for(int i=0;i<n;i++){ string k=Str(r); int m=r.ReadInt32(); var t=I(r,m); var b=D(r,m*8); Saham a; if(!ik.TryGetValue(k,out a)) continue; a.e=new double[a.n][]; var im=new Dictionary<int,int>(); for(int j=0;j<m;j++) im[t[j]]=j; for(int j=0;j<a.n;j++){ int w; if(im.TryGetValue(a.t[j],out w)){ var z=new double[8]; Array.Copy(b,8*w,z,0,8); if(z[0]>0) a.e[j]=z; } } } } }
   SZ=new Dictionary<int,double>[ST.Count]; S1=new Dictionary<int,double>[ST.Count]; for(int s=0;s<ST.Count;s++){ SZ[s]=new Dictionary<int,double>(); S1[s]=new Dictionary<int,double>(); var c=SV[s]; for(int i=61;i<c.Length;i++){ double q=0; for(int j=i-60;j<i;j++){ double u=c[j]/c[j-1]-1; q+=u*u/60; } S1[s][ST[s][i]]=c[i]/c[i-1]-1; SZ[s][ST[s][i]]=q>0?(c[i]/c[i-1]-1)/Math.Sqrt(q):0; } }
   var hit=new Dictionary<int,int>(); foreach(var a in X) for(int i=0;i<a.n;i++) if(a.v[i]>0){ int w; hit.TryGetValue(a.t[i],out w); hit[a.t[i]]=w+1; } KAL=hit.Where(x=>x.Value>=80).Select(x=>x.Key).OrderBy(x=>x).ToArray();
   for(int i=0;i<KAL.Length;i++){ int b=KAL[i]/100; if(i<3||KAL[i-3]/100!=b) awal.Add(KAL[i]); if(i+3<KAL.Length&&KAL[i+3]/100!=b) akhir.Add(KAL[i]); if(i+1<KAL.Length&&(Tg(KAL[i+1])-Tg(KAL[i])).TotalDays>=5) preLibur.Add(KAL[i]); }
   var la=new Dictionary<int,int[]>(); foreach(var a in X){ double s=0; for(int i=0;i<a.n;i++){ s+=a.c[i]; if(i>=50) s-=a.c[i-50]; if(i>=50&&a.v[i]>0){ int[] w; if(!la.TryGetValue(a.t[i],out w)) la[a.t[i]]=w=new int[2]; w[1]++; if(a.c[i]>s/50) w[0]++; } } } foreach(var w in la) LB[w.Key]=(double)w.Value[0]/w.Value[1];
   var par=new ParallelOptions{MaxDegreeOfParallelism=3}; var hs=new List<Baris>[X.Count][]; for(int s=0;s<X.Count;s++) hs[s]=new[]{new List<Baris>(),new List<Baris>(),new List<Baris>()};
   int mulai=0; while(R0(hs)){ NK.Clear(); GK.Clear(); E0=0; Satu(mulai,hs[mulai]); mulai++; } Parallel.For(mulai,X.Count,par,s=>Satu(s,hs[s])); for(int s=0;s<X.Count;s++) for(int m=0;m<3;m++) R[m].AddRange(hs[s][m]);
-  for(int m=0;m<3;m++) foreach(var gr in R[m].GroupBy(x=>x.t)){ var w=new double[30]; for(int o=0;o<30;o++){ int n=0,k=0; foreach(var x in gr) if(!float.IsNaN(x.y[o])){ n++; if(B(x.y[o],o)) k++; } w[o]=n>0?(double)k/n:0; } BD[m][gr.Key]=w; }
+  for(int m=0;m<3;m++) foreach(var gr in R[m].GroupBy(x=>Kd(x))){ var w=new double[30]; for(int o=0;o<30;o++){ int n=0,k=0; foreach(var x in gr) if(!float.IsNaN(x.y[o])){ n++; if(B(x.y[o],o)) k++; } w[o]=n>0?(double)k/n:0; } BD[m][gr.Key]=w; }
   int C=NK.Count; Console.WriteLine("geser {0} keadaan {1} baris {2}/{3}/{4} {5:F0}s",geser,C,R[0].Count,R[1].Count,R[2].Count,sw.Elapsed.TotalSeconds);
   if(geser==0) for(int m=0;m<(buka?3:2);m++) Console.WriteLine("  dasar masa {0}: "+string.Join(" ",Enumerable.Range(0,30).Select(o=>Hs(o).Replace("\t","")+" "+(100*R[m].Count(x=>!float.IsNaN(x.y[o])&&B(x.y[o],o))/(double)R[m].Count(x=>!float.IsNaN(x.y[o]))).ToString("F0",CI))),m);
   for(int m=0;m<2;m++) for(int o=0;o<30;o++) DS[m,o]=R[m].Count(x=>!float.IsNaN(x.y[o])&&B(x.y[o],o))/(double)Math.Max(1,R[m].Count(x=>!float.IsNaN(x.y[o])));
@@ -96,12 +99,12 @@ class P {
   var bf=new ulong[2][][]; var by=new ulong[2][][]; var bo=new ulong[2][][]; for(int m=0;m<2;m++){ int mm=m; bf[m]=Enumerable.Range(0,C).Select(j=>Bit(R[mm],x=>x.f[j])).ToArray(); by[m]=Enumerable.Range(0,30).Select(o=>Bit(R[mm],x=>!float.IsNaN(x.y[o])&&B(x.y[o],o))).ToArray(); bo[m]=Enumerable.Range(0,30).Select(o=>Bit(R[mm],x=>!float.IsNaN(x.y[o]))).ToArray(); }
   var kand=new List<Tuple<int[],int>>(); long coba=0; object kunci=new object();
   Parallel.For(0,C,par,i=>{ var lok=new List<Tuple<int[],int>>(); long cb=0; int W=bf[0][0].Length; var u=new ulong[W]; var w=new ulong[W]; Action<ulong[],int[]> cek=(z,id)=>{ if(asing&&id[id.Length-1]<E0) return; int n=0; for(int q=0;q<W;q++) n+=Pc(z[q]); if(n<60) return; cb+=10;
-     for(int o=0;o<30;o++){ int k=0,nn=0; var yy=by[0][o]; var oo=bo[0][o]; for(int q=0;q<W;q++) if(z[q]!=0){ k+=Pc(z[q]&yy[q]); nn+=Pc(z[q]&oo[q]); } if(nn>=60&&k>=(o<15?.80:.85)*nn&&(double)k/nn-DS[0,o]>=(o<15?.05:.10)) lok.Add(Tuple.Create((int[])id.Clone(),o)); } };
+     for(int o=0;o<30;o++){ int k=0,nn=0; var yy=by[0][o]; var oo=bo[0][o]; for(int q=0;q<W;q++) if(z[q]!=0){ k+=Pc(z[q]&yy[q]); nn+=Pc(z[q]&oo[q]); } if(nn>=60&&k>=(o<15?(dua?.75:.80):.85)*nn&&(double)k/nn-DS[0,o]>=(o<15?.05:dua?.03:.10)) lok.Add(Tuple.Create((int[])id.Clone(),o)); } };
     cek(bf[0][i],new[]{i}); for(int j=i+1;j<C;j++){ if(GK[j]==GK[i]) continue; int n=0; for(int q=0;q<W;q++){ u[q]=bf[0][i][q]&bf[0][j][q]; n+=Pc(u[q]); } if(n<60) continue; cek(u,new[]{i,j}); for(int k=asing?Math.Max(E0,j+1):j+1;k<C;k++){ if(GK[k]==GK[i]||GK[k]==GK[j]) continue; for(int q=0;q<W;q++) w[q]=u[q]&bf[0][k][q]; cek(w,new[]{i,j,k}); } }
     lock(kunci){ kand.AddRange(lok); coba+=cb; } });
   Console.WriteLine("A dicoba {0:N0}, tepat>=65% di CARI {1} ({2:F0}s)",coba,kand.Count,sw.Elapsed.TotalSeconds);
   var lol=new List<Tuple<int[],int,Nil,Nil>>(); int lcari=0;
-  Parallel.ForEach(kand,par,z=>{ int W1=bf[1][0].Length, n1=0,k1=0; for(int q=0;q<W1;q++){ ulong a=bo[1][z.Item2][q]; foreach(int j in z.Item1) a&=bf[1][j][q]; if(a!=0){ n1+=Pc(a); k1+=Pc(a&by[1][z.Item2][q]); } } bool ok1=n1>=25&&k1>=(z.Item2<15?.80:.85)*n1; if(!ok1) return;
+  Parallel.ForEach(kand,par,z=>{ int W1=bf[1][0].Length, n1=0,k1=0; for(int q=0;q<W1;q++){ ulong a=bo[1][z.Item2][q]; foreach(int j in z.Item1) a&=bf[1][j][q]; if(a!=0){ n1+=Pc(a); k1+=Pc(a&by[1][z.Item2][q]); } } bool ok1=n1>=25&&k1>=(z.Item2<15?(dua?.75:.80):.85)*n1; if(!ok1) return;
     Func<int,IEnumerable<Baris>> pil=m=>{ var L=new List<Baris>(); for(int q=0;q<bf[m][0].Length;q++){ ulong a=~0UL; foreach(int j in z.Item1) a&=bf[m][j][q]; while(a!=0){ ulong lw=a&(~a+1); int p=Pc(lw-1); L.Add(R[m][q*64+p]); a^=lw; } } return L; };
     var c0=Ukur(pil(0),z.Item2,0,null); if(!(c0.tgl>=30&&c0.shm>=10&&c0.maxbln<=.25&&Lls(c0,z.Item2))) return; Interlocked.Increment(ref lcari); if(!ok1) return; var c1=Ukur(pil(1),z.Item2,1,null); if(c1.tgl>=12&&c1.bln>=6&&Lls(c1,z.Item2)) lock(kunci) lol.Add(Tuple.Create(z.Item1,z.Item2,c0,c1)); });
   Console.WriteLine("A lolos CARI {0}, lolos SARING {1} ({2:F0}s)",lcari,lol.Count,sw.Elapsed.TotalSeconds);

@@ -232,6 +232,8 @@ border-radius:8px;padding:8px 12px;min-width:120px}.ringkas b{font-size:22px;dis
         return "".join(r)
 
     o.append(LJ.bagian(lj, lj_lalu, akhir, e, angka))
+    if cache:
+        o.append(LJ.bagian_calon(cache, nama, e))
     o.append('<div class="kotak"><h3>1. Gabungan terbaik: bermutu + murah + fundamental kuat</h3>'
              '<div class="bukti"><b>Bukti:</b> di uji (laporan 2022–2025, mulai April 2023) golongan ini 12 bulan kemudian rata-rata +31% di atas saham biasa, '
              'menang 83%, <b>tetapi hanya ±10 saham</b> dan sebagian hasil dari beberapa saham yang naik ratusan persen. Bukti terkuat, sampel terkecil.</div>'
