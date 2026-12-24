@@ -70,10 +70,16 @@ def ipo_muda(cache):
         return {k: b for k, b in ex.map(satu, kode) if b}
 
 
+def radar(s, i):
+    """+1 = hampir pasti bergerak >= 5% besok (arah tak diketahui), -1 = hampir pasti tenang (< 3%), 0 = biasa. s = jumlah berjalan kuadrat rentang harian. PROTOKOL_kreatif.txt CD, DIKUNCI 24 Des 2026"""
+    sg = math.sqrt(.3 * (s[i + 1] - s[i - 4]) / 5 + .4 * (s[i + 1] - s[i - 19]) / 20 + .3 * (s[i + 1] - s[i - 59]) / 60); rg = math.sqrt(s[i + 1] - s[i])
+    return 1 if sg >= .09 and rg >= .2 else -1 if sg <= .02 and rg <= .02 else 0
+
+
 def pindai(cache):
     """{pola: {"kini": [...], "lalu": [(tanggal, kode, benar)]}} untuk 60 hari bursa terakhir"""
     ih = [x for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; T = [x["t"] for x in ih]; akhir = T[-1]; aw = T[-N60 - 26]
-    sek = {r["kode"]: r["sektor"] for r in csv.DictReader(open(os.path.join(F, "daftar_emiten.csv"), encoding="utf-8"))}; Q = {k: {"kini": [], "lalu": []} for k in ("ara", "arb", "arb_dalam", "ipo", "lepas", "pantul", "energi", "ihsg", "luas")}
+    sek = {r["kode"]: r["sektor"] for r in csv.DictReader(open(os.path.join(F, "daftar_emiten.csv"), encoding="utf-8"))}; Q = {k: {"kini": [], "lalu": []} for k in ("radar", "tenang", "ara", "arb", "arb_dalam", "ipo", "lepas", "pantul", "energi", "ihsg", "luas")}
     naik = {}
 
     def catat_ipo(k, b):
@@ -95,11 +101,21 @@ def pindai(cache):
             continue
         if baru and b and b[0]["t"] >= "2025-12":
             catat_ipo(k, b)
+        s = [0.0, 0.0]
+        for j in range(1, len(b)):
+            q = b[j - 1]["c"]; s.append(s[-1] + math.log(max(b[j].get("h") or 0, b[j]["c"], q) / min(b[j].get("l") or 9e9, b[j]["c"], q)) ** 2)
         for i in range(max(61, bisect.bisect_left([x["t"] for x in b], aw)), len(b)):
             x = b[i]
             if not x.get("v") or nilai_tr(b, i) < 1e9:
                 continue
             c = x["c"]; q = naik.setdefault(x["t"], [0, 0]); q[0] += 1; q[1] += c > b[i - 1]["c"]; z = kunci(b, i); kini = x["t"] == akhir; sah = lambda n: len(b) > i + n and all(abs(b[j]["c"] / b[j - 1]["c"] - 1) < .36 for j in range(i + 1, i + n + 1))
+            rd = radar(s, i) if abs(c / b[i - 1]["c"] - 1) < .36 else 0
+            if rd:
+                n = "radar" if rd > 0 else "tenang"
+                if kini:
+                    Q[n]["kini"].append((k, c / b[i - 1]["c"] - 1))
+                elif sah(1) and b[i + 1].get("v"):
+                    y = b[i + 1]; m = max(max(y.get("h") or 0, y["c"]) / c - 1, 1 - min(y.get("l") or 9e9, y["c"]) / c); Q[n]["lalu"].append((x["t"], k, m >= .05 if rd > 0 else m < .03))
             if z:
                 n = "ara" if z > 0 else "arb"
                 if kini:
@@ -148,6 +164,8 @@ e = html.escape
 pc = lambda v, d=1: f"{100 * v:+.{d}f}%".replace(".", ",").replace("-", "−")
 # nama, arti, uji, biasa, status
 POLA = [("gerak", "Batas gerak harga besok (semua saham likuid)", "besok harga tertinggi dan terendah tetap di dalam batas yang tertulis di kartu saham", "90 tiap tahun 2022–2026 (tiap sisi 95); 321 ribu pengamatan", "sasaran 90", "terbukti", "batas"),
+        ("radar", "Radar gerak besar: gejolak tinggi dan hari ini rentangnya ≥ 22%", "besok sempat bergerak ≥ 5% dari harga tutup, ke atas ATAU ke bawah (58 naik, 60 turun, 27 dua-duanya)", "harga resmi BEI: 94 / 90 / 91 (4.627 kejadian), tiap tahun 88–95", "26 / 22 / 28", "terbukti", "batas"),
+        ("tenang", "Saham tenang: gejolak rendah dan hari ini rentangnya ≤ 2%", "besok tidak bergerak sampai 3% ke atas maupun ke bawah", "harga resmi BEI: 95 / 96 / 96 (12.134 kejadian), tiap tahun 93–97", "49 / 55 / 48", "terbukti", "batas"),
         ("ara", "Tutup terkunci di batas atas (ARA)", "besok sempat ≥ 2% lebih tinggi daripada harga tutup", "97 / 94 / 93; harga resmi BEI 95 (1.723 kejadian)", "55 / 60 / 57", "terbukti", "naik"),
         ("arb", "Tutup terkunci di batas bawah (ARB)", "besok sempat ≥ 2% lebih rendah daripada harga tutup", "harga resmi BEI 2020–2026: 94 (8.816 kejadian), tiap tahun 90–98", "50", "terbukti", "turun"),
         ("arb_dalam", "ARB dengan volume ≤ 0,3 kali biasa, atau sudah 3 hari ARB beruntun (harga ≥ Rp124)", "besok sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 94 / 94 / 93 (2.007 kejadian)", "ARB lain 78 / 76 / 84", "terbukti", "turun"),
@@ -160,7 +178,7 @@ POLA = [("gerak", "Batas gerak harga besok (semua saham likuid)", "besok harga t
         ("ihsg", "IHSG naik ≥ 1,8% dalam sehari", "20 hari kemudian IHSG lebih tinggi", "80 / 73 / 67 (hanya 38 kejadian)", "60 / 57 / 54", "pembanding", "naik"),
         ("luas", "Hanya ≤ 19% saham naik dalam sehari (panik)", "60 hari kemudian IHSG lebih tinggi", "71 / 73 / 67 (hanya 40 kejadian)", "56 / 62 / 53", "pembanding", "naik")]
 # hasil di harga sebelum 2011 yang tidak pernah dipakai mencari pola (PROTOKOL_buta.txt): (lulus True/False/None = sampel kecil, teks)
-BUTA = {"gerak": (True, "95,0 / 95,0 tiap sisi, 2001–2010"), "ara": (True, "84 (biasa 44), 58 kejadian; hanya 38 dari 8 kejadian pada 2000–2005"), "arb": (None, "70, hanya 10 kejadian"), "arb_dalam": (None, "60, hanya 5 kejadian"),
+BUTA = {"radar": (True, "90 (biasa 20), 448 kejadian"), "tenang": (True, "94 (biasa 52), 2.011 kejadian"), "gerak": (True, "95,0 / 95,0 tiap sisi, 2001–2010"), "ara": (True, "84 (biasa 44), 58 kejadian; hanya 38 dari 8 kejadian pada 2000–2005"), "arb": (None, "70, hanya 10 kejadian"), "arb_dalam": (None, "60, hanya 5 kejadian"),
         "ipo": (None, "belum bisa diuji"), "lonjakan": (True, "86 (biasa 74), 446 kejadian"), "calon": (True, "92 (biasa 82), 247 kejadian; lulus tipis"), "lepas": (None, "58, hanya 26 kejadian"),
         "pantul": (False, "69 (biasa 48), 2.011 kejadian; di bawah 80 tetapi jauh di atas biasa"), "energi": (False, "76 (biasa 73), 266 kejadian"), "ihsg": (False, "66 (biasa 56), 404 kejadian 1990–2010"), "luas": (None, "belum diuji")}
 MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembukaan Yahoo salah. Dengan harga resmi BEI hanya 38."),
@@ -183,6 +201,10 @@ MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembuk
         ("IHSG sudah jatuh 40% dari puncak: 12 bulan kemudian lebih tinggi", "2 dari 4", "1990 dan 1997 masih turun; 2008 dan 2020 naik lebih dari 50%. Terlalu sedikit untuk aturan."),
         ("Saham 6–12 bulan: 10 ciri harga dan transaksi, tunggal dan berpasangan", "0 dari 520 lolos", "Terbaik: transaksi menyusut, 250 hari kemudian kalah dari IHSG 68 / 69 / 67 (biasa 63)."),
         ("Sektor terkuat 3–12 bulan terus menang", "38–79", "Berubah-ubah antar masa."),
+        ("Ukuran transaksi membesar 3–5 kali saat harga diam (tanda pemain besar?)", "setara biasa", "3.786 kejadian. Bila harga naik ≥ 5% tetapi ukuran transaksinya kecil, besok sempat −2% pada 72 / 71 / 72 (biasa 55 / 56 / 58): di bawah syarat."),
+        ("Ditutup di harga antrean jual dengan jarak antrean lebar: besok sempat −2%", "65 / 58 / 65", "Biasa 43 / 38 / 45. Wajar karena antreannya renggang; belum 80."),
+        ("Anak usaha melonjak, induk yang diam menyusul (dan sebaliknya)", "setara biasa", "Sekitar 50 pasangan, 3.386 kejadian."),
+        ("Bulan purnama dan bulan baru", "49–61", "Pembanding konyol, sengaja diuji. IHSG setara biasa, seperti seharusnya."),
         ("Saham bangun dari Rp50: besok sempat +2%", "65 / 53 / 71", "Jauh di atas biasa (26 / 21 / 44), tetapi belum 80 dan sulit diperjualbelikan."),
         ("Satu saham grup konglomerat melonjak, saudaranya menyusul", "setara biasa", "10 grup diuji; saudaranya tidak ikut naik di hari-hari berikutnya."),
         ("Harga pasar nego jauh di atas atau di bawah harga pasar", "setara biasa", "Tidak memberi petunjuk arah."),
@@ -391,7 +413,7 @@ def halaman(cache, BG=None):
          '<div class="kotak"><h3>Rapor pola</h3><div class="gulir"><table class="at"><tr><th class="ki">Pola</th><th class="ki">Yang diramal</th><th>Tepat di uji (%)</th><th>Hari biasa (%)</th><th>60 hari terakhir</th><th>Sejak dikunci</th></tr>']
     for k, nm, arti, uji, biasa, status, arah in POLA:
         L = Q[k]["lalu"]; B = [x for x in L if x[0] >= MULAI]; A = [x for x in L if aw <= x[0] < MULAI] if k != "luas" else [x for x in L if x[0] < MULAI]
-        kini = sorted(Q[k]["kini"], key=lambda x: -abs(x[1])); cip = "".join(f'<span class="cip2">{e(x[0]) if x[0] == "IHSG" else tautan(x[0])} {pc(x[1], 0)}</span>' for x in kini[:12]) + (f' <span class="redup">+{len(kini) - 12} lagi</span>' if len(kini) > 12 else "")
+        kini = sorted(Q[k]["kini"], key=lambda x: (abs(x[1]) if k == "tenang" else -abs(x[1]))); cip = "".join(f'<span class="cip2">{e(x[0]) if x[0] == "IHSG" else tautan(x[0])} {pc(x[1], 0)}</span>' for x in kini[:12]) + (f' <span class="redup">+{len(kini) - 12} lagi</span>' if len(kini) > 12 else "")
         o.append(f'<tr><td class="ki"><b class="{dict(naik="pos", turun="neg").get(arah, "")}">{e(nm)}</b><br><span style="color:{W[status]};font-size:12px">{status}</span>' + (f'<div>Hari ini: {cip}</div>' if kini else "") + f'</td><td class="ki">{arti}</td><td data-l="Uji">{uji}{buta(k)}</td><td data-l="Biasa">{biasa}</td><td data-l="60 hari">{skor(A)}</td><td data-l="Sejak dikunci">{skor(B)}</td></tr>')
     o.append('</table></div><p><b>Apa itu ujian buta?</b> Semua pola dicari di data 2011–2026. Ujian buta menerapkan aturan yang sama persis pada harga sebelum 2011 (340 saham, 92 ribu hari-saham) yang belum pernah dilihat sebelumnya. Lulus = 80 atau lebih dan minimal 10 poin di atas biasa. Saham yang sudah dihapus dari bursa tidak ada di data itu.</p><p class="redup">Tiga angka = 2015–2019 / 2020–2022 / 2023–2026. Pola 20 atau 60 hari baru dinilai sesudah genap waktunya. Ramalan dari pasar AS punya rapor sendiri di <a href="pagi.html">ramalan pagi</a>. Saham papan pemantauan khusus tidak ikut di pola batas atas/bawah.</p><p><b>Cek antrean untuk ARA dan ARB.</b> Pola ini kuat bila antrean lawannya kosong: tidak ada penjual (ARA) atau tidak ada pembeli (ARB). Data Yahoo tidak memuat antrean, jadi rapor 60 hari di atas lebih rendah. Dicocokkan dengan data BEI 15 Agustus–21 Desember 2026: ARB dengan antrean beli kosong 95%, yang masih ada pembeli 75%; ARA dengan antrean jual kosong 95%.</p></div>')
     try:

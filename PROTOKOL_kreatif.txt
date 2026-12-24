@@ -1,0 +1,15 @@
+PENCARIAN PUTARAN KEDUABELAS (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba cari lebih kreatif".
+Harga resmi BEI 2020 - 21 Des 2026, transaksi tengah 60 hari >= Rp1 M, masa 2020-21 / 2022-23 / 2024-26. Biasa = saham pada tanggal dan tingkat gejolak yang sama.
+CA. UKURAN TRANSAKSI = nilai/frekuensi dibanding tengah 60 hari: >=3x, >=5x; dipisah harga diam (<2%), naik >=2%, turun <=-2%. Juga <=0,4x dengan harga naik >=5% (ramai pemain kecil).
+CB. TUTUP DI ANTREAN: tutup = harga jual terbaik (offer) atau = harga beli terbaik (bid); selisih bid-offer 1 fraksi atau >=3 fraksi.
+CC. INDUK-ANAK (daftar tetap di skrip): anak naik >=7% (turun <=-5%) dan induk bergerak <2%: induk besok/5 hari; sebaliknya induk bergerak, anak diam. Selisih harga induk/anak menyimpang >=2 simpangan baku 120 hari: dalam 20 hari kembali setengah jalan; pembanding = pasangan acak yang tidak berhubungan.
+CD. RADAR GERAK: (a) BESAR = besok sempat >=5% dari harga tutup ke salah satu arah; ambang gejolak dan rentang hari ini dipilih di 2020-23 agar >=90%, dibuktikan 2024-26 (n >=200 per masa). (b) TENANG = besok tidak menyentuh +-3%, atau 5 hari tidak menyentuh +-5%: ambang agar >=95%.
+CE. BULAN PURNAMA / BULAN BARU (+-1 hari): pembanding konyol; IHSG 1990-2026 besok dan 5 hari.
+LOLOS CA-CC: sentuh +-2% besok atau +-5% 5 hari >=80%, atau tutup searah >=70%, >=10 poin di atas biasa, tiga masa, n >=30.
+HASIL (24 Des 2026)
+ CD BESAR (gejolak >=0,09 dan rentang hari ini >=0,2 log = 22%): 94/90/91 (n 824/872/2.927; biasa 26/22/28), tiap tahun 88-95; naik>=5% 58, turun>=5% 60, dua-duanya 27, tutup naik 38; tanpa tutup di ujung 89. Yahoo 2012-26 91% (5.255), 2001-10 90% (448; biasa 20). LOLOS, dipasang.
+ CD TENANG (gejolak <=0,02 dan rentang <=0,02): 95/96/96 (biasa 49/55/48), tiap tahun 93-97; Yahoo 96% (27.231), 2001-10 94% (2.011). LOLOS, dipasang. Tenang 5 hari: tidak ada ambang yang mencapai 95.
+ CA ukuran transaksi: 0 lolos; ukuran <=0,4x & naik >=5%: -2% besok 72/71/72 (55/56/58): pembanding.
+ CB antrean lebar >=3 fraksi: jual -2% 65/58/65 (43/38/45), beli +2% 61/52/60 (45/38/45): pembanding, sebagian besar efek jarak antrean.
+ CC induk-anak: setara biasa (3.386). Selisih kembali setengah jalan 39/37/42 vs acak 28/30/38: tidak lolos.
+ CE purnama/bulan baru: 49-61 vs 51-56: biasa, seperti seharusnya.
