@@ -76,6 +76,7 @@ jobs:
           python grafik_sinyal.py || echo "Grafik sinyal gagal"
           python dasbor.py || echo "Dasbor gagal"
           python aturan_hari_ini.py || echo "Daftar aturan gagal"
+          python pembanding.py || echo "Rapor pola gagal"
           python pagi.py --halaman || echo "Halaman ramalan pagi gagal"
           python paket.py || echo "Paket gagal"
           python candle.py || echo "Candle gagal"

@@ -1,0 +1,219 @@
+"""DAFTAR PEMBANDING POLA (24 Des 2026, pengguna: "pola yang akurat jangan langsung diabaikan, simpan sebagai pembanding" + efek aturan pemerintah/pejabat).
+
+Semua pola yang pernah tampak akurat dirapor tiap hari dengan definisi yang DIKUNCI 24 Des 2026, terbukti maupun tidak. Pola yang gagal uji tidak pernah dipakai sebagai saran.
+Dasar: PROTOKOL_niche.txt .. PROTOKOL_niche4.txt. Menulis hasil/pembanding.html dan kotak batas atas/bawah di kartu (penanda <!--BATAS-->; bila tidak ada, dilewati).
+  python pembanding.py      sesudah naik_turun.py dan aturan_hari_ini.py
+Alat belajar, bukan nasihat investasi.
+"""
+import bisect, csv, glob, html, json, os, statistics as st
+from latihan import fraksi
+F = os.path.dirname(os.path.abspath(__file__)); H = os.path.join(F, "hasil"); MULAI = "2026-12-24"; N60 = 60
+
+
+def batas(p, t, atas):
+    """batas auto-reject papan utama/pengembangan; papan pemantauan khusus dan akselerasi (10%) tidak ikut"""
+    d = .35 if p <= 200 else .25 if p <= 5000 else .20
+    if atas:
+        return d
+    for a, z, b in (("2020-03-10", "2020-03-13", .10), ("2020-03-13", "2023-06-05", .07), ("2023-06-05", "2023-09-04", .15), ("2025-04-08", "2026-10-19", .15), ("2026-10-19", "2027-07-01", .07)):
+        if a <= t < z:
+            return b
+    return d
+
+
+def kunci(b, i):
+    """+1 = tutup terkunci di batas atas, -1 = di batas bawah, 0 = tidak"""
+    x, p = b[i], b[i - 1]["c"]; c = x["c"]; r = c / p - 1
+    if not x.get("v") or abs(r) >= .36:
+        return 0
+    if c >= (x.get("h") or c) * .9999 and r > .09 and (c + fraksi(c)) / p - 1 > batas(p, x["t"], True) + 1e-9:
+        return 1
+    if c <= (x.get("l") or c) * 1.0001 and r < -.04 and p > 14 and (c - fraksi(c * .999)) / p - 1 < -batas(p, x["t"], False) - 1e-9:
+        return -1
+    return 0
+
+
+def nilai_tr(b, i):
+    return st.median((x.get("v") or 0) * x["c"] for x in b[i - 59:i + 1])
+
+
+def pindai(cache):
+    """{pola: {"kini": [...], "lalu": [(tanggal, kode, benar)]}} untuk 60 hari bursa terakhir"""
+    ih = [x for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; T = [x["t"] for x in ih]; akhir = T[-1]; aw = T[-N60 - 26]
+    sek = {r["kode"]: r["sektor"] for r in csv.DictReader(open(os.path.join(F, "daftar_emiten.csv"), encoding="utf-8"))}; Q = {k: {"kini": [], "lalu": []} for k in ("ara", "arb", "pantul", "energi", "ihsg", "luas")}
+    naik = {}
+    for p in glob.glob(os.path.join(cache, "*_15th.json")):
+        k = os.path.basename(p)[:-10]
+        if k == "IHSG":
+            continue
+        try:
+            b = [x for x in json.load(open(p)) if x.get("c")][-190:]
+        except Exception:
+            continue
+        for i in range(max(61, bisect.bisect_left([x["t"] for x in b], aw)), len(b)):
+            x = b[i]
+            if not x.get("v") or nilai_tr(b, i) < 1e9:
+                continue
+            c = x["c"]; q = naik.setdefault(x["t"], [0, 0]); q[0] += 1; q[1] += c > b[i - 1]["c"]; z = kunci(b, i); kini = x["t"] == akhir; sah = lambda n: len(b) > i + n and all(abs(b[j]["c"] / b[j - 1]["c"] - 1) < .36 for j in range(i + 1, i + n + 1))
+            if z:
+                n = "ara" if z > 0 else "arb"
+                if kini:
+                    Q[n]["kini"].append((k, c / b[i - 1]["c"] - 1))
+                elif sah(1) and b[i + 1].get("v"):
+                    y = b[i + 1]; Q[n]["lalu"].append((x["t"], k, max(y.get("h") or 0, y["c"]) >= c * 1.02 if z > 0 else min(y.get("l") or 9e9, y["c"]) <= c * .98))
+            if c / b[i - 5]["c"] - 1 <= -.15 and all(abs(b[j]["c"] / b[j - 1]["c"] - 1) < .36 for j in range(i - 4, i + 1)):
+                if kini:
+                    Q["pantul"]["kini"].append((k, c / b[i - 5]["c"] - 1))
+                elif sah(21):
+                    m = b[i + 1]["c"]; Q["pantul"]["lalu"].append((x["t"], k, max(max(y.get("h") or 0, y["c"]) for y in b[i + 2:i + 22]) >= m * 1.08))
+            v5, v60 = sum(y.get("v") or 0 for y in b[i - 4:i + 1]) / 5, sum(y.get("v") or 0 for y in b[i - 59:i + 1]) / 60
+            if sek.get(k) == "Energy" and c / b[i - 60]["c"] - 1 >= .5 and v5 >= 2 * v60:
+                if kini:
+                    Q["energi"]["kini"].append((k, c / b[i - 60]["c"] - 1))
+                elif sah(21):
+                    m = b[i + 1]["c"]; Q["energi"]["lalu"].append((x["t"], k, max(max(y.get("h") or 0, y["c"]) for y in b[i + 2:i + 22]) >= m * 1.05))
+    c = [x["c"] for x in ih]
+    for i in range(len(ih) - N60 - 61, len(ih)):
+        r = c[i] / c[i - 1] - 1
+        if r >= .018:
+            if i == len(ih) - 1:
+                Q["ihsg"]["kini"].append(("IHSG", r))
+            elif i + 20 < len(ih):
+                Q["ihsg"]["lalu"].append((T[i], "IHSG", c[i + 20] > c[i]))
+        n = naik.get(T[i])
+        if n and n[0] >= 50 and n[1] / n[0] <= .192:
+            if i == len(ih) - 1:
+                Q["luas"]["kini"].append(("IHSG", n[1] / n[0]))
+            elif i + 60 < len(ih):
+                Q["luas"]["lalu"].append((T[i], "IHSG", c[i + 60] > c[i]))
+    return akhir, T[-N60 - 1], Q
+
+
+e = html.escape
+pc = lambda v, d=1: f"{100 * v:+.{d}f}%".replace(".", ",").replace("-", "−")
+# nama, arti, uji, biasa, status
+POLA = [("ara", "Tutup terkunci di batas atas (ARA)", "besok sempat ≥ 2% lebih tinggi daripada harga tutup", "97 / 94 / 93; harga resmi BEI 95 (1.723 kejadian)", "55 / 60 / 57", "terbukti", "naik"),
+        ("arb", "Tutup terkunci di batas bawah (ARB)", "besok sempat ≥ 2% lebih rendah daripada harga tutup", "harga resmi BEI 2020–2026: 94 (8.816 kejadian), tiap tahun 90–98", "50", "terbukti", "turun"),
+        ("lonjakan", "Naik ≥ 7% dengan volume ≥ 5 kali", "dalam 10 hari ada harga 2% di bawah harga buka besok", "92 / 94 / 96", "78", "terbukti", "turun"),
+        ("calon", "Naik ≥ 15% sehari, volume < 5 kali", "dalam 10 hari ada harga 2% di bawah harga buka besok", "94 / 90 / 95", "82 / 86 / 87", "calon", "turun"),
+        ("pantul", "Jatuh ≥ 15% dalam 5 hari", "dalam 20 hari sempat +8%", "73", "63", "pembanding", "naik"),
+        ("energi", "Saham energi naik ≥ 50% dalam 60 hari dan volume ≥ 2 kali", "dalam 20 hari sempat +5%", "93 / 83 / 89", "52 / 67 / 63", "pembanding", "naik"),
+        ("ihsg", "IHSG naik ≥ 1,8% dalam sehari", "20 hari kemudian IHSG lebih tinggi", "80 / 73 / 67 (hanya 38 kejadian)", "60 / 57 / 54", "pembanding", "naik"),
+        ("luas", "Hanya ≤ 19% saham naik dalam sehari (panik)", "60 hari kemudian IHSG lebih tinggi", "71 / 73 / 67 (hanya 40 kejadian)", "56 / 62 / 53", "pembanding", "naik")]
+MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembukaan Yahoo salah. Dengan harga resmi BEI hanya 38."),
+        ("Asing memborong saham besar yang jatuh", "62", "Saat asing justru menjual pun 57; jadi bukan karena asing."),
+        ("Laba kuartal naik 20–50%, 5 hari kemudian", "55 / 63", "Baru 85 laporan. Diuji lagi pada musim laporan Maret–April 2027."),
+        ("Mesin belajar 30 ciri, paling yakin: sempat +5% dalam 10 hari", "78 / 78", "Saham yang sama bergejolaknya sudah 71."),
+        ("Mesin belajar, paling yakin: besok turun", "62 / 63", "Biasa 54 / 50; tidak cukup kuat."),
+        ("Kemiripan bentuk grafik dengan masa lalu", "43–60", "Setara tebakan."),
+        ("Komoditas dunia bergerak tajam 5–60 hari, saham menyusul", "0 dari 2.362 lolos", "Sama dengan kebetulan."),
+        ("Pasangan saham sesektor yang renggang", "2 pola lolos awal", "Tidak terbukti di masa ketiga.")]
+
+
+def tautan(k):
+    return f"<a href=emiten/{e(k)}.html>{e(k)}</a>" if os.path.exists(os.path.join(H, "emiten", k + ".html")) else e(k)
+
+
+def kotak_batas(z, x, k):
+    atas = z > 0; w = "#3fb950" if atas else "#f85149"
+    isi = ("Dalam harga resmi BEI 2020–2026, besoknya harga sempat <b>2% lebih tinggi pada 95 dari 100 kejadian</b> (hari biasa 44) dan harga buka rata-rata 7% lebih tinggi. Tetapi sesudah dibuka, harga rata-rata turun 2,7% sampai penutupan. "
+           "Artinya untuk yang sudah memegang: besok biasanya ada harga lebih tinggi, dan paling sering di sekitar pembukaan. Untuk yang belum punya: membeli di harga buka besok lebih sering merugi pada hari itu. <b>Cek antrean jual di aplikasi sekuritas:</b> angka ini hanya berlaku bila antrean jual kosong."
+           if atas else "Dalam harga resmi BEI 2020–2026, besoknya harga sempat <b>2% lebih rendah pada 94 dari 100 kejadian</b> (hari biasa 50). Artinya mengantre beli di harga batas bawah hari ini hampir selalu terlalu cepat. "
+           "Hati-hati: selama terkunci, hampir tidak ada pembeli, jadi saham sulit dijual. <b>Cek antrean beli di aplikasi sekuritas:</b> bila masih ada pembeli, angkanya turun menjadi sekitar 75.")
+    return (f'<div class="kotak" id="batas" style="border-color:{w}"><h3 style="color:{w}">Terkunci di batas {"atas (ARA)" if atas else "bawah (ARB)"}</h3><p>Pada {x["t"]} saham ini ditutup {pc(x["r"])}, di batas harian bursa. {isi}</p>'
+            '<p class="redup">Ini frekuensi masa lalu, bukan kepastian dan bukan saran. <a href="../pembanding.html">Lihat rapor pola</a></p></div>')
+
+
+def kartu(cache):
+    n = 0
+    for p in glob.glob(os.path.join(H, "emiten", "*.html")):
+        h = open(p, encoding="utf-8").read(); k = os.path.basename(p)[:-5]
+        if "<!--BATAS-->" not in h:
+            continue
+        isi = ""
+        try:
+            b = [x for x in json.load(open(os.path.join(cache, k + "_15th.json"))) if x.get("c")][-62:]; z = kunci(b, len(b) - 1) if len(b) > 60 and nilai_tr(b, len(b) - 1) >= 1e9 else 0
+            if z:
+                isi = kotak_batas(z, {"t": b[-1]["t"], "r": b[-1]["c"] / b[-2]["c"] - 1}, k); n += 1
+        except Exception:
+            pass
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(h.replace("<!--BATAS-->", isi))
+    return n
+
+
+def efek(cache):
+    D = {}
+    def muat(k):
+        if k not in D:
+            try:
+                b = [(x["t"], x["c"]) for x in json.load(open(os.path.join(cache, k + "_15th.json"))) if x.get("c")]
+            except Exception:
+                b = []
+            D[k] = ([x[0] for x in b], [x[1] for x in b])
+        return D[k]
+    T, _ = muat("IHSG")
+    def gerak(k, t, a, z):
+        X, c = muat(k); i = bisect.bisect_left(T, t)
+        if i + z >= len(T) or not X:
+            return None
+        u, v = bisect.bisect_right(X, T[i + a - 1]) - 1, bisect.bisect_right(X, T[i + z]) - 1
+        return c[v] / c[u] - 1 if u >= 0 and X[u] >= T[max(0, i - 15)] else None
+    o = []
+    for r in csv.DictReader(open(os.path.join(F, "aturan_pemerintah.csv"), encoding="utf-8")):
+        w = []
+        for a, z in ((0, 0), (1, 5), (1, 20), (1, 60)):
+            ih = gerak("IHSG", r["tanggal"], a, z); q = [x for x in (gerak(k, r["tanggal"], a, z) for k in r["saham"].split()) if x is not None]; w.append(None if ih is None or not q else st.fmean(q) - (0 if r["saham"] == "IHSG" else ih))
+        o.append((r, w))
+    return o
+
+
+def halaman(cache):
+    import ringkasan as RK, lonjakan as LJ
+    akhir, aw, Q = pindai(cache)
+    for n, cl in (("lonjakan", False), ("calon", True)):
+        _, a, b = LJ.hitung(cache, calon=cl); Q[n] = {"kini": [(x["k"], x["naik"]) for x in a], "lalu": [(x["t"], x["k"], x["lo10"] <= -.02) for x in b if x["usai"]]}
+    skor = lambda L: f'<b>{100 * sum(x[2] for x in L) / len(L):.0f}%</b> <span class="redup">dari {len(L)}</span>' if L else '<span class="redup">belum ada</span>'
+    W = {"terbukti": "#3fb950", "calon": "#d29922", "pembanding": "#8b949e"}
+    o = ["""<style>.at td,.at th{padding:6px 8px;border-bottom:1px solid #30363d;text-align:right;font-size:13px;vertical-align:top}.at .ki{text-align:left}.at{border-collapse:collapse;width:100%}.gulir{overflow-x:auto}.pos{color:#3fb950}.neg{color:#f85149}.redup{color:#8b949e}
+.kotak{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;margin:14px 0}.kotak h3{margin:0 0 6px;font-size:18px}.cip2{display:inline-block;border:1px solid #30363d;border-radius:12px;padding:2px 9px;margin:2px;font-size:13px}
+@media(max-width:640px){.at tr:first-child{display:none}.at tr{display:block;padding:8px 0;border-bottom:1px solid #30363d}.at td{display:block;border:0;padding:2px 0;text-align:left}.at td[data-l]::before{content:attr(data-l) ": ";color:#8b949e;font-size:12px}}</style>
+<nav><a href="index.html">&#8962; beranda</a> · <a href="aturan.html">daftar aturan</a> · <a href="pagi.html">ramalan pagi</a></nav>
+<h2 style="font-size:24px;margin:8px 0">Rapor semua pola dan efek aturan pemerintah</h2>""",
+         f'<p class="redup">Harga penutupan {akhir}. Semua definisi dikunci {MULAI}. Pola yang belum terbukti tetap disimpan sebagai pembanding, karena bisa cocok lagi pada keadaan tertentu; pola itu tidak dipakai sebagai saran.</p>',
+         '<div class="kotak"><h3>Rapor pola</h3><div class="gulir"><table class="at"><tr><th class="ki">Pola</th><th class="ki">Yang diramal</th><th>Tepat di uji (%)</th><th>Hari biasa (%)</th><th>60 hari terakhir</th><th>Sejak dikunci</th></tr>']
+    for k, nm, arti, uji, biasa, status, arah in POLA:
+        L = Q[k]["lalu"]; B = [x for x in L if x[0] >= MULAI]; A = [x for x in L if aw <= x[0] < MULAI] if k != "luas" else [x for x in L if x[0] < MULAI]
+        kini = sorted(Q[k]["kini"], key=lambda x: -abs(x[1])); cip = "".join(f'<span class="cip2">{e(x[0]) if x[0] == "IHSG" else tautan(x[0])} {pc(x[1], 0)}</span>' for x in kini[:12]) + (f' <span class="redup">+{len(kini) - 12} lagi</span>' if len(kini) > 12 else "")
+        o.append(f'<tr><td class="ki"><b class="{"pos" if arah == "naik" else "neg"}">{e(nm)}</b><br><span style="color:{W[status]};font-size:12px">{status}</span>' + (f'<div>Hari ini: {cip}</div>' if kini else "") + f'</td><td class="ki">{arti}</td><td data-l="Uji">{uji}</td><td data-l="Biasa">{biasa}</td><td data-l="60 hari">{skor(A)}</td><td data-l="Sejak dikunci">{skor(B)}</td></tr>')
+    o.append('</table></div><p class="redup">Tiga angka = 2015–2019 / 2020–2022 / 2023–2026. Pola 20 atau 60 hari baru dinilai sesudah genap waktunya. Ramalan dari pasar AS punya rapor sendiri di <a href="pagi.html">ramalan pagi</a>. Saham papan pemantauan khusus tidak ikut di pola batas atas/bawah.</p><p><b>Cek antrean untuk ARA dan ARB.</b> Pola ini kuat bila antrean lawannya kosong: tidak ada penjual (ARA) atau tidak ada pembeli (ARB). Data Yahoo tidak memuat antrean, jadi rapor 60 hari di atas lebih rendah. Dicocokkan dengan data BEI 15 Agustus–21 Desember 2026: ARB dengan antrean beli kosong 95%, yang masih ada pembeli 75%; ARA dengan antrean jual kosong 95%.</p></div>')
+    o.append('<div class="kotak"><h3>Tampak akurat, tetapi gugur</h3><div class="gulir"><table class="at"><tr><th class="ki">Pola</th><th>Tepat (%)</th><th class="ki">Mengapa gugur</th></tr>' + "".join(f'<tr><td class="ki">{a}</td><td data-l="Tepat">{b}</td><td class="ki">{c}</td></tr>' for a, b, c in MATI) + '</table></div></div>')
+    R = efek(cache); ang = lambda x: '<td class="redup">–</td>' if x is None else f'<td class="{"pos" if x > 0 else "neg"}">{pc(x)}</td>'
+    def ringkas(L):
+        s = []
+        for j, n in ((0, "hari itu"), (1, "5 hari berikutnya"), (3, "60 hari berikutnya")):
+            q = [w[j] for _, w in L if w[j] is not None]
+            if q:
+                s.append(f'{n} {pc(st.median(q))} ({sum(x < 0 for x in q)} dari {len(q)} turun)')
+        return "; ".join(s)
+    P = [x for x in R if x[0]["jenis"] != "pejabat" and x[0]["saham"] != "IHSG"]; G = [x for x in R if x[0]["jenis"] == "pejabat" and x[0]["arah"] == "pos"]
+    o.append('<div class="kotak" id="aturan"><h3>Efek aturan pemerintah dan pejabat</h3><p>Angka = gerak saham yang terkena dikurangi IHSG, nilai tengah.</p>'
+             f'<p><b>Aturan yang merugikan:</b> {ringkas([x for x in P if x[0]["arah"] == "neg"])}.<br><b>Aturan yang menguntungkan:</b> {ringkas([x for x in P if x[0]["arah"] == "pos"])}.<br><b>Pemilik atau keluarganya mendapat jabatan:</b> {ringkas(G)}.</p>'
+             '<p class="redup">Kejadian masih sedikit, jadi ini catatan sejarah, bukan aturan. Hubungan pejabat dengan emiten diambil dari berita umum dan bukan tuduhan. Berita cenderung hanya menyebut saham yang sudah naik, jadi gerak "hari itu" terlihat lebih besar daripada sebenarnya.</p>'
+             '<details><summary>Semua kejadian</summary><div class="gulir"><table class="at"><tr><th class="ki">Tanggal</th><th class="ki">Peristiwa</th><th>Hari itu</th><th>+5 hari</th><th>+20 hari</th><th>+60 hari</th></tr>')
+    for r, w in sorted(R, key=lambda x: x[0]["tanggal"], reverse=True):
+        s = f'<a href="{e(r["sumber"])}">berita</a>' if r["sumber"].startswith("http") else "tanggal perlu dicek"
+        o.append(f'<tr><td class="ki">{r["tanggal"]}</td><td class="ki">{e(r["peristiwa"])}<br><span class="redup" style="font-size:12px">{e(r["saham"])} · {s}</span></td>' + "".join(ang(x) for x in w) + '</tr>')
+    o.append('</table></div></details></div><div class="kotak" id="kalender"><h3>Aturan yang akan datang</h3><div class="gulir"><table class="at"><tr><th class="ki">Mulai</th><th class="ki">Perihal</th><th class="ki">Yang terkena</th></tr>')
+    for r in csv.DictReader(open(os.path.join(F, "kalender_aturan.csv"), encoding="utf-8")):
+        if r["tanggal"] >= akhir:
+            o.append(f'<tr><td class="ki">{r["tanggal"] if r["status"] == "berlaku" else "belum final"}</td><td class="ki">{e(r["perihal"]).replace("12.5%", "12,5%")} <a href="{e(r["sumber"])}">berita</a></td><td class="ki">{e(r["terdampak"])}</td></tr>')
+    o.append('</table></div><p class="redup">Dari berita, belum dicocokkan ke dokumen resmi. Alat belajar, bukan nasihat investasi; program ini bukan penasihat berlisensi.</p></div>')
+    with open(os.path.join(H, "pembanding.html"), "w", encoding="utf-8") as f:
+        f.write(RK.halaman("Rapor semua pola", "".join(o)))
+    return {k: (len(v["kini"]), len(v["lalu"]), round(100 * sum(x[2] for x in v["lalu"]) / len(v["lalu"])) if v["lalu"] else None) for k, v in Q.items()}
+
+
+if __name__ == "__main__":
+    from aturan_hari_ini import cache_terbaru
+    ch = cache_terbaru(); print("Pembanding:", halaman(ch), "kartu batas", kartu(ch))

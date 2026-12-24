@@ -31,6 +31,7 @@ rem Uji mundur (halaman gabungan + rapor di tiap kartu saham)
 "C:\Espressif\tools\python\python.exe" grafik_sinyal.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" dasbor.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" aturan_hari_ini.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
+"C:\Espressif\tools\python\python.exe" pembanding.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" pagi.py --halaman >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" paket.py >> "hasil\log_laporan_%TGL%.txt" 2>&1
 "C:\Espressif\tools\python\python.exe" candle.py >> "hasil\log_laporan_%TGL%.txt" 2>&1

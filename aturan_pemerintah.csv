@@ -1,0 +1,34 @@
+tanggal,jenis,arah,saham,peristiwa,keyakinan,sumber
+2015-01-16,harga_diatur,neg,SMGR INTP SMCB,Presiden menurunkan harga semen BUMN,kira,ingatan Claude (cek)
+2018-03-09,harga_diatur,neg,ADRO PTBA ITMG HRUM INDY BUMI,Harga batu bara untuk PLN dibatasi US$70,kira,ingatan Claude (cek)
+2018-11-05,cukai,pos,GGRM HMSP WIIM,Cukai rokok 2019 batal naik (diumumkan Jumat 2 Nov),kira,ingatan Claude (cek)
+2019-09-02,ekspor,pos,INCO ANTM,Larangan ekspor bijih nikel dipercepat ke 1 Jan 2020,yakin,ingatan Claude (cek)
+2019-09-16,cukai,neg,GGRM HMSP WIIM,Cukai rokok 2020 naik 23% (diumumkan Jumat 13 Sep),yakin,ingatan Claude (cek)
+2020-03-18,harga_diatur,neg,PGAS,Harga gas industri dibatasi US$6,kira,ingatan Claude (cek)
+2020-12-10,cukai,neg,GGRM HMSP WIIM,Cukai rokok 2021 naik 12%,yakin,ingatan Claude (cek)
+2021-12-14,cukai,neg,GGRM HMSP WIIM,Cukai rokok 2022 naik 12% (diumumkan 13 Des),yakin,ingatan Claude (cek)
+2022-01-03,ekspor,neg,ADRO PTBA ITMG HRUM INDY BUMI,Larangan ekspor batu bara Januari 2022,yakin,ingatan Claude (cek)
+2022-04-25,ekspor,neg,AALI LSIP SIMP TAPG DSNG SSMS SGRO TBLA,Larangan ekspor minyak goreng/CPO (diumumkan Jumat 22 Apr),yakin,ingatan Claude (cek)
+2022-05-20,ekspor,pos,AALI LSIP SIMP TAPG DSNG SSMS SGRO TBLA,Larangan ekspor CPO dicabut (diumumkan 19 Mei),yakin,ingatan Claude (cek)
+2022-11-04,cukai,neg,GGRM HMSP WIIM,Cukai rokok 2023-2024 naik 10% (diumumkan 3 Nov),yakin,ingatan Claude (cek)
+2025-09-29,cukai,pos,GGRM HMSP WIIM,Cukai rokok 2026 tidak naik (diumumkan Jumat 26 Sep),kira,ingatan Claude (cek)
+2026-02-23,global,?,IHSG,MA AS membatalkan tarif IEEPA (20 Feb); perjanjian dagang RI-AS diteken 19 Feb,berita,https://jakartaglobe.id/business/is-indonesias-19-tariff-deal-still-valid-after-the-us-supreme-court-ruling
+2026-05-08,royalti,neg,INCO ANTM MDKA TINS MBMA NCKL BRMS AMMN,Usulan kenaikan royalti emas tembaga nikel timah,berita,https://market.bisnis.com/read/20260509/189/1972520/efek-royalti-logam-ke-pasar-saham-timah-dan-emas-paling-besar
+2026-05-20,ekspor,neg,ADRO AADI PTBA ITMG HRUM INDY BUMI BYAN,Ekspor batu bara wajib lewat BUMN,berita,https://nasional.kompas.com/read/2026/05/20/11400931/prabowo-terbitkan-pp-ekspor-sawit-hingga-batu-bara-harus-lewat-bumn
+2026-05-20,ekspor,neg,AALI LSIP SIMP TAPG DSNG SSMS SGRO TBLA,Ekspor sawit wajib lewat BUMN,berita,https://nasional.kompas.com/read/2026/05/20/11400931/prabowo-terbitkan-pp-ekspor-sawit-hingga-batu-bara-harus-lewat-bumn
+2026-05-20,cukai,pos,GGRM HMSP WIIM,Isyarat cukai rokok 2027 tidak naik,berita,https://ekonomi.bisnis.com/read/20260520/259/1974983/sinyal-tarif-cukai-rokok-ditahan-pada-2027-purbaya-ingin-stabilitas
+2026-07-27,global,?,IHSG,Tarif AS Section 122 berakhir 24 Juli dan diganti tarif Section 301,berita,https://airliftusa.com/tariff-updates/indonesia
+2026-09-15,apbn,?,IHSG,Menteri keuangan diganti: Purbaya ke Suahasil (dilantik 14 Sep sore),berita,https://www.cnbcindonesia.com/news/20260914214234-4-767876/terima-kasih-purbaya-selamat-bertugas-menkeu-suahasil-nazara
+2026-09-15,cukai,neg,GGRM HMSP WIIM,Janji cukai rokok 2027 tidak naik jadi diragukan sesudah menkeu diganti,berita,https://investasi.kontan.co.id/news/saham-rokok-tertekan-usai-reshuffle-menkeu-ketidakpastian-cukai-jadi-pemicu
+2026-09-29,apbn,?,IHSG,APBN 2027 disahkan: defisit 2,4% PDB dan asumsi kurs Rp17.500,berita,https://money.kompas.com/read/2026/09/29/120316226/apbn-2027-disahkan-belanja-negara-rp-4106-triliun-dan-defisit-24-persen
+2026-10-19,bursa,?,IHSG,Batas turun harian (ARB) kembali 7%,berita,https://ekonomi.republika.co.id/berita/tn4kd5370/jaga-stabilitas-pasar-bei-sesuaikan-aturan-auto-reject-bawah-saham-jadi-7-persen
+2018-08-10,pejabat,pos,SRTG,Sandiaga Uno diumumkan jadi cawapres (malam 9 Agu),yakin,ingatan Claude (cek)
+2019-10-17,pejabat,pos,ABBA,Kabar Erick Thohir jadi menteri,berita,https://www.cnbcindonesia.com/market/20191017103945-17-107688/erick-thohir-jadi-menteri-saham-abba-melesat-13
+2020-12-23,pejabat,pos,SRTG,Sandiaga Uno diumumkan jadi menteri (sore 22 Des),kira,ingatan Claude (cek)
+2023-10-11,pejabat,pos,ABBA MARI,Erick Thohir jadi menko ad interim,berita,https://market.bisnis.com/read/20231011/7/1703141/erick-thohir-jadi-menko-marves-ad-interim-gantikan-luhut-saham-abba-mari-naik
+2023-10-18,pejabat,pos,ABBA MARI,Kabar Erick Thohir jadi cawapres,berita,https://finance.detik.com/bursa-dan-valas/d-6990299/saham-dua-emiten-erick-thohir-melesat-di-tengah-kabar-bakal-jadi-cawapres
+2023-10-23,pejabat,neg,ABBA MARI SRTG,Erick Thohir dan Sandiaga Uno batal jadi cawapres,berita,https://market.bisnis.com/read/20231023/7/1706815/erick-thohir-sandiaga-uno-batal-jadi-cawapres-sahamnya-ramai-dilepas-investor
+2024-10-15,pejabat,pos,ABBA MARI TLDN,Calon menteri dipanggil Prabowo (malam 14 Okt),berita,https://market.bisnis.com/read/20241015/192/1807546/deretan-emiten-yang-terafiliasi-calon-menteri-kabinet-prabowo
+2024-10-21,pejabat,pos,JARR PGUN TOBA WIRG WIFI,Pelantikan kabinet Prabowo,berita,https://market.bisnis.com/read/20241021/7/1809414/orang-dekat-haji-isam-masuk-kabinet-prabowo-saham-jarr-melonjak
+2025-09-17,pejabat,pos,ABBA MARI,Erick Thohir dilantik jadi Menpora,berita,https://market.bisnis.com/read/20250917/7/1912181/erick-thohir-resmi-jadi-menpora-saham-abba-mari-di-zona-hijau
+2026-06-30,pejabat,pos,WIFI,Hashim Djojohadikusumo jadi komisaris utama WIFI,berita,https://afu.id/ekonomi/hashim-jadi-komut-wifi-berkah-buat-emiten-lonceng-kematian-untuk-kompetisi-pasar-yang-adil
