@@ -1,0 +1,16 @@
+PENCARIAN PUTARAN KEENAM (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: cari alternatif lain yang berpotensi membentuk pola akurat.
+Data: harga resmi BEI 2020 - 21 Des 2026 (disesuaikan aksi korporasi lewat "previous"). Saham transaksi tengah 60 hari >= Rp1 M (kecuali GOCAP: >= Rp100 juta pada hari kejadian). Masa 2020-21 / 2022-23 / 2024-26.
+Sasaran dari TUTUP hari t: besok sentuh +-2%; 5 hari sentuh +-5%; tutup 5 dan 20 hari naik/turun >0,4%. "Biasa" = saham pada tanggal DAN tingkat gejolak 60 hari yang sama (<2, 2-3, 3-5, >=5%).
+ NEGO  harga rata-rata pasar nego (nilai/volume non-reguler, volume >=5% volume reguler hari itu) dibanding tutup: <=-20, -20..-5, +5..+20, >=+20%.
+ GRUP  satu saham grup naik >=10% (atau turun <=-7%) sedangkan saham lain di grup yang sama bergerak <3%: hasil saham lain itu. Grup: Prajogo, Bakrie, Hapsoro, Adaro, MNC, Lippo, Merdeka, Aguan, Sinarmas, Haji Isam (daftar dari pengetahuan umum).
+ GOCAP tutup > Rp50 pertama kali sesudah >=20 hari di Rp50; dan jatuh ke Rp50 pertama kali.
+ RIGHTS hari harga acuan disesuaikan turun 3-60% tanpa pemecahan (ex rights/saham bonus): 20 hari sebelum dan sesudahnya.
+ KUNCI IPO 8 bulan sesudah tercatat (masa larangan jual pemegang lama): -10..-1, +1..+10, +1..+20 hari.
+ VWAP  tutup dibanding harga rata-rata hari itu: >=+3%, >=+6%, <=-3%, <=-6%; dipisah volume >=3x biasa.
+ ANGKA BULAT menembus 100/200/500/1000/2000/5000 dari bawah / jatuh dari atas pertama kali dalam 60 hari.
+ SEPI-RAMAI jumlah transaksi (frekuensi) >=10x tengah 60 hari dengan harga bergerak <3%.
+LOLOS: sentuh >=80% atau tutup >=70%, >=10 poin di atas biasa, tiga masa, n >=30/masa. CALON: 5 poin kurang dari ambang tetapi unggul >=15 poin di tiga masa. Kebetulan: hari kejadian digeser 37 dan 113 hari pada saham yang sama.
+HASIL (24 Des 2026; geser 37/113 hari: 0 lolos)
+ RIGHTS (62, semuanya rights/saham baru terlaksana): 5 hari sesudah ex kalah dari IHSG 79% (71/82/83), tengah -8,1%; 10 hari 74%; tanggal acak 55%, seekstrem ini 0 dari 500; -2% sempat muncul 94%, -5% 76%. 20 hari 66% (acak seekstrem 8,6%: tidak dipakai). Yahoo (61): 79%. Syarat n>=30/masa TIDAK terpenuhi (21/17/24): dipasang sebagai "kuat, sampel kecil". Kenaikan 20 hari sebelum ex (+5,6%) tidak pasti: 44% turun.
+ VWAP: tutup >=+6% dari harga rata harian & volume >=3x: +2% besok 90/84/80, tetapi terutama karena ARA (99/97/95). Tanpa ARA: -2% besok 77/85/87 (biasa 52/52/57), n 124/159/303 -> CALON turun (tak bisa dirapor: Yahoo tanpa nilai transaksi).
+ NEGO, GRUP, SEPI-RAMAI: setara biasa. GOCAP bangun: +2% besok 65/53/71 vs 26/21/44 -> pembanding. ANGKA BULAT: +2% 74/60/67 dan -2% 60/71/62: dua arah. KUNCI IPO 8 bulan (151): 10 hari sebelumnya turun 62%, 20 hari sesudah turun 61%: tidak lolos.

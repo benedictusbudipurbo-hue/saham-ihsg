@@ -115,6 +115,9 @@ MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembuk
         ("Komoditas dunia bergerak tajam 5–60 hari, saham menyusul", "0 dari 2.362 lolos", "Sama dengan kebetulan."),
         ("Antre beli jauh di bawah harga (1–3 kali gejolak), jual di tutup atau +3%", "35–49 / 50–72", "Sering kena target kecil, tetapi rata-rata tetap rugi. Harga murah hari itu biasanya ada sebabnya."),
         ("Beli sesudah pemecahan saham (stock split)", "31–43", "36 kejadian; sesudah pemecahan justru lebih sering turun, tetapi belum cukup kuat."),
+        ("Saham bangun dari Rp50: besok sempat +2%", "65 / 53 / 71", "Jauh di atas biasa (26 / 21 / 44), tetapi belum 80 dan sulit diperjualbelikan."),
+        ("Satu saham grup konglomerat melonjak, saudaranya menyusul", "setara biasa", "10 grup diuji; saudaranya tidak ikut naik di hari-hari berikutnya."),
+        ("Harga pasar nego jauh di atas atau di bawah harga pasar", "setara biasa", "Tidak memberi petunjuk arah."),
         ("Pasangan saham sesektor yang renggang", "2 pola lolos awal", "Tidak terbukti di masa ketiga.")]
 
 
@@ -132,8 +135,14 @@ def kotak_batas(z, x, k):
             '<p class="redup">Ini frekuensi masa lalu, bukan kepastian dan bukan saran. <a href="../pembanding.html">Lihat rapor pola</a></p></div>')
 
 
+def kotak_rights(r):
+    return (f'<div class="kotak" style="border-color:#d29922"><h3 style="color:#d29922">Rights issue: tanggal ex {r["tanggal_ex"]}</h3><p>Dari 62 rights issue 2020–2026, 79 dari 100 saham kalah dari IHSG dalam 5 hari sesudah tanggal ex, nilai tengah −8,1%. '
+            f'Jadwal dari <a href="{e(r["sumber"])}">berita</a> dan bisa berubah. Sampelnya kecil dan ini bukan saran. <a href="../pembanding.html#rights">Rincian</a></p></div>')
+
+
 def kartu(cache):
-    n = 0
+    n = 0; T = [x["t"] for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; aw = T[-11]      # kotak tampil sejak terjadwal sampai 10 hari bursa sesudah ex
+    RI = {r["kode"]: r for r in csv.DictReader(open(os.path.join(F, "rights.csv"), encoding="utf-8")) if r["status"] == "jadwal" and r["tanggal_ex"] >= aw}
     for p in glob.glob(os.path.join(H, "emiten", "*.html")):
         h = open(p, encoding="utf-8").read(); k = os.path.basename(p)[:-5]
         if "<!--BATAS-->" not in h:
@@ -145,6 +154,8 @@ def kartu(cache):
                 isi = kotak_batas(z, {"t": b[-1]["t"], "r": b[-1]["c"] / b[-2]["c"] - 1}, k); n += 1
         except Exception:
             pass
+        if k in RI:
+            isi += kotak_rights(RI[k]); n += 1
         with open(p, "w", encoding="utf-8") as f:
             f.write(h.replace("<!--BATAS-->", isi))
     return n
@@ -217,6 +228,34 @@ def bagian_ipo(cache, ang):
             + "".join(f'<tr><td class="ki">{r["tanggal"]}</td><td class="ki">{e(r["induk"])} ← {e(r["anak"])}{" (afiliasi)" if r["hubungan"] != "anak" else ""}</td>' + "".join(ang(x) for x in w) + '</tr>' for r, w in R[::-1]) + '</table></div></details></div>')
 
 
+def rights(cache):
+    """gerak 5 dan 10 hari sesudah hari ex rights issue (dari TUTUP hari ex), dikurangi IHSG"""
+    ih = [(x["t"], x["c"]) for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; T = [x[0] for x in ih]; I = [x[1] for x in ih]; o = []
+    for r in csv.DictReader(open(os.path.join(F, "rights.csv"), encoding="utf-8")):
+        w = [None, None]; z = bisect.bisect_left(T, r["tanggal_ex"])
+        try:
+            b = [(x["t"], x["c"]) for x in json.load(open(os.path.join(cache, r["kode"] + "_15th.json"))) if x.get("c")]; X = [x[0] for x in b]
+            for j, n in enumerate((5, 10)):
+                if z + n < len(T) and X[0] <= T[z]:
+                    u, v = b[bisect.bisect_right(X, T[z]) - 1][1], b[bisect.bisect_right(X, T[z + n]) - 1][1]
+                    w[j] = v / u - I[z + n] / I[z] if abs(v / u - 1) < .8 else None
+        except Exception:
+            pass
+        o.append((r, w))
+    return o
+
+
+def bagian_rights(cache, ang, akhir):
+    R = rights(cache); J = [x for x in R if x[0]["status"] == "jadwal"]; q = [w[0] for r, w in J if w[0] is not None]
+    baris = "".join(f'<tr><td class="ki">{r["tanggal_ex"]}</td><td class="ki"><b>{tautan(r["kode"])}</b> <a href="{e(r["sumber"])}">berita</a></td>{ang(w[0])}{ang(w[1])}</tr>' for r, w in J)
+    return ('<div class="kotak" id="rights"><h3>Rights issue: saham melemah sesudah tanggal ex</h3>'
+            '<p>Dari 62 rights issue 2020–2026 (harga resmi BEI), <b>79 dari 100 saham kalah dari IHSG dalam 5 hari sesudah tanggal ex</b> (tanggal acak 55), nilai tengah −8,1%. Per masa: 71 / 82 / 83. Harga 2% lebih murah daripada tutup hari ex sempat muncul dalam 5 hari pada 94 dari 100. '
+            'Sebabnya masuk akal: saham baru bertambah, dan sebagian pemegang menjual untuk menebus haknya.</p>'
+            f'<div class="gulir"><table class="at"><tr><th class="ki">Tanggal ex</th><th class="ki">Saham</th><th>+5 hari</th><th>+10 hari</th></tr>{baris}</table></div>'
+            f'<p><b>Rapor sejak dikunci:</b> ' + (f'{sum(x < 0 for x in q)} dari {len(q)} kalah dari IHSG' if q else "belum ada yang genap 5 hari") + '. Angka = saham dikurangi IHSG.</p>'
+            '<p class="redup">Jadwal dari berita dan masih bisa berubah; cek pengumuman resmi di BEI. Hanya 17–24 kejadian per masa, di bawah syarat 30, jadi buktinya kuat tetapi sampelnya kecil. Pemegang saham yang tidak menebus haknya terdilusi; hitungan ini tidak memasukkan nilai haknya. Bukan saran.</p></div>')
+
+
 def halaman(cache):
     import ringkasan as RK, lonjakan as LJ
     akhir, aw, Q = pindai(cache)
@@ -236,8 +275,11 @@ def halaman(cache):
         kini = sorted(Q[k]["kini"], key=lambda x: -abs(x[1])); cip = "".join(f'<span class="cip2">{e(x[0]) if x[0] == "IHSG" else tautan(x[0])} {pc(x[1], 0)}</span>' for x in kini[:12]) + (f' <span class="redup">+{len(kini) - 12} lagi</span>' if len(kini) > 12 else "")
         o.append(f'<tr><td class="ki"><b class="{"pos" if arah == "naik" else "neg"}">{e(nm)}</b><br><span style="color:{W[status]};font-size:12px">{status}</span>' + (f'<div>Hari ini: {cip}</div>' if kini else "") + f'</td><td class="ki">{arti}</td><td data-l="Uji">{uji}</td><td data-l="Biasa">{biasa}</td><td data-l="60 hari">{skor(A)}</td><td data-l="Sejak dikunci">{skor(B)}</td></tr>')
     o.append('</table></div><p class="redup">Tiga angka = 2015–2019 / 2020–2022 / 2023–2026. Pola 20 atau 60 hari baru dinilai sesudah genap waktunya. Ramalan dari pasar AS punya rapor sendiri di <a href="pagi.html">ramalan pagi</a>. Saham papan pemantauan khusus tidak ikut di pola batas atas/bawah.</p><p><b>Cek antrean untuk ARA dan ARB.</b> Pola ini kuat bila antrean lawannya kosong: tidak ada penjual (ARA) atau tidak ada pembeli (ARB). Data Yahoo tidak memuat antrean, jadi rapor 60 hari di atas lebih rendah. Dicocokkan dengan data BEI 15 Agustus–21 Desember 2026: ARB dengan antrean beli kosong 95%, yang masih ada pembeli 75%; ARA dengan antrean jual kosong 95%.</p></div>')
+    o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
+             'Harga rata-rata = nilai transaksi dibagi volume. Yahoo tidak punya nilai transaksi, jadi pola ini tidak bisa dirapor otomatis.</p></div>')
     o.append('<div class="kotak"><h3>Tampak akurat, tetapi gugur</h3><div class="gulir"><table class="at"><tr><th class="ki">Pola</th><th>Tepat (%)</th><th class="ki">Mengapa gugur</th></tr>' + "".join(f'<tr><td class="ki">{a}</td><td data-l="Tepat">{b}</td><td class="ki">{c}</td></tr>' for a, b, c in MATI) + '</table></div></div>')
     R = efek(cache); ang = lambda x: '<td class="redup">–</td>' if x is None else f'<td class="{"pos" if x > 0 else "neg"}">{pc(x)}</td>'
+    o.append(bagian_rights(cache, ang, akhir))
     o.append(bagian_ipo(cache, ang))
     def ringkas(L):
         s = []
