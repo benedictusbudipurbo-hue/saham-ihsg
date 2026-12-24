@@ -496,6 +496,17 @@ def bagian_negara():
             '<p class="redup">Status di Indonesia tetap pembanding; bukti ini menambah keyakinan, bukan membuktikan. Bukan saran.</p></div>')
 
 
+def bagian_keluar5():
+    """tanda keluar/masuk umum di 5 negara (PROTOKOL_keluar5.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="keluar5"><h3>Kapan keluar? Enam tanda umum diuji di 5 negara</h3><p>Hasil 20 hari bursa sesudah tanda muncul saat <b>pasar biasa</b>, dibanding rata-rata saham lain pada hari yang sama (Indonesia, Malaysia, Thailand, Singapura, India):</p>'
+            + tb(("Tanda", "Indonesia", "Arah benar", "Kesimpulan"), (("Tembus turun MA200 sesudah lama di atasnya", "−0,6%", "5 dari 5 negara", "<b>pembanding</b>: lemah tetapi searah"), ("Turun 20% dari puncak setahun", "−0,1%", "1 dari 5", "bukan tanda keluar"), ("Turun 10% dalam 5 hari", "−0,5%", "1 dari 5", "bukan tanda keluar"), ("Tembus turun MA50 sesudah lama di atasnya", "−0,4%", "2 dari 5", "bukan tanda keluar"), ("Puncak setahun baru, sesudah 60 hari tanpa puncak", "+3,0%", "5 dari 5", "<b>pembanding</b>: untungnya habis oleh biaya"), ("Tembus naik MA200 sesudah lama di bawahnya", "+0,1%", "2 dari 5", "bukan tanda masuk")))
+            + '<p><b>Sesudah harga jatuh, keluar umumnya sudah terlambat.</b> Turun 20% dari puncak, jatuh 10% seminggu, atau tembus MA50 tidak diikuti hasil yang konsisten lebih buruk daripada saham lain. Tanda ini masih bisa dipakai untuk membatasi kerugian, tetapi bukan ramalan bahwa harga akan terus tertinggal.</p>'
+            '<p><b>Tembus turun MA200</b> satu-satunya tanda keluar yang searah di semua negara. Gagal tipis: di Indonesia 2015–2026 ia lebih baik daripada 94% saham acak yang sama bergejolak (syarat 95), dan efeknya kecil.</p>'
+            '<p><b>Puncak setahun baru</b> mengalahkan semua kelompok acak yang sama bergejolak, juga di 4 negara lain. Namun hanya 49 dari 100 kejadian yang mengalahkan rata-rata; untungnya datang dari sebagian kecil saham. Dengan harga beli-jual nyata di BEI 2021–2026 sisanya tidak meyakinkan (t 0,1), dan kejadian tengahnya rugi 1,7% terhadap saham lain.</p>'
+            '<p class="redup">Saat pasar tegang tidak satu pun dari enam tanda ini kuat. Bukan saran.</p></div>')
+
+
 def bagian_anomali():
     """apakah uji gagal karena masa anomali (PROTOKOL_anomali.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -601,7 +612,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_negara()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_negara()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '

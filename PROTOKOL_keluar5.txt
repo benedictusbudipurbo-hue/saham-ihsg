@@ -1,0 +1,21 @@
+PUTARAN KE-26 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut"; pola turun dipakai sebagai tanda keluar. Apakah tanda keluar/masuk yang umum benar-benar diikuti hasil lebih buruk/baik, di Indonesia DAN 4 negara lain (data putaran 25)?
+Kejadian (tutup hari t; masuk/keluar tutup t+1), tiap saham paling sering sekali per 60 hari untuk kejadian yang sama:
+  K1 tembus turun MA200 sesudah >=54 dari 60 hari di atasnya     K2 pertama kali >=20% di bawah puncak tutup 250 hari (60 hari sebelumnya tidak)
+  K3 turun >=10% dalam 5 hari                                     K4 tembus turun MA50 sesudah >=36 dari 40 hari di atasnya
+  M1 puncak tutup 250 hari baru sesudah >=60 hari tanpa puncak    M2 tembus naik MA200 sesudah >=54 dari 60 hari di bawahnya
+Hasil: 20 dan 60 hari sesudahnya dikurangi rata-rata saham daftar pada tanggal yang sama (tanpa biaya). Indonesia: saham dengan transaksi tengah 60 hari >= Rp1 M, 2004-2026 (harga lama + Yahoo). Negara lain: daftar putaran 25, 2005-2026.
+t dihitung dari rata-rata per bulan kejadian (60 hari dibagi akar 3 karena tumpang tindih). Pasar biasa dan tegang terpisah.
+LOLOS bila: arah benar (K negatif, M positif) di >=4 dari 5 negara termasuk Indonesia, di kedua masa Indonesia (2004-2014, 2015-2026), dan |t| gabungan 5 negara >=3 pada pasar biasa. 6 tanda x 2 jangka = 12 susunan: kebetulan lolos sangat kecil.
+Tambahan deskriptif: % kejadian yang benar (kalah/menang dari rata-rata) dan hasil mutlak tengah.
+HASIL:
+ Hasil pertama (pasar biasa): LOLOS M1 20 hari (t 4,7) dan K1 20 hari (t -3,1).
+RA. PENJATUHAN M1 dan K1, 20 hari, pasar biasa (ditulis sebelum dihitung):
+  (1) GEJOLAK SETARA: tiap kejadian diganti saham acak dari 10 yang gejolak 60 harinya terdekat pada tanggal itu, 300 kali; Indonesia 2004-14, Indonesia 2015-26, dan gabungan 4 negara lain. Syarat >=95% di ketiganya.
+  (2) TANPA UJUNG: buang 1% dan 5% hasil terbaik DAN terburuk kejadian (dan pada pembanding gejolak setara): syarat arah tetap benar di Indonesia sesudah 1% dibuang, dan mengalahkan >=95% pembanding yang dibuang sama.
+  (3) BIAYA NYATA (M1 saja, data BEI 2021-26 termasuk saham hapus): beli di offer tutup t+1, jual di bid tutup t+21, komisi 0,40%; tanpa offer = tidak terbeli. Syarat: hasil bersih dikurangi rata-rata saham likuid (tanpa biaya) positif dengan t >= 2.
+  (4) Tanpa kejadian yang naik >=15% pada hari t: arah tetap benar. (5) Indonesia per masa 2004-08/2009-14/2015-18/2019-22/2023-26: arah benar di >=4 dari 5.
+  CALON bila (1)-(5) terpenuhi. PEMBANDING bila salah satu gagal.
+HASIL (24 Des 2026), pasar biasa, 20 hari, lawan rata-rata daftar (Indonesia / arah benar dari 5 negara / t gabungan):
+ K1 -0,6 / 5 / -3,1 LOLOS tahap 1; K2 -0,1 / 1 / -1,3; K3 -0,5 / 1 / -0,2; K4 -0,4 / 2 / -1,6; M1 +3,0 / 5 / +4,7 LOLOS tahap 1; M2 +0,1 / 2 / 0,0. Jangka 60 hari dan pasar tegang: tidak ada yang lolos.
+ RA M1: (1) 100/100/100 lolos; (2) buang 1% +2,2, buang 5% +0,9, kalahkan 100% lolos; (4) +1,9 lolos; (5) 5 dari 5 lolos; (3) GAGAL: BEI 2021-26 kotor +4,4 (t 2,0), bersih +2,0 t 0,1, tengah -1,7. PEMBANDING.
+ RA K1: (1) 99 / 94 / 100 GAGAL tipis (2015-26); (2) 96% lolos; (4) -0,3 searah; (5) 4 dari 5 searah. PEMBANDING.
