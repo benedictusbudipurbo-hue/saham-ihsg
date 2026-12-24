@@ -459,6 +459,29 @@ def belum_tutup(cache, akhir):
     return datetime.fromtimestamp(os.path.getmtime(os.path.join(cache, "IHSG_15th.json")), timezone(timedelta(hours=7))).strftime("%Y-%m-%d %H:%M") < akhir + " 16:15"
 
 
+def bagian_normal(cache):
+    """syarat pasar kembali biasa, terukur (PROTOKOL_rupiah.txt); keadaan hidup + hasil uji tetap"""
+    import pasar_tegang as PT
+    c = [x["c"] for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; tg, g, b, d = PT.rinci(c, len(c) - 1); perlu = max(c[-250:]) * .85; nanti = max(c[-150:]) * .85
+    rb = lambda x: f"{x:,.0f}".replace(",", "."); pk = lambda x, n=1: f"{x:+.{n}f}".replace(".", ",").replace("-", "−"); tk = lambda x: f'<b>{"terpenuhi" if x else "belum"}</b>'
+    B = [("Gejolak IHSG 20 hari di bawah batas", f"{pk(g).lstrip('+')}% (batas {pk(b).lstrip('+')}%)", tk(g < b)), ("IHSG kurang dari 15% di bawah puncak setahun", f"{rb(c[-1])}, perlu di atas {rb(perlu)}", tk(d > -15))]
+    try:
+        u = [x[1] for x in json.load(open(os.path.join(cache, "MAKRO_usd.json")))]; r = 100 * (u[-1] / u[-61] - 1); B.append(("Rupiah tidak melemah 60 hari", f"Rp{rb(u[-1])} per dolar, dolar {pk(r)}%", tk(r <= 0)))
+    except Exception as x:
+        print("Rupiah gagal:", x)
+    try:
+        s = [x for x in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "suku_bunga.csv"), encoding="utf-8")) if x["bank"] == "BI"]; a, z = float(s[-2]["suku_bunga"]), float(s[-1]["suku_bunga"])
+        B.append(("Suku bunga BI turun", f"{z:.2f}% sejak {s[-1]['tanggal']}, sebelumnya {a:.2f}%".replace(".", ","), tk(z < a)))
+    except Exception as x:
+        print("Bunga gagal:", x)
+    B.append(("Aturan BEI dan OJK ditegakkan nyata", "dinilai dari kejadian, tidak bisa dihitung dari harga", '<a href="aturan.html">pantau</a>'))
+    return ('<div class="kotak" id="normal"><h3>Kapan pasar kembali biasa?</h3><div class="gulir"><table class="at"><tr><th class="ki">Syarat</th><th>Sekarang</th><th>Status</th></tr>'
+            + "".join(f'<tr><td class="ki">{x}</td><td data-l="Sekarang">{y}</td><td data-l="Status">{w}</td></tr>' for x, y, w in B) + '</table></div>'
+            + f'<p>Dua baris pertama adalah aturan alat ini; sisanya pandangan pengguna yang ikut dipantau. Batas IHSG ikut turun bila puncak lama lewat setahun: dalam ±100 hari bursa menjadi {rb(nanti)}, bila tidak ada puncak baru.</p>'
+            '<p><b>Uji 2010–2026: rupiah bergerak bersama IHSG, bukan mendahuluinya.</b> Pada waktu yang sama hubungannya kuat (korelasi −0,5), tetapi rupiah bulan lalu hampir tidak meramal IHSG bulan berikutnya (0,0 dan −0,2). Dalam 16 masa tegang yang sudah selesai, dasar IHSG muncul lebih dulu daripada titik terlemah rupiah pada 14 kejadian.</p>'
+            '<p><b>Bunga turun belum terbukti mempercepat.</b> Sesudah BI menurunkan bunga, 57% hari tegang kembali biasa dalam 60 hari; sesudah BI menaikkan bunga, 73%. Hanya 8 dan 6 kejadian terpisah, jadi ini belum bisa dipastikan. Bukan saran.</p></div>')
+
+
 def bagian_kalender(cache):
     """pola 5 hari bursa terakhir Desember/Februari + lama memegang (IHSG 1990-2026, PROTOKOL_niche10.txt); rapor hidup sejak Des 2026"""
     b = [(x["t"], x["c"]) for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; G = {}
@@ -509,7 +532,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_portofolio()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_portofolio()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '

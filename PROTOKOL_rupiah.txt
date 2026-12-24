@@ -1,0 +1,16 @@
+PUTARAN KE-18 (ditulis 24 Des 2026 SEBELUM hasil). Pandangan pengguna: "pasar akan segera balik normal dengan syarat rupiah tidak melemah lagi dan aturan BEI/OJK ditegakkan nyata"; "silahkan uji rupiah".
+Data: IHSG 1990-2026, USD/IDR Yahoo 2010-2026 (nilai sampai SEHARI sebelumnya). Tegang = pasar_tegang.py apa adanya. Masa: 2010-2017, 2018-2026.
+RA. Pada hari tegang: rupiah TIDAK MELEMAH (perubahan USD/IDR <= 0) vs melemah, jendela 20 dan 60 hari (utama 60). Ukur: pasar kembali biasa dalam 60 hari (biasa minimal 10 hari berturut-turut), dan hasil IHSG 20/60/120 hari.
+RB. Sama untuk semua hari.
+RC. Siapa mendahului: korelasi perubahan 20 hari, sama waktu, rupiah lalu -> IHSG berikut, IHSG lalu -> rupiah berikut.
+RD. Tiap masa tegang >= 20 hari: puncak USD/IDR dibanding dasar IHSG dan selesainya tegang.
+Pembanding: rupiah digeser melingkar secara acak 500 kali. DIDUKUNG bila selisih searah di dua masa dan mengalahkan >= 95% geseran. Bila hanya searah: CALON.
+Bagian aturan BEI/OJK tidak bisa diuji dari harga (satu peristiwa); hanya dipantau lewat syarat terukur.
+RE. TAMBAHAN (ditulis sebelum hasil RA-RE dilihat; pengguna: "apalagi suku bunga turun"). Arah bunga = keputusan perubahan TERAKHIR dalam 250 hari kalender: turun / naik / tidak ada (diketahui mulai hari bursa sesudahnya). BI dan Fed terpisah. Diukur pada hari tegang dan semua hari, contoh tiap 5 hari bursa: kembali biasa dalam 60 hari, IHSG 60/120 hari. Lalu gabungan BI turun + rupiah tidak melemah 60 hari vs BI naik + rupiah melemah. Pembanding dan syarat sama; ditambah jumlah episode terpisah.
+HASIL (24 Des 2026): TIDAK DIDUKUNG sebagai tanda pendahulu.
+ RA hari tegang, rupiah 60 hari tak melemah vs melemah: kembali biasa <=60 hari 93/54% vs 71/63% (dua masa berlawanan; semua 67 vs 66, mengalahkan 45% geseran). IHSG 60 hari -0,0 vs +2,4.
+ RB jendela 20 -> 20 hari: +1,3 vs +0,8 (84%) dan +0,7 vs -0,6 (98%); semua +1,0 vs +0,1 (99%). Searah, masa pertama belum 95%: CALON, hilang di 60 dan 120 hari.
+ RC sama waktu -0,56 / -0,52 (kuat); rupiah lalu -> IHSG +0,02 / -0,18 (hampir nol).
+ RD 16 masa tegang yang selesai: dasar IHSG mendahului puncak USD/IDR di 14, bersamaan di 1 (Apr 2025), rupiah lebih dulu di 1 (2011). (Dasar/puncak baru diketahui belakangan; masa tegang pertama terpotong awal data.)
+ RE BI turun vs naik, hari tegang: kembali biasa 57 vs 73% (mengalahkan 23%); IHSG 60 hari +2,5 vs +0,2 (61%), 120 hari +6,7 vs +3,6 (63%); 8 vs 6 episode. Fed turun vs naik: 42 vs 100% (6%). Gabungan BI turun + rupiah kuat vs sebaliknya, 120 hari: +11,4 vs +4,3 (81%), 4 vs 6 episode: searah dengan pandangan pengguna, terlalu sedikit kejadian.
+ Syarat keluar dari "tegang" 23 Des 2026 (5.227): gejolak sudah lolos (1,17 < 1,65%); jarak puncak -43%: perlu > 7.764 sekarang. Puncak setahun ikut turun karena waktu: 100 hari bursa lagi perlu > +-5.683 bila tidak ada puncak baru; bila IHSG diam, +-195 hari bursa.
