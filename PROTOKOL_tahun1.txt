@@ -1,0 +1,11 @@
+PUTARAN KE-38 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam". Bukan pola baru dan bukan uji lolos/gagal: menggambarkan apa yang biasanya dialami orang yang menjalankan "dekat puncak setahun" (halaman Kerja bulanan) pada 24 bulan pertama, ditulis sebelum catatan nyata mulai Januari 2027.
+Data: Indonesia 2004-2026 (bedah.json, Yahoo), 4 geseran, mulai dari tiap bulan yang mungkin, 20 undian tiap awal. 10 saham acak dari daftar, ditahan selama masih di daftar, biaya 0,67% tiap sisi atas saham yang berganti (putaran 35), tanpa dividen, sama berat tiap bulan (penyederhanaan). Juga 5 saham.
+Dua versi: UJI (apa adanya) dan WAJAR (tiap bulan dikurangi tetap supaya unggul kotor rata-rata 2004-2026 turun dari hasil uji menjadi 0,59%, putaran 35).
+Dilaporkan sesudah 1/3/6/12/24 bulan: tengah, 10% terburuk, 10% terbaik, porsi rugi, porsi di bawah SBN (5,3% setahun); terpisah untuk semua awal dan awal saat pasar tegang. Juga: penurunan terdalam dalam 12 bulan, dan bulan rugi beruntun terpanjang dalam 24 bulan.
+Batas: jendela tumpang tindih, saham yang hilang dari bursa sebagian besar tidak ada (hasil cenderung terlalu bagus).
+HASIL:
+HASIL (24 Des 2026), 10 saham, 19.840 percobaan (awal tegang 5.140), tengah [10% terburuk..10% terbaik] rugi / di bawah SBN:
+ WAJAR semua: 1 bln +1 [-7..+10] 44/47; 3 bln +2 [-13..+21] 43/47; 6 bln +4 [-16..+35] 40/46; 12 bln +7 [-23..+57] 39/48; 24 bln +13 [-25..+104] 37/48. Terdalam 12 bln tengah -15, 10% terburuk -32; pernah -20%: 29%. Rugi beruntun dalam 24 bln: tengah 4, 10% terburuk 6.
+ UJI semua: 12 bln +12 [-19..+63] 32/40; 24 bln +23 [-17..+123] 27/39; pernah -20%: 25%; rugi beruntun tengah 3.
+ WAJAR awal tegang: 12 bln +18 [-30..+73] 33/39; 24 bln +27 [-27..+134] 35/41.
+ 5 saham WAJAR semua: 12 bln +6 [-26..+61] 42/49; pernah -20%: 38%.
