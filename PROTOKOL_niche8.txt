@@ -1,0 +1,13 @@
+PENCARIAN PUTARAN KEDELAPAN (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut".
+Harga resmi BEI 2020 - 21 Des 2026, transaksi tengah 60 hari >= Rp1 M, masa 2020-21 / 2022-23 / 2024-26.
+AH. BATAS GERAK (bukan arah): gejolak s = akar rata-rata kuadrat (rentang harian tinggi-rendah-tutup kemarin) 20 hari (bobot 0,6) dan 60 hari (0,4). Batas atas/bawah 1, 5, 20 hari = harga x exp(+-q x s); q = kuantil 95% dari 12 bulan sebelumnya (berhenti sebelum bulan uji agar tidak mengintip), per 4 tingkat gejolak.
+    LOLOS bila tiap tahun 2021-2026 tepat 95% +-2 poin di tiap sisi, dan tiap tingkat gejolak +-3. Dilaporkan: bulan terburuk, lebar batas tengah.
+AI. SAHAM BERTAMBAH tanpa penyesuaian harga: listed_shares naik 1-5 / 5-20 / >=20% sedangkan previous = tutup kemarin: 5, 20, 60 hari lawan pasar (rata-rata semua saham likuid). LOLOS: kalah >=70%, >=12 poin di atas biasa, tiga masa, n >=30.
+AJ. PERTAJAM LONJAKAN (naik >=7%, volume >=5x rata 20 hari, tidak terkunci ARA): dari TUTUP hari itu, 10 hari sentuh -5% (>=93%), -10% (>=85%), -15% (>=75%). Syarat tunggal/pasangan dicari 2020-23, dibuktikan 2024-26, n >=60 per masa; pembanding acak: hasil dikocok di dalam lonjakan masa yang sama.
+AK. SAHAM IPO: sesudah hari pertama lepas ARA, 20 dan 60 hari sentuh -20% / -30%; biasa = hari lain (umur >= 60) saham yang sama.
+HASIL (24 Des 2026)
+ AH BATAS BESOK: LOLOS. Per tahun 2021-2026 atas 94,5-95,8, bawah 94,4-95,8; per tingkat gejolak 94,9-95,3. Bulan terburuk: bawah 84 (Jan 2026), atas 92 (Apr 2025). Yahoo 2022-2026 (321.304): 95,2 / 94,8, dua sisi 90,1. DIPASANG (batas_gerak.py -> kartu + rapor).
+    5 HARI: atas 93,8-96,8 lolos; bawah 91,6 di 2026 (terburuk 75): TIDAK lolos syarat, ditampilkan dengan peringatan. 20 HARI bawah 86 di 2026: gugur.
+ AI SAHAM BERTAMBAH >=5%: 60 hari kalah 63/74/63 (biasa 64/54/62): gugur.
+ AJ LONJAKAN dipertajam: 0 lolos cari (acak 0). Dasar -5% 74/78/80, -10% 47/50/54.
+ AK IPO sesudah lepas ARA: 20 hari sentuh -10% 83/81/81 (biasa 37/46/50), -20% 60/56/58 (17/23/23); 60 hari -30% 53/57/51 (21/28/36). Teks pola "ipo" dilengkapi.

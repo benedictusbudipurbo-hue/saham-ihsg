@@ -5,7 +5,8 @@ Dasar: PROTOKOL_niche.txt .. PROTOKOL_niche4.txt. Menulis hasil/pembanding.html 
   python pembanding.py      sesudah naik_turun.py dan aturan_hari_ini.py
 Alat belajar, bukan nasihat investasi.
 """
-import bisect, csv, glob, html, json, os, statistics as st
+import bisect, csv, glob, html, json, math, os, statistics as st
+import batas_gerak as BGR
 from latihan import fraksi
 F = os.path.dirname(os.path.abspath(__file__)); H = os.path.join(F, "hasil"); MULAI = "2026-12-24"; N60 = 60
 
@@ -146,10 +147,11 @@ def pindai(cache):
 e = html.escape
 pc = lambda v, d=1: f"{100 * v:+.{d}f}%".replace(".", ",").replace("-", "−")
 # nama, arti, uji, biasa, status
-POLA = [("ara", "Tutup terkunci di batas atas (ARA)", "besok sempat ≥ 2% lebih tinggi daripada harga tutup", "97 / 94 / 93; harga resmi BEI 95 (1.723 kejadian)", "55 / 60 / 57", "terbukti", "naik"),
+POLA = [("gerak", "Batas gerak harga besok (semua saham likuid)", "besok harga tertinggi dan terendah tetap di dalam batas yang tertulis di kartu saham", "90 tiap tahun 2022–2026 (tiap sisi 95); 321 ribu pengamatan", "sasaran 90", "terbukti", "batas"),
+        ("ara", "Tutup terkunci di batas atas (ARA)", "besok sempat ≥ 2% lebih tinggi daripada harga tutup", "97 / 94 / 93; harga resmi BEI 95 (1.723 kejadian)", "55 / 60 / 57", "terbukti", "naik"),
         ("arb", "Tutup terkunci di batas bawah (ARB)", "besok sempat ≥ 2% lebih rendah daripada harga tutup", "harga resmi BEI 2020–2026: 94 (8.816 kejadian), tiap tahun 90–98", "50", "terbukti", "turun"),
         ("arb_dalam", "ARB dengan volume ≤ 0,3 kali biasa, atau sudah 3 hari ARB beruntun (harga ≥ Rp124)", "besok sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 94 / 94 / 93 (2.007 kejadian)", "ARB lain 78 / 76 / 84", "terbukti", "turun"),
-        ("ipo", "Saham IPO baru: hari pertama tidak lagi terkunci ARA", "dalam 5 hari sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 89 / 88 / 91 (233 saham); bila hari itu tutup turun 98 / 92 / 92", "60 (saham sama, hari lain)", "terbukti", "turun"),
+        ("ipo", "Saham IPO baru: hari pertama tidak lagi terkunci ARA", "dalam 5 hari sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 89 / 88 / 91 (233 saham); bila hari itu tutup turun 98 / 92 / 92. Dalam 20 hari sempat ≥ 10% lebih rendah: 83 / 81 / 81 (biasa 37 / 46 / 50)", "60 (saham sama, hari lain)", "terbukti", "turun"),
         ("lonjakan", "Naik ≥ 7% dengan volume ≥ 5 kali", "dalam 10 hari ada harga 2% di bawah harga buka besok", "92 / 94 / 96", "78", "terbukti", "turun"),
         ("calon", "Naik ≥ 15% sehari, volume < 5 kali", "dalam 10 hari ada harga 2% di bawah harga buka besok", "94 / 90 / 95", "82 / 86 / 87", "calon", "turun"),
         ("lepas", "Kemarin ARA, hari ini tutup turun", "dalam 5 hari sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 79 / 83 / 81 (727 kejadian; 2020–21 / 2022–23 / 2024–26)", "39 / 37 / 46", "calon", "turun"),
@@ -169,6 +171,9 @@ MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembuk
         ("Kalah dari IHSG 5 hari sesudah tanggal ex dividen ≥ 5%", "70 / 75 / 62", "Biasa 50 / 56 / 51. Masa terakhir melemah menjadi 62, di bawah syarat 70."),
         ("Banyak saham ARA atau ARB sekaligus, IHSG sesudahnya", "setara biasa", "Jumlah saham terkunci tidak memberi petunjuk arah IHSG."),
         ("Pasar dunia turun selama libur panjang bursa, IHSG menyusul turun", "67 dari 12 libur", "Searah, tetapi kejadiannya terlalu sedikit."),
+        ("Jumlah saham bertambah tanpa rights issue (private placement, waran): kalah dari pasar 60 hari", "63 / 74 / 63", "Biasa 64 / 54 / 62. Hanya kuat di satu masa."),
+        ("Lonjakan ≥ 7% dipertajam agar sempat −5%, −10%, atau −15% dalam 10 hari", "0 gabungan lolos", "12 ciri diuji berpasangan. Dasarnya sudah 74 / 78 / 80 untuk −5%."),
+        ("Batas gerak 20 hari", "93–97, lalu 86 pada 2026", "Batas bawah tertembus saat pasar jatuh panjang; yang dipakai hanya besok dan 5 hari."),
         ("Saham bangun dari Rp50: besok sempat +2%", "65 / 53 / 71", "Jauh di atas biasa (26 / 21 / 44), tetapi belum 80 dan sulit diperjualbelikan."),
         ("Satu saham grup konglomerat melonjak, saudaranya menyusul", "setara biasa", "10 grup diuji; saudaranya tidak ikut naik di hari-hari berikutnya."),
         ("Harga pasar nego jauh di atas atau di bawah harga pasar", "setara biasa", "Tidak memberi petunjuk arah."),
@@ -191,14 +196,30 @@ def kotak_batas(z, x, k, dalam=False):
             '<p class="redup">Ini frekuensi masa lalu, bukan kepastian dan bukan saran. <a href="../pembanding.html">Lihat rapor pola</a></p></div>')
 
 
+rp = lambda v: f"Rp{v:,.0f}".replace(",", ".")
+
+
+def kotak_gerak(x, w, papan):
+    """x = baris terakhir batas_gerak, w = [atas1, bawah1, atas5, bawah5]; besok dijepit batas auto-reject bursa, dibulatkan ke fraksi harga"""
+    t, c = x[0], x[1]; khusus = papan in ("Pemantauan Khusus", "Akselerasi"); ba, bb = (.10, .10) if khusus else (batas(c, t, True), batas(c, t, False))
+    naik = lambda v: math.ceil(v / fraksi(v) - 1e-9) * fraksi(v); turun = lambda v: math.floor(v / fraksi(v) + 1e-9) * fraksi(v)
+    a1, b1 = min(naik(w[0]), turun(c * (1 + ba))), max(turun(w[1]), naik(c * (1 - bb))); a5, b5 = naik(w[2]), turun(w[3])
+    return (f'<div class="kotak" id="gerak"><h3>Batas gerak harga</h3><p>Dari harga tutup {rp(c)} ({t}):</p>'
+            f'<p><b>Hari bursa berikutnya:</b> 95 dari 100 kali harga tertinggi tidak melewati <b class="pos">{rp(a1)}</b> ({pc(a1 / c - 1, 0)}), dan 95 dari 100 kali harga terendah tidak lebih rendah dari <b class="neg">{rp(b1)}</b> ({pc(b1 / c - 1, 0)}).<br>'
+            f'<b>5 hari bursa ke depan:</b> tidak melewati {rp(a5)} ({pc(a5 / c - 1, 0)}), tidak lebih rendah dari {rp(b5)} ({pc(b5 / c - 1, 0)}).</p>'
+            '<p class="redup">Ini batas jauhnya gerak, bukan ramalan arah dan bukan target harga. Order jual di atas batas atas atau order beli di bawah batas bawah jarang kena besok. Di uji 2022–2026 ketepatannya per tahun 94–96 untuk besok dan 92–97 untuk 5 hari, tetapi saat pasar jatuh serentak batas bawah lebih sering tertembus: terburuk 84 (besok) dan 75 (5 hari). '
+            'Pembagian dividen, rights issue, atau pemecahan saham mengubah harga di luar hitungan ini. <a href="../pembanding.html">Rapor</a></p></div>')
+
+
 def kotak_rights(r):
     return (f'<div class="kotak" style="border-color:#d29922"><h3 style="color:#d29922">Rights issue: tanggal ex {r["tanggal_ex"]}</h3><p>Dari 62 rights issue 2020–2026, 79 dari 100 saham kalah dari IHSG dalam 5 hari sesudah tanggal ex, nilai tengah −8,1%. '
             f'Jadwal dari <a href="{e(r["sumber"])}">berita</a> dan bisa berubah. Sampelnya kecil dan ini bukan saran. <a href="../pembanding.html#rights">Rincian</a></p></div>')
 
 
-def kartu(cache):
+def kartu(cache, BG=None):
     n = 0; T = [x["t"] for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; aw = T[-11]      # kotak tampil sejak terjadwal sampai 10 hari bursa sesudah ex
     RI = {r["kode"]: r for r in csv.DictReader(open(os.path.join(F, "rights.csv"), encoding="utf-8")) if r["status"] == "jadwal" and r["tanggal_ex"] >= aw}
+    PP = {r["kode"]: r["papan"] for r in csv.DictReader(open(os.path.join(F, "daftar_emiten.csv"), encoding="utf-8"))}
     for p in glob.glob(os.path.join(H, "emiten", "*.html")):
         h = open(p, encoding="utf-8").read(); k = os.path.basename(p)[:-5]
         if "<!--BATAS-->" not in h:
@@ -212,6 +233,10 @@ def kartu(cache):
             pass
         if k in RI:
             isi += kotak_rights(RI[k]); n += 1
+        if BG and k in BG[1] and BG[1][k][0] == T[-1]:
+            w = BGR.batas_saham(BG[0], BG[1][k])
+            if w:
+                isi += kotak_gerak(BG[1][k], w, PP.get(k, ""))
         with open(p, "w", encoding="utf-8") as f:
             f.write(h.replace("<!--BATAS-->", isi))
     return n
@@ -312,9 +337,9 @@ def bagian_rights(cache, ang, akhir):
             '<p class="redup">Jadwal dari berita dan masih bisa berubah; cek pengumuman resmi di BEI. Hanya 17–24 kejadian per masa, di bawah syarat 30, jadi buktinya kuat tetapi sampelnya kecil. Pemegang saham yang tidak menebus haknya terdilusi; hitungan ini tidak memasukkan nilai haknya. Bukan saran.</p></div>')
 
 
-def halaman(cache):
+def halaman(cache, BG=None):
     import ringkasan as RK, lonjakan as LJ
-    akhir, aw, Q = pindai(cache)
+    akhir, aw, Q = pindai(cache); Q["gerak"] = {"kini": [], "lalu": [(t, k, v[0] and v[1]) for t, k, v in BG[2] if v[0] is not None and v[1] is not None] if BG else []}
     for n, cl in (("lonjakan", False), ("calon", True)):
         _, a, b = LJ.hitung(cache, calon=cl); Q[n] = {"kini": [(x["k"], x["naik"]) for x in a], "lalu": [(x["t"], x["k"], x["lo10"] <= -.02) for x in b if x["usai"]]}
     skor = lambda L: f'<b>{100 * sum(x[2] for x in L) / len(L):.0f}%</b> <span class="redup">dari {len(L)}</span>' if L else '<span class="redup">belum ada</span>'
@@ -329,7 +354,7 @@ def halaman(cache):
     for k, nm, arti, uji, biasa, status, arah in POLA:
         L = Q[k]["lalu"]; B = [x for x in L if x[0] >= MULAI]; A = [x for x in L if aw <= x[0] < MULAI] if k != "luas" else [x for x in L if x[0] < MULAI]
         kini = sorted(Q[k]["kini"], key=lambda x: -abs(x[1])); cip = "".join(f'<span class="cip2">{e(x[0]) if x[0] == "IHSG" else tautan(x[0])} {pc(x[1], 0)}</span>' for x in kini[:12]) + (f' <span class="redup">+{len(kini) - 12} lagi</span>' if len(kini) > 12 else "")
-        o.append(f'<tr><td class="ki"><b class="{"pos" if arah == "naik" else "neg"}">{e(nm)}</b><br><span style="color:{W[status]};font-size:12px">{status}</span>' + (f'<div>Hari ini: {cip}</div>' if kini else "") + f'</td><td class="ki">{arti}</td><td data-l="Uji">{uji}</td><td data-l="Biasa">{biasa}</td><td data-l="60 hari">{skor(A)}</td><td data-l="Sejak dikunci">{skor(B)}</td></tr>')
+        o.append(f'<tr><td class="ki"><b class="{dict(naik="pos", turun="neg").get(arah, "")}">{e(nm)}</b><br><span style="color:{W[status]};font-size:12px">{status}</span>' + (f'<div>Hari ini: {cip}</div>' if kini else "") + f'</td><td class="ki">{arti}</td><td data-l="Uji">{uji}</td><td data-l="Biasa">{biasa}</td><td data-l="60 hari">{skor(A)}</td><td data-l="Sejak dikunci">{skor(B)}</td></tr>')
     o.append('</table></div><p class="redup">Tiga angka = 2015–2019 / 2020–2022 / 2023–2026. Pola 20 atau 60 hari baru dinilai sesudah genap waktunya. Ramalan dari pasar AS punya rapor sendiri di <a href="pagi.html">ramalan pagi</a>. Saham papan pemantauan khusus tidak ikut di pola batas atas/bawah.</p><p><b>Cek antrean untuk ARA dan ARB.</b> Pola ini kuat bila antrean lawannya kosong: tidak ada penjual (ARA) atau tidak ada pembeli (ARB). Data Yahoo tidak memuat antrean, jadi rapor 60 hari di atas lebih rendah. Dicocokkan dengan data BEI 15 Agustus–21 Desember 2026: ARB dengan antrean beli kosong 95%, yang masih ada pembeli 75%; ARA dengan antrean jual kosong 95%.</p></div>')
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
              'Harga rata-rata = nilai transaksi dibagi volume. Yahoo tidak punya nilai transaksi, jadi pola ini tidak bisa dirapor otomatis.</p></div>')
@@ -364,4 +389,9 @@ def halaman(cache):
 
 if __name__ == "__main__":
     from aturan_hari_ini import cache_terbaru
-    ch = cache_terbaru(); print("Pembanding:", halaman(ch), "kartu batas", kartu(ch))
+    ch = cache_terbaru()
+    try:
+        BG = BGR.hitung(ch)
+    except Exception as ex:
+        print("Batas gerak gagal:", ex); BG = None
+    print("Pembanding:", halaman(ch, BG), "kartu batas", kartu(ch, BG))
