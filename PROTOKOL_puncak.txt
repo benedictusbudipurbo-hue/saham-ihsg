@@ -1,0 +1,14 @@
+PUTARAN KE-24 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Mencoba MENJATUHKAN aturan dekat puncak setahun (dikunci putaran 23: 20% teratas, 250 hari, tiap bulan). Aturan terkunci TIDAK akan diganti apa pun hasilnya.
+Masa: Nov 2004-2011, 2013-2018, 2019-2026; 4 geseran; biaya 0,3% tiap sisi; tanpa keluar.
+OA. ANGKA KEBETULAN PAS? 27 susunan: 10/20/30% teratas x puncak 120/250/500 hari x dipegang 1/3/6 bulan (irisan bergantian supaya tiap bulan ikut). KOKOH bila >=24 dari 27 mengalahkan IHSG di ketiga masa (rata-rata 4 geseran) dan >=24 mengalahkan rata-rata saham likuid.
+OB. PENYEBAB LAIN? Pembanding acak 200 kali: (1) gejolak setara: tiap saham terpilih diganti acak dari 10 saham bergejolak terdekat; (2) sektor setara: diganti acak dari sektor yang sama. BERTAHAN bila mengalahkan >=95% keduanya di ketiga masa.
+OC. KEKUATAN STATISTIK: t selisih log bulanan lawan rata-rata saham likuid dan lawan IHSG, tiap geseran, tiap masa dan gabungan ketiga masa; pasar tegang dan biasa terpisah. Kuat bila t gabungan lawan likuid >=3 di 4 geseran.
+OD. BERAPA SAHAM: 500 pemegang tiruan N = 1, 3, 5, 10, 20 saham acak dari kelompok dekat puncak (dipertahankan selama masih memenuhi): % mengalahkan IHSG seluruh masa dan 12 bulan, % rugi.
+STATUS: tetap CALON bila OA dan OB lolos; naik ke CALON KUAT bila OC juga lolos; turun ke PEMBANDING bila OA atau OB gagal.
+HASIL:
+HASIL (24 Des 2026):
+ OA MELESET: IHSG 27/23/27 dari 27 (masa lama / 2013-18 / 2019-26; syarat 24 di ketiganya), likuid 27/27/27. Empat yang gagal semuanya puncak 120 hari di 2013-18; 250 dan 500 hari 18 dari 18 di tiga masa.
+ OB: hitungan pertama memakai biaya, pembanding acak berganti isi lebih sering sehingga dirugikan (97/100/100 dan 96/100/100). Diulang tanpa biaya: gejolak setara 96/100/100 LOLOS, sektor setara 92/99/100 MELESET di masa lama.
+ OC: t gabungan 251 bulan lawan likuid 2,5/2,5/3,3/2,7 (syarat 3 di 4 geseran), lawan IHSG 3,2/3,1/3,7/3,1. Pasar biasa +0,92/+1,02/+1,80% per bulan (t 1,4/2,5/4,4); tegang -0,55/+0,33/+0,02.
+ OD (biaya 0,3%): N 1/3/5/10/20 mengalahkan IHSG 52/76/85/80/75, 46/62/70/82/91, 62/88/97/100/100%; rugi 12/0/0/0/0, 38/15/9/1/0, 44/17/7/0/0%; 12 bulan N20 64/55/74%.
+ STATUS: turun dari CALON ke PEMBANDING sesuai aturan yang ditulis sebelum hasil. Aturan tetap DIKUNCI dan dinilai nyata.

@@ -464,13 +464,25 @@ def bagian_jumlah():
 def bagian_nyata():
     """dekat puncak setahun vs skor + biaya nyata BEI (PROTOKOL_nyata.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
-    return ('<div class="kotak" id="nyata"><h3>Calon pola naik: dekat puncak setahun</h3><p>Tiap bulan pegang 20% saham likuid yang harganya paling dekat dengan puncak tutup setahun, tanpa pernah keluar. Rata-rata 4 tanggal beli, sesudah biaya:</p>'
+    return ('<div class="kotak" id="nyata"><h3>Paling mendekati lolos: dekat puncak setahun</h3><p>Tiap bulan pegang 20% saham likuid yang harganya paling dekat dengan puncak tutup setahun, tanpa pernah keluar. Rata-rata 4 tanggal beli, sesudah biaya:</p>'
             + tb(("Aturan", "Nov 2004–2011", "2013–2018", "2019–2026", "Biaya nyata BEI 2021–2026"), (("<b>Dekat puncak setahun</b>", "+537%", "+78%", "+265%", "+124%"), ("Harga di atas MA200 (paling jauh)", "+732%", "+61%", "+240%", "+67%"), ("Skor 13 ciri", "+449%", "+69%", "+107%", "+48%"), ("IHSG dipegang", "+310%", "+34%", "−17%", "−16%")))
-            + '<p><b>Status: calon.</b> Mengalahkan IHSG pada 15 dari 16 percobaan (4 tanggal beli di 4 masa), skor 13 ciri pada 14 dari 16, dan semua dari 200 kelompok saham acak di tiap masa. Dua masa terakhir tumpang tindih, jadi buktinya lebih sedikit daripada 16. MA200 hanya mengalahkan skor pada 2 dari 4 di 2013–2018: <b>pembanding</b>.</p>'
+            + '<p><b>Status: pembanding</b> (sempat calon, diturunkan oleh <a href="#kokoh">uji kerapuhan</a>). Mengalahkan IHSG pada 15 dari 16 percobaan (4 tanggal beli di 4 masa), skor 13 ciri pada 14 dari 16, dan semua dari 200 kelompok saham acak di tiap masa. Dua masa terakhir tumpang tindih, jadi buktinya lebih sedikit daripada 16. MA200 hanya mengalahkan skor pada 2 dari 4 di 2013–2018: <b>pembanding</b>.</p>'
             '<p><b>Kelemahannya:</b></p><ul style="margin:4px 0 8px 18px;padding:0"><li>Dipilih sesudah melihat 13 ciri diuji, jadi sebagian keunggulannya bisa kebetulan. Bukti sebenarnya adalah <a href="skor_baru.html#puncak">catatan nyata sejak 24 Des 2026</a>.</li><li>Nilainya tetap pernah turun 53% (2004–2011) dan 33% (2019–2026).</li><li>Tanpa 5 bulan terbaiknya, ia tidak lagi unggul dari IHSG pada sebagian besar percobaan 2004–2018. Pada 2019–2026 tetap unggul.</li><li>Isinya puluhan saham, dan 37–53% berganti tiap bulan.</li></ul>'
             '<h3>Biaya nyata di BEI</h3><p>Membeli di harga jual terbaik dan menjual di harga beli terbaik, ditambah komisi dan pajak, memangkas hasil skor dari +93% menjadi +48% (2021–2026). Skor tetap mengalahkan IHSG (−16%) dan semua kelompok acak (tengah −57%). Selisih harga beli-jual tengahnya:</p>'
             + tb(("Harga saham", "Selisih beli-jual"), (("Di bawah Rp100", "1,4%"), ("Rp100–199", "0,7%"), ("Rp200–499", "0,7%"), ("Rp500–1.999", "0,6%"), ("Rp2.000 ke atas", "0,4%")))
             + '<p>Artinya sering berganti saham murah sangat mahal biayanya: saham acak yang diputar tiap bulan kehilangan lebih dari separuh nilainya.</p><p class="redup">Data Yahoo dan ringkasan harian BEI. Bukan saran.</p></div>')
+
+
+def bagian_kokoh():
+    """uji kerapuhan dekat puncak setahun (PROTOKOL_puncak.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="kokoh"><h3>Mencoba menjatuhkan "dekat puncak setahun"</h3>'
+            + tb(("Uji", "Syarat", "Hasil", ""), (("Ganti angkanya: 10/20/30% teratas, puncak 120/250/500 hari, dipegang 1/3/6 bulan", "24 dari 27 mengalahkan IHSG di tiga masa", "23 dari 27", "meleset tipis"), ("Lawan saham acak yang sama bergejolak", "95% di tiga masa", "96 / 100 / 100%", "lolos"), ("Lawan saham acak dari sektor yang sama", "95% di tiga masa", "92 / 99 / 100%", "meleset tipis"), ("Kekuatan statistik lawan saham likuid, 251 bulan", "t 3 di 4 tanggal beli", "2,5 / 2,5 / 3,3 / 2,7", "belum")))
+            + '<p><b>Status turun menjadi pembanding</b>, karena syaratnya ditulis sebelum hasil dilihat. Keempat susunan yang gagal semuanya memakai puncak 120 hari, pada 2013–2018. Semua 18 susunan dengan puncak 250 atau 500 hari mengalahkan IHSG di ketiga masa.</p>'
+            '<p><b>Hanya bekerja saat pasar biasa.</b> Unggul 0,9 / 1,0 / 1,8% per bulan dari saham likuid saat pasar biasa, tetapi −0,6 / +0,3 / 0,0% saat pasar tegang (2004–11 / 2013–18 / 2019–26).</p>'
+            '<p><b>Berapa saham?</b> 500 pemegang tiruan yang memilih acak dari kelompok ini, sesudah biaya, 2004–11 / 2013–18 / 2019–26:</p>'
+            + tb(("Jumlah saham", "Mengalahkan IHSG, dari 100", "Tetap rugi, dari 100"), (("1", "52 / 46 / 62", "12 / 38 / 44"), ("5", "85 / 70 / 97", "0 / 9 / 7"), ("10", "80 / 82 / 100", "0 / 1 / 0"), ("20", "75 / 91 / 100", "0 / 0 / 0")))
+            + '<p>Itu untuk seluruh masa 6–8 tahun. Dalam jendela 12 bulan, 20 saham mengalahkan IHSG pada 64 / 55 / 74 dari 100.</p><p class="redup">Saham yang dihapus dari bursa tidak termasuk di masa lama. Bukan saran.</p></div>')
 
 
 def bagian_anomali():
@@ -578,7 +590,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
