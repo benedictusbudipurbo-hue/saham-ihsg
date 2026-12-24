@@ -176,6 +176,9 @@ MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembuk
         ("Batas gerak 20 hari", "93–97, lalu 86 pada 2026", "Batas bawah tertembus saat pasar jatuh panjang; yang dipakai hanya besok dan 5 hari."),
         ("Buka jauh di atas atau di bawah harga kemarin, lalu kembali menutup celahnya hari itu", "17–66", "Harga buka resmi BEI. Makin besar celahnya makin jarang tertutup; tidak ada yang mencapai 80."),
         ("Sesudah terkunci ARA, besok terkunci ARA lagi", "19 / 17 / 21", "Sesudah ARB: 29 / 30 / 34, naik menjadi 74 / 61 / 66 bila sudah 5 hari beruntun. Belum 80."),
+        ("IHSG sudah jatuh 40% dari puncak: 12 bulan kemudian lebih tinggi", "2 dari 4", "1990 dan 1997 masih turun; 2008 dan 2020 naik lebih dari 50%. Terlalu sedikit untuk aturan."),
+        ("Saham 6–12 bulan: 10 ciri harga dan transaksi, tunggal dan berpasangan", "0 dari 520 lolos", "Terbaik: transaksi menyusut, 250 hari kemudian kalah dari IHSG 68 / 69 / 67 (biasa 63)."),
+        ("Sektor terkuat 3–12 bulan terus menang", "38–79", "Berubah-ubah antar masa."),
         ("Saham bangun dari Rp50: besok sempat +2%", "65 / 53 / 71", "Jauh di atas biasa (26 / 21 / 44), tetapi belum 80 dan sulit diperjualbelikan."),
         ("Satu saham grup konglomerat melonjak, saudaranya menyusul", "setara biasa", "10 grup diuji; saudaranya tidak ikut naik di hari-hari berikutnya."),
         ("Harga pasar nego jauh di atas atau di bawah harga pasar", "setara biasa", "Tidak memberi petunjuk arah."),
@@ -339,6 +342,33 @@ def bagian_rights(cache, ang, akhir):
             '<p class="redup">Jadwal dari berita dan masih bisa berubah; cek pengumuman resmi di BEI. Hanya 17–24 kejadian per masa, di bawah syarat 30, jadi buktinya kuat tetapi sampelnya kecil. Pemegang saham yang tidak menebus haknya terdilusi; hitungan ini tidak memasukkan nilai haknya. Bukan saran.</p></div>')
 
 
+def belum_tutup(cache, akhir):
+    """True bila harga hari terakhir diambil sebelum 16.15 WIB hari itu juga (24 Des 2026: data lokal 09.20 pernah terbaca sebagai penutupan)"""
+    from datetime import datetime, timedelta, timezone
+    return datetime.fromtimestamp(os.path.getmtime(os.path.join(cache, "IHSG_15th.json")), timezone(timedelta(hours=7))).strftime("%Y-%m-%d %H:%M") < akhir + " 16:15"
+
+
+def bagian_kalender(cache):
+    """pola 5 hari bursa terakhir Desember/Februari + lama memegang (IHSG 1990-2026, PROTOKOL_niche10.txt); rapor hidup sejak Des 2026"""
+    b = [(x["t"], x["c"]) for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; G = {}
+    for i, (t, _) in enumerate(b):
+        G.setdefault(t[:7], []).append(i)
+    akhir = max(G)
+    def rapor(bl, ar):
+        o = [(m, b[v[-1]][1] / b[v[-6]][1] - 1) for m, v in sorted(G.items()) if m[5:] == bl and m >= "2026-12" and m < akhir and len(v) >= 12]
+        return "; ".join(f'{m[:4]}: {pc(x)} {"tepat" if x * ar > 0 else "meleset"}' for m, x in o) or "belum ada"
+    lama = "".join(f'<tr><td class="ki">{a}</td><td data-l="1990–2007">{x}</td><td data-l="2008–2026">{y}</td><td data-l="Terburuk">{z}</td></tr>' for a, x, y, z in (("1 bulan", 55, 57, "−33%"), ("6 bulan", 62, 65, "−50%"), ("1 tahun", 63, 69, "−55%"), ("3 tahun", 74, 84, "−51%"), ("5 tahun", 78, 95, "−42%"), ("10 tahun", 95, 99, "−30%")))
+    return ('<div class="kotak" id="musim"><h3>Pola kalender IHSG sejak 1990</h3>'
+            '<p><b class="pos">Lima hari bursa terakhir Desember: IHSG naik pada 33 dari 36 tahun (92%)</b>, bulan lain 52%. Nilai tengah hanya +1,5%. Per paruh: 89 / 94. '
+            'Pada tahun pasar sedang turun ketepatannya lebih rendah: 8 dari 11 (73%). Yang meleset: 1998, 2000, 2020.</p>'
+            '<p><b>Hanya berlaku untuk indeks.</b> Saham likuid satuan naik cuma pada 49 dari 100 (bulan lain 39), dan pada 2020–2022 hanya 16–36.</p>'
+            '<p><b class="neg">Calon: lima hari bursa terakhir Februari</b> IHSG turun pada 28 dari 36 tahun (78%), tetapi melemah: 14 dari 17, 6 dari 7, lalu 8 dari 12 sejak 2015. Ditemukan setelah melihat 12 bulan sekaligus, jadi bisa kebetulan.</p>'
+            f'<p><b>Rapor sejak dikunci.</b> Desember: {rapor("12", 1)}. Februari: {rapor("02", -1)}.</p>'
+            '<h3>Peluang untung menurut lama memegang IHSG</h3><p>Dibeli di awal bulan mana pun, tanpa menghitung dividen, inflasi, dan biaya:</p>'
+            f'<div class="gulir"><table class="at"><tr><th class="ki">Lama</th><th>1990–2007 (%)</th><th>2008–2026 (%)</th><th>Hasil terburuk</th></tr>{lama}</table></div>'
+            '<p class="redup">Jangka 5–10 tahun saling tumpang tindih, jadi sebenarnya hanya sedikit masa yang terpisah. Berlaku untuk indeks, bukan saham satuan: saham bisa jatuh dan tidak pernah kembali. Bukan saran.</p></div>')
+
+
 def halaman(cache, BG=None):
     import ringkasan as RK, lonjakan as LJ
     akhir, aw, Q = pindai(cache); Q["gerak"] = {"kini": [], "lalu": [(t, k, v[0] and v[1]) for t, k, v in BG[2] if v[0] is not None and v[1] is not None] if BG else []}
@@ -351,7 +381,7 @@ def halaman(cache, BG=None):
 @media(max-width:640px){.at tr:first-child{display:none}.at tr{display:block;padding:8px 0;border-bottom:1px solid #30363d}.at td{display:block;border:0;padding:2px 0;text-align:left}.at td[data-l]::before{content:attr(data-l) ": ";color:#8b949e;font-size:12px}}</style>
 <nav><a href="index.html">&#8962; beranda</a> · <a href="aturan.html">daftar aturan</a> · <a href="pagi.html">ramalan pagi</a></nav>
 <h2 style="font-size:24px;margin:8px 0">Rapor semua pola dan efek aturan pemerintah</h2>""",
-         f'<p class="redup">Harga penutupan {akhir}. Semua definisi dikunci {MULAI}. Pola yang belum terbukti tetap disimpan sebagai pembanding, karena bisa cocok lagi pada keadaan tertentu; pola itu tidak dipakai sebagai saran.</p>',
+         f'<p class="redup">{"<b class=neg>Harga SEMENTARA, bursa masih berjalan saat data diambil:</b>" if belum_tutup(cache, akhir) else "Harga penutupan"} {akhir}. Semua definisi dikunci {MULAI}. Pola yang belum terbukti tetap disimpan sebagai pembanding, karena bisa cocok lagi pada keadaan tertentu; pola itu tidak dipakai sebagai saran.</p>',
          '<div class="kotak"><h3>Rapor pola</h3><div class="gulir"><table class="at"><tr><th class="ki">Pola</th><th class="ki">Yang diramal</th><th>Tepat di uji (%)</th><th>Hari biasa (%)</th><th>60 hari terakhir</th><th>Sejak dikunci</th></tr>']
     for k, nm, arti, uji, biasa, status, arah in POLA:
         L = Q[k]["lalu"]; B = [x for x in L if x[0] >= MULAI]; A = [x for x in L if aw <= x[0] < MULAI] if k != "luas" else [x for x in L if x[0] < MULAI]
@@ -362,9 +392,13 @@ def halaman(cache, BG=None):
         ti, ci, bi = BGR.batas_ihsg(cache); an = lambda v: f"{v:,.0f}".replace(",", ".")
         o.append(f'<div class="kotak" id="ihsg"><h3>Batas gerak IHSG</h3><p>Dari penutupan {an(ci)} ({ti}):<br><b>Hari bursa berikutnya:</b> 95 dari 100 kali tidak melewati <b class="pos">{an(bi[1][0])}</b> ({pc(bi[1][0] / ci - 1)}), dan 95 dari 100 kali tidak lebih rendah dari <b class="neg">{an(bi[1][1])}</b> ({pc(bi[1][1] / ci - 1)}).<br>'
                  f'<b>5 hari bursa ke depan:</b> tidak melewati {an(bi[5][0])} ({pc(bi[5][0] / ci - 1)}), tidak lebih rendah dari {an(bi[5][1])} ({pc(bi[5][1] / ci - 1)}).</p>'
-                 '<p class="redup">Bukan ramalan arah. Di uji 2016–2019 / 2020–2022 / 2023–2026 batas atas tepat 96 / 96 / 96 dan batas bawah 96 / 95 / 95 dari 100 untuk besok; 5 hari 96 / 95 / 95 dan 95 / 94 / 93. Pada tahun pasar jatuh batas bawah 5 hari lebih sering tertembus (88 pada 2020, 85 pada 2026).</p></div>')
+                 '<p class="redup">Bukan ramalan arah. Di uji 2016–2019 / 2020–2022 / 2023–2026 batas atas tepat 95 / 96 / 96 dan batas bawah 95 / 95 / 95 dari 100 untuk besok; 5 hari 95 / 96 / 95 dan 96 / 94 / 93. Pada tahun pasar jatuh batas bawah 5 hari lebih sering tertembus (88 pada 2020, 89 pada 2026).</p></div>')
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
+    try:
+        o.append(bagian_kalender(cache))
+    except Exception as ex:
+        print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
              'Harga rata-rata = nilai transaksi dibagi volume. Yahoo tidak punya nilai transaksi, jadi pola ini tidak bisa dirapor otomatis.</p></div>')
     o.append('<div class="kotak"><h3>Tampak akurat, tetapi gugur</h3><div class="gulir"><table class="at"><tr><th class="ki">Pola</th><th>Tepat (%)</th><th class="ki">Mengapa gugur</th></tr>' + "".join(f'<tr><td class="ki">{a}</td><td data-l="Tepat">{b}</td><td class="ki">{c}</td></tr>' for a, b, c in MATI) + '</table></div></div>')

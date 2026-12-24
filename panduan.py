@@ -45,8 +45,8 @@ def ihsg_15th():
         with urllib.request.urlopen(req, timeout=30) as r:
             d = json.load(r)["chart"]["result"][0]
         q = d["indicators"]["quote"][0]
-        b = [{"t": datetime.fromtimestamp(t).date().isoformat(), "c": c, "h": h or c}
-             for t, c, h in zip(d["timestamp"], q["close"], q["high"]) if c]
+        b = [{"t": datetime.fromtimestamp(t).date().isoformat(), "c": c, "h": h or c, "l": l or c}
+             for t, c, h, l in zip(d["timestamp"], q["close"], q["high"], q["low"]) if c]
         with open(berkas, "w", encoding="utf-8") as f:
             json.dump(b, f)
     for r in b:

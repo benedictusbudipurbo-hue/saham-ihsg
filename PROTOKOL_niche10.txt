@@ -1,0 +1,20 @@
+PENCARIAN PUTARAN KESEPULUH (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lagi lebih variatif".
+Laporan keuangan resmi (7 kuartal), pemegang saham KSEI (11 bulan) dan Lebaran sudah diuji (niche2, pola): tidak diulang.
+BA. IHSG 1990-2026 (Yahoo ^JKSE, tanpa dividen):
+    1 lama memegang 1/3/6/12/36/60 bulan dari sembarang awal bulan: peluang untung, terburuk; paruh 1990-2007 dan 2008-2026.
+    2 pertama kali jatuh 20/30/40% dari puncak (episode baru sesudah puncak baru): untung 3/6/12/24 bulan kemudian.
+    3 window dressing: 5 dan 10 hari bursa terakhir Desember, 5 hari pertama Januari, Desember penuh; lawan jendela sama panjang di bulan lain.
+    4 bulan pertama kembali di atas MA200 sesudah >=120 hari di bawahnya: 6/12 bulan.
+    LOLOS >=80%, >=12 poin di atas biasa, kedua paruh, n >=10 per paruh (kurang = dilaporkan sebagai sampel kecil).
+BB. SAHAM 6-12 BULAN (Yahoo 2011-2026, tiap awal bulan, transaksi >= Rp1 M): 10 ciri sebagai peringkat antar saham pada bulan itu (naik 250/120/20 hari, gejolak 60 hari, lonjakan terbesar 20 hari, jarak MA200, jarak puncak dan dasar 250 hari, nilai transaksi, kenaikan transaksi), 5 bagian, tunggal dan pasangan: kalah / menang dari IHSG 120 dan 250 hari.
+    Masa 2012-16 / 2017-20 / 2021-25. LOLOS >=75%, >=12 poin di atas biasa, tiga masa, n >=150 per masa, dan searah di >=85% bulan. Kebetulan: hasil dikocok di dalam bulan.
+BC. ROTASI SEKTOR: tiap awal bulan 11 sektor (rata-rata sahamnya), sektor terkuat/terlemah 3/6/12 bulan -> 1/3 bulan lawan rata-rata sektor. LOLOS >=65%, tiga masa.
+Bias: saham yang sudah dihapus dari bursa tidak ada di Yahoo, jadi peluang KALAH sebenarnya lebih besar daripada yang terukur.
+HASIL (24 Des 2026)
+ BA1 lama memegang: 1 th 66%, 3 th 79%, 5 th 86% (78/95), 10 th 97%: tabel deskriptif (tumpang tindih).
+ BA2 -40%: 12 bulan 2 dari 4; -20%: 7 dari 10: terlalu sedikit.
+ BA3 Desember 5 hari terakhir: 33/36 (16/18, 17/18), bulan lain 52%, 20.000 undian 36 bulan acak tidak pernah >=33: LOLOS. Desember penuh 86% (83/89). Tahun pasar turun 8/11. 3 hari terakhir saja 78%. Saham satuan 49% (bulan lain 39): tidak dipakai untuk saham.
+     Tidak direncanakan, muncul saat memeriksa 12 bulan: Februari 5 hari terakhir turun 28/36 (14/17, 6/7, 8/12): CALON.
+ BA4 kembali di atas MA200: 12 bulan 8/9: sampel kecil.
+ BB 120/250 hari: 0 lolos dari 520 (acak 0). BC rotasi sektor: 38-79%, tidak konsisten.
+KOREKSI putaran 9: uji IHSG memakai harga tutup sebagai harga terendah. Diulang dengan harga terendah asli: besok atas 95/96/96 bawah 95/95/95; 5 hari 95/96/95 dan 96/94/93; pilihan CEPAT+PASAR25 tetap terbaik (4,32), bulan terburuk 89 / 79.
