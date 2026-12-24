@@ -507,6 +507,17 @@ def bagian_keluar5():
             '<p class="redup">Saat pasar tegang tidak satu pun dari enam tanda ini kuat. Bukan saran.</p></div>')
 
 
+def bagian_hemat():
+    """versi hemat dekat puncak, sesudah biaya, 5 negara (PROTOKOL_hemat.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="hemat"><h3>Bisakah "dekat puncak" dijalankan lebih hemat?</h3><p>Semua angka <b>sesudah biaya</b>. Unggul per bulan atas rata-rata saham, dan hasil total dengan harga beli-jual nyata di BEI (Maret 2021–2026, IHSG −16%):</p>'
+            + tb(("Cara", "Indonesia 2004–26", "Rata-rata 5 negara", "BEI, biaya nyata", "Isi berganti per bulan"), (("<b>Aturan terkunci</b>: susun ulang tiap bulan", "+0,76%", "+0,28%", "+119%", "36%"), ("Lepas hanya bila keluar dari 40% teratas", "+0,72%", "+0,33%", "+105%", "16%"), ("Susun ulang tiap 3 bulan", "+0,49%", "+0,27%", "+89%", "18%"), ("Lepas di 40%, dan diam saat pasar tegang", "+0,62%", "+0,29%", "+93%", "12%")))
+            + '<p><b>Tidak ada versi hemat yang lolos.</b> Biayanya memang turun, tetapi untungnya ikut turun karena isinya kurang segar. Di BEI, aturan terkunci tetap yang tertinggi pada 3 dari 4 tanggal beli.</p>'
+            '<p><b>Yang berguna:</b> melepas saham hanya bila keluar dari 40% teratas memotong jumlah transaksi lebih dari separuh dengan hasil yang hampir sama. Itu penghematan tenaga, bukan tambahan untung.</p>'
+            '<p><b>Sesudah biaya, bukti luar negeri melemah:</b> aturan terkunci masih unggul di Malaysia (+0,56%) dan Thailand (+0,37%), hampir nol di Singapura (+0,06%), dan rugi di India (−0,36%). Kekuatan statistik gabungannya turun menjadi t 2,4 (syarat 3).</p>'
+            '<p class="redup">Biaya luar Indonesia dianggap 0,3% tiap sisi. Bukan saran.</p></div>')
+
+
 def bagian_anomali():
     """apakah uji gagal karena masa anomali (PROTOKOL_anomali.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -612,7 +623,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_negara()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '

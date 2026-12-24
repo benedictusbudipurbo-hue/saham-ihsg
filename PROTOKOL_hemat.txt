@@ -1,0 +1,15 @@
+PUTARAN KE-27 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Bisakah "dekat puncak setahun" dijalankan dengan biaya lebih kecil? Aturan terkunci (V0) TIDAK diubah dan tetap dinilai nyata; versi hemat hanya calon tambahan.
+V0 = 20% teratas dekat puncak 250 hari, disusun ulang tiap bulan.
+V1 PENYANGGA: saham dipertahankan selama masih di 40% teratas; tempat kosong diisi dari peringkat atas.
+V2 TRIWULAN: V0 disusun tiap 3 bulan (rata-rata 3 fase).
+V3 BEKU SAAT TEGANG: V1, tetapi tidak ada jual-beli selama pasar tegang (isi lama dipegang).
+Data: Indonesia 2004-2026 (saham transaksi tengah 60 hari >= Rp1 M), Malaysia, Thailand, Singapura, India 2005-2026. 4 geseran. Biaya 0,3% tiap sisi atas saham yang berganti. Ukuran: hasil bersih per bulan dikurangi rata-rata daftar (tanpa biaya). Data BEI Mar 2021-2026: biaya nyata bid/offer + 0,15% beli + 0,25% jual (cara putaran 23).
+LOLOS (CALON) bila: (a) bersih di atas V0 di >=4 dari 5 negara; (b) bersih positif di Indonesia 2004-14 dan 2015-26; (c) t gabungan 5 negara >=3 sesudah biaya; (d) biaya nyata BEI: di atas V0 di >=3 dari 4 geseran, di atas IHSG dan rata-rata likuid di 4 dari 4. 3 versi diuji.
+HASIL:
+HASIL (24 Des 2026), bersih per bulan lawan rata-rata daftar (Indonesia / Thailand / Malaysia / Singapura / India), t gabungan, BEI biaya nyata:
+ V0 +0,76/+0,37/+0,56/+0,06/-0,36, t 2,4, BEI +119
+ V1 +0,72/+0,33/+0,51/+0,25/-0,17, t 2,9, BEI +105 (di atas V0 2 dari 5 negara, 1 dari 4 geseran)
+ V2 +0,49/+0,36/+0,50/+0,12/-0,14, t 2,4, BEI +89 (2 dari 5, 0 dari 4)
+ V3 +0,62/+0,40/+0,44/+0,05/-0,06, t 3,0, BEI +93 (2 dari 5, 0 dari 4)
+ TIDAK ADA YANG LOLOS (a) dan (d). V1 = PEMBANDING: transaksi kurang dari separuh, hasil hampir sama.
+ Semua versi di BEI di atas IHSG dan rata-rata likuid 4 dari 4 sesudah biaya nyata. Dukungan luar negeri putaran 25 (sebelum biaya t 3,7 di 4 negara) melemah sesudah biaya (t 2,4 dengan Indonesia ikut).
