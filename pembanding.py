@@ -586,6 +586,17 @@ def bagian_negara2():
             '<p class="redup">Biaya dianggap 0,3% tiap sisi. Daftar berisi saham yang masih tercatat sekarang. Bukan saran.</p></div>')
 
 
+def bagian_wajar():
+    """mengapa Indonesia lebih besar + harapan wajar (PROTOKOL_wajar.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="wajar"><h3>Berapa harapan yang wajar dari "dekat puncak"?</h3><p>Di Indonesia unggulnya tampak jauh lebih besar daripada di luar negeri (rata-rata 11 bursa +0,34% per bulan). Sebabnya sebagian besar <b>saham kecil</b>. Unggul per bulan sebelum biaya:</p>'
+            + tb(("Masa", "Semua saham likuid", "80 saham terbesar", "Sisanya, lebih kecil"), (("2012–2018", "+0,98%", "+0,65%", "+1,59%"), ("2019–2026", "+1,30%", "+0,53%", "+1,79%"), ("Data resmi BEI 2021–2026", "+1,69%", "+0,79%", "+2,11%")))
+            + '<p><b>Di 80 saham terbesar, Indonesia mirip negara lain.</b> Dengan biaya nyata BEI 2021–2026, sisanya tinggal +0,28% per bulan dan tidak meyakinkan (t 0,5).</p>'
+            '<p><b>Keunggulan terbesar ada di saham yang lebih kecil:</b> bersih +1,44% per bulan (t 2,9) pada 2021–2026. Namun itu satu masa saja, tidak punya pembanding luar negeri, dan memakai harga beli-jual penutupan. Bila uangnya besar, harga nyatanya bisa lebih buruk.</p>'
+            '<p><b>Harapan yang lebih wajar:</b> bila hasil Indonesia digabung dengan 11 bursa lain, taksirannya turun dari +0,96% menjadi <b>+0,59% per bulan sebelum biaya</b>. Biayanya sendiri sekitar 0,51% per bulan. Jadi untung bersihnya bisa saja mendekati nol.</p>'
+            '<p class="redup">Pembanding luar negeri berisi saham besar dan menengah, jadi taksiran ini cenderung hati-hati untuk saham kecil. Bukan saran.</p></div>')
+
+
 def bagian_kebetulan():
     """peluang kebetulan + lama pembuktian dekat puncak (PROTOKOL_kebetulan.txt); angka tetap, batas gugur DIKUNCI 24 Des 2026"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -703,7 +714,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_bedah()); o.append(bagian_negara2()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_pilih5()); o.append(bagian_cicil()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_bedah()); o.append(bagian_negara2()); o.append(bagian_wajar()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_pilih5()); o.append(bagian_cicil()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
