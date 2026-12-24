@@ -1,0 +1,20 @@
+PUTARAN KE-20 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Sasaran: menjatuhkan atau menguatkan satu-satunya CALON KUAT (portofolio P4 putaran 17). Bobot, arti tegang, 20% teratas TIDAK diubah.
+Aturan umum: sinyal tutup, transaksi tutup besoknya, biaya 0,3% tiap sisi. Masa: 2003-11 (harga lama) dan 2019-26. Geser tanggal 0/5/10/15 hari = 8 percobaan (saling tumpang tindih, bukan 8 bukti terpisah).
+KA. BELI BERTAHAP: modal dibagi 4 irisan, tiap irisan P4 dengan geseran 0/5/10/15 hari. Guna: menghapus untung-untungan tanggal. MENGUATKAN bila gabungan di atas IHSG di 2003-07, 2008-11, 2019-21, 2022-23, 2024-26; terdalam lebih ringan dari IHSG di 2003-11 dan 2019-26; mengalahkan 95% dari 60 gabungan saham acak. t bulanan lawan IHSG dan lawan P3 dilaporkan.
+KB. SAHAM HAPUS / SUSPENSI: data resmi BEI 2020-2026 yang masih memuat saham hapus dan suspensi (991 kode). P4 bertahap 2021-26: (1) hanya saham yang ada di cache Yahoo, (2) semua saham, (3) semua saham dan tiap saham tanpa transaksi >=60 hari bursa berturut-turut (atau hilang) dianggap bernilai NOL sejak hari pertama. MENJATUHKAN bila (3) tidak lagi di atas IHSG. Hasil (2)-(1) = besar bias.
+KC. PENYANGGA: saham yang sudah dipegang baru dilepas bila keluar dari 40% teratas; tempat kosong diisi dari peringkat atas. LOLOS bila hasil bersih di atas P4 di >=6 dari 8 dan pergantian isi turun >=1/3.
+KD. KELUAR DI TENGAH BULAN (pola turun sebagai tanda keluar): KD1 lonjakan (naik >=7%, volume >=5x) dan KD2 jatuh >=10% sehari; dijual tutup besoknya, tunai sampai awal bulan irisan itu. Pembanding: keluar ACAK dengan peluang sama per saham-hari (30 kali). LOLOS bila di atas P4 di >=6 dari 8 dan mengalahkan >=90% acak di kedua masa.
+KE. BOBOT KEBALIKAN GEJOLAK (1/gejolak 60 hari) di dalam 20% teratas. Pembanding: bobot yang sama dikocok antar saham (30 kali). LOLOS bila di atas P4 di >=6 dari 8 dan mengalahkan >=90% kocokan di kedua masa.
+4 perubahan aturan diuji (KC KD1 KD2 KE): satu yang lolos kebetulan masih mungkin, jadi status tertinggi CALON.
+HASIL:
+ Hasil pertama KD2 lolos (menang 7 dari 8; mengalahkan 97% dan 100% dari 30 acak).
+KF. PENJATUHAN KD2 (ditulis sebelum dihitung): (1) ambang jatuh 7, 8, 12, 15%; (2) acak 200 kali; (3) biaya 0,6% dan 1,0% tiap sisi; (4) saham yang tutup di harga terendah dan turun >=6,5% dianggap terkunci dan TIDAK bisa dijual hari itu, ditunda sampai hari tidak terkunci; (5) data resmi BEI 2021-26.
+    BERTAHAN bila dengan (4) tetap menang >=6 dari 8 dan mengalahkan >=90% acak di kedua masa, dan ambang 8 dan 12% searah. Bila gagal: PEMBANDING.
+HASIL (24 Des 2026). Data harga lama baru cukup sejak Nov 2004 untuk keempat geseran; awal disamakan untuk semua cara termasuk IHSG (hitungan pertama memulai IHSG 2003 dan itu tidak adil).
+ KA bertahap: 2004-11 +348% (dd -25) vs IHSG +324 (-61); 2019-26 +91 (-34) vs -16 (-46), t vs IHSG 0,0 dan 1,6, vs P3 1,1 dan 3,1; mengalahkan 100% dari 60 acak. TIDAK LOLOS syarat penuh: kalah dari IHSG di 2004-07 (+159 vs +205) dan 2022-23 (+6 vs +11). Status tetap CALON KUAT; yang hilang hanya untung-untungan tanggal.
+ KB TIDAK DIJATUHKAN: BEI Mar 2021-2026 (1) +128 (2) +124 (3) +123, IHSG -16. Hanya 1 saham (NINE) dipegang saat berhenti diperdagangkan.
+ KC TIDAK LOLOS: menang 5 dari 8 (+405 dan +106); pergantian isi 58->30% dan 46->21%. PEMBANDING.
+ KD1 GAGAL: 1 dari 8, mengalahkan 0% keluar acak di kedua masa. Lonjakan bukan tanda jual untuk saham berskor atas.
+ KD2 lolos syarat pertama (7 dari 8), GAGAL di KF: dengan saham terkunci ARB tidak bisa dijual, menang 5 dari 8 (1+4), data BEI 1 dari 4, t vs P4 -0,2/+0,8. Mengalahkan 92/100% keluar acak. Penurunan terdalam sedikit lebih ringan (-29 vs -34). PEMBANDING.
+ KE GAGAL: 0 dari 8, mengalahkan 0% kocokan.
+ KOREKSI putaran 17 dan 19: "2003-11" sebenarnya April 2004-2011 (sebelumnya saham likuid < 25); angka dan pembandingnya memakai awal yang sama, jadi kesimpulan tidak berubah.

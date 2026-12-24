@@ -12,3 +12,4 @@ HASIL (24 Des 2026):
  JD: masuk lagi saat tegang tetapi IHSG > MA50 atau > MA100 mengalahkan tunai penuh di 8 dari 8 percobaan (dua masa x 4 geseran; saling tumpang tindih).
  JE TIDAK LOLOS: terhadap bulan masuk acak MA50 mengalahkan 57/21/99/78%, MA100 80/82/96/81%. Status: PEMBANDING, aturan terkunci tidak diubah.
  KOREKSI putaran 18: IHSG 5.227 adalah harga 09:20 pagi 23 Des, bukan penutupan; penutupan 5.189.
+ KOREKSI (putaran 20): portofolio "2003-11" di JD/JE sebenarnya April 2004-2011.

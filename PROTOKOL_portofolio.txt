@@ -11,3 +11,4 @@ HASIL IC (24 Des 2026): BERTAHAN. P4 2019-26 total: geser 0/5/10/15 hari +92/+21
  2003-11 (di luar sampel, 25-103 saham): P4 +628%, P3 +274, P1 +449, IHSG +405; terdalam -30 vs IHSG -61; mengalahkan 100% acak (2003-07 95%); t vs P3 1,5; 2003-07 setara IHSG (+264 vs +266).
  Kelemahan: t terhadap IHSG 1,5 (2019-26) dan 0,5 (2003-11); tanggal transaksi mengubah hasil +21..+171%; pada geser 5 dan 10, 2022-23 kalah dari IHSG (-1/-2 vs +11); 45% isi berganti tiap bulan; saham hapus tidak ada; periksa tegang harian LEBIH BURUK (+43). MA200 tambahan hampir tidak berpengaruh.
  STATUS: CALON KUAT (bukan terbukti: arti tegang dipilih sesudah melihat 2019-26 di putaran 16). Bukti nyata = arsip_skor "biasa" sejak 24 Des 2026.
+ KOREKSI (putaran 20): masa "2003-11" di atas sebenarnya April 2004-2011; IHSG memakai awal yang sama.
