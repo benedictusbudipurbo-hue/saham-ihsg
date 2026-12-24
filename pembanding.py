@@ -419,6 +419,16 @@ def bagian_gabungan():
             '<p class="redup">Saham yang dihapus dari bursa tidak terhitung. Bukan saran.</p></div>')
 
 
+def bagian_portofolio():
+    """portofolio utuh skor pasar biasa (PROTOKOL_portofolio.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="portofolio"><h3>Portofolio utuh: skor pasar biasa, tunai saat tegang</h3><p>Status: <b>calon kuat</b>. Tiap awal bulan pegang 20% saham likuid dengan skor teratas; bila pasar tegang, semuanya uang tunai. Sesudah biaya 0,3% tiap beli dan tiap jual:</p>'
+            + tb(("Cara", "2003–11", "2019–21", "2022–23", "2024–26", "Turun terdalam 2019–26"), (("<b>Aturan portofolio</b>", "+628%", "+10%", "+15%", "+52%", "−25%"), ("Semua saham likuid, tunai saat tegang", "+274%", "−15%", "−8%", "+23%", "−41%"), ("IHSG dipegang", "+405%", "+6%", "+11%", "−28%", "−46%")))
+            + '<p>Mengalahkan semua portofolio acak yang dicoba. Skornya belajar dari 2012–2018, jadi 2003–2011 belum pernah dipakainya. Tetap di atas IHSG saat biaya dinaikkan menjadi 1% tiap sisi (+19%), saham murah dibuang (+78%), atau 10 penyumbang terbesar dibuang (+31%); IHSG −16%.</p>'
+            '<p><b>Kelemahannya:</b></p><ul style="margin:4px 0 8px 18px;padding:0"><li>Hasil sangat bergantung pada tanggal transaksi: +92%, +21%, +80%, atau +171% bila digeser 0, 5, 10, atau 15 hari bursa.</li><li>Keunggulan terhadap IHSG belum meyakinkan secara statistik (t 1,5; syarat 2). Pada 2003–2007 hanya setara IHSG.</li><li>Sekitar 45% isinya berganti tiap bulan, dan isinya bisa 40–50 saham.</li><li>Saham yang dihapus dari bursa tidak terhitung, jadi hasil nyata kemungkinan lebih rendah.</li></ul>'
+            '<p class="redup">Arti "tegang" dipilih sesudah melihat 2019–2026, jadi bukti sebenarnya adalah catatan nyata sejak 24 Des 2026. <a href="skor_baru.html#biasa">Keadaan hari ini</a>. Bukan saran.</p></div>')
+
+
 def bagian_anomali():
     """apakah uji gagal karena masa anomali (PROTOKOL_anomali.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -499,7 +509,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_portofolio()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
