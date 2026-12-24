@@ -518,6 +518,17 @@ def bagian_hemat():
             '<p class="redup">Biaya luar Indonesia dianggap 0,3% tiap sisi. Bukan saran.</p></div>')
 
 
+def bagian_penilai():
+    """penilai batas gugur yang berjalan sendiri (penilai.py, PROTOKOL_penilai.txt)"""
+    try:
+        import penilai
+        s = penilai.halaman()
+    except Exception as x:
+        print("Penilai gagal:", x); s = "<h3>Penilaian nyata</h3><p>Penilai gagal dihitung hari ini.</p>"
+    return ('<div class="kotak" id="penilai">' + s + '<p><b>Batas ini rem darurat, bukan alat bukti.</b> Diuji pada sejarah: aturan yang benar tetap salah digugurkan pada 12 dari 100 kejadian dalam 24 bulan. Aturan yang sebenarnya tidak punya keunggulan hanya tertangkap 26 dari 100, dan yang kalah 1% per bulan 73 dari 100. Jadi "lolos" tidak berarti terbukti.</p>'
+            '<p class="redup">Daftar saham dikunci pada hari bursa pertama tiap bulan mulai Januari 2027, dibeli pada penutupan hari berikutnya. Sebelum biaya. Bukan saran.</p></div>')
+
+
 def bagian_kebetulan():
     """peluang kebetulan + lama pembuktian dekat puncak (PROTOKOL_kebetulan.txt); angka tetap, batas gugur DIKUNCI 24 Des 2026"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -635,7 +646,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_kebetulan()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '

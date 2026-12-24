@@ -176,6 +176,14 @@ def pasar_biasa(H):
     return "".join(o), {"tegang": tg, "atas": [z["k"] for z in xs]}
 
 
+def status_gugur():
+    try:
+        import penilai
+        return penilai.kalimat()
+    except Exception as x:
+        print("Penilai gagal:", x); return "penilai gagal dihitung hari ini"
+
+
 def dekat_puncak(H):
     """Aturan dekat puncak setahun (PEMBANDING, DIKUNCI 24 Des 2026, PROTOKOL_nyata.txt ND, diturunkan di PROTOKOL_puncak.txt): 20% saham likuid dengan harga tutup / puncak tutup 250 hari tertinggi.
     -> (halaman, daftar untuk arsip). Nilai nyata 20 hari bursa hanya untuk hari sejak dikunci."""
@@ -190,7 +198,7 @@ def dekat_puncak(H):
     ny = f"rata-rata {pk(sum(A) / len(A))}% terhadap saham likuid lain dan {pk(sum(B) / len(B))}% terhadap IHSG dalam 20 hari bursa, dari {len(A)} hari" if A else "belum ada yang genap 20 hari bursa"
     return ('<div class="kotak" id="puncak"><h3>Dekat puncak setahun (pembanding, paling mendekati lolos)</h3><p><b>Aturan:</b> tiap bulan pegang 20% saham likuid yang harganya paling dekat dengan puncak tutup setahun. Hanya satu angka, tanpa rumus gabungan. '
             'Dalam uji sesudah biaya ia mengalahkan IHSG pada 15 dari 16 percobaan sejak 2004 dan mengalahkan skor 13 ciri pada 14 dari 16 (<a href="pembanding.html#nyata">hasil dan kelemahannya</a>).</p>'
-            f'<p><b>Rapor nyata sejak dikunci 24 Des 2026:</b> {ny}. Hasil beberapa bulan belum membuktikan apa pun; perlu sekitar 3 sampai 7 tahun, dan <a href="pembanding.html#kebetulan">batas gugurnya</a> sudah dikunci.</p><details><summary>{len(xs)} saham yang memenuhi pada {akhir}</summary><p>' + ", ".join(f'<a href="emiten/{e(z["k"])}.html">{e(z["k"])}</a>' for z in xs) + '</p></details>'
+            f'<p><b>Rapor nyata sejak dikunci 24 Des 2026:</b> {ny}. Hasil beberapa bulan belum membuktikan apa pun; perlu sekitar 3 sampai 7 tahun, dan <a href="pembanding.html#penilai">batas gugurnya</a> sudah dikunci: {status_gugur()}.</p><details><summary>{len(xs)} saham yang memenuhi pada {akhir}</summary><p>' + ", ".join(f'<a href="emiten/{e(z["k"])}.html">{e(z["k"])}</a>' for z in xs) + '</p></details>'
             '<p class="redup">Belum terbukti: aturan ini dipilih sesudah melihat hasil uji, dan <a href="pembanding.html#kokoh">uji kerapuhannya</a> meleset tipis di dua syarat. Dalam uji keunggulannya muncul saat pasar biasa, dan hampir tidak ada saat pasar tegang. Keunggulannya milik kelompok besar selama bertahun-tahun, bukan tiap saham; dalam uji nilainya pernah turun lebih dari 30%. Bukan saran beli.</p></div>'), [z["k"] for z in xs]
 
 

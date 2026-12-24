@@ -1,0 +1,9 @@
+PUTARAN KE-29 (ditulis 24 Des 2026 SEBELUM ada data nyata). Penilai otomatis batas gugur "dekat puncak setahun" (batas dari PROTOKOL_kebetulan.txt TC, TIDAK diubah).
+Cara: arsip_skor pertama tiap bulan mulai Januari 2027 (dikunci awan, tidak ditulis ulang). Beli/ganti pada harga tutup hari bursa BERIKUTNYA, pegang sampai pergantian berikutnya. Ukuran = jumlah log(rata-rata daftar / rata-rata semua saham likuid di arsip itu), kotor. Perubahan harian di luar 0,6-1,6 kali dianggap aksi korporasi (sama seperti uji). Saham yang berhenti dicatat memakai harga terakhir; kode tanpa data sama sekali dihitung dan ditampilkan.
+Penilaian SEKALI pada genap 3, 6, 12, 24 bulan sejak mulai: di bawah -9,9 / -11,8 / -16,8 / -15,4% = GUGUR (tetap, tidak dibatalkan bila kemudian membaik).
+Uji sebelum dipasang: (1) arsip tiruan dari sejarah harus memberi angka yang sama dengan uji_kebetulan.py; (2) dari sejarah dihitung peluang aturan yang BENAR salah digugurkan, dan peluang aturan TANPA keunggulan (rata-rata dibuat nol) tertangkap.
+HASIL:
+HASIL (24 Des 2026):
+ (1) 95 bulan sejarah: penilai = uji_kebetulan.py, beda terbesar 0,0000%. LOLOS, dipasang.
+ (2) Salah satu pemeriksaan menggugurkan dalam 24 bulan (seluruh masa): aturan benar 12%, tanpa keunggulan 26%, kalah 1%/bulan 73% (sejak 2013: 3/24/77%).
+ KOREKSI: ucapan putaran 28 bahwa kegagalan "bisa diketahui lebih cepat" TERLALU KUAT; batas ini rem darurat untuk aturan yang jelas merugi. Pemeriksaan pertama AWAL APRIL 2027 (3 bulan penuh sejak pergantian Januari), bukan akhir Maret.
