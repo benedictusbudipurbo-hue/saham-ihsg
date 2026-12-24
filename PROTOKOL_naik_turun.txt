@@ -1,0 +1,14 @@
+PROTOKOL "POTENSI NAIK DAN TURUN" (24 Des 2026, ditulis SEBELUM hasil). Pengguna: "ada ide membuat lebih akurat potensi harga naik dan turun?" + "pertegas metode".
+Ide: berhenti menebak satu arah untuk semua saham. Pecah jadi tiga pertanyaan terpisah, jangka tetap 20 hari bursa (tutup->tutup):
+ T (risiko)  : berapa peluang TURUN >= 10%?      N (potensi) : berapa peluang NAIK >= 10%?      S (selisih): mana yang naik besar LEBIH mungkin daripada turun besar?
+Data: saham likuid (median transaksi 60 hari >= Rp1 M), 25 ciri PROTOKOL_akurasi2, peringkat antar saham per tanggal, tanggal berjarak 20 hari bursa saat menilai (tidak tumpang tindih).
+Model: regresi ridge 1% x n ke kejadian 0/1 (S: naik besar dikurangi turun besar, +1/0/-1), dilatih maju tiap tahun hanya dari tanggal yang hasilnya sudah selesai. Tanpa penyetelan.
+Peluang yang ditampilkan = porsi NYATA di kelompok 5 tingkat (20%-an) pada data latih, bukan angka karangan; diperiksa pada data uji.
+Pembanding: porsi semua saham pada tanggal yang sama; dan ciri tunggal gejolak 60 hari (kalau model tidak lebih baik daripada gejolak saja, pakai gejolak saja).
+LOLOS T dan N: 20% teratas >= 1,5 x porsi biasa, t per tanggal >= 3, benar arah di >= 7 dari 8 tahun, peluang tertulis meleset <= 5 poin di tiap tingkat (2019-2026).
+LOLOS S: pada 20% teratas, (naik besar - turun besar) di atas biasa dengan t >= 2,5 dan >= 6 dari 8 tahun, dan rata-rata hasil di atas biasa > 0,4% (biaya).
+K (kesepakatan): skor sekarang AAA (1, 5, 20 hari semuanya atas) / BBB vs A / B di 20 hari saja; lolos bila ketepatan mengalahkan median >= 2 poin lebih tinggi dan t >= 2.
+HASIL (98 tanggal, 2019-2026): TIDAK ADA yang lolos SELURUH syarat.
+ T: 34,2% vs biasa 19,8% (1,73x, t 14, 8/8 tahun) = urutan risiko LOLOS, tetapi peluang tertulis meleset 6,5-7 poin di dua tingkat atas (28,5% tertulis, 35,5% nyata) = GAGAL kalibrasi; dan gejolak 60 hari saja sama baiknya (33,9%).
+ N: 23,9% vs 17,2% (1,39x < 1,5x) = GAGAL; kalibrasinya tepat (meleset <= 1,1 poin). S: selisih +4,4 poin (t 3,6, 7/8) tetapi hasil +0,35% < biaya = GAGAL. K: AAA +0,1 poin, BBB +0,8 poin = GAGAL.
+ Gejolak saja: 20% paling bergejolak turun>=10% 33,9% / naik>=10% 22,8%; 20% paling tenang 7,0% / 9,5%.
