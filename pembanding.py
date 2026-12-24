@@ -37,19 +37,63 @@ def nilai_tr(b, i):
     return st.median((x.get("v") or 0) * x["c"] for x in b[i - 59:i + 1])
 
 
+def arb_dalam(b, i):
+    """ARB yang biasanya berlanjut dalam: harga >= 124 dan (volume <= 0,3x rata 20 hari ATAU sudah >= 3 hari ARB berturut). PROTOKOL_niche7.txt"""
+    v = sum(x.get("v") or 0 for x in b[i - 20:i]) / 20
+    return b[i]["c"] >= 124 and (b[i]["v"] <= .3 * v or all(kunci(b, j) == -1 for j in (i - 1, i - 2)))
+
+
+def ipo_lepas(b):
+    """hari PERTAMA saham baru (umur < 60 hari) tidak lagi terkunci ARA; ARA hari-1 tak terlihat karena Yahoo tidak punya harga IPO"""
+    return next((i for i in range(2, min(60, len(b))) if b[i].get("v") and kunci(b, i - 1) == 1 and kunci(b, i) != 1), None)
+
+
+def ipo_muda(cache):
+    """{kode: harian} saham yang tercatat < 200 hari dan belum punya berkas harga (laporan_ihsg.py melewati riwayat < 80 hari)"""
+    import urllib.request as U
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import datetime, timedelta, timezone
+    kode = [r["kode"] for r in csv.DictReader(open(os.path.join(F, "daftar_emiten.csv"), encoding="utf-8")) if not os.path.exists(os.path.join(cache, r["kode"] + "_15th.json"))]
+    W = timezone(timedelta(hours=7)); kini = datetime.now(W)
+
+    def satu(k):
+        try:
+            r = json.load(U.urlopen(U.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{k}.JK?range=6mo&interval=1d", headers={"User-Agent": "Mozilla/5.0"}), timeout=8))["chart"]["result"][0]
+            if kini.timestamp() - (r["meta"].get("firstTradeDate") or 0) > 200 * 86400:
+                return k, None
+            q = r["indicators"]["quote"][0]
+            return k, [{"t": datetime.fromtimestamp(t, W).strftime("%Y-%m-%d"), "h": h, "l": l, "c": c, "v": v} for t, h, l, c, v in zip(r["timestamp"], q["high"], q["low"], q["close"], q["volume"]) if c]
+        except Exception:
+            return k, None
+    with ThreadPoolExecutor(8) as ex:
+        return {k: b for k, b in ex.map(satu, kode) if b}
+
+
 def pindai(cache):
     """{pola: {"kini": [...], "lalu": [(tanggal, kode, benar)]}} untuk 60 hari bursa terakhir"""
     ih = [x for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; T = [x["t"] for x in ih]; akhir = T[-1]; aw = T[-N60 - 26]
-    sek = {r["kode"]: r["sektor"] for r in csv.DictReader(open(os.path.join(F, "daftar_emiten.csv"), encoding="utf-8"))}; Q = {k: {"kini": [], "lalu": []} for k in ("ara", "arb", "lepas", "pantul", "energi", "ihsg", "luas")}
+    sek = {r["kode"]: r["sektor"] for r in csv.DictReader(open(os.path.join(F, "daftar_emiten.csv"), encoding="utf-8"))}; Q = {k: {"kini": [], "lalu": []} for k in ("ara", "arb", "arb_dalam", "ipo", "lepas", "pantul", "energi", "ihsg", "luas")}
     naik = {}
+
+    def catat_ipo(k, b):
+        b = [x for x in b if x["t"] <= akhir]; i = ipo_lepas(b)
+        if i and b[i]["t"] >= aw:
+            if b[i]["t"] == akhir:
+                Q["ipo"]["kini"].append((k, b[i]["c"] / b[i - 1]["c"] - 1))
+            elif len(b) > i + 5:
+                Q["ipo"]["lalu"].append((b[i]["t"], k, min(min(y.get("l") or 9e9, y["c"]) for y in b[i + 1:i + 6]) <= b[i]["c"] * .95))
+    for k, b in ipo_muda(cache).items():
+        catat_ipo(k, b)
     for p in glob.glob(os.path.join(cache, "*_15th.json")):
         k = os.path.basename(p)[:-10]
         if k == "IHSG":
             continue
         try:
-            b = [x for x in json.load(open(p)) if x.get("c")][-190:]
+            b = [x for x in json.load(open(p)) if x.get("c")]; baru = len(b) < 250; b = b if baru else b[-190:]
         except Exception:
             continue
+        if baru and b and b[0]["t"] >= "2025-12":
+            catat_ipo(k, b)
         for i in range(max(61, bisect.bisect_left([x["t"] for x in b], aw)), len(b)):
             x = b[i]
             if not x.get("v") or nilai_tr(b, i) < 1e9:
@@ -61,6 +105,11 @@ def pindai(cache):
                     Q[n]["kini"].append((k, c / b[i - 1]["c"] - 1))
                 elif sah(1) and b[i + 1].get("v"):
                     y = b[i + 1]; Q[n]["lalu"].append((x["t"], k, max(y.get("h") or 0, y["c"]) >= c * 1.02 if z > 0 else min(y.get("l") or 9e9, y["c"]) <= c * .98))
+            if z < 0 and arb_dalam(b, i):
+                if kini:
+                    Q["arb_dalam"]["kini"].append((k, c / b[i - 1]["c"] - 1))
+                elif sah(1) and b[i + 1].get("v"):
+                    Q["arb_dalam"]["lalu"].append((x["t"], k, min(b[i + 1].get("l") or 9e9, b[i + 1]["c"]) <= c * .95))
             if not z and c < b[i - 1]["c"] and kunci(b, i - 1) == 1:
                 if kini:
                     Q["lepas"]["kini"].append((k, c / b[i - 1]["c"] - 1))
@@ -99,6 +148,8 @@ pc = lambda v, d=1: f"{100 * v:+.{d}f}%".replace(".", ",").replace("-", "−")
 # nama, arti, uji, biasa, status
 POLA = [("ara", "Tutup terkunci di batas atas (ARA)", "besok sempat ≥ 2% lebih tinggi daripada harga tutup", "97 / 94 / 93; harga resmi BEI 95 (1.723 kejadian)", "55 / 60 / 57", "terbukti", "naik"),
         ("arb", "Tutup terkunci di batas bawah (ARB)", "besok sempat ≥ 2% lebih rendah daripada harga tutup", "harga resmi BEI 2020–2026: 94 (8.816 kejadian), tiap tahun 90–98", "50", "terbukti", "turun"),
+        ("arb_dalam", "ARB dengan volume ≤ 0,3 kali biasa, atau sudah 3 hari ARB beruntun (harga ≥ Rp124)", "besok sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 94 / 94 / 93 (2.007 kejadian)", "ARB lain 78 / 76 / 84", "terbukti", "turun"),
+        ("ipo", "Saham IPO baru: hari pertama tidak lagi terkunci ARA", "dalam 5 hari sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 89 / 88 / 91 (233 saham); bila hari itu tutup turun 98 / 92 / 92", "60 (saham sama, hari lain)", "terbukti", "turun"),
         ("lonjakan", "Naik ≥ 7% dengan volume ≥ 5 kali", "dalam 10 hari ada harga 2% di bawah harga buka besok", "92 / 94 / 96", "78", "terbukti", "turun"),
         ("calon", "Naik ≥ 15% sehari, volume < 5 kali", "dalam 10 hari ada harga 2% di bawah harga buka besok", "94 / 90 / 95", "82 / 86 / 87", "calon", "turun"),
         ("lepas", "Kemarin ARA, hari ini tutup turun", "dalam 5 hari sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 79 / 83 / 81 (727 kejadian; 2020–21 / 2022–23 / 2024–26)", "39 / 37 / 46", "calon", "turun"),
@@ -115,6 +166,9 @@ MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembuk
         ("Komoditas dunia bergerak tajam 5–60 hari, saham menyusul", "0 dari 2.362 lolos", "Sama dengan kebetulan."),
         ("Antre beli jauh di bawah harga (1–3 kali gejolak), jual di tutup atau +3%", "35–49 / 50–72", "Sering kena target kecil, tetapi rata-rata tetap rugi. Harga murah hari itu biasanya ada sebabnya."),
         ("Beli sesudah pemecahan saham (stock split)", "31–43", "36 kejadian; sesudah pemecahan justru lebih sering turun, tetapi belum cukup kuat."),
+        ("Kalah dari IHSG 5 hari sesudah tanggal ex dividen ≥ 5%", "70 / 75 / 62", "Biasa 50 / 56 / 51. Masa terakhir melemah menjadi 62, di bawah syarat 70."),
+        ("Banyak saham ARA atau ARB sekaligus, IHSG sesudahnya", "setara biasa", "Jumlah saham terkunci tidak memberi petunjuk arah IHSG."),
+        ("Pasar dunia turun selama libur panjang bursa, IHSG menyusul turun", "67 dari 12 libur", "Searah, tetapi kejadiannya terlalu sedikit."),
         ("Saham bangun dari Rp50: besok sempat +2%", "65 / 53 / 71", "Jauh di atas biasa (26 / 21 / 44), tetapi belum 80 dan sulit diperjualbelikan."),
         ("Satu saham grup konglomerat melonjak, saudaranya menyusul", "setara biasa", "10 grup diuji; saudaranya tidak ikut naik di hari-hari berikutnya."),
         ("Harga pasar nego jauh di atas atau di bawah harga pasar", "setara biasa", "Tidak memberi petunjuk arah."),
@@ -125,12 +179,14 @@ def tautan(k):
     return f"<a href=emiten/{e(k)}.html>{e(k)}</a>" if os.path.exists(os.path.join(H, "emiten", k + ".html")) else e(k)
 
 
-def kotak_batas(z, x, k):
+def kotak_batas(z, x, k, dalam=False):
     atas = z > 0; w = "#3fb950" if atas else "#f85149"
     isi = ("Dalam harga resmi BEI 2020–2026, besoknya harga sempat <b>2% lebih tinggi pada 95 dari 100 kejadian</b> (hari biasa 44) dan harga buka rata-rata 7% lebih tinggi. Tetapi sesudah dibuka, harga rata-rata turun 2,7% sampai penutupan. "
            "Artinya untuk yang sudah memegang: besok biasanya ada harga lebih tinggi, dan paling sering di sekitar pembukaan. Untuk yang belum punya: membeli di harga buka besok lebih sering merugi pada hari itu. <b>Cek antrean jual di aplikasi sekuritas:</b> angka ini hanya berlaku bila antrean jual kosong."
            if atas else "Dalam harga resmi BEI 2020–2026, besoknya harga sempat <b>2% lebih rendah pada 94 dari 100 kejadian</b> (hari biasa 50). Artinya mengantre beli di harga batas bawah hari ini hampir selalu terlalu cepat. "
            "Hati-hati: selama terkunci, hampir tidak ada pembeli, jadi saham sulit dijual. <b>Cek antrean beli di aplikasi sekuritas:</b> bila masih ada pembeli, angkanya turun menjadi sekitar 75.")
+    if dalam:
+        isi += " <b>Hari ini juga memenuhi syarat ARB lanjutan</b> (volume sangat tipis atau sudah 3 hari ARB beruntun): besoknya sempat 5% lebih rendah pada 94 dari 100 kejadian."
     return (f'<div class="kotak" id="batas" style="border-color:{w}"><h3 style="color:{w}">Terkunci di batas {"atas (ARA)" if atas else "bawah (ARB)"}</h3><p>Pada {x["t"]} saham ini ditutup {pc(x["r"])}, di batas harian bursa. {isi}</p>'
             '<p class="redup">Ini frekuensi masa lalu, bukan kepastian dan bukan saran. <a href="../pembanding.html">Lihat rapor pola</a></p></div>')
 
@@ -151,7 +207,7 @@ def kartu(cache):
         try:
             b = [x for x in json.load(open(os.path.join(cache, k + "_15th.json"))) if x.get("c")][-62:]; z = kunci(b, len(b) - 1) if len(b) > 60 and nilai_tr(b, len(b) - 1) >= 1e9 else 0
             if z:
-                isi = kotak_batas(z, {"t": b[-1]["t"], "r": b[-1]["c"] / b[-2]["c"] - 1}, k); n += 1
+                isi = kotak_batas(z, {"t": b[-1]["t"], "r": b[-1]["c"] / b[-2]["c"] - 1}, k, z < 0 and arb_dalam(b, len(b) - 1)); n += 1
         except Exception:
             pass
         if k in RI:

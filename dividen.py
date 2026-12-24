@@ -149,6 +149,8 @@ def uji(data, cache):
     # 1. kebiasaan: dividen tahun Y dibanding Y-1 (semua saham, 15 tahun)
     naik = sama = potong = henti = n1 = 0
     for a in data.values():
+        if not a["dps"]:          # saham baru: belum ada dividen setahun penuh
+            continue
         for y in range(min(a["dps"]) + 1, a["lengkap"] + 1):
             p0, p1 = a["dps"].get(y - 1, 0), a["dps"].get(y, 0)
             if p0 <= 0:

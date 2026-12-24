@@ -1,0 +1,16 @@
+PENCARIAN PUTARAN KETUJUH (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut".
+Masa 2020-21 / 2022-23 / 2024 - 21 Des 2026, harga resmi BEI (kecuali DIVIDEN dan LIBUR: Yahoo 2013-2026, masa 2013-19 / 2020-22 / 2023-26).
+AC. IPO BARU (umur <60 hari bursa; belum pernah masuk uji mana pun): hari-1 terkunci ARA -> besok sentuh +2%; tiap hari terkunci ARA; hari PERTAMA tidak terkunci sesudah >=1 / >=3 ARA -> 5 hari sentuh -5%, 5/20 hari tutup turun; hari-1 tidak ARA -> 5/20 hari. Biasa = semua hari saham IPO umur <60 hari pada masa yang sama.
+AD. DIVIDEN BESAR: hasil dividen >=3 / >=5 / >=8% dari harga cum; dari TUTUP hari ex: +5, +20, +60 hari lawan IHSG; dan hari ex: turun lebih besar daripada dividennya. Biasa = saham sama, tanggal acak.
+AE. HITUNGAN KUNCI: porsi saham terkunci ARB (atau ARA) pada satu hari di 5% teratas (ambang dari 2020-21) -> IHSG besok / 5 / 20 hari.
+AF. LIBUR BURSA >=3 hari kerja: perubahan EEM dan SPY selama libur -> arah IHSG hari pertama; ambang |z| >=0,5 dan >=1.
+AG. PERTAJAM ARA/ARB: syarat tunggal dan pasangan (hari ke-, volume/20 hari, nilai transaksi, jumlah transaksi, harga, batas 7/15/25/35%, IHSG hari itu, posisi 20 hari). Dicari di 2020-21 + 2022-23, dibuktikan 2024-26: sentuh +-2% >=98% atau +-5% >=93%, n >=60 per masa. Kebetulan: hasil diacak di dalam ARA/ARB.
+LOLOS AC/AE: sentuh >=80% atau tutup >=70%, >=10 poin di atas biasa, tiga masa, n >=30 (AE >=12). AD: searah >=70%, >=12 poin di atas biasa, tiga masa, n >=30. AF: >=75%, n >=20, dua paruh.
+HASIL (24 Des 2026)
+ AC IPO: PELEPASAN PERTAMA sesudah deretan ARA (satu saham satu suara, 233 saham): 5 hari sentuh -5% 89/88/91; bila hari itu tutup turun 98/92/92 (n 43/39/25: masa ketiga < 30); saham sama hari lain 60, acak 0 dari 500. Tutup 5 hari turun 71/60/64, tengah -8,1/-4,9/-3,9%. Yahoo (120, tanpa ARA hari-1): 85/85/88. DIPASANG "ipo". Hati-hati: +5% juga sempat 53/64/70.
+    Terkunci ARA saat IPO: besok +2% 99/100/97, tetapi antrean jual kosong: tidak bisa dibeli.
+ AG ARB: 83 lolos cari, 17 terbukti (acak 0/0). DIPASANG "arb_dalam": harga >=124 & (volume <=0,3x rata 20 hari ATAU hari ke-3+): besok -5% 94/94/93 (2.007), ARB lain 78/76/84; satu saham satu suara 90%; batas 7% kini 96% (249). ARA: 103 lolos cari, 0 terbukti (acak 70/0).
+    Catatan: gabungan ATAU dirakit sesudah melihat 2024-26; tiap bagiannya terbukti sendiri-sendiri. Rapor hidup yang menentukan.
+ AD DIVIDEN >=5%: 5 hari kalah dari IHSG 70/75/62 (biasa 50/56/51): gugur di masa ketiga. Hari ex turun lebih kecil daripada dividennya pada 68-84%.
+ AE HITUNGAN KUNCI: setara biasa. AF LIBUR: 67% dari 12: terlalu sedikit.
+ TEMUAN SAMPING: daftar_emiten.csv belum memuat 37 saham tercatat sejak Des 2024 (AADI, CDIA, CBDK, RATU, EMAS, COIN, SUPA, ...) dan sektor GGRM/ZYRX rusak. Diperbaiki.

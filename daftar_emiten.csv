@@ -1,4 +1,5 @@
 kode,nama,papan,sektor
+AADI,Adaro Andalan Indonesia Tbk.,Utama,Energy
 AALI,Astra Agro Lestari Tbk.,Utama,Consumer Non-Cyclicals
 ABBA,Mahaka Media Tbk.,Pemantauan Khusus,Consumer Cyclicals
 ABDA,Asuransi Bina Dana Arta Tbk.,Pemantauan Khusus,Financials
@@ -39,6 +40,7 @@ AMMN,Amman Mineral Internasional Tb,Utama,Basic Materials
 AMMS,Agung Menjangan Mas Tbk.,Akselerasi,Consumer Non-Cyclicals
 AMOR,Ashmore Asset Management Indon,Pengembangan,Financials
 AMRT,Sumber Alfaria Trijaya Tbk.,Utama,Consumer Non-Cyclicals
+ANDA,Andalan Artha Primanusa Tbk.,Pengembangan,Energy
 ANDI,Andira Agro Tbk.,Pemantauan Khusus,Consumer Non-Cyclicals
 ANJT,Austindo Nusantara Jaya Tbk.,Pengembangan,Consumer Non-Cyclicals
 ANTM,Aneka Tambang Tbk.,Utama,Basic Materials
@@ -68,6 +70,7 @@ ASLC,Autopedia Sukses Lestari Tbk.,Pengembangan,Consumer Cyclicals
 ASLI,Asri Karya Lestari Tbk.,Pengembangan,Infrastructure
 ASMI,Asuransi Maximus Graha Persada,Pemantauan Khusus,Financials
 ASPI,Andalan Sakti Primaindo Tbk.,Pengembangan,Properties & Real Estate
+ASPR,Asia Pramulia Tbk.,Pengembangan,Basic Materials
 ASRI,Alam Sutera Realty Tbk.,Utama,Properties & Real Estate
 ASRM,Asuransi Ramayana Tbk.,Pengembangan,Financials
 ASSA,Adi Sarana Armada Tbk.,Utama,Transportation & Logistics
@@ -80,10 +83,10 @@ AWAN,Era Digital Media Tbk.,Pengembangan,Technology
 AXIO,Tera Data Indonusa Tbk.,Utama,Technology
 AYAM,Janu Putra Sejahtera Tbk.,Pengembangan,Consumer Non-Cyclicals
 AYLS,Arkayana Lestari Grup Tbk,Pengembangan,Basic Materials
-PTBA,Bukit Asam Tbk.,Utama,Energy
 BABP,Bank MNC Internasional Tbk.,Pengembangan,Financials
 BABY,Multitrend Indo Tbk.,Pengembangan,Consumer Cyclicals
 BACA,Bank Capital Indonesia Tbk.,Utama,Financials
+BACH,Bach Multi Global Tbk.,Utama,Industrials
 BAIK,Bersama Mencapai Puncak Tbk.,Pengembangan,Consumer Cyclicals
 BAJA,Saranacentral Bajatama Tbk.,Pengembangan,Basic Materials
 BALI,Bali Towerindo Sentra Tbk.,Utama,Infrastructure
@@ -138,6 +141,7 @@ BKDP,Bukit Darmo Property Tbk.,Pemantauan Khusus,Properties & Real Estate
 BKSL,Sentul City Tbk.,Pemantauan Khusus,Properties & Real Estate
 BKSW,Bank QNB Indonesia Tbk.,Pengembangan,Financials
 BLES,Superior Prima Sukses Tbk.,Utama,Basic Materials
+BLOG,Trimitra Trans Persada Tbk.,Utama,Transportation & Logistics
 BLTA,Berlian Laju Tanker Tbk,Pemantauan Khusus,Transportation & Logistics
 BLTZ,Graha Layar Prima Tbk.,Pemantauan Khusus,Consumer Cyclicals
 BLUE,Berkah Prima Perkasa Tbk.,Pengembangan,Industrials
@@ -161,12 +165,13 @@ BOSS,Borneo Olah Sarana Sukses Tbk.,Pemantauan Khusus,Energy
 BPFI,Woori Finance Indonesia Tbk.,Pengembangan,Financials
 BPII,Batavia Prosperindo Internasio,Pengembangan,Financials
 BPTR,Batavia Prosperindo Trans Tbk.,Pengembangan,Transportation & Logistics
-BRPT,Barito Pacific Tbk.,Utama,Basic Materials
 BRAM,Indo Kordsa Tbk.,Pengembangan,Consumer Cyclicals
 BREN,Barito Renewables Energy Tbk.,Utama,Infrastructure
 BRIS,Bank Syariah Indonesia Tbk.,Utama,Financials
 BRMS,Bumi Resources Minerals Tbk.,Utama,Basic Materials
 BRNA,Berlina Tbk.,Pemantauan Khusus,Basic Materials
+BRPT,Barito Pacific Tbk.,Utama,Basic Materials
+BRRC,Raja Roti Cemerlang Tbk.,Pengembangan,Consumer Non-Cyclicals
 BSBK,Wulandari Bangun Laksana Tbk.,Utama,Properties & Real Estate
 BSDE,Bumi Serpong Damai Tbk.,Utama,Properties & Real Estate
 BSIM,Bank Sinarmas Tbk.,Utama,Financials
@@ -179,6 +184,7 @@ BTON,Betonjaya Manunggal Tbk.,Pengembangan,Basic Materials
 BTPN,Bank SMBC Indonesia Tbk.,Utama,Financials
 BTPS,Bank BTPN Syariah Tbk.,Utama,Financials
 BUAH,Segar Kumala Indonesia Tbk.,Pengembangan,Consumer Non-Cyclicals
+BUAT,Bumi Atsiri Prima Tbk.,Pengembangan,Consumer Non-Cyclicals
 BUDI,Budi Starch & Sweetener Tbk.,Utama,Consumer Non-Cyclicals
 BUKA,Bukalapak.com Tbk.,Ekonomi Baru,Technology
 BUKK,Bukaka Teknik Utama Tbk.,Pengembangan,Infrastructure
@@ -196,15 +202,18 @@ CARS,Industri dan Perdagangan Bintr,Utama,Consumer Cyclicals
 CASA,Capital Financial Indonesia Tb,Pengembangan,Financials
 CASH,Cashlez Worldwide Indonesia Tb,Akselerasi,Technology
 CASS,Cardig Aero Services Tbk.,Utama,Infrastructure
+CBDK,Bangun Kosambi Sukses Tbk.,Utama,Properties & Real Estate
 CBMF,Cahaya Bintang Medan Tbk.,Pemantauan Khusus,Consumer Cyclicals
 CBPE,Citra Buana Prasida Tbk.,Pengembangan,Properties & Real Estate
 CBRE,Cakra Buana Resources Energi T,Pemantauan Khusus,Energy
 CBUT,Citra Borneo Utama Tbk.,Utama,Consumer Non-Cyclicals
 CCSI,Communication Cable Systems In,Pengembangan,Industrials
+CDIA,Chandra Daya Investasi Tbk.,Pengembangan,Infrastructure
 CEKA,Wilmar Cahaya Indonesia Tbk.,Pengembangan,Consumer Non-Cyclicals
 CENT,Centratama Telekomunikasi Indo,Pemantauan Khusus,Infrastructure
 CFIN,Clipan Finance Indonesia Tbk.,Utama,Financials
 CGAS,Citra Nusantara Gemilang Tbk.,Pengembangan,Energy
+CHEK,Diastika Biotekindo Tbk.,Pengembangan,Healthcare
 CHEM,Chemstar Indonesia Tbk.,Pengembangan,Basic Materials
 CHIP,Pelita Teknologi Global Tbk.,Akselerasi,Technology
 CINT,Chitose Internasional Tbk.,Pengembangan,Consumer Cyclicals
@@ -222,6 +231,7 @@ CNMA,Nusantara Sejahtera Raya Tbk.,Utama,Consumer Cyclicals
 CNTX,Century Textile Industry Tbk.,Pemantauan Khusus,Consumer Cyclicals
 COAL,Black Diamond Resources Tbk.,Pemantauan Khusus,Energy
 COCO,Wahana Interfood Nusantara Tbk,Pengembangan,Consumer Non-Cyclicals
+COIN,Indokripto Koin Semesta Tbk.,Pengembangan,Financials
 COWL,Cowell Development Tbk.,Pemantauan Khusus,Properties & Real Estate
 CPIN,Charoen Pokphand Indonesia Tbk,Utama,Consumer Non-Cyclicals
 CPRI,Capri Nusa Satu Properti Tbk.,Pemantauan Khusus,Properties & Real Estate
@@ -251,10 +261,12 @@ DEWI,Dewi Shri Farmindo Tbk.,Pengembangan,Consumer Non-Cyclicals
 DFAM,Dafam Property Indonesia Tbk.,Pengembangan,Consumer Cyclicals
 DGIK,Nusa Konstruksi Enjiniring Tbk,Pengembangan,Infrastructure
 DGNS,Diagnos Laboratorium Utama Tbk,Pengembangan,Healthcare
+DGWG,Delta Giri Wacana Tbk.,Utama,Basic Materials
 DIGI,Arkadia Digital Media Tbk.,Pemantauan Khusus,Consumer Cyclicals
 DILD,Intiland Development Tbk.,Utama,Properties & Real Estate
 DIVA,Distribusi Voucher Nusantara T,Pengembangan,Technology
 DKFT,Central Omega Resources Tbk.,Pengembangan,Basic Materials
+DKHH,Cipta Sarana Medika Tbk.,Pengembangan,Healthcare
 DLTA,Delta Djakarta Tbk.,Utama,Consumer Non-Cyclicals
 DMAS,Puradelta Lestari Tbk.,Utama,Properties & Real Estate
 DMMX,Digital Mediatama Maxima Tbk.,Pengembangan,Technology
@@ -270,7 +282,6 @@ DRMA,Dharma Polimetal Tbk.,Utama,Consumer Cyclicals
 DSFI,Dharma Samudera Fishing Indust,Pengembangan,Consumer Non-Cyclicals
 DSNG,Dharma Satya Nusantara Tbk.,Utama,Consumer Non-Cyclicals
 DSSA,Dian Swastatika Sentosa Tbk,Utama,Energy
-PTDU,Djasa Ubersakti Tbk.,Pemantauan Khusus,Infrastructure
 DUCK,Jaya Bersama Indo Tbk.,Pemantauan Khusus,Consumer Cyclicals
 DUTI,Duta Pertiwi Tbk,Pemantauan Khusus,Properties & Real Estate
 DVLA,Darya-Varia Laboratoria Tbk.,Pengembangan,Healthcare
@@ -284,7 +295,9 @@ ELIT,Data Sinergitama Jaya Tbk.,Pengembangan,Technology
 ELPI,Pelayaran Nasional Ekalya Purn,Utama,Transportation & Logistics
 ELSA,Elnusa Tbk.,Utama,Energy
 ELTY,Bakrieland Development Tbk.,Pemantauan Khusus,Properties & Real Estate
+EMAS,Merdeka Gold Resources Tbk.,Pengembangan,Basic Materials
 EMDE,Megapolitan Developments Tbk.,Pengembangan,Properties & Real Estate
+EMMI,Esa Medika Mandiri Tbk.,Pengembangan,Healthcare
 EMTK,Elang Mahkota Teknologi Tbk.,Utama,Technology
 ENAK,Champ Resto Indonesia Tbk.,Pengembangan,Consumer Cyclicals
 ENRG,Energi Mega Persada Tbk.,Utama,Energy
@@ -314,6 +327,7 @@ FLMC,Falmaco Nonwoven Industri Tbk.,Akselerasi,Consumer Non-Cyclicals
 FMII,Fortune Mate Indonesia Tbk,Pengembangan,Properties & Real Estate
 FOLK,Multi Garam Utama Tbk.,Pengembangan,Industrials
 FOOD,Sentra Food Indonesia Tbk.,Pengembangan,Consumer Non-Cyclicals
+FORE,Fore Kopi Indonesia Tbk.,Pengembangan,Consumer Non-Cyclicals
 FORU,Fortune Indonesia Tbk,Pengembangan,Consumer Cyclicals
 FORZ,Forza Land Indonesia Tbk.,Pemantauan Khusus,Properties & Real Estate
 FPNI,Lotte Chemical Titan Tbk.,Pengembangan,Basic Materials
@@ -326,7 +340,7 @@ GDST,Gunawan Dianjaya Steel Tbk.,Pengembangan,Basic Materials
 GDYR,Goodyear Indonesia Tbk.,Pengembangan,Consumer Cyclicals
 GEMA,Gema Grahasarana Tbk.,Pengembangan,Consumer Cyclicals
 GEMS,Golden Energy Mines Tbk.,Utama,Energy
-GGRM,Gudang Garam Tbk.,Utama,`
+GGRM,Gudang Garam Tbk.,Utama,Consumer Non-Cyclicals
 GGRP,Gunung Raja Paksi Tbk.,Pemantauan Khusus,Basic Materials
 GHON,Gihon Telekomunikasi Indonesia,Pengembangan,Infrastructure
 GIAA,Garuda Indonesia (Persero) Tbk,Pemantauan Khusus,Transportation & Logistics
@@ -366,6 +380,7 @@ HEAL,Medikaloka Hermina Tbk.,Utama,Healthcare
 HELI,Jaya Trishindo Tbk.,Pengembangan,Transportation & Logistics
 HERO,DFI Retail Nusantara Tbk,Pengembangan,Consumer Non-Cyclicals
 HEXA,Hexindo Adiperkasa Tbk.,Utama,Industrials
+HGII,Hero Global Investment Tbk.,Pengembangan,Infrastructure
 HILL,Hillcon Tbk.,Utama,Energy
 HITS,Humpuss Intermoda Transportasi,Utama,Energy
 HKMU,HK Metals Utama Tbk.,Pemantauan Khusus,Basic Materials
@@ -426,9 +441,9 @@ IPCC,Indonesia Kendaraan Terminal T,Utama,Infrastructure
 IPCM,Jasa Armada Indonesia Tbk.,Pengembangan,Infrastructure
 IPOL,Indopoly Swakarsa Industry Tbk,Pengembangan,Basic Materials
 IPPE,Indo Pureco Pratama Tbk.,Pemantauan Khusus,Consumer Non-Cyclicals
+IPTV,MNC Vision Networks Tbk.,Pemantauan Khusus,Consumer Cyclicals
 IRRA,Itama Ranoraya Tbk.,Pengembangan,Healthcare
 IRSX,Folago Global Nusantara Tbk,Pemantauan Khusus,Technology
-PTIS,Indo Straits Tbk.,Pengembangan,Energy
 ISAP,Isra Presisi Indonesia Tbk.,Akselerasi,Consumer Cyclicals
 ISAT,Indosat Tbk.,Utama,Infrastructure
 ISEA,Indo American Seafoods Tbk.,Pengembangan,Consumer Non-Cyclicals
@@ -436,13 +451,14 @@ ISSP,Steel Pipe Industry of Indones,Utama,Basic Materials
 ITIC,Indonesian Tobacco Tbk.,Pengembangan,Consumer Non-Cyclicals
 ITMA,Sumber Energi Andalan Tbk.,Pengembangan,Energy
 ITMG,Indo Tambangraya Megah Tbk.,Utama,Energy
-IPTV,MNC Vision Networks Tbk.,Pemantauan Khusus,Consumer Cyclicals
 JARR,Jhonlin Agro Raya Tbk.,Utama,Consumer Non-Cyclicals
 JAST,Jasnita Telekomindo Tbk.,Pemantauan Khusus,Infrastructure
 JATI,Informasi Teknologi Indonesia,Pengembangan,Technology
 JAWA,Jaya Agra Wattie Tbk.,Pengembangan,Consumer Non-Cyclicals
 JAYA,Armada Berjaya Trans Tbk.,Pengembangan,Transportation & Logistics
 JECC,Jembo Cable Company Tbk.,Pengembangan,Industrials
+JECX,Nitrasanata Dharma Tbk.,Utama,Healthcare
+JELI,Niramas Utama Tbk.,Pengembangan,Consumer Non-Cyclicals
 JGLE,Graha Andrasentra Propertindo,Pemantauan Khusus,Consumer Cyclicals
 JIHD,Jakarta International Hotels &,Pemantauan Khusus,Consumer Cyclicals
 JKON,Jaya Konstruksi Manggala Prata,Utama,Infrastructure
@@ -450,11 +466,12 @@ JKSW,Jakarta Kyoei Steel Works Tbk.,Pemantauan Khusus,Basic Materials
 JMAS,Asuransi Jiwa Syariah Jasa Mit,Pengembangan,Financials
 JPFA,Japfa Comfeed Indonesia Tbk.,Utama,Consumer Non-Cyclicals
 JRPT,Jaya Real Property Tbk.,Pengembangan,Properties & Real Estate
-JSPT,Jakarta Setiabudi Internasiona,Pengembangan,Consumer Cyclicals
 JSKY,Sky Energy Indonesia Tbk.,Pemantauan Khusus,Energy
 JSMR,Jasa Marga (Persero) Tbk.,Utama,Infrastructure
+JSPT,Jakarta Setiabudi Internasiona,Pengembangan,Consumer Cyclicals
 JTPE,Jasuindo Tiga Perkasa Tbk.,Utama,Industrials
 KAEF,Kimia Farma Tbk.,Pengembangan,Healthcare
+KAQI,Jantra Grupo Indonesia Tbk.,Pengembangan,Consumer Cyclicals
 KARW,Meratus Jasa Prima Tbk.,Pemantauan Khusus,Infrastructure
 KAYU,Darmi Bersaudara Tbk.,Pemantauan Khusus,Basic Materials
 KBAG,Karya Bersama Anugerah Tbk.,Pemantauan Khusus,Properties & Real Estate
@@ -495,6 +512,7 @@ KRAH,Grand Kartech Tbk.,Pemantauan Khusus,Industrials
 KRAS,Krakatau Steel (Persero) Tbk.,Pengembangan,Basic Materials
 KREN,Quantum Clovera Investama Tbk.,Pemantauan Khusus,Technology
 KRYA,Bangun Karya Perkasa Jaya Tbk.,Pengembangan,Infrastructure
+KSIX,Kentanix Supra International T,Pengembangan,Properties & Real Estate
 KUAS,Ace Oldfields Tbk.,Pengembangan,Industrials
 LABA,Green Power Group Tbk.,Pengembangan,Industrials
 LABS,UBC Medical Indonesia Tbk.,Pengembangan,Healthcare
@@ -549,8 +567,10 @@ MCAS,M Cash Integrasi Tbk.,Utama,Technology
 MCOL,Prima Andalan Mandiri Tbk.,Utama,Energy
 MCOR,Bank China Construction Bank I,Utama,Financials
 MDIA,Intermedia Capital Tbk.,Pemantauan Khusus,Consumer Cyclicals
+MDIY,Daya Intiguna Yasa Tbk.,Utama,Consumer Cyclicals
 MDKA,Merdeka Copper Gold Tbk.,Utama,Basic Materials
 MDKI,Emdeki Utama Tbk.,Pengembangan,Basic Materials
+MDLA,Medela Potentia Tbk.,Utama,Healthcare
 MDLN,Modernland Realty Tbk.,Utama,Properties & Real Estate
 MDRN,Modern Internasional Tbk.,Pemantauan Khusus,Industrials
 MEDC,Medco Energi Internasional Tbk,Utama,Energy
@@ -558,6 +578,7 @@ MEDS,Hetzer Medical Indonesia Tbk.,Pengembangan,Healthcare
 MEGA,Bank Mega Tbk.,Utama,Financials
 MEJA,Harta Djaya Karya Tbk.,Akselerasi,Consumer Cyclicals
 MENN,Menn Teknologi Indonesia Tbk.,Akselerasi,Technology
+MERI,Merry Riana Edukasi Tbk.,Pengembangan,Consumer Cyclicals
 MERK,Merck Tbk.,Pengembangan,Healthcare
 META,Nusantara Infrastructure Tbk.,Pemantauan Khusus,Infrastructure
 MFIN,Mandala Multifinance Tbk.,Utama,Financials
@@ -570,29 +591,28 @@ MICE,Multi Indocitra Tbk.,Pengembangan,Consumer Cyclicals
 MIDI,Midi Utama Indonesia Tbk.,Utama,Consumer Non-Cyclicals
 MIKA,Mitra Keluarga Karyasehat Tbk.,Utama,Healthcare
 MINA,Sanurhasta Mitra Tbk.,Pemantauan Khusus,Consumer Cyclicals
+MINE,Sinar Terang Mandiri Tbk.,Pengembangan,Basic Materials
 MIRA,Mitra International Resources,Pemantauan Khusus,Transportation & Logistics
 MITI,Mitra Investindo Tbk.,Pengembangan,Transportation & Logistics
 MKAP,Multikarya Asia Pasifik Raya T,Pengembangan,Energy
 MKNT,Mitra Komunikasi Nusantara Tbk,Pemantauan Khusus,Consumer Cyclicals
 MKPI,Metropolitan Kentjana Tbk.,Pengembangan,Properties & Real Estate
 MKTR,Menthobi Karyatama Raya Tbk.,Utama,Consumer Non-Cyclicals
-MLPT,Multipolar Technology Tbk.,Pengembangan,Technology
 MLBI,Multi Bintang Indonesia Tbk.,Utama,Consumer Non-Cyclicals
 MLIA,Mulia Industrindo Tbk,Utama,Industrials
 MLPL,Multipolar Tbk.,Utama,Consumer Non-Cyclicals
+MLPT,Multipolar Technology Tbk.,Pengembangan,Technology
 MMIX,Multi Medika Internasional Tbk,Pengembangan,Healthcare
 MMLP,Mega Manunggal Property Tbk.,Utama,Properties & Real Estate
 MNCN,Media Nusantara Citra Tbk.,Utama,Consumer Cyclicals
 MOLI,Madusari Murni Indah Tbk.,Pengembangan,Basic Materials
 MORA,Ekamas Mora Republik Tbk,Utama,Infrastructure
-PTMP,Mitra Pack Tbk.,Pengembangan,Industrials
 MPIX,Mitra Pedagang Indonesia Tbk.,Pengembangan,Technology
 MPMX,Mitra Pinasthika Mustika Tbk.,Utama,Consumer Cyclicals
 MPOW,Megapower Makmur Tbk.,Pengembangan,Infrastructure
 MPPA,Matahari Putra Prima Tbk.,Utama,Consumer Non-Cyclicals
 MPRO,Maha Properti Indonesia Tbk.,Pengembangan,Properties & Real Estate
 MPXL,MPX Logistics International Tb,Pengembangan,Transportation & Logistics
-PTMR,Master Print Tbk.,Pengembangan,Basic Materials
 MRAT,Mustika Ratu Tbk.,Pengembangan,Consumer Non-Cyclicals
 MREI,Maskapai Reasuransi Indonesia,Pengembangan,Financials
 MSIE,Multisarana Intan Eduka Tbk.,Akselerasi,Properties & Real Estate
@@ -641,6 +661,7 @@ NTBK,Nusatama Berkah Tbk.,Pengembangan,Industrials
 NUSA,Sinergi Megah Internusa Tbk.,Pemantauan Khusus,Consumer Cyclicals
 NZIA,Nusantara Almazia Tbk.,Pengembangan,Properties & Real Estate
 OASA,Maharaksa Biru Energi Tbk.,Pengembangan,Infrastructure
+OBAT,Brigit Biofarmaka Teknologi Tb,Pengembangan,Healthcare
 OBMD,OBM Drilchem Tbk.,Pengembangan,Basic Materials
 OCAP,Onix Capital Tbk.,Pemantauan Khusus,Financials
 OILS,Indo Oil Perkasa Tbk.,Pengembangan,Consumer Non-Cyclicals
@@ -675,12 +696,14 @@ PGUN,Pradiksi Gunatama Tbk.,Pemantauan Khusus,Consumer Non-Cyclicals
 PICO,Pelangi Indah Canindo Tbk,Pengembangan,Basic Materials
 PIPA,Multi Makmur Lemindo Tbk.,Pemantauan Khusus,Industrials
 PJAA,Pembangunan Jaya Ancol Tbk.,Pengembangan,Consumer Cyclicals
+PJHB,Pelayaran Jaya Hidup Baru Tbk.,Pengembangan,Transportation & Logistics
 PKPK,Perdana Karya Perkasa Tbk,Pengembangan,Energy
 PLAN,Planet Properindo Jaya Tbk.,Akselerasi,Consumer Cyclicals
 PLAS,Polaris Investama Tbk,Pemantauan Khusus,Financials
 PLIN,Plaza Indonesia Realty Tbk.,Pemantauan Khusus,Properties & Real Estate
 PMJS,Putra Mandiri Jembar Tbk.,Pengembangan,Consumer Cyclicals
 PMMP,Panca Mitra Multiperdana Tbk.,Pengembangan,Consumer Non-Cyclicals
+PMUI,Prima Multi Usaha Indonesia Tb,Pengembangan,Consumer Cyclicals
 PNBN,Bank Pan Indonesia Tbk,Utama,Financials
 PNBS,Bank Panin Dubai Syariah Tbk.,Pengembangan,Financials
 PNGO,Pinago Utama Tbk.,Pengembangan,Consumer Non-Cyclicals
@@ -696,7 +719,6 @@ POOL,Pool Advista Indonesia Tbk.,Pemantauan Khusus,Financials
 PORT,Nusantara Pelabuhan Handal Tbk,Pengembangan,Infrastructure
 POSA,Bliss Properti Indonesia Tbk.,Pemantauan Khusus,Properties & Real Estate
 POWR,Cikarang Listrindo Tbk.,Utama,Infrastructure
-PTPP,PP (Persero) Tbk.,Utama,Infrastructure
 PPGL,Prima Globalindo Logistik Tbk.,Akselerasi,Transportation & Logistics
 PPRE,PP Presisi Tbk.,Pengembangan,Infrastructure
 PPRI,Paperocks Indonesia Tbk.,Pengembangan,Basic Materials
@@ -704,18 +726,29 @@ PPRO,PP Properti Tbk.,Pemantauan Khusus,Properties & Real Estate
 PRAS,Prima Alloy Steel Universal Tb,Pemantauan Khusus,Consumer Cyclicals
 PRAY,Famon Awal Bros Sedaya Tbk.,Pengembangan,Healthcare
 PRDA,Prodia Widyahusada Tbk.,Utama,Healthcare
+PRDL,Prodia Diagnostic Line Tbk.,Pengembangan,Healthcare
 PRIM,Royal Prima Tbk.,Pengembangan,Healthcare
-PTPS,Pulau Subur Tbk.,Pengembangan,Consumer Non-Cyclicals
 PSAB,J Resources Asia Pasifik Tbk.,Pengembangan,Basic Materials
+PSAT,Pancaran Samudera Transport Tb,Pengembangan,Energy
 PSDN,Prasidha Aneka Niaga Tbk,Pengembangan,Consumer Non-Cyclicals
 PSGO,Palma Serasih Tbk.,Utama,Consumer Non-Cyclicals
 PSKT,Red Planet Indonesia Tbk.,Pemantauan Khusus,Consumer Cyclicals
 PSSI,IMC Pelita Logistik Tbk.,Utama,Energy
+PTBA,Bukit Asam Tbk.,Utama,Energy
+PTDU,Djasa Ubersakti Tbk.,Pemantauan Khusus,Infrastructure
+PTIS,Indo Straits Tbk.,Pengembangan,Energy
+PTMP,Mitra Pack Tbk.,Pengembangan,Industrials
+PTMR,Master Print Tbk.,Pengembangan,Basic Materials
+PTPP,PP (Persero) Tbk.,Utama,Infrastructure
+PTPS,Pulau Subur Tbk.,Pengembangan,Consumer Non-Cyclicals
+PTPW,Pratama Widya Tbk.,Pengembangan,Infrastructure
+PTRO,Petrosea Tbk.,Utama,Energy
+PTSN,Sat Nusapersada Tbk,Pengembangan,Technology
+PTSP,Pioneerindo Gourmet Internatio,Pengembangan,Consumer Cyclicals
 PUDP,Pudjiadi Prestige Tbk.,Utama,Properties & Real Estate
 PURA,Putra Rajawali Kencana Tbk.,Pemantauan Khusus,Transportation & Logistics
 PURE,Trinitan Metals and Minerals T,Pemantauan Khusus,Basic Materials
 PURI,Puri Global Sukses Tbk.,Pengembangan,Properties & Real Estate
-PTPW,Pratama Widya Tbk.,Pengembangan,Infrastructure
 PWON,Pakuwon Jati Tbk.,Utama,Properties & Real Estate
 PYFA,Pyridam Farma Tbk,Pengembangan,Healthcare
 PZZA,Sarimelati Kencana Tbk.,Pengembangan,Consumer Cyclicals
@@ -724,6 +757,8 @@ RAFI,Sari Kreasi Boga Tbk.,Pemantauan Khusus,Consumer Cyclicals
 RAJA,Rukun Raharja Tbk.,Utama,Energy
 RALS,Ramayana Lestari Sentosa Tbk.,Utama,Consumer Cyclicals
 RANC,Supra Boga Lestari Tbk.,Pengembangan,Consumer Non-Cyclicals
+RANS,Rans Entertainmen Indonesia Tb,Pengembangan,Consumer Cyclicals
+RATU,Raharja Energi Cepu Tbk.,Utama,Energy
 RBMS,Ristia Bintang Mahkotasejati T,Pemantauan Khusus,Properties & Real Estate
 RCCC,Utama Radar Cahaya Tbk.,Akselerasi,Transportation & Logistics
 RDTX,Roda Vivatex Tbk,Pemantauan Khusus,Properties & Real Estate
@@ -735,9 +770,9 @@ RICY,Ricky Putra Globalindo Tbk,Pengembangan,Consumer Cyclicals
 RIGS,Rig Tenders Indonesia Tbk.,Pengembangan,Energy
 RIMO,Rimo International Lestari Tbk,Pemantauan Khusus,Properties & Real Estate
 RISE,Jaya Sukses Makmur Sentosa Tbk,Pengembangan,Properties & Real Estate
+RLCO,Abadi Lestari Indonesia Tbk.,Pengembangan,Consumer Non-Cyclicals
 RMKE,RMK Energy Tbk.,Utama,Energy
 RMKO,Royaltama Mulia Kontraktorindo,Pengembangan,Energy
-PTRO,Petrosea Tbk.,Utama,Energy
 ROCK,Rockfields Properti Indonesia,Pemantauan Khusus,Properties & Real Estate
 RODA,Pikko Land Development Tbk.,Pemantauan Khusus,Properties & Real Estate
 RONY,Aesler Grup Internasional Tbk.,Pemantauan Khusus,Infrastructure
@@ -795,9 +830,7 @@ SMMT,Golden Eagle Energy Tbk.,Pemantauan Khusus,Energy
 SMRA,Summarecon Agung Tbk.,Utama,Properties & Real Estate
 SMRU,SMR Utama Tbk.,Pemantauan Khusus,Energy
 SMSM,Selamat Sempurna Tbk.,Utama,Consumer Cyclicals
-PTSN,Sat Nusapersada Tbk,Pengembangan,Technology
 SNLK,Sunter Lakeside Hotel Tbk.,Pengembangan,Consumer Cyclicals
-SPTO,Surya Pertiwi Tbk.,Utama,Industrials
 SOCI,Soechi Lines Tbk.,Utama,Energy
 SOFA,Solusi Environment Asia Tbk,Akselerasi,Consumer Cyclicals
 SOHO,Soho Global Health Tbk.,Pengembangan,Healthcare
@@ -806,9 +839,9 @@ SONA,Sona Topas Tourism Industry Tb,Pengembangan,Consumer Cyclicals
 SOSS,Shield On Service Tbk.,Pemantauan Khusus,Industrials
 SOTS,Satria Mega Kencana Tbk.,Pengembangan,Consumer Cyclicals
 SOUL,Mitra Tirta Buwana Tbk.,Akselerasi,Consumer Non-Cyclicals
-PTSP,Pioneerindo Gourmet Internatio,Pengembangan,Consumer Cyclicals
 SPMA,Suparma Tbk.,Pengembangan,Basic Materials
 SPRE,Soraya Berjaya Indonesia Tbk.,Akselerasi,Consumer Cyclicals
+SPTO,Surya Pertiwi Tbk.,Utama,Industrials
 SQMI,Wilton Makmur Indonesia Tbk.,Pemantauan Khusus,Basic Materials
 SRAJ,Sejahteraraya Anugrahjaya Tbk.,Utama,Healthcare
 SRIL,Sri Rejeki Isman Tbk.,Pemantauan Khusus,Consumer Cyclicals
@@ -824,6 +857,7 @@ STTP,Siantar Top Tbk.,Pengembangan,Consumer Non-Cyclicals
 SUGI,Sugih Energy Tbk.,Pemantauan Khusus,Energy
 SULI,SLJ Global Tbk.,Pengembangan,Basic Materials
 SUNI,Sunindo Pratama Tbk.,Utama,Energy
+SUPA,Super Bank Indonesia Tbk.,Pengembangan,Financials
 SUPR,Solusi Tunas Pratama Tbk.,Pemantauan Khusus,Infrastructure
 SURE,Super Energy Tbk.,Pengembangan,Energy
 SURI,Maja Agung Latexindo Tbk.,Pengembangan,Healthcare
@@ -912,6 +946,7 @@ VOKS,Voksel Electric Tbk.,Pengembangan,Industrials
 VRNA,Mizuho Leasing Indonesia Tbk.,Pengembangan,Financials
 VTNY,Venteny Fortuna International,Utama,Financials
 WAPO,Wahana Pronatural Tbk.,Pengembangan,Consumer Non-Cyclicals
+WBSA,BSA Logistics Indonesia Tbk.,Pengembangan,Transportation & Logistics
 WEGE,Wijaya Karya Bangunan Gedung T,Utama,Infrastructure
 WEHA,WEHA Transportasi Indonesia Tbk.,Pengembangan,Transportation & Logistics
 WGSH,Wira Global Solusi Tbk.,Akselerasi,Technology
@@ -933,10 +968,12 @@ WSBP,Waskita Beton Precast Tbk.,Pemantauan Khusus,Basic Materials
 WSKT,Waskita Karya (Persero) Tbk.,Pemantauan Khusus,Infrastructure
 WTON,Wijaya Karya Beton Tbk.,Utama,Basic Materials
 YELO,Yelooo Integra Datanet Tbk.,Pemantauan Khusus,Consumer Cyclicals
+YOII,Asuransi Digital Bersama Tbk.,Pengembangan,Financials
 YPAS,Yanaprima Hastapersada Tbk,Pemantauan Khusus,Basic Materials
 YULE,Yulie Sekuritas Indonesia Tbk.,Pengembangan,Financials
+YUPI,Yupi Indo Jelly Gum Tbk.,Utama,Consumer Non-Cyclicals
 ZATA,Bersama Zatta Jaya Tbk.,Pemantauan Khusus,Consumer Cyclicals
 ZBRA,Dosni Roha Indonesia Tbk.,Pengembangan,Industrials
 ZINC,Kapuas Prima Coal Tbk.,Pemantauan Khusus,Basic Materials
 ZONE,Mega Perintis Tbk.,Pengembangan,Consumer Cyclicals
-ZYRX,Zyrexindo Mandiri Buana Tbk.,''Technology'',}
+ZYRX,Zyrexindo Mandiri Buana Tbk.,Pengembangan,Technology
