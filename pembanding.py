@@ -40,7 +40,7 @@ def nilai_tr(b, i):
 def pindai(cache):
     """{pola: {"kini": [...], "lalu": [(tanggal, kode, benar)]}} untuk 60 hari bursa terakhir"""
     ih = [x for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; T = [x["t"] for x in ih]; akhir = T[-1]; aw = T[-N60 - 26]
-    sek = {r["kode"]: r["sektor"] for r in csv.DictReader(open(os.path.join(F, "daftar_emiten.csv"), encoding="utf-8"))}; Q = {k: {"kini": [], "lalu": []} for k in ("ara", "arb", "pantul", "energi", "ihsg", "luas")}
+    sek = {r["kode"]: r["sektor"] for r in csv.DictReader(open(os.path.join(F, "daftar_emiten.csv"), encoding="utf-8"))}; Q = {k: {"kini": [], "lalu": []} for k in ("ara", "arb", "lepas", "pantul", "energi", "ihsg", "luas")}
     naik = {}
     for p in glob.glob(os.path.join(cache, "*_15th.json")):
         k = os.path.basename(p)[:-10]
@@ -61,6 +61,11 @@ def pindai(cache):
                     Q[n]["kini"].append((k, c / b[i - 1]["c"] - 1))
                 elif sah(1) and b[i + 1].get("v"):
                     y = b[i + 1]; Q[n]["lalu"].append((x["t"], k, max(y.get("h") or 0, y["c"]) >= c * 1.02 if z > 0 else min(y.get("l") or 9e9, y["c"]) <= c * .98))
+            if not z and c < b[i - 1]["c"] and kunci(b, i - 1) == 1:
+                if kini:
+                    Q["lepas"]["kini"].append((k, c / b[i - 1]["c"] - 1))
+                elif sah(5):
+                    Q["lepas"]["lalu"].append((x["t"], k, min(min(y.get("l") or 9e9, y["c"]) for y in b[i + 1:i + 6]) <= c * .95))
             if c / b[i - 5]["c"] - 1 <= -.15 and all(abs(b[j]["c"] / b[j - 1]["c"] - 1) < .36 for j in range(i - 4, i + 1)):
                 if kini:
                     Q["pantul"]["kini"].append((k, c / b[i - 5]["c"] - 1))
@@ -96,6 +101,7 @@ POLA = [("ara", "Tutup terkunci di batas atas (ARA)", "besok sempat ≥ 2% lebih
         ("arb", "Tutup terkunci di batas bawah (ARB)", "besok sempat ≥ 2% lebih rendah daripada harga tutup", "harga resmi BEI 2020–2026: 94 (8.816 kejadian), tiap tahun 90–98", "50", "terbukti", "turun"),
         ("lonjakan", "Naik ≥ 7% dengan volume ≥ 5 kali", "dalam 10 hari ada harga 2% di bawah harga buka besok", "92 / 94 / 96", "78", "terbukti", "turun"),
         ("calon", "Naik ≥ 15% sehari, volume < 5 kali", "dalam 10 hari ada harga 2% di bawah harga buka besok", "94 / 90 / 95", "82 / 86 / 87", "calon", "turun"),
+        ("lepas", "Kemarin ARA, hari ini tutup turun", "dalam 5 hari sempat ≥ 5% lebih rendah daripada harga tutup", "harga resmi BEI: 79 / 83 / 81 (727 kejadian; 2020–21 / 2022–23 / 2024–26)", "39 / 37 / 46", "calon", "turun"),
         ("pantul", "Jatuh ≥ 15% dalam 5 hari", "dalam 20 hari sempat +8%", "73", "63", "pembanding", "naik"),
         ("energi", "Saham energi naik ≥ 50% dalam 60 hari dan volume ≥ 2 kali", "dalam 20 hari sempat +5%", "93 / 83 / 89", "52 / 67 / 63", "pembanding", "naik"),
         ("ihsg", "IHSG naik ≥ 1,8% dalam sehari", "20 hari kemudian IHSG lebih tinggi", "80 / 73 / 67 (hanya 38 kejadian)", "60 / 57 / 54", "pembanding", "naik"),
@@ -107,6 +113,8 @@ MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembuk
         ("Mesin belajar, paling yakin: besok turun", "62 / 63", "Biasa 54 / 50; tidak cukup kuat."),
         ("Kemiripan bentuk grafik dengan masa lalu", "43–60", "Setara tebakan."),
         ("Komoditas dunia bergerak tajam 5–60 hari, saham menyusul", "0 dari 2.362 lolos", "Sama dengan kebetulan."),
+        ("Antre beli jauh di bawah harga (1–3 kali gejolak), jual di tutup atau +3%", "35–49 / 50–72", "Sering kena target kecil, tetapi rata-rata tetap rugi. Harga murah hari itu biasanya ada sebabnya."),
+        ("Beli sesudah pemecahan saham (stock split)", "31–43", "36 kejadian; sesudah pemecahan justru lebih sering turun, tetapi belum cukup kuat."),
         ("Pasangan saham sesektor yang renggang", "2 pola lolos awal", "Tidak terbukti di masa ketiga.")]
 
 
@@ -168,6 +176,47 @@ def efek(cache):
     return o
 
 
+def ipo_anak(cache):
+    """saham induk di sekitar hari catat anak usahanya, dikurangi IHSG, dividen ditambahkan"""
+    ih = [(x["t"], x["c"]) for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; T = [x[0] for x in ih]; I = [x[1] for x in ih]; o = []
+    for r in csv.DictReader(open(os.path.join(F, "ipo_anak.csv"), encoding="utf-8")):
+        try:
+            b = [(x["t"], x["c"]) for x in json.load(open(os.path.join(cache, r["induk"] + "_15th.json"))) if x.get("c")]
+        except Exception:
+            continue
+        try:
+            dv = [(d[0], float(d[1])) for d in json.load(open(os.path.join(cache, r["induk"] + "_div.json")))]
+        except Exception:
+            dv = []
+        X = [x[0] for x in b]; tr = [1.0]
+        for i in range(1, len(b)):
+            tr.append(tr[-1] * (b[i][1] + sum(v for t, v in dv if X[i - 1] < t <= X[i])) / b[i - 1][1])
+        z = bisect.bisect_left(T, r["tanggal"]); w = []
+        for a, n in JI:
+            u, v = z + a - 1, z + n; ok = u >= 0 and v < len(T) and X[0] <= T[u]
+            w.append(tr[bisect.bisect_right(X, T[v]) - 1] / tr[bisect.bisect_right(X, T[u]) - 1] - I[v] / I[u] if ok else None)
+        o.append((r, w))
+    return o
+
+
+JI = ((-60, -21), (-20, -1), (0, 0), (1, 5), (1, 20), (1, 60)); NI = ("60–21 hari sebelum (masa rumor)", "20 hari terakhir", "Hari catat", "5 hari sesudah", "20 hari sesudah", "60 hari sesudah"); BI = (45, 45, 46, 46, 45, 45)
+
+
+def bagian_ipo(cache, ang):
+    R = [x for x in ipo_anak(cache) if x[1][2] is not None or x[0]["tanggal"] >= MULAI]; L = [x for x in R if x[0]["tanggal"] < MULAI]; B = [x for x in R if x[0]["tanggal"] >= MULAI]; m = []
+    for j, n in enumerate(NI):
+        q = [w[j] for _, w in L if w[j] is not None]; q2 = [w[j] for _, w in B if w[j] is not None]
+        m.append(f'<tr><td class="ki">{n}</td><td data-l="Naik">{100 * sum(x > 0 for x in q) / len(q):.0f}%</td><td data-l="Biasa">{BI[j]}%</td><td data-l="Nilai tengah" class="{"pos" if st.median(q) > 0 else "neg"}">{pc(st.median(q))}</td><td data-l="Sejak dikunci">{f"{sum(x > 0 for x in q2)} dari {len(q2)} naik" if q2 else "belum ada"}</td></tr>')
+    ren = "".join(f'<li><b>{tautan(r["induk"])}</b>: {e(r["anak"])}. {e(r["status"])}. <a href="{e(r["sumber"])}">berita</a></li>' for r in csv.DictReader(open(os.path.join(F, "rencana_ipo_anak.csv"), encoding="utf-8")))
+    return ('<div class="kotak" id="ipo"><h3>Anak usaha masuk bursa: apa yang terjadi pada saham induk</h3>'
+            f'<p><b>Naik saat rumor, melemah saat jadi kenyataan.</b> Dari {len(L)} IPO anak usaha sejak 2013, saham induk lebih sering mengalahkan IHSG sebelum hari catat, lalu lebih sering kalah sesudahnya.</p>'
+            '<div class="gulir"><table class="at"><tr><th class="ki">Waktu terhadap hari catat anak</th><th>Induk mengalahkan IHSG</th><th>Hari biasa</th><th>Nilai tengah</th><th>Sejak dikunci</th></tr>' + "".join(m) + '</table></div>'
+            f'<p><b>Rencana yang diketahui dari berita:</b></p><ul>{ren}</ul>'
+            '<p class="redup">Belum tentu terjadi. Masa rumor hanya bisa ditandai sesudah tanggal IPO diketahui, dan rumor yang batal tidak ada di hitungan ini, jadi kenaikan sebelum IPO tampak lebih mudah daripada kenyataannya. Pelemahan sesudah hari catat lebih bisa dipegang karena tanggalnya pasti. Kejadiannya sedikit; bukan saran.</p>'
+            '<details><summary>Semua IPO anak usaha</summary><div class="gulir"><table class="at"><tr><th class="ki">Hari catat</th><th class="ki">Induk ← anak</th><th>60–21 sebelum</th><th>20 sebelum</th><th>Hari catat</th><th>+5</th><th>+20</th><th>+60</th></tr>'
+            + "".join(f'<tr><td class="ki">{r["tanggal"]}</td><td class="ki">{e(r["induk"])} ← {e(r["anak"])}{" (afiliasi)" if r["hubungan"] != "anak" else ""}</td>' + "".join(ang(x) for x in w) + '</tr>' for r, w in R[::-1]) + '</table></div></details></div>')
+
+
 def halaman(cache):
     import ringkasan as RK, lonjakan as LJ
     akhir, aw, Q = pindai(cache)
@@ -189,6 +238,7 @@ def halaman(cache):
     o.append('</table></div><p class="redup">Tiga angka = 2015–2019 / 2020–2022 / 2023–2026. Pola 20 atau 60 hari baru dinilai sesudah genap waktunya. Ramalan dari pasar AS punya rapor sendiri di <a href="pagi.html">ramalan pagi</a>. Saham papan pemantauan khusus tidak ikut di pola batas atas/bawah.</p><p><b>Cek antrean untuk ARA dan ARB.</b> Pola ini kuat bila antrean lawannya kosong: tidak ada penjual (ARA) atau tidak ada pembeli (ARB). Data Yahoo tidak memuat antrean, jadi rapor 60 hari di atas lebih rendah. Dicocokkan dengan data BEI 15 Agustus–21 Desember 2026: ARB dengan antrean beli kosong 95%, yang masih ada pembeli 75%; ARA dengan antrean jual kosong 95%.</p></div>')
     o.append('<div class="kotak"><h3>Tampak akurat, tetapi gugur</h3><div class="gulir"><table class="at"><tr><th class="ki">Pola</th><th>Tepat (%)</th><th class="ki">Mengapa gugur</th></tr>' + "".join(f'<tr><td class="ki">{a}</td><td data-l="Tepat">{b}</td><td class="ki">{c}</td></tr>' for a, b, c in MATI) + '</table></div></div>')
     R = efek(cache); ang = lambda x: '<td class="redup">–</td>' if x is None else f'<td class="{"pos" if x > 0 else "neg"}">{pc(x)}</td>'
+    o.append(bagian_ipo(cache, ang))
     def ringkas(L):
         s = []
         for j, n in ((0, "hari itu"), (1, "5 hari berikutnya"), (3, "60 hari berikutnya")):
