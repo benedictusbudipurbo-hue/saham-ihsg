@@ -550,6 +550,17 @@ def bagian_pilih5():
             '<p class="redup">"Paling tenang" = separuh daftar dengan gejolak 60 hari terendah. Satu masa sejarah, bukan peluang ke depan. Bukan saran.</p></div>')
 
 
+def bagian_cicil():
+    """masuk sekaligus lawan dicicil (PROTOKOL_cicil.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="cicil"><h3>Mulai saat pasar tegang: masuk sekaligus atau dicicil?</h3><p>Isi "dekat puncak", Indonesia 2004–2026, dilihat 24 bulan sesudah mulai pada <b>pasar tegang</b>. Uang yang belum masuk berbunga 4% setahun:</p>'
+            + tb(("Cara masuk", "Hasil tengah", "10% terburuk", "Berakhir rugi", "Titik terendah di 10% terburuk"), (("<b>Sekaligus</b>", "+67%", "−9%", "22 dari 100", "−41%"), ("Dicicil 3 bulan", "+67%", "−11%", "21", "−42%"), ("Dicicil 6 bulan", "+64%", "−13%", "21", "−38%"), ("Dicicil 12 bulan", "+55%", "−13%", "21", "−29%")))
+            + '<p><b>Mencicil tidak memperbaiki hasil akhir.</b> Peluang ruginya sama, dan cicil 12 bulan hanya mengalahkan sekaligus pada 28 dari 100 awal. Hasil serupa muncul bila isinya semua saham likuid.</p>'
+            '<p><b>Manfaat mencicil ada di perjalanannya:</b> cicil 12 bulan membuat titik terendah pada kasus buruk −29%, bukan −41%. Itu berguna bila guncangan awal membuat orang menjual di saat yang salah.</p>'
+            '<p><b>Ini bukan tanda untuk masuk sekarang.</b> Yang dibandingkan hanya cara masuk, dan 22 dari 100 awal tetap rugi sesudah dua tahun. Hasilnya juga cenderung terlalu bagus, karena saham yang sudah hilang dari bursa sebagian besar tidak ada di data lama.</p>'
+            '<p class="redup">Masa tegang yang benar-benar terpisah hanya 17, dan jendela 24 bulannya saling tumpang tindih. Bukan saran.</p></div>')
+
+
 def bagian_kebetulan():
     """peluang kebetulan + lama pembuktian dekat puncak (PROTOKOL_kebetulan.txt); angka tetap, batas gugur DIKUNCI 24 Des 2026"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -667,7 +678,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_pilih5()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_pilih5()); o.append(bagian_cicil()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '

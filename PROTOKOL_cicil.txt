@@ -1,0 +1,13 @@
+PUTARAN KE-32 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Pertanyaan: masuk sekaligus atau dicicil, terutama bila mulai saat pasar tegang?
+Data: hasil bulanan Indonesia 2004-2026, 4 geseran (mesin uji_hemat.py, V0). Dua isi: (P) dekat puncak setahun, bersih 0,3% tiap sisi; (R) rata-rata semua saham likuid, tanpa biaya.
+Cara: SEKALIGUS; CICIL 3, 6, 12 bulan (bagian sama besar tiap bulan, sisa uang berbunga 4%/tahun). Nilai dilihat sesudah 24 bulan, dari tiap bulan awal yang mungkin.
+Dibagi: awal saat pasar tegang (pasar_tegang.py, terkunci) dan pasar biasa.
+Dilaporkan: hasil tengah, 10% terburuk, porsi rugi, nilai terendah selama 24 bulan (tengah), porsi cicil mengalahkan sekaligus.
+CICIL BERGUNA (untuk awal tegang, isi P dan R) bila 10% terburuk lebih baik >= 5 poin DAN hasil tengah turun <= 5 poin, searah di 2004-2014 dan 2015-2026. 3 cara diuji. Jendela 24 bulan saling tumpang tindih, jadi jumlah kejadian bebasnya sedikit (dicatat jumlah masa tegang yang terpisah).
+HASIL:
+HASIL (24 Des 2026), 24 bulan, awal TEGANG (n=257 dari 4 geseran; 17 masa tegang terpisah), tengah / 10% terburuk / rugi / titik terendah 10% terburuk:
+ P: sekaligus +67/-9/22%/-41; cicil 3 +67/-11/21%/-42; cicil 6 +64/-13/21%/-38; cicil 12 +55/-13/21%/-29 (menang 36/32/28%)
+ R: sekaligus +41/-18/23%/-51; cicil 3 +41/-18/23%/-51; cicil 6 +39/-19/21%/-47; cicil 12 +35/-22/23%/-39 (menang 44/33/28%)
+ 10% terburuk tidak membaik >=5 poin di mana pun: TIDAK ADA YANG LOLOS. Cicil 12 hanya mengurangi guncangan perjalanan.
+ Awal pasar biasa: arah sama untuk P; untuk R sejak 2015 cicil 12 menang 66% (10% terburuk -17 -> -13), dicatat sebagai pembanding.
+ BATAS: data lama tidak memuat sebagian besar saham yang delisting; jendela tumpang tindih.
