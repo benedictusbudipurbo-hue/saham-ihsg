@@ -1,0 +1,12 @@
+PUTARAN KE-30 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Bukan pola baru: berapa saham dan modal yang cukup untuk menjalankan "dekat puncak setahun" (aturan terkunci, tidak diubah)?
+Data: BEI resmi Mar 2021-2026 termasuk saham yang delisting, harga asli untuk lot (100 lembar), beli di offer + 0,15%, jual di bid - 0,25% (tanpa bid: potong 10%). 4 geseran.
+Simulasi: tiap bulan saham yang masih di daftar dipertahankan, yang keluar dijual, tempat kosong diisi ACAK dari daftar yang bisa dibeli; uang kas dibagi rata ke tempat kosong, dibulatkan ke bawah ke lot; sisa kas diam tanpa bunga. Akhir masa semua dijual.
+Jumlah saham 1, 3, 5, 10, 20; modal Rp5, 10, 25, 100 juta; 250 undian x 4 geseran = 1000 tiap sel. Kendali: undian sama dari SEMUA saham likuid.
+Dilaporkan: porsi di atas IHSG, porsi rugi, hasil tengah, 10% terburuk, penurunan terdalam tengah, kas menganggur.
+CUKUP bila di atas IHSG >= 90%, rugi <= 20%, dan mengalahkan median kendali pada >= 80% undian. Yang disebut: jumlah saham terkecil yang cukup, dan modal terkecil yang masih cukup.
+HASIL:
+HASIL (24 Des 2026), 1000 undian tiap sel, IHSG -15 sampai -19%:
+ Modal Rp10 jt (di atas IHSG / rugi / di atas median kendali / tengah / 10% terburuk / dd): 1 saham 57/49/71/+4/-76/-66; 3 saham 81/26/88/+56/-36/-48; 5 saham 91/16/94/+74/-15/-41; 10 saham 98/4/98/+95/+19/-36; 20 saham 100/1/100/+115/+43/-33.
+ Kendali acak dari saham likuid Rp10 jt, 10 saham: di atas IHSG 43%, rugi 70%, tengah -23%.
+ CUKUP: jumlah terkecil 5 saham, di semua modal; modal terkecil Rp5 jt (terkecil yang diuji), kas menganggur 2%. Modal hampir tidak berpengaruh.
+ BATAS: semua undian dari satu masa sejarah, jadi bukan peluang ke depan; biaya minimum per transaksi dan antrean beli belum dihitung.

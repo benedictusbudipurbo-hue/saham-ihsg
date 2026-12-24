@@ -529,6 +529,17 @@ def bagian_penilai():
             '<p class="redup">Daftar saham dikunci pada hari bursa pertama tiap bulan mulai Januari 2027, dibeli pada penutupan hari berikutnya. Sebelum biaya. Bukan saran.</p></div>')
 
 
+def bagian_modal():
+    """jumlah saham, modal dan lot untuk dekat puncak (PROTOKOL_modal.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="modal"><h3>"Dekat puncak": perlu berapa saham dan modal?</h3><p>Daftarnya berisi sekitar 50 saham. Bagaimana bila hanya memegang beberapa, dipilih acak dari daftar? Simulasi Maret 2021–2026 dengan modal Rp10 juta, lot 100 lembar, dan harga beli-jual nyata BEI (IHSG sekitar −16%):</p>'
+            + tb(("Jumlah saham", "Di atas IHSG", "Berakhir rugi", "Hasil tengah", "10% bernasib terburuk", "Penurunan terdalam"), (("1", "57 dari 100", "49 dari 100", "+4%", "−76%", "−66%"), ("3", "81", "26", "+56%", "−36%", "−48%"), ("<b>5</b>", "91", "16", "+74%", "−15%", "−41%"), ("10", "98", "4", "+95%", "+19%", "−36%"), ("20", "100", "1", "+115%", "+43%", "−33%")))
+            + '<p><b>Jumlah saham jauh lebih menentukan daripada modal.</b> Lima saham adalah jumlah terkecil yang memenuhi syarat uji. Modal Rp5 juta sampai Rp100 juta memberi hasil yang hampir sama, karena pembulatan lot hanya menyisakan sekitar 2% kas.</p>'
+            '<p><b>Memegang satu saham dari daftar ini hampir sama dengan melempar koin,</b> dan 1 dari 10 undian kehilangan tiga perempat uangnya. Sebagai kendali, 10 saham acak dari semua saham likuid berakhir rugi pada 70 dari 100 undian.</p>'
+            '<p><b>Jangan dibaca sebagai peluang ke depan.</b> Semua undian berasal dari satu masa yang sama, yaitu masa ketika aturan ini kebetulan atau memang bekerja. Nilainya tetap pernah turun sepertiga, dan <a href="#kebetulan">untungnya sesudah biaya belum terbukti</a>. Biaya minimum per transaksi, bila sekuritas Anda memakainya, belum dihitung.</p>'
+            '<p class="redup">Tiap bulan saham yang keluar dari daftar dijual dan diganti. Bukan saran jumlah modal atau saham.</p></div>')
+
+
 def bagian_kebetulan():
     """peluang kebetulan + lama pembuktian dekat puncak (PROTOKOL_kebetulan.txt); angka tetap, batas gugur DIKUNCI 24 Des 2026"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -646,7 +657,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
