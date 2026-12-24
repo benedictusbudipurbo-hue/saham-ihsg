@@ -1,0 +1,12 @@
+PUTARAN KE-31 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Lanjutan putaran 30, tentang RISIKO: cara memilih 5 atau 10 saham dari daftar "dekat puncak setahun" supaya nasib buruk lebih jarang.
+Data, biaya, lot, cara ganti: sama dengan PROTOKOL_modal.txt. Modal Rp10 juta. 1000 undian x 4 geseran tiap sel.
+S0 ACAK (pembanding). S1 BEDA SEKTOR: tidak boleh dua saham dari sektor yang sama selama masih ada sektor lain (sektor dari daftar_emiten.csv; tanpa sektor = kelompok sendiri "?"). S2 TENANG: diundi dari separuh daftar dengan gejolak 60 hari terendah. S3 = S1 + S2.
+Saham lama dipertahankan selama masih di DAFTAR PENUH (bukan separuh), supaya biaya tidak naik.
+BERGUNA bila, untuk N=5 DAN N=10: (a) hasil 10% terburuk lebih baik >= 5 poin daripada S0; (b) penurunan terdalam tengah lebih dangkal >= 3 poin; (c) hasil tengah tidak turun lebih dari 15 poin; (d) (a) searah di dua paruh masa (Mar 2021-2023, 2024-2026) dan di >= 3 dari 4 geseran. 3 cara diuji.
+Status tertinggi PEMBANDING (satu masa sejarah).
+HASIL:
+HASIL (24 Des 2026), tengah / 10% terburuk / penurunan terdalam:
+ N=5:  S0 +74/-11/-42; S1 +80/-14/-43; S2 +42/-5/-31; S3 +34/-10/-36
+ N=10: S0 +96/+15/-35; S1 +126/+20/-39; S2 +43/+12/-27; S3 +27/+1/-32
+ S1 gagal (a)(b)(d) di N=5 dan (b) di N=10. S2 gagal (c)(d) di N=5 dan (a)(c)(d) di N=10; hanya penurunan terdalam yang konsisten lebih dangkal (11 dan 8 poin). S3 gagal. TIDAK ADA YANG LOLOS.
+ S0 N=5 berbeda sedikit dari putaran 30 (-15 lalu -11) karena undian acaknya lain.

@@ -540,6 +540,16 @@ def bagian_modal():
             '<p class="redup">Tiap bulan saham yang keluar dari daftar dijual dan diganti. Bukan saran jumlah modal atau saham.</p></div>')
 
 
+def bagian_pilih5():
+    """cara memilih 5/10 saham dari daftar dekat puncak (PROTOKOL_pilih5.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="pilih5"><h3>Bila hanya memegang 5 atau 10: pilih yang mana?</h3><p>Diuji apakah cara memilih dari daftar "dekat puncak" mengurangi nasib buruk. Modal Rp10 juta, Maret 2021–2026, biaya nyata:</p>'
+            + tb(("Cara memilih", "Hasil tengah", "10% bernasib terburuk", "Penurunan terdalam"), (("<b>5 saham</b>, acak", "+74%", "−11%", "−42%"), ("5 saham, sektor berbeda", "+80%", "−14%", "−43%"), ("5 saham, paling tenang", "+42%", "−5%", "−31%"), ("<b>10 saham</b>, acak", "+96%", "+15%", "−35%"), ("10 saham, sektor berbeda", "+126%", "+20%", "−39%"), ("10 saham, paling tenang", "+43%", "+12%", "−27%")))
+            + '<p><b>Tidak ada cara yang lolos syarat.</b> Memilih sektor yang berbeda tidak mengurangi risiko, dan penurunan terdalamnya malah sedikit lebih buruk. Memilih saham yang tenang memang membuat penurunan lebih dangkal, tetapi hasil tengahnya hampir separuhnya hilang.</p>'
+            '<p><b>Yang paling menolong adalah menambah jumlah saham.</b> Dari 5 ke 10 saham, nasib terburuk membaik dari −11% menjadi +15% tanpa mengurangi hasil tengah.</p>'
+            '<p class="redup">"Paling tenang" = separuh daftar dengan gejolak 60 hari terendah. Satu masa sejarah, bukan peluang ke depan. Bukan saran.</p></div>')
+
+
 def bagian_kebetulan():
     """peluang kebetulan + lama pembuktian dekat puncak (PROTOKOL_kebetulan.txt); angka tetap, batas gugur DIKUNCI 24 Des 2026"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -657,7 +667,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_pilih5()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
