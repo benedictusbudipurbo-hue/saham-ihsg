@@ -1,0 +1,14 @@
+PUTARAN KE-19 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Skor kita hanya bekerja di pasar biasa; pasar kini tegang.
+JA. SKOR PASAR TEGANG: bobot dari korelasi peringkat pada tanggal TEGANG saja (tiap 5 hari bursa). Belajar: 2003-2011 (harga lama) + 2012-2018; uji: tanggal tegang 2019-2026. 15 ciri = 13 ciri skor + beta IHSG 250 hari + kepekaan kurs 250 hari (korelasi imbal saham dengan perubahan USD/IDR hari sebelumnya, sesudah pengaruh IHSG dibuang; hanya bila ada data kurs). Harga masuk tutup besok. 5/20/60 hari, 20% teratas dikurangi rata-rata saham likuid, dan 20% terbawah.
+    CALON bila 20 hari atau 60 hari: positif di 2019-21, 2022-24, 2025-26 dan mengalahkan 95% belajar dari tanggal acak. LAYAK bila juga bersih 0,6% dengan t >= 2.
+JB. SATU CIRI saat tegang: selisih 20% teratas - terbawah 20 dan 60 hari untuk 15 ciri. Pola bila tanda sama di 2003-11, 2012-18, 2019-22, 2023-26 dan |t| >= 3 (15 ciri x 2 jangka diuji: ±0,1 lolos kebetulan).
+JC. TANDA AWAL PEMULIHAN: hari tegang, IHSG di atas vs di bawah MA20 / MA50 / MA100, dan harga di atas dasar 20 hari terakhir >= 5%: IHSG 20/60/120 hari berikutnya, 1991-2007 dan 2008-2026. Pembanding: tanda digeser melingkar 500 kali. Pola bila selisih positif di dua masa dan mengalahkan 95%.
+JD. PORTOFOLIO: aturan putaran 17, tetapi masuk lagi lebih awal ketika tegang DAN IHSG di atas MA50 (dan varian MA100). Dibanding tunai penuh saat tegang, 2003-11 dan 2019-26, geser 0/5/10/15 hari.
+JE. PEMBANDING ADIL untuk JD (ditulis sesudah melihat JD, sebelum menghitung JE): bulan tegang yang dimasuki dipilih acak dengan jumlah sama (100 kali), geser 0 dan 10, dua masa. MA50 (varian utama) dan MA100. CALON bila mengalahkan >= 90% acak di keempat percobaan; bila tidak, keuntungannya sebagian hanya karena lebih sering di pasar.
+HASIL (24 Des 2026):
+ JA GAGAL: skor belajar dari masa tegang 2003-18, uji tegang 2019-26: atas 5/20/60 hari -0,18/-1,27/-1,68% (mengalahkan 15/3/17% tanda acak). Bobot biasa saat tegang juga tidak bekerja (-0,04/-0,20/-0,89).
+ JB: 0 dari 30 lolos (|t| terbesar 1,7). Tidak ada ciri saham, beta, atau kepekaan kurs yang konsisten saat tegang.
+ JC TIDAK LOLOS, terdekat: IHSG > MA20, 20 hari: +2,9 vs -0,7 (98%) dan +1,2 vs -0,4 (93%). MA100 20 hari 68/98%. MA50 120 hari 21/96%.
+ JD: masuk lagi saat tegang tetapi IHSG > MA50 atau > MA100 mengalahkan tunai penuh di 8 dari 8 percobaan (dua masa x 4 geseran; saling tumpang tindih).
+ JE TIDAK LOLOS: terhadap bulan masuk acak MA50 mengalahkan 57/21/99/78%, MA100 80/82/96/81%. Status: PEMBANDING, aturan terkunci tidak diubah.
+ KOREKSI putaran 18: IHSG 5.227 adalah harga 09:20 pagi 23 Des, bukan penutupan; penutupan 5.189.

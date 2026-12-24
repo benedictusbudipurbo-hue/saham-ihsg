@@ -41,6 +41,7 @@ def stat(v, T): # v = nilai harian
     return v[-1]/v[0]-1, dd
 if __name__ == "__main__":
     C, J = sys.argv[1:3]; I = [x for x in json.load(open(os.path.join(C, "IHSG_15th.json"))) if x.get("c")]; I = I if not LAMA else [{"t": datetime.fromtimestamp(a_, timezone(timedelta(hours=7))).strftime("%Y-%m-%d"), "c": b_} for r_ in [json.load(open(J))["chart"]["result"][0]] for a_, b_ in zip(r_["timestamp"], r_["indicators"]["quote"][0]["close"]) if b_ and 900000000 < a_ < 1325000000]; T = [x["t"] for x in I]; ci = [x["c"] for x in I]; ih = dict(zip(T, ci)); zt = tegang(ci); tg = {T[i]: zt[i] for i in range(270, len(T))}; assert all(zt[i] == PT.rinci(ci, i)[0] for i in range(800, len(T), 41))
+    if E_("MASUK"): mw = int(E_("MASUK")); tg = {T[i]: zt[i] and not ci[i] > sum(ci[i-mw+1:i+1])/mw for i in range(270, len(T))}      # JD: masuk lagi lebih awal
     M = [i for i in range(270, len(T)-2) if T[i-GESER][:7] != T[i-GESER-1][:7]]; w = list(json.load(open(os.path.join(A, "..", "bobot_biasa.json")))["20"].values())
     with Pool(3) as pl: R = [x for x in pl.imap_unordered(satu, [(p, T, [T[i] for i in M]) for p in sorted(glob.glob(os.path.join(LAMA or C, "*.json" if LAMA else "*_15th.json"))) if "IHSG" not in p], chunksize=15) if x]
     R.sort(); PR = {k: P for k, _, P in R}; L = {}
@@ -77,6 +78,13 @@ if __name__ == "__main__":
         return o
     N = {"IHSG dipegang": iv, "IHSG bila tidak tegang": ihsg_t(), "P1 semua likuid": jalan(lambda i: (L[i][0], 1)), "P2 skor selalu": jalan(lambda i: (L[i][1], 1)), "P3 semua, tidak tegang": jalan(lambda i: (L[i][0] if bs(i) else [], 1)), "P4 skor, tidak tegang": jalan(lambda i: (L[i][1] if bs(i) else [], 1)),
          "P5 P4 + MA200": jalan(lambda i: ((q := [k for k in L[i][1] if k in L[i][2]]) if bs(i) else [], len([k for k in L[i][1] if k in L[i][2]])/len(L[i][1]))), "P4 periksa harian": jalan(lambda i: (L[i][1] if bs(i) else [], 1), True), "P5 periksa harian": jalan(lambda i: ([k for k in L[i][1] if k in L[i][2]] if bs(i) else [], len([k for k in L[i][1] if k in L[i][2]])/len(L[i][1])), True)}
+    if E_("JE"):      # pembanding adil: bulan tegang dimasuki acak
+        sj = lambda v: v[bisect.bisect_left(D, "2012" if LAMA else "2027")-1]/v[max(0, bisect.bisect_left(D, "2003" if LAMA else "2019")-1)]-1; AW = "2003" if LAMA else "2019"; mt = [i for i in m if zt[i] and T[i] >= AW]; rj = random.Random(9); dsr = sj(jalan(lambda i: (L[i][1] if not zt[i] else [], 1)))
+        for w_ in (50, 100):
+            ya = {i for i in m if zt[i] and ci[i] > sum(ci[i-w_+1:i+1])/w_}; ny = len(ya & set(mt)); hs = sj(jalan(lambda i: (L[i][1] if not zt[i] or i in ya else [], 1))); ac = []
+            for _ in range(100): pk_ = set(rj.sample(mt, ny)); ac.append(sj(jalan(lambda i: (L[i][1] if not zt[i] or i in pk_ else [], 1))))
+            ac.sort(); print(f"JE {'2003-11' if LAMA else '2019-26'} geser {GESER} MA{w_}: tunai {100*dsr:+.0f} masuk awal {100*hs:+.0f} | acak tengah {100*st.median(ac):+.0f} 90% di bawah {100*ac[89]:+.0f} | mengalahkan {sum(x < hs for x in ac)}% | bulan tegang {len(mt)} dimasuki {ny}")
+        sys.exit()
     MA = (("belajar 2012-18", "2012", "2019"), ("2019-21", "2019", "2022"), ("2022-23", "2022", "2024"), ("2024-26", "2024", "2027"), ("UJI 2019-26", "2019", "2027")); ir = {lb: [max(0, bisect.bisect_left(D, a)-1), bisect.bisect_left(D, z)] for lb, a, z in MA}
     if LAMA: MA = (("2003-07", "2003", "2008"), ("2008-11", "2008", "2012"), ("UJI 2003-11", "2003", "2012")); ir = {lb: [max(0, bisect.bisect_left(D, a)-1), bisect.bisect_left(D, z)] for lb, a, z in MA}
     UJ = MA[-1][0]

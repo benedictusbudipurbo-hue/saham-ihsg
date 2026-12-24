@@ -479,7 +479,9 @@ def bagian_normal(cache):
             + "".join(f'<tr><td class="ki">{x}</td><td data-l="Sekarang">{y}</td><td data-l="Status">{w}</td></tr>' for x, y, w in B) + '</table></div>'
             + f'<p>Dua baris pertama adalah aturan alat ini; sisanya pandangan pengguna yang ikut dipantau. Batas IHSG ikut turun bila puncak lama lewat setahun: dalam ±100 hari bursa menjadi {rb(nanti)}, bila tidak ada puncak baru.</p>'
             '<p><b>Uji 2010–2026: rupiah bergerak bersama IHSG, bukan mendahuluinya.</b> Pada waktu yang sama hubungannya kuat (korelasi −0,5), tetapi rupiah bulan lalu hampir tidak meramal IHSG bulan berikutnya (0,0 dan −0,2). Dalam 16 masa tegang yang sudah selesai, dasar IHSG muncul lebih dulu daripada titik terlemah rupiah pada 14 kejadian.</p>'
-            '<p><b>Bunga turun belum terbukti mempercepat.</b> Sesudah BI menurunkan bunga, 57% hari tegang kembali biasa dalam 60 hari; sesudah BI menaikkan bunga, 73%. Hanya 8 dan 6 kejadian terpisah, jadi ini belum bisa dipastikan. Bukan saran.</p></div>')
+            '<p><b>Bunga turun belum terbukti mempercepat.</b> Sesudah BI menurunkan bunga, 57% hari tegang kembali biasa dalam 60 hari; sesudah BI menaikkan bunga, 73%. Hanya 8 dan 6 kejadian terpisah, jadi ini belum bisa dipastikan.</p>'
+            '<p><b>Memilih saham saat pasar tegang: belum ada cara yang terbukti.</b> Skor khusus masa tegang gagal, dan dari 15 ciri saham tidak ada yang konsisten sejak 2003.</p>'
+            f'<p><b>Tanda awal pemulihan (pembanding, belum lolos):</b> IHSG di atas rata-rata 100 hari. Sekarang <b>{"ya" if c[-1] > sum(c[-100:]) / 100 else "belum"}</b>: {rb(c[-1])}, rata-ratanya {rb(sum(c[-100:]) / 100)}. Masuk lagi pada tanda ini mengalahkan tunai penuh di semua percobaan, tetapi hanya mengalahkan 80–96% bulan masuk acak. Bukan saran.</p></div>')
 
 
 def bagian_kalender(cache):
