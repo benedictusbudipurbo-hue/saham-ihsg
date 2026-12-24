@@ -1,0 +1,14 @@
+PUTARAN KE-21 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut"; pola turun dipakai untuk tidak membeli dan sebagai tanda keluar. Bobot (bobot_biasa 20 hari) dan arti tegang TIDAK diubah. Sinyal tiap 5 hari bursa, masuk tutup besok.
+LA. KETEPATAN MENURUT KETATNYA PILIHAN: 2, 5, 10, 20% teratas dan terbawah; 20 dan 60 hari; pasar biasa dan tegang terpisah; masa 2004-11 (harga lama), 2019-21, 2022-23, 2024-26 (semua di luar masa belajar 2012-18). Ukuran: % saham KALAH dari IHSG, % saham turun, rata-rata terhadap saham likuid tanggal itu.
+    Pembanding: (1) semua saham likuid tanggal sama; (2) saham acak BERGEJOLAK SETARA (salah satu dari 10 saham bergejolak terdekat di luar kelompok 20% itu).
+    POLA HINDARI: kelompok terbawah kalah dari IHSG >=65%, >=10 poin di atas likuid dan >=5 poin di atas gejolak setara, di keempat masa (pasar biasa). POLA NAIK: kelompok teratas mengalahkan IHSG >=65% dan >=10/5 poin dengan cara sama. 16 susunan: ±0-1 lolos kebetulan.
+LB. HINDARI TERBAWAH di portofolio: semua saham likuid tanpa 20% terbawah dibanding tanpa 20% ACAK dan tanpa 20% PALING BERGEJOLAK; tiap 5 hari, rata-rata 20 hari, sebelum biaya. LOLOS bila lebih baik dari keduanya di keempat masa (pasar biasa).
+LC. DATA RESMI BEI DI PASAR BIASA (2021-26, termasuk saham hapus): 10 ciri = bersih asing 1/5/20/60 hari per volume, porsi asing 20 hari, hari beruntun asing beli bersih, bersih asing 20 hari dikurangi gerak harga 20 hari (peringkat), nilai per transaksi 5/60 hari, jumlah transaksi 5/60 hari, nego 20 hari per nilai reguler. Selisih 20% teratas - terbawah, 5/20/60 hari, pasar biasa dan tegang, masa 2021-22 / 2023-24 / 2025-26; juga sesudah pengaruh skor dibuang (sisa regresi peringkat).
+    CALON bila tanda sama di tiga masa dan |t| >= 3 (30 susunan di pasar biasa: ±0,1 lolos kebetulan), juga sesudah skor dibuang. TERBUKTI tidak mungkin dari data ini saja (hanya ±5 tahun).
+HASIL:
+HASIL (24 Des 2026):
+ LA HINDARI TIDAK LOLOS: 20% terbawah kalah dari IHSG 60 hari 65/65/73/59% vs likuid 58/62/64/54 dan gejolak setara 58/61/65/55 (+4..+8 poin, searah di 4 masa); 20 hari 64/63/64/58 vs 57/59/59/55. Lebih ketat (2-10%) tidak konsisten lebih tepat. PEMBANDING.
+ LA NAIK TIDAK LOLOS: 20% teratas masih kalah dari IHSG 50/55/57/52% (60 hari). Keunggulan rata-rata +2,8/+3,5/+2,9/+1,1 datang dari sebagian saham yang naik besar.
+ LA pasar tegang: terbawah memantul di 2019-21 (+9,4% 60 hari), tidak di 2024-26 (+1,0).
+ LB TIDAK LOLOS: tanpa 20% terbawah +0,45/+0,41/+0,29/+0,21% per 20 hari (acak 0 di semua masa), tetapi 2022-23 kalah dari tanpa 20% paling bergejolak (+0,40). PEMBANDING.
+ LC: 0 dari 30 CALON di pasar biasa, 0 dari 30 di pasar tegang. Terdekat: nilai per transaksi 5 hari +1,0/+0,2/+1,6 t 5,0, sesudah skor dibuang t 2,6; asing-harga 5 hari t -3,8 -> -0,9 (hanya momentum terselubung). Bersih asing 1-60 hari: tanda berganti antar masa.

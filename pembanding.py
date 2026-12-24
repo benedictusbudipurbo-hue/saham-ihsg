@@ -436,6 +436,18 @@ def bagian_portofolio():
             '<p class="redup">Arti "tegang" dipilih sesudah melihat 2019–2026, jadi bukti sebenarnya adalah catatan nyata sejak 24 Des 2026. <a href="skor_baru.html#biasa">Keadaan hari ini</a>. Bukan saran.</p></div>')
 
 
+def bagian_terbawah():
+    """ketepatan skor menurut ketatnya pilihan + data asing BEI di pasar biasa (PROTOKOL_terbawah.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="terbawah"><h3>Seberapa sering saham berskor rendah kalah?</h3><p>Dari 100 saham yang dibeli saat <b>pasar biasa</b>, sebanyak ini kalah dari IHSG dalam 60 hari bursa:</p>'
+            + tb(("Kelompok", "2004–11", "2019–21", "2022–23", "2024–26"), (("<b>20% skor terbawah</b>", "65", "65", "73", "59"), ("Semua saham likuid", "58", "62", "64", "54"), ("Acak, gejolak setara", "58", "61", "65", "55"), ("20% skor teratas", "50", "55", "57", "52")))
+            + '<p><b>Status: pembanding, belum lolos.</b> Skor terbawah lebih sering kalah di keempat masa, tetapi selisihnya hanya 3–9 poin; syaratnya 10 poin dan minimal 65 dari 100. Membuang 20% terbawah menambah 0,2–0,5% per 20 hari sebelum biaya, lebih baik daripada membuang saham secara acak di keempat masa. Pada 2022–2023, membuang saham paling bergejolak justru lebih baik.</p>'
+            '<p><b>Dua hal yang perlu diingat:</b></p><ul style="margin:4px 0 8px 18px;padding:0"><li>Lebih dari separuh saham kalah dari IHSG, termasuk yang skornya teratas. Keunggulan skor datang dari sebagian saham yang naik besar, jadi memilih satu atau dua saham saja bisa meleset.</li><li>Memilih lebih ketat (2% atau 5% teratas) tidak membuatnya lebih sering benar secara konsisten.</li></ul>'
+            '<p>Aturan ini hanya untuk pasar biasa. Saat pasar tegang pada 2019–2021, saham skor terbawah justru memantul lebih tinggi daripada saham lain.</p>'
+            '<p><b>Dana asing, jumlah transaksi, dan pasar nego (data BEI 2021–2026):</b> 0 dari 30 susunan lolos di pasar biasa. Yang terdekat, nilai per transaksi yang membesar, sebagian besar sudah tercakup dalam skor.</p>'
+            '<p class="redup">Bukan saran jual atau beli.</p></div>')
+
+
 def bagian_anomali():
     """apakah uji gagal karena masa anomali (PROTOKOL_anomali.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -541,7 +553,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_portofolio()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_portofolio()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
