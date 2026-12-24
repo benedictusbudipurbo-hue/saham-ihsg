@@ -82,7 +82,7 @@ def main():
 
     pemula = f"""<div class="kotak analisa"><h4>🌱 Baru mulai? Ikuti 4 langkah ini</h4><ol class="langkah">
 {a("Baca petunjuk (5 menit)", "petunjuk.html", "Apa isi tiap halaman, arti sinyal, dan cara membaca kartu saham.")}
-{a("Daftar aturan hari ini: beli bertahap, hindari, dan yang berubah", "aturan.html", "Hanya aturan yang lolos uji, alasan per saham dan kekuatan buktinya. Bukan saran pribadi.")}
+{a("Daftar aturan hari ini: bisnis kuat, risiko tinggi, dan yang berubah", "aturan.html", "Hanya aturan yang lolos uji, alasan per saham dan kekuatan buktinya. Bukan saran pribadi.")}
 {a("Jangka mana yang masuk akal? Paket lengkap 1 hari sampai 12 bulan", "paket.html", "Pilih, masuk dan keluar diuji bersama, sesudah biaya, dibanding IHSG. Baca ini sebelum memakai daftar mana pun.")}
 {a("Latihan trading dengan uang pura-pura", "latihan.html", "Dipandu aturan program, lalu dibandingkan dengan portofolio program dan IHSG. Ada juga latihan cepat memakai grafik masa lalu.")}
 {a("Membaca candlestick, dan apakah polanya terbukti", "candle.html", "18 pola lilin dengan gambar dan hasil uji di BEI. Hammer ternyata terbalik.")}
@@ -101,7 +101,7 @@ def main():
 {a("Mudah keluar: ukuran posisi per saham", "emiten/index.html#u=t-", "Di tiap kartu: berapa besar posisi yang bisa dijual habis dalam 3 hari tanpa merusak harga, plus cara keluarnya. Di jelajah: filter «Mudah keluar min Rp jt».")}
 {a("Filter Mercy harga bemo di jelajah saham", "emiten/index.html#fm=bemo&u=ma-", "Bisa digabung dengan filter lain, mis. sinyal atau dividen.")}
 {a("Dividen tertinggi dan konsisten", "dividen.html", "Tekan tombol «Tinggi + konsisten». Perhatikan kolom Tanda.")}
-{a("Bisnis kuat (fundamental kuat)", "emiten/index.html#ff=kuat&u=fp-", "Sinyal BELI bertahap menurut aturan alat.")}
+{a("Bisnis kuat (fundamental kuat)", "emiten/index.html#ff=kuat&u=fp-", "Lebih jarang jatuh dalam menurut uji; belum terbukti lebih untung.")}
 {a("Pola 15 tahun: peristiwa, asing, gorengan, ke depan", "pola.html", "Naik-turun besar IHSG dihubungkan dengan aturan BEI/OJK, MSCI, geopolitik dan kebijakan; pola yang diuji ulang tiap bulan dan sebaran sejarah ke depan.")}
 {a("Pelajaran makro: The Fed, BI, rupiah, komoditas", "makro.html", "Ketat atau longgarnya uang sekarang (BI-Rate dibanding inflasi), dan saham yang peka terhadap minyak. Untuk memahami risiko, bukan meramal.")}
 {a("Hindari: fundamental lemah", "emiten/index.html#ff=lemah", "Kelompok yang paling sering ambruk dalam uji.")}

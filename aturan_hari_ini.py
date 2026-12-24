@@ -163,16 +163,16 @@ border-radius:8px;padding:8px 12px;min-width:120px}.ringkas b{font-size:22px;dis
 .at td[data-l]::before{content:attr(data-l) " ";color:#8b949e;font-size:11px}}</style>"""
     o = [gaya, '<nav><a href="index.html">&#8962; beranda</a> · <a href="petunjuk.html">cara pakai</a> · <a href="emiten/index.html">semua saham</a> · <a href="rapor.html">rapor ramalan</a></nav>',
          f'<h2 style="font-size:24px;margin:8px 0">Daftar aturan hari ini · {e(tgl)}</h2>',
-         '<p class="redup">Hanya aturan yang lolos uji mundur, hanya saham likuid (transaksi ≥ Rp1 M/hari). Ini keluaran aturan yang sama untuk semua saham, '
+         '<p class="redup">Daftar menurut aturan, <b>bukan perintah beli atau jual</b>. Uji terbaru: tidak ada daftar di sini yang terbukti lebih untung sesudah biaya; bisnis kuat hanya lebih jarang jatuh dalam. Hanya saham likuid (transaksi ≥ Rp1 M/hari). Ini keluaran aturan yang sama untuk semua saham, '
          '<b>bukan saran pribadi</b>: modal, tujuan dan risiko yang sanggup Anda tanggung tidak diketahui alat ini.</p>']
     o.append('<div class="ringkas">' + "".join(f'<div><b>{len(x)}</b>{nm}</div>' for x, nm in
-             ((gab, "gabungan terbaik"), (beli, "beli bertahap"), (reb, "rebound 10 hari"), (hindar, "hindari"), (gor, "lonjakan gorengan"), (lj, "baru melonjak"))) + '</div>')
+             ((gab, "gabungan terbaik"), (beli, "bisnis kuat"), (reb, "rebound 10 hari"), (hindar, "risiko tinggi"), (gor, "lonjakan gorengan"), (lj, "baru melonjak"))) + '</div>')
 
     # perubahan
     if sebelum:
         o.append(f'<div class="kotak"><h3>Berubah sejak {e(sebelum["tanggal"])}</h3>')
         ada = False
-        for kk, nm in (("gabungan", "Gabungan terbaik"), ("beli", "Beli bertahap"), ("rebound", "Rebound 10 hari"), ("hindari", "Hindari"), ("gorengan", "Lonjakan gorengan")):
+        for kk, nm in (("gabungan", "Gabungan terbaik"), ("beli", "Bisnis kuat"), ("rebound", "Rebound 10 hari"), ("hindari", "Risiko tinggi"), ("gorengan", "Lonjakan gorengan")):
             masuk = [k for k in kini[kk] if k not in sebelum.get(kk, [])]
             keluar = [k for k in sebelum.get(kk, []) if k not in kini[kk]]
             if masuk or keluar:
@@ -238,14 +238,14 @@ border-radius:8px;padding:8px 12px;min-width:120px}.ringkas b{font-size:22px;dis
              '<div class="bukti"><b>Bukti:</b> di uji (laporan 2022–2025, mulai April 2023) golongan ini 12 bulan kemudian rata-rata +31% di atas saham biasa, '
              'menang 83%, <b>tetapi hanya ±10 saham</b> dan sebagian hasil dari beberapa saham yang naik ratusan persen. Bukti terkuat, sampel terkecil.</div>'
              + tabel(gab, "gab") + '</div>')
-    o.append('<div class="kotak"><h3>2. Beli bertahap: fundamental kuat (skor ≥ +4)</h3>'
+    o.append('<div class="kotak"><h3>2. Bisnis kuat: skor fundamental ≥ +4 (bukan perintah beli)</h3>'
              f'<div class="bukti"><b>Bukti:</b> {e(bukti_beli)} Aturan ini memakai laporan keuangan per industri; harga tidak ikut menentukan '
              '(versi yang memakai harga gagal di uji). Diurutkan dari skor tertinggi.</div>' + tabel(beli, "beli") + '</div>')
     o.append('<div class="kotak"><h3>3. Rebound teknikal 10 hari (jenuh jual kuat + skor pendukung ≥ 2)</h3>'
              '<div class="bukti"><b>Bukti lebih lemah:</b> 10 hari sesudahnya rata-rata +0,9–1,2% di atas saham biasa (menang ±54%), sebelum biaya ±0,4%. '
              'Saringannya dipilih sambil melihat dua periode, jadi bukti bersihnya menunggu rapor nyata harian (halaman Rebound). Jangka pendek, bukan untuk dipegang.</div>'
              + tabel(reb, "reb") + '</div>')
-    o.append('<div class="kotak"><h3>4. Hindari / pertimbangkan jual: fundamental lemah (skor &lt; 0)</h3>'
+    o.append('<div class="kotak"><h3>4. Risiko tinggi: skor fundamental &lt; 0</h3>'
              f'<div class="bukti"><b>Bukti:</b> {e(bukti_hindar)} Jadi alasannya <b>menghindari kerugian besar</b>, bukan karena harganya pasti turun.</div>'
              + tabel(hindar, "hindar") + '</div>')
     # gorengan

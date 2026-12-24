@@ -249,6 +249,16 @@ def kotak_rights(r):
             f'Jadwal dari <a href="{e(r["sumber"])}">berita</a> dan bisa berubah. Sampelnya kecil dan ini bukan saran. <a href="../pembanding.html#rights">Rincian</a></p></div>')
 
 
+def kotak_indeks(r, T):
+    """saham yang dikeluarkan/diturunkan dari MSCI/FTSE (indeks_msci.csv, PROTOKOL_gabungan.txt GB)"""
+    e_, t = r["efektif"], T[-1]; ju = f'{"Turun kelas di" if r["arah"] == "turun" else "Dikeluarkan dari"} indeks {r["indeks"]}'; tg = lambda s: f"{s[8:]}-{s[5:7]}-{s[:4]}"
+    if t < e_:
+        s = f'Diumumkan {tg(r["umum"])}, berlaku sesudah penutupan {tg(e_)}. Dalam 56 kejadian 2025–2026, dari pengumuman sampai hari berlaku <b>84 dari 100 saham kalah dari IHSG</b> (saham biasa 60), nilai tengah −9%.'
+    else:
+        s = f'Berlaku sesudah penutupan {tg(e_)}. Dalam 51 kejadian, 5 hari sesudahnya <b>76 dari 100 saham lebih baik daripada IHSG</b> (saham biasa 43), nilai tengah +3,6%.'
+    return f'<div class="kotak" id="indeks"><h3 class="turun">{ju}</h3><p>{s} Dana yang meniru indeks terpaksa menjual, jadi harganya bisa bergerak tanpa hubungan dengan bisnisnya.</p><p class="redup">Baru 7 tanggal peninjauan, jadi statusnya calon. Bukan saran. <a href="../pembanding.html#indeks">Hasil uji</a> · <a href="{r["sumber"]}">sumber</a></p></div>'
+
+
 def awas_gerak(b, i, ex):
     """batas 95% tidak berlaku sesudah kejadian besar (PROTOKOL_untung.txt EC)"""
     z = kunci(b, i); g = b[i]["c"] / b[i - 1]["c"] - 1; v = sum(x.get("v") or 0 for x in b[i - 19:i + 1]) / 20
@@ -260,6 +270,7 @@ def kartu(cache, BG=None):
     n = 0; T = [x["t"] for x in json.load(open(os.path.join(cache, "IHSG_15th.json"))) if x.get("c")]; aw = T[-11]      # kotak tampil sejak terjadwal sampai 10 hari bursa sesudah ex
     RI = {r["kode"]: r for r in csv.DictReader(open(os.path.join(F, "rights.csv"), encoding="utf-8")) if r["status"] == "jadwal" and r["tanggal_ex"] >= aw}
     PP = {r["kode"]: r["papan"] for r in csv.DictReader(open(os.path.join(F, "daftar_emiten.csv"), encoding="utf-8"))}
+    IX = {r["kode"]: r for r in csv.DictReader(open(os.path.join(F, "indeks_msci.csv"), encoding="utf-8")) if r["arah"] != "masuk" and r["umum"] <= T[-1] and r["efektif"] >= T[-6]}      # sampai 5 hari bursa sesudah berlaku
     for p in glob.glob(os.path.join(H, "emiten", "*.html")):
         h = open(p, encoding="utf-8").read(); k = os.path.basename(p)[:-5]
         if "<!--BATAS-->" not in h:
@@ -272,6 +283,8 @@ def kartu(cache, BG=None):
             aw_g = awas_gerak(b, len(b) - 1, RI.get(k, {}).get("tanggal_ex")) if len(b) > 30 else ""
         except Exception:
             pass
+        if k in IX:
+            isi += kotak_indeks(IX[k], T); n += 1
         if k in RI:
             isi += kotak_rights(RI[k]); n += 1
         if BG and k in BG[1] and BG[1][k][0] == T[-1]:
@@ -385,8 +398,25 @@ def bagian_untung():
             '<p><b>Contoh: saham jatuh ≥ 15%, dibeli, dijual saat +8% atau pada hari ke-20.</b> Untung pada 70 / 66 / 76 dari 100 kejadian, tetapi rata-rata bersihnya −2,6 / −2,6 / 0,0%. Banyak untung kecil habis oleh sedikit rugi besar (5% terburuk: −35 sampai −41%).</p>'
             '<p><b>Bila tetap dibeli atau dipegang 20 hari sesudah pola turun</b> (rata-rata, sebelum biaya):</p>'
             + tb(("Pola", "Hasil", "Saham likuid biasa"), (("ARB lanjutan", "−10,1 / −9,7 / −9,8%", "+3,2 / −0,1 / −0,3%"), ("Terkunci ARB", "−2,8 / −6,2 / −2,7%", "+2,9 / −0,4 / −0,1%"), ("Jatuh ≥ 15% dalam 5 hari", "−3,4 / −4,2 / −0,8%", "+3,5 / −0,1 / −0,6%")))
-            + '<p><b>Sebagai tanda keluar:</b> sesudah ARB lanjutan, 45 dari 100 pemegang harus menunggu lebih dari sehari sampai ada pembeli. Bila baru bisa keluar saat itu, 20 hari berikutnya saham itu rata-rata +0,2 / −3,9 / −0,8%. Jadi sebagian besar kerugian sudah terjadi sebelum bisa keluar; tidak ada tanda keluar yang lolos syarat.</p>'
+            + '<p><b>Sebagai tanda keluar:</b> sesudah ARB lanjutan, 45 dari 100 pemegang harus menunggu lebih dari sehari sampai ada pembeli. Bila baru bisa keluar saat itu, 20 hari berikutnya saham itu rata-rata +0,2 / −3,9 / −0,8%. Jadi sebagian besar kerugian sudah terjadi sebelum bisa keluar; tidak ada pola pendek yang lolos sebagai tanda keluar (untuk 3–12 bulan, MA200 di atas membantu).</p>'
             '<p class="redup">Per jam (215 saham, Des 2023–Des 2026): tidak ada jam yang harganya lebih baik secara berarti (beda kurang dari 0,1%), dan arah jam pertama tidak menentukan sisa hari. Bukan saran.</p></div>')
+
+
+def bagian_gabungan():
+    """aturan gabungan, indeks MSCI/FTSE, apakah fundamental dihargai (PROTOKOL_gabungan.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="gabungan"><h3>Aturan gabungan: hindari pola bahaya, keluar di bawah MA200</h3><p>Beli hanya bila 20 hari terakhir tanpa lonjakan, ARA, ARB, atau jatuh 15%, dan harga di atas MA200. Keluar sesudah tutup di bawah MA200. Paling lama setahun, sesudah biaya, mulai 2012–17 / 2018–21 / 2022–25:</p>'
+            + tb(("Cara", "Rata-rata", "Nilai tengah", "10% terburuk", "Rugi > 30%"), (("Semua saham likuid, dipegang", "+3,6 / +8,0 / +6,9%", "−5,6 / −7,8 / −11,4%", "−43 / −51 / −51%", "20 / 26 / 27%"), ("<b>Aturan gabungan</b>", "+4,0 / +4,7 / +8,3%", "−4,8 / −5,5 / −4,7%", "−17 / −18 / −18%", "2 / 1 / 3%"), ("Pembanding: keluar pada hari acak", "+1,8 / +2,2 / +4,3%", "−1,3 / −2,1 / −1,3%", "−24 / −24 / −24%", "6 / 7 / 6%")))
+            + '<p><b>Meredam rugi besar: ya. Menambah untung: tidak terbukti.</b> Lebih dari separuh transaksi tetap berakhir rugi kecil. Hampir semua manfaat datang dari MA200, bukan dari menghindari pola bahaya.</p>'
+            '<p>Ditambah fundamental kuat (sejak April 2025 saja): rata-rata +13,7%, nilai tengah −1,6%, 10% terburuk −13%. Semua saham pada tanggal yang sama: +3,8%, −17,0%, −60%. Baru satu masa, jadi <b>calon</b>.</p></div>'
+            '<div class="kotak" id="indeks"><h3>Pengaruh indeks MSCI dan FTSE</h3>'
+            + tb(("Saham dikeluarkan atau turun kelas", "Kalah dari IHSG", "Saham likuid biasa", "Nilai tengah"), (("Hari pengumuman", "84%", "52%", "−2,5%"), ("Pengumuman sampai hari berlaku", "84%", "60%", "−9,3%"), ("5 hari sesudah berlaku", "24%", "57%", "+3,6%")))
+            + '<p>56 kejadian pada 7 tanggal (2025–2026). Tertekan sejak diumumkan, lalu sering memantul sesudah dana indeks selesai menjual. Status: <b>calon</b>, karena tanggalnya baru sedikit. Saham yang masuk indeks naik pada hari pengumuman (nilai tengah +2,0%), sesudahnya tidak berpola.</p>'
+            '<p><b>Yang masih menggantung:</b> MSCI mengusulkan Indonesia turun dari Emerging Market ke Standalone Market. Masukan diterima sampai 30 April 2027, keputusan paling lambat 30 Juni 2027 (<a href="https://english.kontan.co.id/news/msci-says-no-decision-made-on-indonesia-market-downgrade-proposal">Kontan</a>). FTSE menunda penambahan saham sampai setidaknya Maret 2027 (<a href="https://market.bisnis.com/read/20261114/7/2021285/ftse-tegaskan-ri-di-emerging-market-tunda-evaluasi-hingga-maret-2027">Bisnis.com</a>).</p></div>'
+            '<div class="kotak" id="dihargai"><h3>Apakah fundamental masih dihargai?</h3>'
+            + tb(("Nilai tengah saham likuid", "2 Jan–21 Des 2026", "15 Okt–21 Des 2026"), (("Kuat", "−24%", "−13%"), ("Baik", "−33%", "−15%"), ("Netral", "−49%", "−23%"), ("Lemah", "−55%", "−30%"), ("IHSG", "−41%", "−11%")))
+            + '<p>Hampir semua ikut jatuh: sejak 15 Oktober 84 dari 100 saham berfundamental kuat turun. Tetapi yang kuat jatuh jauh lebih sedikit. Masa ketika fundamental benar-benar tidak dihargai justru pertengahan 2025: saham lemah mengungguli yang kuat sekitar 15 poin dalam 60 hari.</p>'
+            '<p class="redup">Saham yang dihapus dari bursa tidak terhitung. Bukan saran.</p></div>')
 
 
 def bagian_jauh():
@@ -457,7 +487,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
@@ -484,7 +514,7 @@ def halaman(cache, BG=None):
     o.append('</table></div></details></div><div class="kotak" id="kalender"><h3>Aturan yang akan datang</h3><div class="gulir"><table class="at"><tr><th class="ki">Mulai</th><th class="ki">Perihal</th><th class="ki">Yang terkena</th></tr>')
     for r in csv.DictReader(open(os.path.join(F, "kalender_aturan.csv"), encoding="utf-8")):
         if r["tanggal"] >= akhir:
-            o.append(f'<tr><td class="ki">{r["tanggal"] if r["status"] == "berlaku" else "belum final"}</td><td class="ki">{e(r["perihal"]).replace("12.5%", "12,5%")} <a href="{e(r["sumber"])}">berita</a></td><td class="ki">{e(r["terdampak"])}</td></tr>')
+            o.append(f'<tr><td class="ki">{r["tanggal"] if r["status"] in ("berlaku", "jadwal") else "belum final"}</td><td class="ki">{e(r["perihal"]).replace("12.5%", "12,5%")} <a href="{e(r["sumber"])}">berita</a></td><td class="ki">{e(r["terdampak"])}</td></tr>')
     o.append('</table></div><p class="redup">Dari berita, belum dicocokkan ke dokumen resmi. Alat belajar, bukan nasihat investasi; program ini bukan penasihat berlisensi.</p></div>')
     with open(os.path.join(H, "pembanding.html"), "w", encoding="utf-8") as f:
         f.write(RK.halaman("Rapor semua pola", "".join(o)))

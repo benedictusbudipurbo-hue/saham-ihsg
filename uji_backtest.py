@@ -408,8 +408,8 @@ def main():
     if b12 and j12:
         poin.insert(0, f"<b>Sinyal BELI/TAHAN/JUAL.</b> 12 bulan sesudah sinyal BELI bertahap: median {pct(b12['lebih_med'])} dibanding "
                     f"saham biasa, 1 dari 10 kejadian turun {pct(b12['mae_buruk'])} atau lebih. Sesudah JUAL/hindari: median "
-                    f"{pct(j12['lebih_med'])}, tetapi 1 dari 10 turun {pct(j12['mae_buruk'])}. Jadi BELI = lebih aman dan cenderung "
-                    f"lebih baik; JUAL/hindari = peringatan risiko ambruk, BUKAN tanda harganya pasti turun (di 2023-2025 banyak "
+                    f"{pct(j12['lebih_med'])}, tetapi 1 dari 10 turun {pct(j12['mae_buruk'])}. Jadi bisnis kuat = lebih jarang jatuh dalam, BELUM terbukti "
+                    f"lebih untung; JUAL/hindari = peringatan risiko ambruk, BUKAN tanda harganya pasti turun (di 2023-2025 banyak "
                     f"saham spekulatif berfundamental lemah justru melonjak). Aturan ini disusun dari data yang sama dengan ujinya, "
                     f"jadi hasil nyata ke depan kemungkinan lebih buruk.")
     kesimpulan = '<div class="kotak analisa"><h4>Kesimpulan</h4><ul class="akar">' + "".join(f"<li>{x}</li>" for x in poin) + "</ul></div>"

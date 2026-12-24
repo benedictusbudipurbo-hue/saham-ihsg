@@ -16,8 +16,8 @@ FOLDER = os.path.dirname(os.path.abspath(__file__))
 EMITEN = os.path.join(FOLDER, "hasil", "emiten")
 H, M, K, B, A = "#3fb950", "#f85149", "#d29922", "#58a6ff", "#8b949e"
 WARNA_SG = {"BELI bertahap": H, "TAHAN / tunggu": K, "JUAL / hindari": M}
-TERUJI = {"BELI bertahap": "Di uji mundur 12 bulan, kelompok ini median +11% di atas saham biasa; 1 dari 10 terburuk tetap turun ±41%.",
-          "TAHAN / tunggu": "Di uji mundur, kelompok ini tidak lebih baik atau lebih buruk dari saham biasa.",
+TERUJI = {"BELI bertahap": "Dalam uji sejak April 2025, 18% saham kelompok ini rugi lebih dari 30% setelah setahun (semua saham likuid 36%). Belum terbukti untungnya lebih besar.",
+          "TAHAN / tunggu": "Dalam uji, kelompok ini setara saham biasa.",
           "JUAL / hindari": "Di uji mundur, 1 dari 10 saham kelompok ini ambruk ±80% dalam setahun. Ini peringatan risiko, bukan ramalan turun."}
 GAYA = """<style>.dsb{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.dsb .ku{grid-column:1/-1}
 .dsb>div{background:var(--kotak);border:1px solid var(--garis);border-radius:12px;padding:11px 13px;min-width:0}
@@ -80,7 +80,7 @@ def ukur(b):
 def kotak(d, u):
     sg = d.get("sg") or "TAHAN / tunggu"
     w = WARNA_SG.get(sg, K)
-    keputusan = (f'<div class="ku" style="border-left:4px solid {w}"><h5>Keputusan menurut aturan alat {lbl("bukan nasihat", A)}</h5>'
+    keputusan = (f'<div class="ku" style="border-left:4px solid {w}"><h5>Penilaian menurut aturan alat {lbl("bukan nasihat", A)}</h5>'
                  f'<div class="besar" style="color:{w}">{sg}</div><p>Karena {d.get("sa") or "-"}.</p>'
                  f'<p class="redup">{TERUJI.get(sg, "")} <a href="#grafik-sinyal">Lihat grafik dan sinyalnya</a></p></div>')
     # bisnis

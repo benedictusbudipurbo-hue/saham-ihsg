@@ -13,6 +13,7 @@ Di laptop arsip ditulis ke hasil/arsip_penutupan_lokal supaya tidak bentrok deng
 Alat belajar, bukan nasihat investasi.
 """
 import csv
+import label_halus as LH
 import json
 import math
 import os
@@ -285,7 +286,7 @@ def ubah(x, lama):
         return None
     p = []
     if x.get("sg") and lama.get("sg") and x["sg"] != lama["sg"]:
-        p.append(f"{lama['sg'].split(' /')[0]} → {x['sg'].split(' /')[0]}")
+        p.append(f"{LH.NAMA.get(lama['sg'], lama['sg'])} → {LH.NAMA.get(x['sg'], x['sg'])}")
     a, b = (lama.get("nb") or "")[1:2], (x.get("nb") or "")[1:2]
     if a and b and a != b:
         nm = {"A": "unggul", "B": "tertinggal", "-": "tengah"}

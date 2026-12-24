@@ -341,7 +341,7 @@ def sekilas(isi_kartu, b, sk, infos):
     harga = b[-1]["c"]
     li = ["<!--PASAR-->", "<!--SUASANA-->", "<!--TEMBUS_SK-->", "<!--DIVIDEN_SK-->", "<!--POTENSI_SK-->", "<!--MURAH_SK-->", "<!--SIKLUS_SK-->"]
     if sinyal:
-        li.append(f'<li>Sinyal aturan: <b class="{warna}">{sinyal}</b> (alasan di kotak Sinyal)</li>')
+        li.append(f'<li>Penilaian bisnis: <b class="{warna}">{sinyal}</b> (alasan di kotak Penilaian)</li>')
     if sk:
         p = sk.get("p", {})
         li.append(f'<li>Arah harga 3 bulan: <b>{sk["arah"]}</b>. Dalam 3 bulan, mana yang tersentuh dulu (sejarah keadaan serupa): '

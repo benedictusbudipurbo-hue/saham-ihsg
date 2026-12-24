@@ -130,7 +130,7 @@ function muat(k){k=k.trim().toUpperCase();if(KODE.indexOf(k)<0){if(k.length>=4){
  if(D&&D.k===k)return;$('info').textContent='Memuat '+k+'…';var ini=++jam;
  fetch('rencana/'+k+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(ini!==jam)return;D=d;var c=d.b[d.b.length-1][3];
   $('k').value=k;$('masuk').value=c;setStop(2.5);
-  $('info').innerHTML='<a href="emiten/'+k+'.html">'+k+'</a> '+aman(d.n)+' · penutupan '+d.t.split('-').reverse().join('-')+' Rp'+ang(c)+' · gerak harian biasa ±'+ang(100*d.sig,1)+'%'+(d.sg?' · sinyal alat: '+aman(d.sg):'');
+  $('info').innerHTML='<a href="emiten/'+k+'.html">'+k+'</a> '+aman(d.n)+' · penutupan '+d.t.split('-').reverse().join('-')+' Rp'+ang(c)+' · gerak harian biasa ±'+ang(100*d.sig,1)+'%'+(d.sg?' · penilaian bisnis: '+aman(({'BELI bertahap':'Bisnis kuat','TAHAN / tunggu':'Bisnis biasa','JUAL / hindari':'Risiko tinggi'}[d.sg]||d.sg)):'');
   try{history.replaceState(null,'','#'+k)}catch(x){}tampil()}).catch(function(){if(ini===jam)$('info').textContent='Data '+k+' gagal dimuat. Periksa internet, lalu coba lagi.'})}
 $('k').addEventListener('input',function(){muat(this.value)});$('k').addEventListener('focus',function(){this.select()});
 var tn;['masuk','stop','target','modal','rugi','maks','fb','fj','hari'].forEach(function(i){$(i).addEventListener('input',function(){clearTimeout(tn);tn=setTimeout(tampil,250)})});

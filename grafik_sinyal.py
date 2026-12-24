@@ -155,7 +155,7 @@ KOTAK = """<div class="kotak" id="grafik-sinyal"><h4>Grafik harga dan sinyalnya<
 +1,0%% / +1,2%% di atas saham biasa, tetapi tembus atas TANPA menyempit sama atau lebih baik (+1,0%% / +2,1%%), mediannya sekitar 0, dan 48–52%% balik ke bawah MA20 dalam 10 hari
 (tanpa menyempit 36–39%%). Tembus bawah: −0,4%% lalu −0,2%% (tidak konsisten). Rata-rata positif berasal dari sedikit saham yang naik besar.</li>
 <li><b>Tertinggi/terendah 52 minggu</b>: belum diuji tersendiri.</li>
-<li><b>Sinyal alat</b> (BELI/TAHAN/JUAL) baru dicatat harian sejak 21 Des 2026, jadi perubahannya baru muncul sesudah tanggal itu.</li></ul>
+<li><b>Penilaian bisnis</b> (bisnis kuat/biasa/risiko tinggi) baru dicatat harian sejak 21 Des 2026, jadi perubahannya baru muncul sesudah tanggal itu.</li></ul>
 <p class="redup">Tiap tanda hanya memakai data sampai penutupan hari itu.</p></details></div>"""
 
 

@@ -899,11 +899,11 @@ def analisa_sendiri(h, a, rs, ihsg_r3m, sk):
 def blok_sinyal(h, sk):
     d = dua_potensi(h, sk)
     w = {"BELI bertahap": "#3fb950", "TAHAN / tunggu": "#d29922", "JUAL / hindari": "#f85149"}[d["sg"]]
-    return f"""<div class="kotak" style="border-left:4px solid {w}"><div class="kecil">SINYAL MENURUT ATURAN ALAT (bukan nasihat)</div>
+    return f"""<div class="kotak" style="border-left:4px solid {w}"><div class="kecil">PENILAIAN BISNIS MENURUT ATURAN ALAT (bukan nasihat)</div>
 <h3 style="color:{w}">{e(d['sg'])}</h3><p>Karena {e(d['sa'])}. Fundamental: <b>{e(d['fl'])}</b>{'' if d['fp'] is None else f" (skor {d['fp']:+g})"}
 · Harga 3 bulan: <b>{e(d['ha'])}</b>.</p>
-<!--UJI_SINYAL--><p class="redup">Aturan: BELI bertahap = fundamental kuat (skor ≥ 4); JUAL/hindari = fundamental lemah
-(skor &lt; 0, risiko ambruk); sisanya TAHAN. Arah harga hanya mengatur cara masuk karena di uji mundur hampir setara tebakan. Saya bukan penasihat berlisensi:
+<!--UJI_SINYAL--><p class="redup">Bisnis kuat = skor fundamental ≥ 4; risiko tinggi = skor &lt; 0; sisanya biasa. Ini menilai <b>seberapa besar risiko jatuh dalam</b>, bukan perintah beli atau jual: belum terbukti menghasilkan untung lebih besar
+daripada saham acak (<a href="../pembanding.html#gabungan">hasil uji</a>). Saya bukan penasihat berlisensi:
 ini keluaran aturan yang sama untuk semua saham, bukan saran untuk keadaan keuanganmu.</p></div>"""
 
 
@@ -1201,7 +1201,7 @@ function gambar(){var q=baca();tulisHash(q);
   th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===k?(urut.arah>0?' ▲':' ▼'):'')});
  $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+(d.mk==='bemo'?' <span class="bemo" title="Mercy harga bemo">🏷</span>':'')+(d.mk==='bemo'&&d.fl==='kuat'?' <span title="Gabungan: bemo + fundamental kuat">⭐</span>':'')+(d.bq?' <span class="kun" title="Bollinger '+(d.bq==='sempit'?'sedang menyempit':'menyempit lalu tembus '+d.bq+(d.bh?' '+d.bh+' hari lalu':' hari ini'))+'">'+(d.bq==='sempit'?'BB=':d.bq==='atas'?'BB↑':'BB↓')+'</span>':'')+(d.rb==='kuat'||d.rb==='jenuh'?' <span title="'+(d.rb==='kuat'?'Jenuh jual kuat, skor '+d.rs+'/3':'Jenuh jual')+' ('+d.rz+' sigma dari MA20): lihat kotak Rebound teknikal">↺</span>':'')+
   '<div>'+d.n.replace(/</g,'&lt;')+'</div><div>'+d.g+' · '+d.c+'</div></a></td>'+
-  '<td class="'+(d.sg[0]==='B'?'pos':d.sg[0]==='J'?'neg':'kun')+'"><b>'+d.sg.split(' ')[0]+'</b></td>'+
+  '<td class="'+(d.sg[0]==='B'?'pos':d.sg[0]==='J'?'neg':'kun')+'"><b>'+({'BELI bertahap':'Bisnis kuat','TAHAN / tunggu':'Bisnis biasa','JUAL / hindari':'Risiko tinggi'}[d.sg]||d.sg)+'</b></td>'+
   '<td class="'+(d.fl==='kuat'||d.fl==='baik'?'pos':d.fl==='lemah'?'neg':'redup')+'">'+d.fl+(d.fp===null?'':'<div class="kecil2">skor '+(d.fp>0?'+':'')+d.fp+'</div>')+'</td>'+
   '<td class="'+(d.ha==='cenderung naik'?'tagh':d.ha==='cenderung turun'?'neg':'redup')+'">'+d.ha+(d.pn===null?'':'<div class="kecil2">naik '+d.pn+'% · ↑'+f(d.up,0)+'%</div>')+'</td>'+
   '<td class="'+(WV[d.v]||'redup')+'">'+d.v+'</td><td>'+f(d.h)+'</td><td>'+pc(d.r3)+'</td><td>'+pc(d.dp)+'</td>'+selMA(d.m5,d.a5,d.t5,d.n5)+selMA(d.m2,d.a2,d.t2,d.n2)+
@@ -1209,7 +1209,7 @@ function gambar(){var q=baca();tulisHash(q);
   '<td>'+(d.roe===null?'–':f(d.roe,0)+'%')+'</td><td>'+(d.y===null||d.y===0?'–':f(d.y,1)+'%')+'</td>'+
   '<td>'+(d.ma===null||d.ma===undefined?'–':'<span class="'+(d.mk==='bemo'?'bemo':d.ma>=0?'pos':'neg')+'">'+(d.ma>0?'+':'')+f(d.ma,0)+'%</span><div class="kecil2">wajar '+f(d.mw)+'</div>')+'</td>'+
   '<td>'+(d.s===null||d.s===undefined?'–':(d.s>0?'+':'')+d.s)+'</td><td>'+f(d.t,0)+(d.kl===null||d.kl===undefined?'':'<div class="kecil2" title="posisi yang bisa dijual habis dalam 3 hari tanpa merusak harga">keluar ≤ '+(d.kl>=1000?f(d.kl/1000,1)+' M':f(d.kl)+' jt')+'</div>')+'</td></tr>'+
-  ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="17"><div class="isi"><b>'+d.sg+'</b>: '+d.sa+'. '+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
+  ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="17"><div class="isi"><b>'+({'BELI bertahap':'Bisnis kuat','TAHAN / tunggu':'Bisnis biasa','JUAL / hindari':'Risiko tinggi'}[d.sg]||d.sg)+'</b>: '+d.sa+'. '+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
 function kosong(){['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fk','fw'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
 document.querySelectorAll('#tbl th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;
  if(urut.k===k)urut.arah=-urut.arah;else{urut.k=k;urut.arah=(k==='k'||k==='per'||k==='pbv'||k==='dp')?1:-1}gambar()}});
@@ -1276,14 +1276,14 @@ def sinyal_aturan(fl, ha):
     -> (sinyal, alasan)"""
     if fl == "kuat":
         if ha == "cenderung turun":
-            return SINYAL[0], "bisnis kuat; harga sedang cenderung turun, jadi cicil pelan-pelan, jangan sekaligus"
-        return SINYAL[0], "bisnis kuat (kelompok yang di uji mundur paling sering mengalahkan saham biasa)"
+            return SINYAL[0], "bisnis kuat, tetapi harganya sedang cenderung turun; dalam uji kelompok ini lebih jarang jatuh dalam, bukan pasti untung"
+        return SINYAL[0], "bisnis kuat; dalam uji kelompok ini lebih jarang jatuh dalam, bukan pasti untung"
     if fl == "lemah":
         return SINYAL[2], ("bisnis lemah: di uji mundur 1 dari 10 saham kelompok ini ambruk sekitar 80% dalam setahun; "
                            "kenaikan besarnya ada, tetapi seperti undian")
     if fl in ("baik", "netral"):
         return SINYAL[1], (f"bisnis {fl}: di uji mundur kelompok ini tidak lebih baik dari saham biasa, "
-                           "jadi belum ada alasan kuat untuk menambah atau menjual")
+                           "jadi penilaian ini tidak memberi petunjuk apa pun")
     return SINYAL[1], "data fundamental tidak cukup untuk menilai"
 
 

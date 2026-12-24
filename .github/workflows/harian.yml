@@ -83,6 +83,7 @@ jobs:
           python latihan.py || echo "Latihan gagal"
           python rapor_ramalan.py || echo "Rapor ramalan gagal"
           python buat_beranda.py
+          python label_halus.py || echo "Label halus gagal"
           mkdir -p situs && cp -r hasil/* situs/
       - name: Simpan rapor rebound dan arsip penutupan ke repo
         if: steps.segar.outputs.segar != 'tidak'
