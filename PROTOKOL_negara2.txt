@@ -1,0 +1,12 @@
+PUTARAN KE-34 (ditulis 24 Des 2026 SEBELUM data diunduh). Pengguna: "coba lebih lanjut dan mendalam". Bukti di bursa yang BELUM PERNAH dilihat: Korea, Taiwan, Hong Kong, Turki, Brasil, Polandia, Afrika Selatan. Daftar saham besar-menengah disusun dari ingatan sebelum melihat harga; yang tidak ada di Yahoo dilewati. Harga harian Yahoo 2004-2026. Bias bertahan hidup ada, jadi ukurannya lawan rata-rata daftar yang sama.
+Negara dipakai bila >=25 saham memenuhi pada bulan biasa (median). Indeks kosong diganti rata-rata sama berat (hanya untuk kalender).
+DUGAAN 1 (aturan terkunci, 20% terdekat puncak 250 hari, tiap bulan, 4 geseran): unggul kotor lawan rata-rata daftar. DIDUKUNG LAGI bila positif di >=5 dari 7 negara DAN t gabungan >=3. TIDAK DIDUKUNG bila <=3 negara positif atau t < 1. Selain itu LEMAH.
+DUGAAN 2 (dari putaran 33, arah ditentukan sebelumnya): saham di daftar selama 1-3 bulan lebih unggul daripada 4 bulan ke atas. DIDUKUNG bila selisih positif di >=5 dari 7 negara DAN t gabungan >=2.
+Bila jumlah negara yang bisa dipakai kurang dari 7: syarat menjadi >=70% negara (dibulatkan ke atas).
+Pembanding: MA200 tidak dihitung ulang (bukan dugaan putaran ini). Bersih 0,3% tiap sisi dilaporkan.
+Status aturan di Indonesia tidak berubah apa pun hasilnya.
+HASIL:
+HASIL (24 Des 2026), 646 dari 687 saham/indeks terunduh, 7 negara terpakai (Polandia memakai kalender pengganti; Afrika Selatan hanya 160 bulan):
+ D1 kotor (bersih): Korea +0,23 (-0,03), Taiwan +0,62 (+0,36), Hong Kong +0,29 (+0,04), Turki +0,11 (-0,18), Brasil +0,12 (-0,16), Polandia +0,61 (+0,33), Afrika Selatan +0,06 (-0,22). Gabungan +0,29%, t 2,0/2,0/2,2/2,5 = 2,2; positif 7 dari 7 -> LEMAH (syarat t 3).
+ D2 bulan 1-3 dikurangi 4+: +0,66/+0,68/+0,23/+0,45/+0,25/-0,02/+0,21 (rata saham-bulan), positif 6 dari 7, tetapi gabungan per bulan +0,06%, t 0,3 -> TIDAK DIDUKUNG. Dugaan putaran 33 GUGUR.
+ Bersama putaran 25: arah D1 benar di 10 dari 11 bursa luar negeri; besarnya di luar Indonesia lebih kecil, sesudah biaya rata-rata sekitar nol di 7 bursa ini.
