@@ -174,6 +174,8 @@ MATI = [("Buka anjlok ≤ −5% lalu naik", "tampak 78 / 80 / 62", "Harga pembuk
         ("Jumlah saham bertambah tanpa rights issue (private placement, waran): kalah dari pasar 60 hari", "63 / 74 / 63", "Biasa 64 / 54 / 62. Hanya kuat di satu masa."),
         ("Lonjakan ≥ 7% dipertajam agar sempat −5%, −10%, atau −15% dalam 10 hari", "0 gabungan lolos", "12 ciri diuji berpasangan. Dasarnya sudah 74 / 78 / 80 untuk −5%."),
         ("Batas gerak 20 hari", "93–97, lalu 86 pada 2026", "Batas bawah tertembus saat pasar jatuh panjang; yang dipakai hanya besok dan 5 hari."),
+        ("Buka jauh di atas atau di bawah harga kemarin, lalu kembali menutup celahnya hari itu", "17–66", "Harga buka resmi BEI. Makin besar celahnya makin jarang tertutup; tidak ada yang mencapai 80."),
+        ("Sesudah terkunci ARA, besok terkunci ARA lagi", "19 / 17 / 21", "Sesudah ARB: 29 / 30 / 34, naik menjadi 74 / 61 / 66 bila sudah 5 hari beruntun. Belum 80."),
         ("Saham bangun dari Rp50: besok sempat +2%", "65 / 53 / 71", "Jauh di atas biasa (26 / 21 / 44), tetapi belum 80 dan sulit diperjualbelikan."),
         ("Satu saham grup konglomerat melonjak, saudaranya menyusul", "setara biasa", "10 grup diuji; saudaranya tidak ikut naik di hari-hari berikutnya."),
         ("Harga pasar nego jauh di atas atau di bawah harga pasar", "setara biasa", "Tidak memberi petunjuk arah."),
@@ -207,7 +209,7 @@ def kotak_gerak(x, w, papan):
     return (f'<div class="kotak" id="gerak"><h3>Batas gerak harga</h3><p>Dari harga tutup {rp(c)} ({t}):</p>'
             f'<p><b>Hari bursa berikutnya:</b> 95 dari 100 kali harga tertinggi tidak melewati <b class="pos">{rp(a1)}</b> ({pc(a1 / c - 1, 0)}), dan 95 dari 100 kali harga terendah tidak lebih rendah dari <b class="neg">{rp(b1)}</b> ({pc(b1 / c - 1, 0)}).<br>'
             f'<b>5 hari bursa ke depan:</b> tidak melewati {rp(a5)} ({pc(a5 / c - 1, 0)}), tidak lebih rendah dari {rp(b5)} ({pc(b5 / c - 1, 0)}).</p>'
-            '<p class="redup">Ini batas jauhnya gerak, bukan ramalan arah dan bukan target harga. Order jual di atas batas atas atau order beli di bawah batas bawah jarang kena besok. Di uji 2022–2026 ketepatannya per tahun 94–96 untuk besok dan 92–97 untuk 5 hari, tetapi saat pasar jatuh serentak batas bawah lebih sering tertembus: terburuk 84 (besok) dan 75 (5 hari). '
+            '<p class="redup">Ini batas jauhnya gerak, bukan ramalan arah dan bukan target harga. Order jual di atas batas atas atau order beli di bawah batas bawah jarang kena besok. Di uji 2022–2026 ketepatannya per tahun 94–96 untuk besok dan 92–97 untuk 5 hari, tetapi saat pasar jatuh serentak batas bawah lebih sering tertembus: pada bulan terburuk 88 (besok) dan 79 (5 hari). '
             'Pembagian dividen, rights issue, atau pemecahan saham mengubah harga di luar hitungan ini. <a href="../pembanding.html">Rapor</a></p></div>')
 
 
@@ -356,6 +358,13 @@ def halaman(cache, BG=None):
         kini = sorted(Q[k]["kini"], key=lambda x: -abs(x[1])); cip = "".join(f'<span class="cip2">{e(x[0]) if x[0] == "IHSG" else tautan(x[0])} {pc(x[1], 0)}</span>' for x in kini[:12]) + (f' <span class="redup">+{len(kini) - 12} lagi</span>' if len(kini) > 12 else "")
         o.append(f'<tr><td class="ki"><b class="{dict(naik="pos", turun="neg").get(arah, "")}">{e(nm)}</b><br><span style="color:{W[status]};font-size:12px">{status}</span>' + (f'<div>Hari ini: {cip}</div>' if kini else "") + f'</td><td class="ki">{arti}</td><td data-l="Uji">{uji}</td><td data-l="Biasa">{biasa}</td><td data-l="60 hari">{skor(A)}</td><td data-l="Sejak dikunci">{skor(B)}</td></tr>')
     o.append('</table></div><p class="redup">Tiga angka = 2015–2019 / 2020–2022 / 2023–2026. Pola 20 atau 60 hari baru dinilai sesudah genap waktunya. Ramalan dari pasar AS punya rapor sendiri di <a href="pagi.html">ramalan pagi</a>. Saham papan pemantauan khusus tidak ikut di pola batas atas/bawah.</p><p><b>Cek antrean untuk ARA dan ARB.</b> Pola ini kuat bila antrean lawannya kosong: tidak ada penjual (ARA) atau tidak ada pembeli (ARB). Data Yahoo tidak memuat antrean, jadi rapor 60 hari di atas lebih rendah. Dicocokkan dengan data BEI 15 Agustus–21 Desember 2026: ARB dengan antrean beli kosong 95%, yang masih ada pembeli 75%; ARA dengan antrean jual kosong 95%.</p></div>')
+    try:
+        ti, ci, bi = BGR.batas_ihsg(cache); an = lambda v: f"{v:,.0f}".replace(",", ".")
+        o.append(f'<div class="kotak" id="ihsg"><h3>Batas gerak IHSG</h3><p>Dari penutupan {an(ci)} ({ti}):<br><b>Hari bursa berikutnya:</b> 95 dari 100 kali tidak melewati <b class="pos">{an(bi[1][0])}</b> ({pc(bi[1][0] / ci - 1)}), dan 95 dari 100 kali tidak lebih rendah dari <b class="neg">{an(bi[1][1])}</b> ({pc(bi[1][1] / ci - 1)}).<br>'
+                 f'<b>5 hari bursa ke depan:</b> tidak melewati {an(bi[5][0])} ({pc(bi[5][0] / ci - 1)}), tidak lebih rendah dari {an(bi[5][1])} ({pc(bi[5][1] / ci - 1)}).</p>'
+                 '<p class="redup">Bukan ramalan arah. Di uji 2016–2019 / 2020–2022 / 2023–2026 batas atas tepat 96 / 96 / 96 dan batas bawah 96 / 95 / 95 dari 100 untuk besok; 5 hari 96 / 95 / 95 dan 95 / 94 / 93. Pada tahun pasar jatuh batas bawah 5 hari lebih sering tertembus (88 pada 2020, 85 pada 2026).</p></div>')
+    except Exception as ex:
+        print("Batas IHSG gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
              'Harga rata-rata = nilai transaksi dibagi volume. Yahoo tidak punya nilai transaksi, jadi pola ini tidak bisa dirapor otomatis.</p></div>')
     o.append('<div class="kotak"><h3>Tampak akurat, tetapi gugur</h3><div class="gulir"><table class="at"><tr><th class="ki">Pola</th><th>Tepat (%)</th><th class="ki">Mengapa gugur</th></tr>' + "".join(f'<tr><td class="ki">{a}</td><td data-l="Tepat">{b}</td><td class="ki">{c}</td></tr>' for a, b, c in MATI) + '</table></div></div>')

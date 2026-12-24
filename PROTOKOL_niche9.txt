@@ -1,0 +1,11 @@
+PENCARIAN PUTARAN KESEMBILAN (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut".
+AL. BATAS GERAK TAHAN KRISIS: varian gejolak: DASAR (20h 0,6 + 60h 0,4); CEPAT (5h 0,3 + 20h 0,4 + 60h 0,3); PASAR25 / PASAR50 = DASAR x (gejolak IHSG 5h / 60h)^0,25 atau ^0,5; CEPAT+PASAR25. q seperti putaran 8.
+    Dipilih di 2021-23 (jumlah |tepat-95| semua bulan, sisi bawah+atas, 1 dan 5 hari), dibuktikan 2024-26: MENGGANTI dasar hanya bila bulan terburuk DAN rata-rata simpangan bulanan membaik di 1 dan 5 hari, lebar batas tidak lebih dari +5%.
+AM. BATAS IHSG 1/5/20 hari: cara yang sama, q dari 5 tahun sebelumnya (satu deret), Yahoo 2011-2026. LOLOS bila tepat 95 +-2 di 2016-19, 2020-22, 2023-26.
+AN. CELAH PEMBUKAAN (harga buka resmi BEI): buka lebih tinggi/rendah dari tutup kemarin sebesar 0,25-0,5 / 0,5-1 / 1-2 / >=2 kali gejolak harian: hari itu harga kembali menyentuh tutup kemarin? dan tutup searah celah? LOLOS >=80% dan >=10 poin di atas pembanding (hari lain saham sama, jarak yang sama ke arah yang sama diukur dari harga buka, celah <0,25), tiga masa, n >=100.
+AO. LAMA ARA/ARB: sesudah terkunci hari ke-1,2,3,4,5+: peluang besok terkunci lagi, besok tutup searah. LOLOS >=80%, tiga masa, n >=30; selebihnya dilaporkan sebagai tabel frekuensi.
+HASIL (24 Des 2026)
+ AL: terpilih di 2021-23 = CEPAT+PASAR25 (jumlah simpangan 4,48; dasar 4,67). Bukti 2024-26 (rata-rata sisi atas+bawah): besok simpangan 1,69 -> 1,48, bulan terburuk 85 -> 88; 5 hari 2,80 -> 2,60, terburuk 75 -> 79; lebar sama atau lebih sempit. MENGGANTIKAN dasar di batas_gerak.py (sebelum terbit, rapor hidup masih kosong). Sisi atas sendiri sedikit memburuk (0,92 -> 1,11; 1,71 -> 2,01).
+ AM IHSG: besok atas 96/96/96, bawah 96/95/95; 5 hari atas 96/95/95, bawah 95/94/93: LOLOS, dipasang. 20 hari bawah 96/91/89: gugur.
+ AN CELAH: tertutup 17-66%: gugur. Tutup di sisi celah 1-2 gejolak: naik 88/87/80 (n 48/61/490), turun 63/84/90 (60/67/839): n kurang dan tidak konsisten.
+ AO: besok ARA lagi 19/17/21, ARB lagi 29/30/34; ARB hari ke-5+ 74/61/66: tidak ada yang 80: gugur, dicatat.
