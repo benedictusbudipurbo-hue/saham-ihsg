@@ -485,6 +485,17 @@ def bagian_kokoh():
             + '<p>Itu untuk seluruh masa 6–8 tahun. Dalam jendela 12 bulan, 20 saham mengalahkan IHSG pada 64 / 55 / 74 dari 100.</p><p class="redup">Saham yang dihapus dari bursa tidak termasuk di masa lama. Bukan saran.</p></div>')
 
 
+def bagian_negara():
+    """aturan terkunci dekat puncak di bursa negara lain (PROTOKOL_negara.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="negara"><h3>Apakah "dekat puncak setahun" bekerja di negara lain?</h3><p>Aturan yang sama persis dipakai di bursa yang belum pernah dilihat saat menyusunnya. Keunggulan per bulan atas rata-rata saham di daftar negara itu, 2005–2026, <b>sebelum biaya</b>:</p>'
+            + tb(("Negara", "Seluruh masa", "Pasar biasa", "Pasar tegang", "Mendukung?"), (("Malaysia (107 saham)", "+0,80%", "+0,96%", "+0,36%", "ya"), ("Thailand (108)", "+0,61%", "+0,89%", "0,00%", "ya"), ("Singapura (94)", "+0,33%", "+0,43%", "+0,10%", "ya"), ("India (112, sejak 2008)", "−0,07%", "+0,19%", "−0,98%", "tidak"), ("<b>Rata-rata 4 negara</b>", "+0,45%", "", "", "t 3,7")))
+            + '<p><b>Didukung luar negeri:</b> 3 dari 4 negara mendukung dan kekuatan statistiknya 3,7 (syarat 3). Di keempat negara, aturan ini lebih baik saat pasar biasa daripada saat tegang, sama seperti di Indonesia.</p>'
+            '<p><b>Aturan pembanding MA200 malah lebih kuat di luar negeri:</b> +0,73% per bulan, mendukung di 4 dari 4 negara, t 5,8. Di Indonesia ia gagal mengalahkan skor pada 2013–2018, jadi statusnya tidak berubah.</p>'
+            '<p><b>Batas bukti ini:</b></p><ul style="margin:4px 0 8px 18px;padding:0"><li>Keunggulannya kecil. Biaya jual-beli bisa menghabiskan sekitar separuhnya.</li><li>Daftarnya saham besar dan menengah yang masih ada sekarang; saham yang sudah hilang tidak ikut.</li><li>Filipina tidak bisa diuji karena Yahoo tidak punya datanya.</li></ul>'
+            '<p class="redup">Status di Indonesia tetap pembanding; bukti ini menambah keyakinan, bukan membuktikan. Bukan saran.</p></div>')
+
+
 def bagian_anomali():
     """apakah uji gagal karena masa anomali (PROTOKOL_anomali.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -590,7 +601,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_negara()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '

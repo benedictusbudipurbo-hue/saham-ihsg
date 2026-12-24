@@ -1,0 +1,17 @@
+PUTARAN KE-25 (ditulis 24 Des 2026 SEBELUM data diunduh). Pengguna: "coba lebih lanjut". Bukti luar negeri untuk aturan yang DIKUNCI putaran 23, TANPA diubah: 20% saham yang tutupnya paling dekat puncak tutup 250 hari, disusun tiap bulan, 4 geseran 0/5/10/15 hari, masuk tutup besok.
+Bursa: Thailand, Filipina, Malaysia, Singapura, India. Daftar saham besar-menengah disusun dari ingatan SEBELUM melihat harga; yang tidak ada di Yahoo dilewati. Harga harian Yahoo 2004-2026, mata uang setempat.
+Masa: 2005-2015 dan 2016-2026. Syarat hari: >=20 saham dengan >=250 hari data dan diperdagangkan hari itu.
+KETERBATASAN: daftar berisi saham yang masih ada sekarang (bias bertahan hidup), jadi lawan indeks TIDAK dipakai sebagai bukti. Ukuran utama: lawan rata-rata saham di daftar yang sama, tanpa biaya, dan lawan 200 kelompok acak dari daftar yang sama. Pasar tegang dihitung dari indeks negara itu dengan arti yang dikunci.
+PA. PER NEGARA: selisih per bulan lawan daftar, t (rata-rata 4 geseran), % acak yang dikalahkan, biasa dan tegang terpisah.
+    MENDUKUNG (negara) bila selisih positif di kedua masa dan mengalahkan >=95% acak seluruh masa.
+PB. GABUNGAN: rata-rata selisih kelima negara tiap bulan, t rata-rata 4 geseran.
+    DIDUKUNG LUAR NEGERI bila >=3 dari 5 negara mendukung dan t gabungan >=3. TIDAK DIDUKUNG bila <=1 negara mendukung. Selain itu: LEMAH.
+PC. PEMBANDING: aturan MA200 (harga/MA200 tertinggi) dan kebalikannya (20% terjauh dari puncak) dihitung sama.
+Hasil ini tidak mengubah status menjadi terbukti; hanya menambah atau mengurangi keyakinan.
+PERUBAHAN SESUDAH UNDUH, SEBELUM MENGHITUNG HASIL: Yahoo tidak punya satu pun saham Filipina -> dikeluarkan, tinggal 4 negara; syarat menjadi >=3 dari 4 negara mendukung (tetap t gabungan >=3), TIDAK DIDUKUNG tetap <=1. Indeks harian Thailand kosong -> diganti rata-rata sama berat daftar Thailand (kalender dan arti tegang).
+HASIL:
+HASIL (24 Des 2026), selisih per bulan lawan daftar, sebelum biaya:
+ PA DEKAT PUNCAK: Thailand +0,61 (t 3,2; +0,85/+0,37; biasa +0,89 tegang 0,00) MENDUKUNG; Malaysia +0,80 (t 4,8; +0,72/+0,89; +0,96/+0,36) MENDUKUNG; Singapura +0,33 (t 2,0; +0,20/+0,46; +0,43/+0,10) MENDUKUNG; India -0,07 (t -0,4; -0,16/0,00; +0,19/-0,98) TIDAK.
+ PB: +0,45%/bulan, t 3,6/4,0/3,9/3,1 -> DIDUKUNG LUAR NEGERI (3 dari 4 negara, t 3,7).
+ PC: MA200 +0,82/+1,13/+0,62/+0,21, 4 dari 4, t 5,8. Terjauh dari puncak -0,33, t -2,2; saat tegang justru positif di 4 negara (+0,37/+0,34/+0,08/+1,19).
+ Pasar biasa lebih baik daripada tegang di 4 dari 4 negara. Status Indonesia tidak berubah (PEMBANDING, dikunci).
