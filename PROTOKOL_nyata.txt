@@ -1,0 +1,18 @@
+PUTARAN KE-23 (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut". Aturan terkunci TIDAK diubah. Portofolio bulanan 20% skor teratas, 4 geseran 0/5/10/15 hari, dua versi: tidak pernah keluar, dan tunai saat tegang.
+NA. BIAYA NYATA (data BEI Mar 2021-2026, termasuk saham hapus): beli di harga jual terbaik (offer) dan jual di harga beli terbaik (bid) penutupan, ditambah komisi 0,15% beli dan 0,25% jual (termasuk pajak 0,1%). Tidak ada offer (terkunci ARA) = tidak bisa dibeli, dilewati. Tidak ada bid (terkunci ARB) = dianggap terjual 10% lebih murah. Pembanding: biaya tetap 0,3% tiap sisi, dan IHSG.
+    BERTAHAN bila dengan biaya nyata skor tanpa keluar tetap di atas IHSG di 4 dari 4 geseran dan di atas saham likuid acak dengan biaya nyata (200 kali) >=95%. Dilaporkan juga: selisih bid-offer rata-rata menurut harga saham, dan versi hanya saham >= Rp200.
+NB. LEBIH SEDERHANA? Tanpa keluar, biaya tetap 0,3%, Nov 2004-2011 dan 2019-2026: skor 13 ciri dibanding (a) tiap ciri sendiri dengan arah tanda bobotnya, (b) skor tanpa satu keluarga (tren jangka pendek r1 r5 posisi volx / tren r20 r60 mom12 ma50 ma200 / jarak puncak dd52 / gejolak vol60 / ukuran nilai harga), (c) 13 ciri sama berat, (d) 300 bobot acak dengan TANDA benar.
+    ATURAN SEDERHANA layak dicatat bila satu ciri mengalahkan skor di >=6 dari 8 percobaan. Skor dianggap TIDAK bergantung bobot halus bila (c) dan median (d) >=80% hasil log skor di kedua masa.
+NC. KETERGANTUNGAN BULAN: hasil lawan IHSG tanpa 3 dan 5 bulan selisih terbaik; % bulan menang. RAPUH bila tanpa 5 bulan terbaik (dari ±95) hasil di bawah IHSG.
+HASIL:
+ Hasil pertama NB: beberapa ciri tunggal mengalahkan skor (ma200 8 dari 8; dd52 7; r60 7; ma50 7).
+ND. PENJATUHAN ATURAN SEDERHANA (ditulis sebelum dihitung; dipilih sesudah melihat NB, jadi status tertinggi CALON). Dua aturan saja: MA200 = 20% saham dengan harga/MA200 tertinggi; PUNCAK = 20% terdekat dengan puncak setahun. Diuji di:
+    (1) 2012-2018, yang tidak dilihat di NB (dan masa belajar skor, jadi skor diuntungkan); (2) biaya nyata BEI 2021-26 termasuk saham hapus; (3) tanpa 5 bulan terbaik; (4) hanya harga >= Rp200; (5) saham acak dari yang likuid (200 kali).
+    CALON bila di (1) dan (2) mengalahkan IHSG 4 dari 4 dan mengalahkan skor >=3 dari 4. Bila hanya mengalahkan IHSG: PEMBANDING.
+HASIL (24 Des 2026), rata-rata 4 geseran, tanpa keluar:
+ NA BERTAHAN: skor biaya tetap +93, biaya nyata +48 (menang 4/4, IHSG -16), tunai saat tegang +85; mengalahkan 100% acak (tengah -57). Harga >=200: +44. Selisih bid-offer tengah <Rp100 1,4%, 100-499 0,7%, 500-1999 0,6%, >=2000 0,4%.
+ NB: skor +449 / +107. dd52 +537/+265 (kalahkan skor 7 dari 8), ma200 +732/+240 (8), r60 +1082/+109 (7), ma50 +819/+112 (7), keluarga tren +894/+190 (8), tanpa ukuran +798/+223 (7). Ukuran (nilai, harga) merugikan. Sama berat log 98% / 80% dari skor; bobot acak tengah 100% / 63%: syarat bobot halus tidak terpenuhi di 2019-26.
+ NC: tanpa 5 bulan terbaik skor di bawah IHSG di 4 dari 4 (2004-11) dan 1 dari 4 (2019-26): RAPUH di masa lama.
+ ND PUNCAK LOLOS = CALON: 2013-18 +78 (menang 4/4, kalahkan skor 3/4); biaya nyata BEI 2021-26 +124 (4/4, 4/4); acak 100%. Seluruhnya vs IHSG 15 dari 16, vs skor 14 dari 16 (BEI tumpang tindih dengan 2019-26). Harga >=200 tetap (+66, +112). Tanpa 5 bulan terbaik: kalah dari IHSG di 6 dari 8 percobaan 2004-18, menang 8 dari 8 di 2019-26/BEI.
+ ND MA200 = PEMBANDING: 2013-18 kalahkan skor hanya 2/4.
+ DIKUNCI 24 Des 2026: skor_baru.dekat_puncak(), arsip_skor kunci "puncak", dinilai 20 hari bursa lawan likuid dan IHSG.

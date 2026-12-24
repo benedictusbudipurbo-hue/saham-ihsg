@@ -176,6 +176,24 @@ def pasar_biasa(H):
     return "".join(o), {"tegang": tg, "atas": [z["k"] for z in xs]}
 
 
+def dekat_puncak(H):
+    """Aturan dekat puncak setahun (CALON, DIKUNCI 24 Des 2026, PROTOKOL_nyata.txt ND): 20% saham likuid dengan harga tutup / puncak tutup 250 hari tertinggi.
+    -> (halaman, daftar untuk arsip). Nilai nyata 20 hari bursa hanya untuk hari sejak dikunci."""
+    I = [x for x in json.load(open(max(glob.glob(os.path.join(FOLDER, "cache", "20*", "IHSG_15th.json"))))) if x.get("c")]; c = [x["c"] for x in I]; ix = {x["t"]: i for i, x in enumerate(I)}
+    j = CIRI.index("dd52"); akhir = max(H); atas = lambda t: sorted(H[t], key=lambda z: (-z["r"][j], z["k"]))[:len(H[t]) // 5]; A, B = [], []
+    for t in H:
+        if t >= "2026-12-24" and t in ix and ix[t] + 20 < len(c):
+            y = [z["y"][20] for z in H[t] if z["y"][20] is not None]; a = [z["y"][20] for z in atas(t) if z["y"][20] is not None]
+            if len(y) >= 50 and a:
+                A.append(sum(a) / len(a) - sum(y) / len(y)); B.append(sum(a) / len(a) - c[ix[t] + 20] / c[ix[t]] + 1)
+    pk = lambda x: f"{100 * x:+.1f}".replace(".", ",").replace("-", "−"); xs = atas(akhir)
+    ny = f"rata-rata {pk(sum(A) / len(A))}% terhadap saham likuid lain dan {pk(sum(B) / len(B))}% terhadap IHSG dalam 20 hari bursa, dari {len(A)} hari" if A else "belum ada yang genap 20 hari bursa"
+    return ('<div class="kotak" id="puncak"><h3>Dekat puncak setahun (calon pola naik)</h3><p><b>Aturan:</b> tiap bulan pegang 20% saham likuid yang harganya paling dekat dengan puncak tutup setahun. Hanya satu angka, tanpa rumus gabungan. '
+            'Dalam uji sesudah biaya ia mengalahkan IHSG pada 15 dari 16 percobaan sejak 2004 dan mengalahkan skor 13 ciri pada 14 dari 16 (<a href="pembanding.html#nyata">hasil dan kelemahannya</a>).</p>'
+            f'<p><b>Rapor nyata sejak dikunci 24 Des 2026:</b> {ny}.</p><details><summary>{len(xs)} saham yang memenuhi pada {akhir}</summary><p>' + ", ".join(f'<a href="emiten/{e(z["k"])}.html">{e(z["k"])}</a>' for z in xs) + '</p></details>'
+            '<p class="redup">Belum terbukti: aturan ini dipilih sesudah melihat hasil uji. Keunggulannya milik kelompok besar selama bertahun-tahun, bukan tiap saham; dalam uji nilainya pernah turun lebih dari 30%. Bukan saran beli.</p></div>'), [z["k"] for z in xs]
+
+
 def main():
     H = hitung(); lbl = tulis_label(H); ts = sorted(H); akhir = ts[-1]; W = json.load(open(os.path.join(FOLDER, "bobot_skor.json")))
     pc = lambda x: f"{100 * x:.0f}%"; pk = lambda x, d=1: f"{x:.{d}f}".replace(".", ",")
@@ -186,12 +204,16 @@ def main():
         hal_b, ars_b = pasar_biasa(H)
     except Exception as x:
         hal_b, ars_b = "", None; print("Pasar biasa gagal:", x)
+    try:
+        hal_p, ars_p = dekat_puncak(H); hal_b += hal_p
+    except Exception as x:
+        ars_p = None; print("Dekat puncak gagal:", x)
     # arsip dikunci
     f = os.path.join(FOLDER, "arsip_skor") if os.environ.get("GITHUB_ACTIONS") else os.path.join(HASIL, "arsip_skor_lokal")
     os.makedirs(f, exist_ok=True); p = os.path.join(f, akhir + ".json")
     if not os.path.exists(p):
         json.dump({"t": akhir, "dibuat": datetime.now().isoformat(timespec="minutes"),
-                   "label": lbl["l"], "biasa": ars_b}, open(p, "w"), indent=0)
+                   "label": lbl["l"], "biasa": ars_b, "puncak": ars_p}, open(p, "w"), indent=0)
     o = ["""<style>.sb{border-collapse:collapse;width:100%}.sb td,.sb th{padding:6px 8px;border-bottom:1px solid #30363d;text-align:right;font-size:13px}.sb .ki{text-align:left}
 .gulir{overflow-x:auto}.redup{color:#8b949e}.kotak{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;margin:14px 0}.kotak h3{margin:0 0 6px;font-size:18px}</style>""",
          '<nav><a href="index.html">&#8962; beranda</a> · <a href="rapor.html">rapor ramalan</a> · <a href="petunjuk.html">cara pakai</a></nav>',
