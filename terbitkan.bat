@@ -4,6 +4,7 @@ setlocal
 cd /d "%~dp0"
 rem data yang dihitung ulang di laptop: versi awan yang dipakai
 git checkout -- arsip_kuartal rebound_riwayat.csv riwayat.csv skenario_riwayat.csv >nul 2>&1
+git checkout -- pagi.json >nul 2>&1
 set N=0
 :ulang
 set /a N+=1

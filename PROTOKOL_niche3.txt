@@ -1,0 +1,27 @@
+PENCARIAN PUTARAN KETIGA (ditulis 24 Des 2026 SEBELUM hasil). Pengguna: "cari lagi". Masa: CARI 2015-2019, SARING 2020-2022, UJI 2023-21 Des 2026 (sudah pernah dilihat untuk pola lain; penentu akhir = rapor nyata).
+N. SEMALAM DI LUAR NEGERI. Sinyal = perubahan dari penutupan AS terakhir sebelum hari bursa BEI sebelumnya sampai penutupan AS terakhir sebelum hari T (sudah diketahui sebelum BEI buka).
+   Seri: SPY, EIDO, EEM, TLK (ADR Telkom), FCX, GDX, VALE, BTU, XLE, USO, dolar. Sasaran: (1) RAMALAN: tutup T vs tutup T-1; (2) SETELAH BUKA: tutup T vs buka T. Untuk IHSG dan saham likuid pasangannya.
+   Pasangan saham ditentukan sebelumnya: TLKM-TLK, bank besar & ASII-EIDO, ANTM MDKA BRMS PSAB-GDX, INCO-VALE, AMMN MDKA-FCX, ADRO PTBA ITMG BUMI HRUM INDY-BTU, MEDC ENRG ELSA PGAS-XLE/USO; IHSG-semua.
+   Ambang sinyal: 1x, 1,5x, 2x, 3x gejolak 60 hari. TERBUKTI RAMALAN: tepat >=70% (tidak termasuk hari diam) di ketiga masa, n >=30. TERBUKTI DIPAKAI: dari buka, tepat >=60%, rata-rata bersih (biaya 0,4%) >0 di ketiga masa.
+M. HARGA PEMBUKAAN. Sinyal = lompatan buka T vs tutup T-1 (6 golongan: <=-5, -5..-2, -2..-0,5, 0,5..2, 2..5, >=5%) x keadaan kemarin (turun >=7%, turun 3-7, biasa, naik 3-7, naik >=7) x volume kemarin (<2x, >=2x). Beli/hindari di buka, dinilai di tutup hari itu.
+   NAIK: tutup > buka + 1 fraksi + 0,4%: tepat >=60%, selisih >=10 vs saham segejolak tanggal sama, rata bersih >0. TURUN: tutup < buka -0,4%: tepat >=65%, selisih >=10. Ketiga masa, n >=60/25/30. Kebetulan: lompatan diacak antar saham di tanggal sama (5 kali).
+O. UMUR IPO. Tanggal pencatatan dari daftar emiten (IPO 2013-2026). Beli di buka hari ke-2/21/61/121/161/181/251, pegang 20 dan 60 hari, vs rata-rata saham lain tanggal sama. TERBUKTI: arah sama di ketiga masa, tepat >=65%, selisih >=10, n >=30.
+P. SAHAM BEREDAR BERTAMBAH >=5% (data BEI 2020-2026; pemecahan saham dibuang: kapitalisasi harus ikut naik). Dari buka hari berikutnya 5/20/60 hari. Masa 2020-22 / 2023-26. Syarat sama dengan O.
+HASIL N (24 Des): 359 aturan, 11 lolos RAMALAN (semua TURUN energi/nikel/IHSG: ELSA, MEDC, INCO, ANTM, IHSG-SPY), 2 lolos DIPAKAI (ELSA-XLE turun). O dan P: 0 lolos.
+Q. RAMALAN PAGI GABUNGAN (ditulis SESUDAH N, SEBELUM hasil Q). Tiap saham transaksi tengah 60 hari >=Rp10 M, plus IHSG. Regresi ridge (lambda 30) berjalan: 10 perubahan semalam (SPY EIDO EEM TLK FCX GDX VALE BTU XLE USO, dibagi gejolak 60 hari) + gerak saham kemarin;
+   sasaran = tutup T vs tutup T-1 dibagi gejolak saham 60 hari (dipotong +-4). Dilatih 750 hari sebelumnya, diperbarui tiap 60 hari; tidak ada data masa depan. Keyakinan = |ramalan|.
+   Ambang keyakinan dipilih di 2016-2019 saja (terkecil dari 0,2/0,3/0,4/0,5/0,6/0,8/1,0 yang tepat >=75% dengan n >=100, terpisah NAIK dan TURUN), lalu dipakai apa adanya di 2020-2022 dan 2023-2026.
+   TERBUKTI RAMALAN: tepat >=70% di kedua masa itu, n >=100, dan >=30 tanggal berbeda. Hari diam (tutup sama) dihitung SALAH pada angka ketat dan dibuang pada angka biasa; keduanya dilaporkan. Juga dilaporkan hasil dari harga buka (yang bisa dipakai).
+   Kebetulan: seri global digeser 250 hari.
+HASIL Q: tidak lolos. NAIK (>=0,8): 82 -> 61 / 62%. TURUN: tak ada ambang >=75% di 2016-19 (paling stabil >=0,5: 72/70/72%). IHSG NAIK (>=0,4): 75 -> 65 / 71%. Dari harga buka tidak ada untung: pembukaan sudah menyerapnya.
+R. SAHAM PEKA (ditulis SEBELUM hasil R). Saham dipilih di 2016-2019: ramalan |p| >=0,4 searah, tepat >=70% dengan n >=30 (NAIK dan TURUN terpisah). Lalu seluruh kelompok terpilih diuji di 2020-22 dan 2023-26 dengan ambang yang sama.
+   TERBUKTI RAMALAN: kelompok tepat >=75% di kedua masa, n >=100, >=40 tanggal. Pembanding: saham yang TIDAK terpilih.
+HASIL R: NAIK 72 -> 57/61%, TURUN 75 -> 69/73%: tidak lolos (syarat 75). Per saham yang tetap >=73% di ketiga masa: ELSA (77/86/73) dan INCO (76/80/78), ramalan TURUN saja.
+HASIL M: 2 NAIK + 3 TURUN lolos (acak 0+0). WAJIB diperiksa dengan harga buka resmi BEI (Yahoo pernah salah): pola harus muncul lagi di data BEI dengan syarat yang sama; bila tidak, gugur.
+PERIKSA M: GUGUR. 5.117 dari 7.255 "buka anjlok" Yahoo berada di luar rentang terendah-tertinggi resmi BEI. Dengan harga BEI: 38% naik, bersih -0,11%.
+AKIBAT: aturan lonjakan (acuan = harga buka besok) diperiksa ulang: (1) Yahoo hanya bila buka di dalam rentang terendah-tertinggi Yahoo DAN BEI (2020+); (2) seluruhnya data BEI. Bila akurasi 10 hari turun >3 poin, angka di situs WAJIB dibetulkan.
+KEBETULAN N: 5 geseran (20/77/130/190/251 hari): 0 lolos dari +-360, data asli 11. ATURAN DIKUNCI 24 Des 2026 (pagi.py): ELSA-XLE, MEDC-XLE, INCO-FCX, ANTM-FCX turun bila <= -1,5 gejolak; IHSG-SPY turun bila <= -2.
+ CALON NAIK (tepat >=70 di tiga masa tetapi n < 30): IHSG-FCX >= +2 (82/75/71, n 40/28/24), PSAB-GDX >= +2 (73/75/79, n 26/24/28).
+PERIKSA LONJAKAN: LULUS. Harga buka sah: 92/94/96% di tiga masa; data resmi BEI 864 kejadian: 96% dalam 10 hari, 88% besoknya.
+KEPUTUSAN 24 Des: 5 aturan TURUN + 2 calon NAIK dipasang di pagi.html dengan rapor sejak 24 Des 2026. Catatan jujur: setahun sebelum dikunci ELSA 69%, IHSG-FCX naik 63%, PSAB naik 43%.
+ ANTM/INCO berbagi sinyal FCX dan ELSA/MEDC berbagi XLE: bukan 5 bukti yang berdiri sendiri. Ambang -1,0 dan seri USO yang juga lolos tidak dipasang karena kembar.

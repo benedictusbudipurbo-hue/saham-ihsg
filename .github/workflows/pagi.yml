@@ -1,0 +1,33 @@
+# Ramalan pagi (pagi.py): sesudah bursa AS tutup (03:00-04:00 WIB), sebelum BEI buka 09:00 WIB. Hanya menulis pagi.json ke repo; pagi.html membacanya langsung, situs tidak diterbitkan ulang.
+name: Ramalan Pagi
+on:
+  schedule:
+    - cron: "25 21 * * 1-5"       # 04:25 WIB Selasa-Sabtu (Sabtu = untuk Senin). Dibuat awal karena jadwal GitHub sering terlambat berjam-jam
+    - cron: "10 23 * * 1-5"       # 06:10 WIB, cadangan
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pagi
+  cancel-in-progress: false
+jobs:
+  pagi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Jakarta
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python pagi.py
+      - name: Simpan ke repo
+        run: |
+          git config user.name "analisa-harian"
+          git config user.email "actions@users.noreply.github.com"
+          git add pagi.json
+          git diff --cached --quiet && exit 0
+          git commit -m "ramalan pagi $(date +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 10; done; exit 1
