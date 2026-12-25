@@ -1,0 +1,40 @@
+PUTARAN KE-66 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan dalami".
+Pertanyaan: JENIS saham apa yang lebih baik di bursa tanpa short, dilihat dari dividen dan ramai-sepinya, dan adakah perpaduan yang lebih akurat? Belum pernah diuji di luar negeri; di Indonesia hanya saham besar berdividen (putaran 36), dan itu kalah dari dekat puncak.
+Data, bursa, tanggal, dan cara menghitung sama dengan PROTOKOL_dividen_ubah.txt (enam bursa tanpa short menentukan; 11 bursa lain tambahan; dividen ikut dihitung; dikurangi rata-rata semua saham bursa; kelompok >= 5 saham).
+Hasil dividen = dividen 330 hari s.d. ex terakhir (ex paling lama 400 hari lalu) / harga hari keputusan.
+ HASIL: 20% saham dengan hasil dividen terbesar.
+ RAJIN: ada dividen di SETIAP satu dari lima jendela 365 hari terakhir (harga sudah ada >= 5 tahun).
+ SEPI: 20% saham dengan nilai transaksi tengah 60 hari terkecil (yang masih > 0).
+ PADUAN: 40% hasil dividen terbesar DAN 40% terdekat ke puncak setahun.
+ MANTAP: RAJIN dan separuh yang paling tenang (gejolak harian 250 hari).
+Arah yang diharapkan: semuanya +.
+LOLOS CARI: t gabungan >= 2,6, >= 5 dari 6 bursa +, dan + di s.d. 2015 maupun sejak 2016. Hanya yang lolos dibuka di Indonesia SEKALI, syarat sama dengan putaran 65.
+PADUAN juga harus mengalahkan dekat puncak saja (20% terdekat) di >= 4 dari 6 bursa untuk disebut lebih baik; kalau tidak, ia versi lain dari dekat puncak.
+Dilaporkan untuk semua kelompok, tidak menentukan: tahan 12 bulan -> % untung, % rugi >= 30%, hasil tengah, dibanding semua saham.
+Uji tekan: T1 lawan saham dengan jarak ke puncak setara; T2 lawan gejolak setara (lima kelompok). Pemeriksa alat: kelompok ditukar acak antar saham mendekati nol. SEPI tidak bisa dibeli dengan wajar (harga basi, jarak lebar); bila lolos tetap diuji biaya.
+HASIL (25 Des 2026), %/bulan terhadap rata-rata bursa | enam bursa tanpa short | 11 bursa lain:
+ HASIL +0,03 t 0,3 4/6 | +0,17 t 2,9 8/11. RAJIN -0,08 1/5 | -0,08 0/11. SEPI +0,36 t 3,0 5/6 (+0,49 / +0,23) = LOLOS CARI | +0,34 t 5,2 11/11.
+ PADUAN +0,11 t 0,7 4/6 | +0,27 t 3,3 11/11, tetapi lawan jarak ke puncak setara -0,05 | +0,01 = versi lain dari dekat puncak. MANTAP -0,05 1/5 | -0,19 1/11.
+ INDONESIA (hanya SEPI, likuid >= Rp1 M/hari): +0,92 t 3,1; masa +1,26/+0,21/+1,13, BEI +1,01 = LOLOS (CALON). T1 +0,87, T2 +0,84. T3 bersih +0,37.
+ Tahan 12 bulan: SEPI untung 45% rugi>=30 21% tengah -3,8 lawan semua saham 45/22/-4,2 = TIDAK lebih akurat; keunggulannya di rata-rata, bukan di kebanyakan saham.
+UJI TEKAN SEPI (ditulis SEBELUM hasilnya, hanya boleh menurunkan; tetap CALON bila S1-S4 semua lolos, selain itu PEMBANDING):
+ S1 biaya nyata BEI 2021-26 (beli di harga jual, jual di harga beli, 0,15%/0,25%): bersih > 0 di 4/4 geseran dan t >= 2.
+ S2 tanpa 20 saham penyumbang terbesar: masih + di >= 3 dari 4 masa.
+ S3 likuid >= Rp3 M dan >= Rp10 M per hari (20% tersepi di dalamnya): keduanya + di >= 3 dari 4 masa.
+ S4 baru dibeli 5 hari bursa sesudah tanda (harga basi): masih + di >= 3 dari 4 masa.
+ Dilaporkan: bagian 10% dan 30% tersepi; lima kelompok dari tersepi ke teramai; SEPI yang juga dekat puncak.
+HASIL UJI TEKAN: S1 GAGAL (kotor +0,92, biaya nyata 0,86, bersih +0,06 t 0,2, 2/4 geseran). S2 GAGAL (20 saham = 94% dari untung; tanpa mereka -0,26/-0,24/+0,88/+0,83). S3 GAGAL (>=Rp3 M: +0,49/-0,74/-0,28/-0,43; >=Rp10 M: -0,09/-0,07/+0,34/+0,42). S4 lolos (+1,25/+0,40/+1,22/+0,99).
+ Lima bagian dari tersepi ke teramai: +1,26/+0,21/+1,13/+1,01 ... -0,43/-0,02/-0,67/-0,41. Di atas saham tengah 50% = lempar koin.
+KEPUTUSAN: SEPI = PEMBANDING, bukan calon.
+LANJUTAN (dugaan yang LAHIR DARI ANGKA INDONESIA di atas, maka Indonesia tidak boleh jadi buktinya): SEPIPUNCAK = 40% tersepi DAN 40% terdekat ke puncak setahun; Indonesia +2,01/+0,83/+1,74/+2,40 t 5,0, bersih BEI +1,70 t 3,4 (dekat puncak saja +1,31).
+Syarat ditulis SEBELUM melihat luar negeri; aturan 40/40 tidak diubah:
+ L1 di enam bursa tanpa short: t >= 2,6, + di >= 5/6, + di kedua masa.
+ L2 mengalahkan DEKAT (20% terdekat) : selisih + di >= 4/6 bursa tanpa short DAN >= 7/11 bursa lain, t selisih gabungan 17 bursa >= 2.
+ L3 (Indonesia, hanya boleh menurunkan): tanpa 20 penyumbang terbesar, >= Rp3 M, >= Rp10 M, dan tunda 5 hari masing-masing + di >= 3 dari 4 masa; mengalahkan dekat puncak saja di >= 3 dari 4 masa.
+ CALON bila L1, L2, L3 semua lolos. L1+L2 tanpa L3, atau sebaliknya = PEMBANDING.
+PEMERIKSAAN BIAS DAFTAR (ditulis sebelum hasil, tidak bisa menaikkan status): SEPI dan SEPIPUNCAK dihitung ulang pada contoh merata menurut kode (putaran 63: Malaysia, Taiwan, Hong Kong; Shenzhen s.d. 2010-02), dividen ikut dihitung (diunduh dulu). Bias dianggap ada bila selisih SEPIPUNCAK - DEKAT di contoh merata lebih kecil >= 0,25%/bulan daripada di daftar nama dikenal pada >= 2 dari 3 bursa.
+HASIL LANJUTAN SEPIPUNCAK: L1 GAGAL (enam bursa tanpa short +0,38 t 2,8 tetapi + di 4/6, perlu 5; kedua masa +). L2 GAGAL (lawan DEKAT: tanpa short -0,12 2/6; 11 lain +0,29 t 4,2 10/11; gabungan 17 +0,17 t 2,7).
+ L3 lolos: tanpa 20 penyumbang +1,32/+0,39/+1,33/+1,99; >=Rp3 M +2,23/+0,39/+1,74/+1,84; >=Rp10 M +1,07/-0,04/+0,95/+0,88; tunda 5 hari +1,67/+0,68/+1,58/+2,17; kurang dekat puncak +0,73/-0,18/+0,19/+0,51 (t 1,1). Di atas saham tengah 55%.
+ Semua 17 bursa: +0,60 t 7,1 + di 15/17 (DEKAT +0,43 t 4,6 16/17). Tahan 12 bulan, rata-rata 17 bursa: SEPIPUNCAK untung 67% rugi>=30 7%; DEKAT 65/9; semua saham 61/11.
+ BIAS DAFTAR ADA: SEPIPUNCAK - DEKAT di contoh merata Malaysia -0,66 (nama dikenal +0,03), Hong Kong -0,16 (+0,59), Taiwan -0,21 (-0,29), Shenzhen +0,26. Dua dari tiga turun >= 0,25. Angka luar negeri untuk saham sepi karena itu TERLALU BAGUS.
+KEPUTUSAN: SEPIPUNCAK = PEMBANDING. Dekat puncak tetap aturan terkunci, tidak diubah. Angka BEI SEPIPUNCAK (bersih +1,70) tidak boleh disebut tanpa kalimat ini: dugaan lahir dari angka itu sendiri.
