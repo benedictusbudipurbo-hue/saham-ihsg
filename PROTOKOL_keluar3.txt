@@ -1,0 +1,12 @@
+PUTARAN KE-42 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam". Pertanyaan: sesudah membeli saham yang baru mencapai tertinggi 3 tahun (calon putaran 41), kapan sebaiknya keluar? Catatan nyata puncak3.py (20 hari) TIDAK diubah apa pun hasilnya.
+Kejadian dan data sama dengan putaran 41 (enam bursa long saja; Indonesia Yahoo+lama 2004-2026 dan BEI 2021-2026). Beli di tutup hari berikutnya. Hanya kejadian yang masih punya 251 hari bursa sesudahnya, supaya semua cara dinilai pada kejadian yang sama.
+Cara keluar (jual di tutup hari SESUDAH tanda; paling lama 250 hari):
+ H20 (acuan), H60, H120, H250 = ditahan sekian hari bursa. T20, T30 = tutup 20% / 30% di bawah tutup tertinggi sejak beli. M50, M200 = tutup di bawah rata-rata 50 / 200 hari.
+Ukuran: hasil saham kurang rata-rata beli-tahan semua saham layak pada tanggal beli yang sama selama masa pegang yang sama, kurang biaya (Indonesia 1,34%, bursa lain 0,60%). Dilaporkan per kejadian dan PER TAHUN MODAL (jumlah selisih / jumlah hari pegang x 250).
+PILIH di enam bursa: cara dengan rata-rata per tahun modal tertinggi, asalkan mengalahkan H20 di >=5 dari 6 bursa dan di kedua paruh waktu (s.d. 2015, sejak 2016). Bila tidak ada yang memenuhi: tidak ada cara keluar yang lebih baik, dan Indonesia tidak dibuka.
+UJI SEKALI DI INDONESIA, hanya cara terpilih: LOLOS bila per tahun modal mengalahkan H20 di keseluruhan dan >=3 dari 4 masa, DAN selisih per kejadian > 0 dengan t >= 2 (dikelompokkan per kuartal). Dilaporkan juga porsi untung, tengah, dan 10% terburuk.
+HASIL:
+HASIL (25 Des 2026), enam bursa long saja, 1.543 kejadian, bersih 0,60%: per tahun modal / per kejadian / pegang rata-rata / mengalahkan H20:
+ H20 +13,3 / +1,1 / 20 hari / acuan. H60 +5,7 / +1,4 / 60 / 4. H120 +5,1 / +2,5 / 120 / 2. H250 +6,0 / +6,0 / 250 / 2. T20 +8,5 / +4,3 / 122 / 2. T30 +6,0 / +4,9 / 174 / 2. M50 +9,3 / +1,4 / 48 / 4. M200 +8,5 / +4,6 / 153 / 2.
+ Tidak ada cara yang mengalahkan H20 di >=5 dari 6 bursa: TIDAK ADA TERPILIH, Indonesia TIDAK DIBUKA (k3_indo.json tidak dinilai; jangan dinilai belakangan untuk memilih).
+ Bacaan: keunggulan terkonsentrasi di minggu-minggu awal. Menahan lebih lama masih menambah selisih per kejadian (+1,1 -> +6,0% dalam 250 hari), tetapi lebih lambat per hari modal. Tiongkok (kejadian menjelang jatuh 2008) paling merugikan yang menahan lama. Semua cara = PEMBANDING; catatan nyata tetap 20 hari.
