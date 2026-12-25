@@ -1,0 +1,16 @@
+PUTARAN KE-48 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam". Harga di sekitar tanggal ex dividen; yang sesudah ex sudah diuji (putaran 7, gugur), yang ini belum.
+Data: harga Yahoo 2012-Des 2026 (disesuaikan pecah saham, TIDAK disesuaikan dividen), dividen Yahoo. Saham dengan transaksi tengah 60 hari >= Rp1 M pada hari keputusan. Dividen >= 3% dari harga cum (kelompok utama); 1-3% dan >= 6% dilaporkan.
+Cara (hari 0 = hari ex; semua harga tutup; dividen dihitung bersih pajak 10%):
+ D1 SEBELUM: beli hari -6, jual hari -1 (hari cum), tanpa dividen. (Jadwal dividen diumumkan sebelum hari -6 pada umumnya; anggapan ini tidak diperiksa.)
+ D2 TANGKAP: beli hari -1, terima dividen, jual hari 0.
+ D3 TAHAN: beli hari -1, terima dividen, jual hari +20.
+Selisih = hasil kurang rata-rata saham likuid lain yang tidak ex dalam jendela itu, masa yang sama. Bersih = kurang 0,40% dan satu fraksi harga bolak-balik.
+POLA LOLOS bila selisih kotor > 0 di 2012-19 DAN 2020-26, t gabungan >= 2,4 (3 cara; kelompok bulan). LAYAK bila selisih bersih dan hasil bersih juga > 0 di kedua masa dengan t >= 2. Bila arahnya minus secara kuat (t <= -2,4 dan kedua masa), dicatat sebagai tanda untuk pemegang saham.
+Pemeriksaan: tanggal palsu (hari ex digeser +60 hari bursa, dividen nol) harus mendekati nol. Dilaporkan: berapa bagian dividen yang hilang dari harga di hari ex (tengah).
+HASIL:
+HASIL (25 Des 2026), 1.474 kejadian; selisih kotor (2012-19 / 2020-26) | bersih:
+ >=3%: D1 SEBELUM +0,69% t 2,5 (+0,89/+0,63) | -0,18 = POLA, tidak layak. D2 TANGKAP +0,87% t 6,6 (+0,69/+0,93), unggul 62% | 0,00 = POLA, tidak layak. D3 TAHAN +0,26% t 0,5 | -0,61 = tidak.
+ 1-3%: D1 -0,28 t -1,3; D2 +0,64 t 7,6 (+0,86/+0,43) | -0,26; D3 +1,15 t 2,1 | +0,25 t 0,5. >=6% (228): D1 +1,48 t 2,7 | +0,61 t 1,1; D2 +0,88 t 2,7 | +0,02; D3 -0,65 t -0,6 | -1,51.
+ Tanggal palsu: D1 +0,05, D2 +0,00, D3 +0,53 (t 0,8).
+ Harga di hari ex turun 81% dari dividennya (tengah, >=3%), 60% untuk 1-3%; turun lebih kecil daripada dividen pada 74%.
+KEPUTUSAN: D2 dan D1 = pola nyata, TIDAK LAYAK sebagai transaksi sendiri (biaya memakan semuanya) = PEMBANDING. Manfaat hanya bagi yang memang akan menjual/membeli: jual sesudah hak dividen didapat, bukan di hari cum. Keunggulannya tidak lagi terlihat sesudah 20 hari.
