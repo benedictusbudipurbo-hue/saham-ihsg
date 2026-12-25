@@ -1,0 +1,12 @@
+PUTARAN KE-62 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan dalami" dan sebelumnya "cari bursa yang punya metode transaksi long aja". Memeriksa dasar angka "harapan wajar" dekat puncak (+0,59%/bulan kotor, putaran 35), yang disusun dari 11 bursa yang sebagian besar boleh short dan hanya masa 2005-26.
+YANG SUDAH DIKETAHUI: enam bursa tanpa short 2005+ gabungan +0,38; sebelum 2005 utama -0,44. Angka per bursa gabungan dua masa belum dihitung.
+CARA: sama dengan putaran 35 (efek acak DerSimonian-Laird, Indonesia ditarik ke rata-rata). Tiap bursa satu angka: deret bulanan seluruh masanya digabung (rata-rata geseran per bulan). Indonesia = seluruh daftar likuid 2004-26 (tm_indo Y).
+ S1 UTAMA, bursa tanpa short: Vietnam, Tiongkok 1994-2010, Mesir 2003-26, Sri Lanka, Saudi, Qatar, Malaysia 2001-04 + Indonesia.
+ S2 SEMUA: 11 bursa lama 2005-26 (angka tercetak) digabung terbalik-ragam dengan masa sebelum 2005-nya, ditambah enam bursa tanpa short + Indonesia.
+ S0 cara lama, sebagai pemeriksaan bahwa hitungan ini menghasilkan kira-kira 0,59.
+KEPUTUSAN: harapan wajar baru = yang LEBIH RENDAH dari S1 dan S2, dibulatkan 2 angka. Angka 0,59 DIGANTI di halaman bila selisihnya >= 0,10; bila kurang, tetap 0,59 dan dicatat bertahan. Rentang 90% dilaporkan. Bila diganti, tabel rencana utuh (putaran 59-60, dengan dividen 2,19%) dihitung ulang dan dikoreksi. Aturan terkunci, BATAS dan rapor nyata tidak disentuh.
+HASIL (kotor per bulan): Vietnam +0,53 (t 2,9), Tiongkok 1994-2010 -0,31 (-1,3), Mesir +0,04 (0,2), Sri Lanka +1,09 (4,7), Saudi +0,34 (1,2), Qatar +0,26 (1,2). Indonesia uji +0,91.
+ S0 cara lama +0,65 (bukan persis 0,59: deret geseran dirata-rata per bulan sehingga galatnya lebih kecil); S1 tanpa short gabungan +0,39 (t 2,4) -> wajar +0,76; S2 semua gabungan +0,37 (t 4,7) -> wajar +0,67 (90%: +0,36..+0,98).
+KEPUTUSAN: yang lebih rendah = +0,67, tidak lebih rendah dari 0,59 -> 0,59 BERTAHAN dan tidak dinaikkan. Rencana utuh tidak berubah.
+CATATAN: rentang 90% tidak menghitung kemungkinan bias saham yang masih tercatat. Tiongkok satu-satunya bursa dengan contoh saham sistematis (tiap 3 kode) dan hasilnya minus; daftar bursa lain dipilih dari saham yang dikenal sekarang. Setelah dikurangi biaya nyata +-0,5%/bulan, sisa wajarnya sekitar +0,1%/bulan.
+(Salah berkas masukan pada percobaan pertama, sebelum ada angka tercetak; aturan tidak diubah.)
