@@ -17,4 +17,4 @@ HASIL (25 Des 2026), selisih kenaikan pasar 60 hari | enam bursa tanpa short | 1
  KOMPAK -1,2% t -0,5 2/6 | +2,6% t 1,6 (berlawanan) 1/11. DASAR -1,1% t -0,2 1/2 | -1,2% t 0,2 0/3. BANGKIT +0,9% t -0,2 2/6 | -0,2% t 0,1 5/11.
  T1 (lawan arah pasar yang sama): LUAS +1,0 t 0,4 5/6 | +1,0 t 0,7 9/11. Digeser 12 bulan: |t| <= 1,9.
  Peluang pasar naik / pernah turun >= 10% (biasa): LUAS 69/17 (63/22) | 68/10 (61/15). DASAR 44/33 (60/18) | 53/33 (61/16), sedikit kejadian. BANGKIT 63/17 | 67/15.
-KEPUTUSAN: 0 dari 5 lolos, Indonesia TIDAK dibuka. LUAS = PEMBANDING: 17 dari 17 bursa searah, tetapi bursa bergerak bersama sehingga t hanya 1,2-1,6, dan sebagian besar hilang bila arah pasar sendiri sudah dilihat. "Banyak saham di harga terendah" bukan tanda beli.
+KEPUTUSAN: 0 dari 5 lolos, Indonesia TIDAK dibuka. LUAS = PEMBANDING: 17 dari 17 bursa searah, tetapi bursa bergerak bersama sehingga t hanya 1,2-1,6, dan menyusut menjadi +-1% bila arah pasar sendiri sudah dilihat. "Banyak saham di harga terendah" bukan tanda beli.
