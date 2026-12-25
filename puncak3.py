@@ -108,6 +108,7 @@ def halaman(D):
         o.append('<details class="kotak"' + ("" if H else " open") + '><summary><b>Contoh sebelum pencatatan dimulai</b></summary><p class="redup">Kejadian dalam 45 hari bursa terakhir. Tidak masuk rapor.</p>' + tb(("Saham", "Kejadian", "Harga"), [(sh(k), tg(t), rb(c)) for t, k, c, _ in reversed(C)]) + "</details>")
     o.append('<div class="kotak"><h3>Cara membacanya</h3><p>Saham masuk daftar bila harga tutupnya lebih tinggi daripada semua harga tutup 3 tahun terakhir, untuk pertama kali dalam setahun. Hanya saham dengan transaksi biasanya Rp1 miliar sehari ke atas.</p>'
              '<p><b>Dalam uji 2004–2026,</b> saham seperti ini rata-rata unggul 3–4% dalam 20 hari dari saham biasa. Tetapi hanya 48 dari 100 yang naik, dan sebagian besar untungnya datang dari segelintir saham. Selisih tengahnya cuma +0,3%, belum dikurangi biaya.</p>'
+             '<p><b>Harapan yang wajar lebih kecil:</b> sekitar 2% sebelum biaya dan 0,6% sesudah biaya, karena di enam bursa lain keunggulannya hanya sekitar 1,7%. Bisa juga nol atau rugi. <a href="pembanding.html#wajar3">Hitungannya</a></p>'
              '<p><b>Mengapa dicatat tiap hari:</b> uji dari data lama tidak cukup. Di sini saham dicatat sebelum hasilnya diketahui, dan catatan yang jelek tidak bisa dihapus.</p>'
              '<p class="redup">Alat belajar, bukan nasihat investasi. Program ini bukan penasihat berlisensi. Harga dari Yahoo, tanpa dividen dan biaya.</p></div>')
     return "".join(o)

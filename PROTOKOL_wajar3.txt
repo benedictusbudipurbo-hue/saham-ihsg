@@ -1,0 +1,15 @@
+PUTARAN KE-45 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam". Dua hal yang belum pernah dihitung untuk calon "tertinggi 3 tahun" (jual sesudah 20 hari): (1) harapan wajar, (2) hasil orang yang benar-benar mengikuti daftarnya. Daftar puncak3.py dan batas gagalnya TIDAK diubah.
+(1) Selisih kotor 20 hari per kejadian di tujuh bursa (Indonesia 2004-2025 + enam bursa tanpa short), simpangan baku dikelompokkan per kuartal. Digabung dengan efek acak DerSimonian-Laird; harapan wajar Indonesia = taksiran Indonesia disusutkan ke rata-rata gabungan menurut ketelitiannya. Bersih = kurang biaya bolak-balik 1,34%.
+ LAYAK BIAYA bila harapan wajar bersih > 0 dan batas bawah 90%-nya > 0. Bila tidak: "belum terbukti menutup biaya".
+(2) Modal dibagi 5 tempat, tiap kejadian memakai 1/5 modal bila ada tempat kosong (yang datang bersamaan diundi, 200 undian), beli tutup esok hari, jual 20 hari bursa kemudian, biaya 1,34% bolak-balik, uang menganggur 0,35%/bulan. Pembanding: tanggal dan tempat sama tetapi hasilnya rata-rata saham layak hari itu; deposito 0,35%/bulan; IHSG tanpa dividen. Juga versi harapan wajar: tiap hasil dikurangi (selisih Indonesia - harapan wajar).
+ BERGUNA SEBAGAI KERJA UTAMA bila versi harapan wajar mengalahkan deposito di tengah undian. Bila tidak, daftar hanya layak sebagai catatan uji.
+Tidak ada yang dipilih di putaran ini; ini hitungan, bukan pencarian.
+HASIL:
+HASIL (25 Des 2026):
+ (1) Selisih kotor per kejadian: Indonesia +3,80 +-1,16; Vietnam +1,76 +-0,56; Tiongkok +2,20 +-1,52; Mesir +2,30 +-0,95; Sri Lanka +1,56 +-1,07; Saudi +1,68 +-1,08; Qatar +0,49 +-0,65. Gabungan +1,71 +-0,37; beda antar bursa 0,42; bobot Indonesia 0,12. Harapan wajar kotor +1,95 +-0,51, BERSIH +0,61% (90%: -0,23 s.d. +1,46); angka uji bersih +2,46%. -> BELUM TERBUKTI MENUTUP BIAYA. (Kejadian ini dipilih dari dua calon di enam bursa itu, jadi gabungannya pun sedikit terlalu bagus.)
+ (2) Mengikuti daftar 2004-2025, 5 tempat: uji +8,6%/th, harapan wajar +2,4%/th (5-95% undian +1,8..+3,2), saham biasa di tanggal sama +0,4%/th, deposito +4,2%/th, IHSG tanpa dividen +11,7%/th. Uang terpakai hanya 27%; 355 dari 405 kejadian terbeli. -> TIDAK BERGUNA SEBAGAI KERJA UTAMA.
+KEPUTUSAN: status CALON dan catatan nyata dilanjutkan, tetapi setiap kali angka +3-4% disebut, sebut juga harapan wajar (kotor +-2%, bersih +-0,6%, batas bawah di bawah nol).
+    2004 s.d. akhir 2010 +118% IHSG +369%
+    2011 s.d. akhir 2015 +11% IHSG +24%
+    2016 s.d. akhir 2020 +10% IHSG +30%
+    2021 s.d. akhir 2025 +123% IHSG +45%
