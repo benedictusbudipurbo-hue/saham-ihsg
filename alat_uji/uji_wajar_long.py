@@ -1,4 +1,4 @@
-# PROTOKOL_wajar_long.txt. python uji_wajar_long.py <tm_luarbaris.json> <tm_indo.json> <folder 2000>
+# PROTOKOL_wajar_long.txt. python uji_wajar_long.py <tm_luarbaris.json> <tm_indo.json> <folder 2000> [folder merata]
 import json, os, statistics as st, sys
 from collections import defaultdict
 from multiprocessing import Pool
@@ -25,6 +25,9 @@ if __name__ == "__main__":
         d = deret(v.values() if isinstance(v, dict) else v); a = "Tiongkok" if k.startswith("Tiongkok") else k; n0 = len(d)
         for m, x in P.get(a, {}).items(): d.setdefault(m, x)
         X[a] = ang(d); print(f"  {a:12s} {X[a][0]:+.2f} t {X[a][0]/X[a][1]:+.1f} | {len(d)} bulan ({len(d)-n0} sebelum 2005) {min(d)}..{max(d)}")
+    if len(sys.argv) > 4:      # putaran 63: Shenzhen dari contoh merata
+        import uji_merata as UM
+        X["Shenzhen"] = ang(UM.dekat((sys.argv[4], *UM.KD["Shenzhen"], "2005", "2010-03"))[0]); print("  Shenzhen     %+.2f" % X["Shenzhen"][0])
     lama = {k: (m, abs(m/t)) for k, (m, t) in LN.items()}; gb = {}
     for k, (m, s) in lama.items(): m2, s2 = ang(P[k]); w, u = s**-2, s2**-2; gb[k] = ((m*w+m2*u)/(w+u), (w+u)**-.5)
     DL({**lama, "Indonesia": ind}, "S0 cara lama"); a = DL({**X, "Malaysia": ang(P["Malaysia"]), "Indonesia": ind}, "S1 tanpa short"); b = DL({**gb, **X, "Indonesia": ind}, "S2 semua"); DL({**X, "Indonesia": ind}, "   (S1 tanpa Malaysia)")

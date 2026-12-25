@@ -10,3 +10,4 @@ HASIL (kotor per bulan): Vietnam +0,53 (t 2,9), Tiongkok 1994-2010 -0,31 (-1,3),
 KEPUTUSAN: yang lebih rendah = +0,67, tidak lebih rendah dari 0,59 -> 0,59 BERTAHAN dan tidak dinaikkan. Rencana utuh tidak berubah.
 CATATAN: rentang 90% tidak menghitung kemungkinan bias saham yang masih tercatat. Tiongkok satu-satunya bursa dengan contoh saham sistematis (tiap 3 kode) dan hasilnya minus; daftar bursa lain dipilih dari saham yang dikenal sekarang. Setelah dikurangi biaya nyata +-0,5%/bulan, sisa wajarnya sekitar +0,1%/bulan.
 (Salah berkas masukan pada percobaan pertama, sebelum ada angka tercetak; aturan tidak diubah.)
+KOREKSI putaran 63 (PROTOKOL_merata.txt): contoh merata di Malaysia, Taiwan, Hong Kong memberi hasil sama atau lebih tinggi, jadi dugaan bias daftar pada CATATAN di atas tidak terbukti.

@@ -1,0 +1,14 @@
+PUTARAN KE-63 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan dalami". Memeriksa kelemahan putaran 62: apakah daftar saham luar negeri dari "nama yang dikenal sekarang" membuat dekat puncak tampak terlalu bagus?
+CONTOH MERATA menurut nomor kode, tanpa melihat nama: Malaysia 5001-5329 dan 7001-7259 tiap 2; Taiwan 1201-2999 tiap 4; Hong Kong 0001-1397 tiap 4; dan bursa BARU tanpa short: Shenzhen 000001-000999 tiap 3 dan 002001-002298 tiap 3 (short dilarang sampai Maret 2010).
+UKURAN: dekat puncak persis aturan terkunci (20% teratas, 250 hari, bulanan, 4 geseran), layak = >=250 hari, transaksi hari itu, >=45 dari 60 hari; bulan dengan >=20 saham.
+B1 BIAS DAFTAR: Malaysia, Taiwan, Hong Kong 2005-26, selisih (merata - nama dikenal) dengan kode program yang sama pada bulan yang sama. Taiwan dan Hong Kong boleh short; dipakai HANYA untuk mengukur bias daftar.
+B2 TIONGKOK KEDUA: Shenzhen sampai Februari 2010, apakah minusnya Shanghai (-0,31) terulang.
+KEPUTUSAN: bias dinyatakan ADA bila rata-rata tiga bursa <= -0,15%/bulan dan sedikitnya 2 dari 3 bursa minus. Bila ADA: harapan wajar dihitung ulang dengan angka semua bursa bernama (11 lama + Vietnam, Mesir, Sri Lanka, Saudi, Qatar) digeser sebesar bias itu, Shenzhen ditambahkan, cara S2 putaran 62; diganti bila lebih rendah dari 0,59 sebesar >= 0,10. Indonesia tidak digeser karena daftarnya seluruh saham. Bila TIDAK ADA: Shenzhen tetap ditambahkan, syarat ganti sama. Tidak akan dinaikkan.
+BATAS: contoh merata pun hanya memuat saham yang masih ada di Yahoo; yang mundur dari bursa tetap hilang.
+HASIL (per bulan, kotor, 2005-26, 263 bulan yang sama): merata | nama dikenal | selisih
+ Malaysia +0,96 (t 7,0) | +0,77 (t 5,8) | +0,19 (t 1,5); Taiwan +0,50 (3,8) | +0,57 (4,1) | -0,07 (-0,6); Hong Kong +0,66 (3,5) | +0,30 (1,8) | +0,35 (2,4).
+ B1 rata-rata selisih +0,16, minus 1 dari 3 -> BIAS TIDAK ADA. Dugaan putaran 62 SALAH.
+ B2 Shenzhen 2005-Jan 2010 -0,43 (t -1,0, 61 bulan, 136 saham): arah minus Shanghai terulang, belum meyakinkan sendiri.
+ Harapan wajar dengan Shenzhen: tanpa short gabungan +0,33 (t 2,0) -> +0,75; semua +0,36 (t 4,4) -> +0,67. 0,59 BERTAHAN, tidak dinaikkan.
+KEPUTUSAN: kalimat tentang daftar yang terlalu bagus di halaman dikoreksi. Saham yang mundur dari bursa tetap tidak terlihat oleh kedua cara.
+(Percobaan pertama salah folder, gagal sebelum ada angka; aturan tidak diubah.)
