@@ -1,0 +1,13 @@
+PUTARAN KE-44 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam". Pertanyaan: di antara saham yang baru mencapai tertinggi 3 tahun, adakah tanda PADA HARI KEJADIAN yang membedakan yang menang dari yang gagal? Daftar harian puncak3.py dan batasnya TIDAK diubah apa pun hasilnya.
+Kejadian dan hasil 20 hari (selisih terhadap saham layak lain) sama dengan putaran 41/42. Selisih dipotong di +-50% supaya tidak ditentukan beberapa lonjakan.
+Sembilan tanda, semua diketahui di tutup hari kejadian:
+ 1 pasar = indeks rata-rata semua saham dibagi rata-rata 200 harinya. 2 volume = volume hari itu / tengah 60 hari. 3 gejolak = simpangan harian 60 hari. 4 naik20 = kenaikan 20 hari terakhir. 5 lompat = kenaikan hari itu. 6 lama = jumlah hari sejak tertinggi 3 tahun yang terakhir (paling banyak 1500). 7 ramai = porsi saham yang mencapai tertinggi setahun dalam 20 hari terakhir. 8 jarak = harga dibagi rata-rata 200 harinya. 9 besar = nilai transaksi tengah 60 hari dibanding saham lain pada kejadian (urutan dalam setahun kejadian di bursa itu).
+Tiap bursa dibelah di nilai tengah tanda itu (tanda 1: di atas/bawah 1). Beda = rata-rata separuh atas kurang separuh bawah, simpangan baku dikelompokkan per kuartal. Gabungan z = jumlah z bursa / akar jumlah bursa. Bagian di bawah 15 kejadian = bursa itu tidak dihitung untuk tanda itu.
+LOLOS LUAR: arah sama di >=5 dari 6 bursa DAN |z| >= 2,77 (batas 5% untuk 9 tanda).
+INDONESIA sekali saja, hanya tanda yang lolos: arah sama, t >= 1,65 (2,0 bila lebih dari satu tanda), arah sama di >=3 dari 4 masa (2004-11, 2012-18, 2019-sekarang, data BEI 2021-2026). Lolos semua -> CALON penyaring; lainnya PEMBANDING.
+HASIL:
+HASIL (25 Des 2026). Enam bursa, 1.543 kejadian; z gabungan, bursa searah / bursa terhitung, separuh atas lawan bawah (selisih 20 hari, dipotong 50%, kotor):
+ pasar -0,03 1/2 +1,5/+1,8. volume -2,46 4/6 +0,4/+2,2. gejolak -1,49 5/6 +0,7/+1,9. naik20 -2,19 4/6 +0,6/+2,0. lompat -0,29 4/6 +1,2/+1,4. lama +1,72 3/3 +1,9/+0,6. ramai -3,15 6/6 +0,3/+2,3 LOLOS. jarak -0,91 4/6 +0,9/+1,7. besar +0,60 4/6 +1,5/+1,1.
+ (Tanda pasar hanya terhitung di 2 bursa dan lama di 3: separuhnya di bawah 15 kejadian; keduanya praktis belum terjawab.)
+INDONESIA, hanya "ramai": beda +0,86% (arah TERBALIK), t +0,48; ramai +3,0% (203), sepi +2,1% (206); masa +1,8 / -0,3 / +1,0 / +0,8. TIDAK LOLOS.
+KEPUTUSAN: tidak ada penyaring. Sembilan tanda = PEMBANDING. Delapan tanda lain sengaja TIDAK dilihat di Indonesia. puncak3.py tidak diubah.

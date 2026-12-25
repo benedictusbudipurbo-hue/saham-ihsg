@@ -687,6 +687,16 @@ def bagian_pasar6():
             '<p class="redup">Hasil per tahun tinggi karena data hanya memuat saham yang masih tercatat. Bandingkan antar kolom, jangan dipakai sebagai harapan. Bukan saran.</p></div>')
 
 
+def bagian_beda3():
+    """tanda pembeda di hari kejadian (PROTOKOL_beda3.txt); angka tetap"""
+    def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    return ('<div class="kotak" id="beda3"><h3>Bisakah pemenangnya dikenali di hari kejadian?</h3><p><b>Belum bisa.</b> Hanya sekitar separuh saham "tertinggi 3 tahun" yang naik. Sembilan tanda dicoba untuk memisahkan yang menang dari yang gagal, pada 1.543 kejadian di enam bursa tanpa short. Angkanya keunggulan dalam 20 hari terhadap saham biasa:</p>'
+            + tb(("Tanda di hari kejadian", "Bila tinggi", "Bila rendah", "Searah di"), (("Banyak saham lain ikut mencetak puncak", "+0,3%", "+2,3%", "6 dari 6 bursa"), ("Volume jauh di atas biasanya", "+0,4%", "+2,2%", "4 dari 6"), ("Sudah naik banyak dalam 20 hari", "+0,6%", "+2,0%", "4 dari 6"), ("Harganya bergejolak", "+0,7%", "+1,9%", "5 dari 6"), ("Jauh di atas MA200", "+0,9%", "+1,7%", "4 dari 6"), ("Naik tajam di hari itu", "+1,2%", "+1,4%", "4 dari 6"), ("Transaksinya besar", "+1,5%", "+1,1%", "4 dari 6"), ("Lama tidak mencetak puncak", "+1,9%", "+0,6%", "3 dari 3"), ("Pasar di atas rata-rata 200 harinya", "+1,5%", "+1,8%", "1 dari 2")))
+            + '<p><b>Hanya tanda pertama yang cukup kuat, lalu gagal di Indonesia.</b> Di sini arahnya malah terbalik: +3,0% saat ramai dan +2,1% saat sepi. Bedanya terlalu kecil untuk dibedakan dari kebetulan.</p>'
+            '<p><b>Artinya:</b> daftar harian tidak perlu disaring lagi. Siapa pun yang mengaku tahu mana yang akan menang dari daftar ini belum punya dasar dari data kami.</p>'
+            '<p class="redup">Dua tanda terakhir jarang bisa dihitung, jadi belum terjawab. Delapan tanda selain yang pertama sengaja tidak dilihat di Indonesia. Kenaikan di atas 50% dihitung 50%. Sebelum biaya. Bukan saran.</p></div>')
+
+
 def bagian_kebetulan():
     """peluang kebetulan + lama pembuktian dekat puncak (PROTOKOL_kebetulan.txt); angka tetap, batas gugur DIKUNCI 24 Des 2026"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
@@ -804,7 +814,7 @@ def halaman(cache, BG=None):
     except Exception as ex:
         print("Batas IHSG gagal:", ex)
     try:
-        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_bedah()); o.append(bagian_negara2()); o.append(bagian_wajar()); o.append(bagian_sederhana()); o.append(bagian_kapasitas()); o.append(bagian_tahun1()); o.append(bagian_jeda()); o.append(bagian_pasar6()); o.append(bagian_luar()); o.append(bagian_puncak3()); o.append(bagian_keluar3()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_pilih5()); o.append(bagian_cicil()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
+        o.append(bagian_kalender(cache)); o.append(bagian_normal(cache)); o.append(bagian_nyata()); o.append(bagian_kokoh()); o.append(bagian_bedah()); o.append(bagian_negara2()); o.append(bagian_wajar()); o.append(bagian_sederhana()); o.append(bagian_kapasitas()); o.append(bagian_tahun1()); o.append(bagian_jeda()); o.append(bagian_pasar6()); o.append(bagian_luar()); o.append(bagian_puncak3()); o.append(bagian_keluar3()); o.append(bagian_beda3()); o.append(bagian_kebetulan()); o.append(bagian_penilai()); o.append(bagian_modal()); o.append(bagian_pilih5()); o.append(bagian_cicil()); o.append(bagian_negara()); o.append(bagian_hemat()); o.append(bagian_keluar5()); o.append(bagian_portofolio()); o.append(bagian_jumlah()); o.append(bagian_terbawah()); o.append(bagian_anomali()); o.append(bagian_gabungan()); o.append(bagian_untung()); o.append(bagian_jauh())
     except Exception as ex:
         print("Pola kalender gagal:", ex)
     o.append('<div class="kotak"><h3>Calon yang bisa Anda cek sendiri di POST</h3><p><b class="neg">Tutup 6% atau lebih di atas harga rata-rata hari itu, volume ≥ 3 kali, dan bukan ARA.</b> Besoknya sempat 2% lebih rendah pada 77 / 85 / 87 dari 100 (saham yang sama bergejolaknya: 52 / 52 / 57; 586 kejadian resmi BEI). '
