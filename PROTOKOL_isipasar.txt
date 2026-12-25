@@ -1,0 +1,20 @@
+PUTARAN KE-67 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam".
+Pertanyaan: apakah ISI PASAR (berapa banyak saham yang ikut naik/turun) memberi tahu arah seluruh pasar 60 hari ke depan, lebih baik daripada melihat pasar itu sendiri? Yang pernah diuji hanya kepanikan satu hari (<=19% saham naik).
+Data: harga 17 bursa yang sudah ada; enam bursa tanpa short menentukan, 11 lain tambahan. Pemeriksaan sekali sebulan (hari pertama bulan), harga tutup, tanpa melihat ke depan. "Pasar" = rata-rata jalur harga (log) saham yang tercatat >= 250 hari, bukan indeks yang disusun ulang harian untuk mengukur hasil.
+Tanda:
+ LUAS: >= 60% saham di atas rata-rata 200 harinya. Harapan +.
+ SEMPIT: pasar dalam jarak 5% dari puncak 250 harinya TETAPI < 50% saham di atas rata-rata 200 hari. Harapan -.
+ KOMPAK: gerak saham sangat seragam: ragam gerak harian pasar / rata-rata ragam saham (60 hari) termasuk 20% tertinggi dari nilai bulanan sejauh ini (>= 24 bulan riwayat). Harapan -.
+ DASAR: >= 30% saham membuat harga terendah 250 hari dalam 5 hari terakhir. Harapan +.
+ BANGKIT: dalam 60 hari terakhir pernah <= 20% saham di atas rata-rata 50 hari, sekarang >= 60%. Harapan +.
+Hasil: tutup hari berikutnya sampai 60 hari bursa kemudian, rata-rata kenaikan semua saham (beli lalu diam). Ukuran: selisih saat tanda menyala terhadap semua bulan bursa itu. t dihitung dari rata-rata per kuartal (tumpang tindih). Bursa dengan < 8 bulan menyala tidak dihitung.
+LOLOS CARI: |t| >= 2,6 (5 percobaan), arah sesuai harapan, >= 5/6 bursa (atau semua kecuali satu yang terhitung, sedikitnya 4 terhitung), searah s.d. 2015 dan sejak 2016.
+Yang lolos dibuka di Indonesia SEKALI (2004-26): arah sama di >= 3 dari 4 masa dan t >= 2 = CALON.
+Uji tekan: T1 lawan bulan dengan keadaan pasar sama (pasar di atas/di bawah rata-rata 10 bulannya); bila selisih hilang, tanda ini hanya versi lain dari arah pasar. Pemeriksa alat: tanda digeser 12 bulan harus mendekati nol.
+Dilaporkan: peluang pasar naik, dan peluang pasar pernah turun >= 10% dalam 60 hari itu, saat menyala dan biasanya.
+HASIL (25 Des 2026), selisih kenaikan pasar 60 hari | enam bursa tanpa short | 11 lain:
+ LUAS +2,7% t 1,6 6/6 (+3,8/+1,6) | +1,5% t 1,2 11/11. SEMPIT: tidak ada bursa tanpa short dengan >= 8 bulan | -1,7% t -1,6 searah 1/4 (dari Brasil).
+ KOMPAK -1,2% t -0,5 2/6 | +2,6% t 1,6 (berlawanan) 1/11. DASAR -1,1% t -0,2 1/2 | -1,2% t 0,2 0/3. BANGKIT +0,9% t -0,2 2/6 | -0,2% t 0,1 5/11.
+ T1 (lawan arah pasar yang sama): LUAS +1,0 t 0,4 5/6 | +1,0 t 0,7 9/11. Digeser 12 bulan: |t| <= 1,9.
+ Peluang pasar naik / pernah turun >= 10% (biasa): LUAS 69/17 (63/22) | 68/10 (61/15). DASAR 44/33 (60/18) | 53/33 (61/16), sedikit kejadian. BANGKIT 63/17 | 67/15.
+KEPUTUSAN: 0 dari 5 lolos, Indonesia TIDAK dibuka. LUAS = PEMBANDING: 17 dari 17 bursa searah, tetapi bursa bergerak bersama sehingga t hanya 1,2-1,6, dan sebagian besar hilang bila arah pasar sendiri sudah dilihat. "Banyak saham di harga terendah" bukan tanda beli.
