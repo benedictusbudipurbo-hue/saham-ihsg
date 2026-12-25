@@ -216,12 +216,17 @@ def main():
         hal_p, ars_p = dekat_puncak(H); hal_b += hal_p
     except Exception as x:
         ars_p = None; print("Dekat puncak gagal:", x)
+    try:
+        import pilih250
+        ars_250 = pilih250.pilih(ars_p or [], akhir)
+    except Exception as x:
+        ars_250 = None; print("Pilih 250 gagal:", x)
     # arsip dikunci
     f = os.path.join(FOLDER, "arsip_skor") if os.environ.get("GITHUB_ACTIONS") else os.path.join(HASIL, "arsip_skor_lokal")
     os.makedirs(f, exist_ok=True); p = os.path.join(f, akhir + ".json")
     if not os.path.exists(p):
         json.dump({"t": akhir, "dibuat": datetime.now().isoformat(timespec="minutes"),
-                   "label": lbl["l"], "biasa": ars_b, "puncak": ars_p}, open(p, "w"), indent=0)
+                   "label": lbl["l"], "biasa": ars_b, "puncak": ars_p, "puncak250": ars_250}, open(p, "w"), indent=0)
     o = ["""<style>.sb{border-collapse:collapse;width:100%}.sb td,.sb th{padding:6px 8px;border-bottom:1px solid #30363d;text-align:right;font-size:13px}.sb .ki{text-align:left}
 .gulir{overflow-x:auto}.redup{color:#8b949e}.kotak{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;margin:14px 0}.kotak h3{margin:0 0 6px;font-size:18px}</style>""",
          '<nav><a href="index.html">&#8962; beranda</a> · <a href="rapor.html">rapor ramalan</a> · <a href="petunjuk.html">cara pakai</a></nav>',

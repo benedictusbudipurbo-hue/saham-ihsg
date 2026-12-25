@@ -19,3 +19,8 @@ HASIL UJI TEKAN:
  PENURUNAN TERDALAM: lebih dalam daripada 99-100% orang yang memilih acak.
  HARAPAN WAJAR (7 bursa, efek acak): separuh atas lawan bawah +0,67%/bln (+-0,14); beda antar bursa nol, jadi Indonesia = rata-rata gabungan. Dibanding memilih acak kira-kira separuhnya, +0,3%/bln sebelum tambahan biaya.
 KEPUTUSAN: "KENAIKAN SETAHUN TERBESAR DI DALAM DAFTAR DEKAT PUNCAK" = CALON cara memilih, dengan risiko jauh lebih besar. Definisi DIKUNCI: L[i]-L[i-250] (kenaikan 250 hari bursa), dari daftar dekat puncak yang dikunci. Aturan dekat puncak dan halaman kerja bulanan TIDAK diubah.
+CATATAN NYATA DIKUNCI 25 Des 2026 (pengguna: "Ya, buatkan"), sebelum ada catatan. pilih250.py; pilihan ditulis awan ke arsip_skor/<tgl>.json kunci "puncak250" = separuh (dibulatkan ke atas) daftar "puncak" dengan kenaikan 250 hari bursa terbesar. Dinilai seperti penilai.py: arsip pertama tiap bulan mulai 2027-01, beli tutup hari berikutnya, dibanding SELURUH daftar dekat puncak, kotor.
+ Sejarah (4 geseran 2004-26): lebih +0,37%/bln terhadap seluruh daftar, simpangan 3,52; BEI +0,58.
+ BATAS GAGAL (5% terburuk sejarah sesudah rata-rata diturunkan ke harapan wajar +0,33%/bln), kumulatif: 3 bln -8,7%; 6 bln -12,2%; 12 bln -16,8%; 24 bln -25,8%. Lewat satu = GAGAL.
+ Dalam 24 bulan: aturan yang benar salah dinyatakan gagal 11%, tanpa keunggulan tertangkap 16%, tertinggal 0,5%/bln 29%, tertinggal 1%/bln 50%.
+ BUKTI: t=2 perlu +-455 bulan (38 tahun) dengan harapan wajar, 365 bulan dengan angka uji. Jadi rapor ini REM DARURAT dan pengukur risiko, BUKAN alat bukti. Jangan bilang beberapa bulan bagus = terbukti.

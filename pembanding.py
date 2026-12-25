@@ -743,12 +743,17 @@ def bagian_dividen():
 def bagian_pilih250():
     """memilih dari daftar dekat puncak menurut kenaikan setahun (PROTOKOL_pilihdaftar.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    try:
+        import pilih250
+        rp = pilih250.kotak()
+    except Exception as x:
+        print("Rapor pilih 250 gagal:", x); rp = "<p>Rapor nyatanya gagal dihitung hari ini.</p>"
     return ('<div class="kotak" id="pilih250"><h3>Calon baru: memilih dari daftar "dekat puncak"</h3><p><b>Saham yang naik paling banyak dalam setahun lebih baik daripada pilihan acak, tetapi jatuhnya juga jauh lebih dalam.</b> Memilih 10 saham dari daftar tiap bulan, sesudah biaya:</p>'
             + tb(("Cara memilih 10 saham", "Hasil 2004–2026 per tahun", "Terdalam 2004–2026", "Hasil 2021–2026 per tahun", "Terdalam 2021–2026"), (("Naik setahun terbesar", "+22,1%", "−65%", "+25,7%", "−66%"), ("Acak, hasil tengah", "+13,5%", "−54%", "+13,5%", "−33%"), ("Seluruh daftar", "+15,5%", "−54%", "+16,4%", "−33%")))
             + '<p><b>Mengapa jadi calon:</b> arahnya sama di 6 dari 6 bursa tanpa short dan di 4 dari 4 masa di Indonesia. Hasilnya mengalahkan semua dari 200 orang yang memilih acak, dan bertahan di kelima uji tekan.</p>'
             '<p><b>Harapan yang wajar lebih kecil:</b> sekitar +0,3% per bulan di atas pilihan acak, sebelum tambahan biaya. Angka di tabel terlalu bagus, karena sebagian saham yang sudah hilang dari bursa tidak ada di data lama.</p>'
             '<p><b>Harganya:</b> modal pernah tinggal sepertiga. Hampir semua orang yang memilih acak mengalami penurunan yang lebih ringan.</p>'
-            '<p class="redup">Empat cara lain tidak lolos: naik 5 hari, naik 20 hari, baru mencetak puncak, dan volume yang membesar. Aturan "dekat puncak" dan halaman Kerja bulanan tidak diubah. Bukan saran.</p></div>')
+            '<p class="redup">Empat cara lain tidak lolos: naik 5 hari, naik 20 hari, baru mencetak puncak, dan volume yang membesar. Aturan "dekat puncak" dan halaman Kerja bulanan tidak diubah. Bukan saran.</p>' + rp + '</div>')
 
 
 def bagian_kebetulan():
