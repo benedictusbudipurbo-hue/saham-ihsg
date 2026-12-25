@@ -1,0 +1,16 @@
+PUTARAN KE-50 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam". Calon "naik setahun terbesar" (separuh daftar dekat puncak, definisi terkunci) jatuhnya terlalu dalam. Bisakah diredam tanpa kehilangan keunggulannya? Definisi terkunci dan catatan nyatanya TIDAK diubah.
+ Z = separuh daftar dengan kenaikan 250 hari terbesar, sama berat, bulanan (acuan). S = seluruh daftar.
+ R1 PASAR: Z, tetapi uang di deposito saat rata-rata semua saham di bawah rata-rata 10 bulannya (aturan putaran 39/43, tidak diubah).
+ R2 BUANG LIAR: sepertiga daftar dengan gejolak 60 hari terbesar dibuang dulu, lalu separuh sisanya dengan kenaikan setahun terbesar.
+ R3 BOBOT TENANG: saham Z dengan bobot berbanding terbalik gejolak 60 hari.
+Biaya per sisi 0,30% (luar) / 0,67% (Indonesia), uang menganggur 0,20% / 0,35% per bulan, 4 geseran.
+LOLOS LUAR (enam bursa tanpa short): penurunan terdalam lebih dangkal daripada Z di >=5 dari 6 dan rata-rata menyusut >=1/4, DAN hasil per tahun >= S di >=5 dari 6. R1 juga harus mengalahkan jeda acak (pola yang sama digeser melingkar): persentil hasil rata-rata >= 74%.
+INDONESIA sekali, hanya yang lolos: di 2004-26 DAN BEI 2021-26 terdalam menyusut >=1/4 terhadap Z dan hasil >= S.
+UJI TEKAN (hanya menurunkan): tanpa 2008-2009 dan terlambat sebulan (R1), terdalam tetap menyusut >=1/4 dan hasil >= S.
+Semua lolos -> CALON peredam. Lainnya PEMBANDING.
+HASIL:
+HASIL (25 Des 2026), hasil per tahun / terdalam, bersih:
+ Vietnam S +13,9/-34 Z +13,6/-43 R1 +12,6/-32 R2 +15,1/-40 R3 +13,4/-41. Tiongkok S +34,7/-69 Z +37,7/-69 R1 +47,3/-30 R2 +45,6/-67 R3 +38,8/-68. Mesir S +24,7/-39 Z +26,9/-42 R1 +26,3/-30 R2 +21,3/-38 R3 +25,4/-40.
+ Sri Lanka S +28,7/-40 Z +33,2/-46 R1 +24,2/-37 R2 +28,3/-36 R3 +31,7/-40. Saudi S +5,1/-52 Z +5,9/-55 R1 +12,1/-23 R2 +3,2/-51 R3 +4,1/-54. Qatar S +4,7/-55 Z +9,3/-54 R1 +10,2/-41 R2 +5,2/-52 R3 +8,7/-50.
+ R1 dangkal 6/6, menyusut 35%, hasil >= S 4/6 (perlu 5), lawan jeda acak 86%: TIDAK LOLOS. R2 6/6, 9%, 3/6: TIDAK. R3 6/6, 6%, 4/6: TIDAK.
+KEPUTUSAN: ketiganya PEMBANDING. Indonesia TIDAK dibuka (r250.json jangan dinilai belakangan). Bacaan: membuang saham liar atau mengecilkan bobotnya hampir tidak meredam, karena jatuhnya datang dari seluruh pasar; hanya keluar dari pasar yang meredam, dan itu bisa memakan hasil.
