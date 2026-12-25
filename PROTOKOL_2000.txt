@@ -1,0 +1,16 @@
+PUTARAN KE-61 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan dalami". Tidak mencari pola. TIGA ATURAN TERKUNCI diuji SEKALI pada masa yang belum pernah dinilai: bursa luar negeri sebelum 2005 (uji lama mulai menilai Januari 2005). Definisi tidak diubah.
+DATA: Yahoo, harga tutup dan volume, sampai 31 Des 2004 (hasil yang jatuh sesudah itu tidak dipakai). Loncatan harian di luar 0,6-1,6 dianggap nol. Layak = harga >=250 hari, diperdagangkan hari itu, >=45 dari 60 hari terakhir ada transaksi. Bulan dipakai bila >=20 saham layak.
+KELOMPOK UTAMA (tanpa short): Tiongkok (dilarang sampai Maret 2010), Malaysia (dilarang 28-08-1997 sampai akhir 2006), Mesir. PEMBANDING: 10 bursa lain (Thailand, Singapura, India, Korea, Taiwan, Hong Kong, Turki, Brasil, Polandia, Afrika Selatan); status short masa itu tidak saya periksa satu per satu.
+ATURAN:
+ A dekat puncak: 20% saham terdekat ke tertinggi 250 hari, bulanan, masuk hari berikutnya, dikurangi rata-rata semua saham layak.
+ B naik setahun terbesar: di dalam daftar A, separuh dengan kenaikan 250 hari terbesar, dikurangi rata-rata daftar A.
+ C tertinggi 3 tahun (750 hari) yang baru, yang pertama dalam 250 hari: hasil 20 hari sesudah masuk hari berikutnya, dikurangi rata-rata semua saham layak pada hari yang sama. Dirata-rata per bulan kejadian.
+HITUNGAN: tiap bulan dirata-rata antarbursa; A dan B 4 geseran tanggal dirata-rata; t dari deret bulanan (C juga per bulan).
+PUTUSAN per aturan: DIKUATKAN bila kelompok utama > 0 DAN gabungan 13 bursa > 0 dengan t >= 1,65 DAN >=8 dari 13 bursa positif. DILEMAHKAN bila gabungan 13 bursa < 0 dengan t <= -1,65, atau kelompok utama < 0 dengan t <= -1,65. Selain itu TIDAK MEMUTUSKAN. Apa pun hasilnya aturan terkunci dan rapor nyatanya tidak diubah; yang dapat berubah hanya kalimat tentang kekuatan buktinya.
+BATAS YANG SUDAH DIKETAHUI: hanya saham yang masih tercatat sekarang (yang bangkrut hilang), bias ini mengenai kedua sisi tetapi tidak tentu sama besar; masanya pendek (3-7 tahun) dan memuat pecahnya gelembung teknologi 2000-02; Mesir berdata tipis. Sebelum biaya.
+HASIL (kotor; A dan B per bulan, C per kejadian 20 hari; utama tanpa short | 10 bursa lain | gabungan 13):
+ A dekat puncak: -0,44% t -1,5 | +1,05% t +2,4 | +0,06% t +0,2 (126 bulan, Jul 1994-Des 2004); positif 7/13. Tiongkok -0,40 (t -1,3), Malaysia +0,15, Mesir -0,59 (16 bulan). -> TIDAK MEMUTUSKAN.
+ B naik setahun terbesar dalam daftar A: -0,08% t -0,5 | +1,10% t +3,4 | +0,28% t +1,4; positif 11/13. -> TIDAK MEMUTUSKAN.
+ C tertinggi 3 tahun baru: +2,52% t +1,1 | +0,40% t +0,3 | +2,43% t +1,3 (536 kejadian, 75 bulan); positif 9/12 (Mesir tidak punya kejadian). -> TIDAK MEMUTUSKAN.
+CATATAN: sebelum 2001 gabungan terutama berisi Tiongkok dan India, jadi "gabungan 13" sebagian besar adalah satu-dua bursa. Itu akibat bobot bulan yang saya tetapkan di atas dan tidak diubah sesudah hasil terlihat.
+KEPUTUSAN: status, aturan terkunci, BATAS dan rapor nyata tidak berubah. Kalimat bukti: pada data sebelum 2005 ketiganya tidak terbukti ulang; dekat puncak justru minus di kelompok bursa tanpa short.
