@@ -1,4 +1,4 @@
-# PROTOKOL_nyangkut.txt. python uji_nyangkut.py luar <negara4> <keluar> | nilai <luar.json> | indosiap <cache/tgl> <lama> <bei> <keluar> | indo <keluar> [tanda:arah ...]
+# PROTOKOL_nyangkut.txt; UNTUNG=1 -> PROTOKOL_untung50.txt (sudah untung 50%; kolom 'balik modal' = untung habis). python uji_nyangkut.py luar <negara4> <keluar> | nilai <luar.json> | indosiap <cache/tgl> <lama> <bei> <keluar> | indo <keluar> [tanda:arah ...]
 import glob, json, math, os, statistics as st, sys
 from collections import defaultdict
 from itertools import accumulate
@@ -6,6 +6,7 @@ from multiprocessing import Pool
 A = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [A, os.path.join(A, "..")]
 from uji_keluar3 import siap
 f = st.fmean; HZ = (20, 60, 120, 250); NM = ["gejolak", "bersamaPasar", "jarakMA200", "lama", "ramai", "naikSebelum", "transaksi"]
+UN = bool(os.environ.get('UNTUNG'))
 tt = lambda d: f(d)/st.stdev(d)*len(d)**.5
 def kerja(a):
     nm, X, T, aw, mn = a; ti = {t: i for i, t in enumerate(T)}; n = len(T); E = []; B = defaultdict(lambda: [0.0, 0]); MS = [0.0]*n; MC = [0]*n
@@ -27,7 +28,7 @@ def kerja(a):
         for d in ik:
             if d % 20 or T[d] < aw: continue
             for e in range(d+1, min(d+251, n)):
-                if P[e] <= .7*P[d]: C.append((e, -d)); break
+                if (P[e] >= 1.5*P[d] if UN else P[e] <= .7*P[d]): C.append((e, -d)); break
         akhir = -99
         for e, d in sorted(C):
             d = -d; g = e+1+(-(e+1)) % 10
@@ -36,7 +37,7 @@ def kerja(a):
             if j is None: j = max((ix[x] for x in range(g, g-10, -1) if x in ix), default=None)
             if j is None or ad[j+1]-ad[j-59] < 30: continue
             akhir = e; v = qn[j+1]-qn[j-249]; i = ik[d]; pb = P[d]
-            E.append([k, d, g, [P[g+h]/P[g]-1 if g+h < n else None for h in HZ], [int(max(P[g:g+w+1]) >= pb) if g+w < n else None for w in (250, 500)], [math.sqrt(max((q2[j+1]-q2[j-249])/250-((q1[j+1]-q1[j-249])/250)**2, 0)), 0.0, math.exp(L[j])/((qp[j+1]-qp[j-199])/200)-1, g-d, (qn[j+1]-qn[j-19])/20/(v/250) if v else 0, L[i]-L[i-250], st.median(nl[j-59:j+1])], P[g]/pb-1])
+            E.append([k, d, g, [P[g+h]/P[g]-1 if g+h < n else None for h in HZ], [int(min(P[g:g+w+1]) <= pb if UN else max(P[g:g+w+1]) >= pb) if g+w < n else None for w in (250, 500)], [math.sqrt(max((q2[j+1]-q2[j-249])/250-((q1[j+1]-q1[j-249])/250)**2, 0)), 0.0, math.exp(L[j])/((qp[j+1]-qp[j-199])/200)-1, g-d, (qn[j+1]-qn[j-19])/20/(v/250) if v else 0, L[i]-L[i-250], st.median(nl[j-59:j+1])], P[g]/pb-1])
     return nm, T, E, {f"{d},{h}": v for (d, h), v in B.items()}, MS, MC
 def kumpul(R):
     T = R[0][1]; B = defaultdict(lambda: [0.0, 0]); n = len(T); M = list(accumulate(sum(x[4][i] for x in R)/max(1, sum(x[5][i] for x in R)) for i in range(n))); o = []
