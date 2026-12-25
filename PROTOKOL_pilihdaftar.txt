@@ -1,0 +1,21 @@
+PUTARAN KE-49 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam". Dari daftar "dekat puncak setahun" (20% teratas), adakah cara memilih yang lebih baik daripada acak? (Putaran 31 sudah mencoba sektor dan ketenangan; keduanya gagal dan tidak diulang.)
+Lima ciri pada hari keputusan: 1 naik5 = kenaikan 5 hari. 2 naik20 = kenaikan 20 hari. 3 naik250 = kenaikan setahun. 4 umur = hari sejak tertinggi setahun terakhir. 5 ramai = volume rata-rata 20 hari / 250 hari.
+Tiap bulan daftar (sedikitnya 10 saham) dibelah dua menurut ciri itu; beda = hasil sebulan berikutnya separuh atas kurang separuh bawah (beli tutup esok hari). 4 geseran dirata-rata per bulan kalender; z per bursa dari deret bulanan, gabungan = jumlah z / akar 6.
+LOLOS LUAR: searah di >=5 dari 6 bursa tanpa short DAN |z| >= 2,58 (batas 5% untuk 5 ciri).
+INDONESIA sekali saja (2004-2026, transaksi >= Rp1 M, dan BEI 2021-2026), hanya yang lolos: arah sama, t >= 1,65 (2,0 bila lebih dari satu), searah di >=3 dari 4 masa (2004-11, 2012-18, 2019-26, BEI). Lolos semua -> CALON cara memilih; lainnya PEMBANDING dan pilihan tetap acak.
+PERUBAHAN sebelum ada hasil yang terlihat (program berhenti karena Qatar kosong): batas daftar 10 saham -> 6 saham, untuk semua bursa dan Indonesia.
+HASIL:
+ Enam bursa: naik5 z +0,36 4/6; naik20 +1,35 5/6; naik250 +4,09 6/6 LOLOS (atas +2,28 bawah +1,61%/bln); umur -2,88 6/6 LOLOS; ramai -0,05 3/6.
+ Indonesia: naik250 +1,05%/bln t +2,86, masa +0,49 +1,39 +1,24 +1,64 -> CALON cara memilih. umur -0,17 t -0,57 -> GUGUR (PEMBANDING).
+UJI TEKAN naik250 (ditulis sesudah hasil di atas, SEBELUM hasil uji tekan; hanya boleh menurunkan). Tetap CALON bila SEMUA:
+ T1 biaya: tiap bulan 10 saham dengan kenaikan setahun terbesar dari daftar, biaya 0,67% per sisi atas yang berganti. Bersih harus di atas seluruh daftar, dan mengalahkan >=95% dari 200 orang yang memilih 10 acak dan mempertahankannya selama masih di daftar (Yahoo 2004-26), >=80% di BEI 2021-26. Juga dilaporkan untuk 5 saham dan penurunan terdalam.
+ T2 terlambat 5 hari (ciri dihitung 5 hari sebelumnya): beda > 0, t >= 1,65.
+ T3 tanpa lonjakan: hasil sebulan tiap saham dipotong di +50%: beda > 0, t >= 1,65.
+ T4 hanya saham besar (separuh daftar dengan transaksi terbesar): beda > 0.
+ T5 gejolak disetarakan (daftar dibelah menurut gejolak 60 hari, beda dihitung di tiap belahan lalu dirata-rata): beda > 0, t >= 1,65.
+HASIL UJI TEKAN:
+ Yahoo+lama 2004-26 (daftar tengah 23 saham): T1 10 saham +22,1%/th terdalam -65% lawan seluruh daftar +15,5/-54, acak tengah +13,5/-54, mengalahkan 100% acak; 5 saham +28,4/-64 lawan acak +12,7/-55, 100%. T2 +1,06 t 2,97. T3 +0,71 t 2,16. T4 +0,93 t 2,01. T5 +0,79 t 2,19. LOLOS SEMUA.
+ BEI 2021-26 (daftar tengah 46): T1 10 saham +25,7/-66 lawan daftar +16,4/-33, acak +13,5/-33, 100%; 5 saham +36,4/-64 lawan acak +12,6/-39. Beda +1,74 t 2,23; T2 +1,45 t 1,96; T3 +1,05 t 1,63; T4 +2,15 t 2,29; T5 +0,87 t 1,40 (lebih lemah, masa pendek).
+ PENURUNAN TERDALAM: lebih dalam daripada 99-100% orang yang memilih acak.
+ HARAPAN WAJAR (7 bursa, efek acak): separuh atas lawan bawah +0,67%/bln (+-0,14); beda antar bursa nol, jadi Indonesia = rata-rata gabungan. Dibanding memilih acak kira-kira separuhnya, +0,3%/bln sebelum tambahan biaya.
+KEPUTUSAN: "KENAIKAN SETAHUN TERBESAR DI DALAM DAFTAR DEKAT PUNCAK" = CALON cara memilih, dengan risiko jauh lebih besar. Definisi DIKUNCI: L[i]-L[i-250] (kenaikan 250 hari bursa), dari daftar dekat puncak yang dikunci. Aturan dekat puncak dan halaman kerja bulanan TIDAK diubah.
