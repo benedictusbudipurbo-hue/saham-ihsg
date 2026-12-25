@@ -1,0 +1,17 @@
+PUTARAN KE-46 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam". Bukan pola harga, melainkan cara memasang pesanan: apakah biaya jarak harga jual-beli bisa diperkecil?
+Data resmi BEI (lokal) Mar 2021-Des 2026, termasuk saham hapus. Pesanan = saham yang baru masuk (beli) dan baru keluar (jual) daftar "dekat puncak setahun" bulanan (20% teratas tutup/tertinggi 250 hari, transaksi tengah 60 hari >= Rp1 M, 4 geseran). Keputusan sesudah tutup hari 0. Pesanan dibuang bila ada aksi korporasi dalam jendela, atau pada hari 1 tidak ada harga jual (beli) / harga beli (jual); jumlahnya dilaporkan.
+Cara:
+ LANGSUNG (acuan): beli di harga jual terbaik saat tutup hari 1; jual di harga beli terbaik saat tutup hari 1.
+ SABAR 1: hari 1 pasang beli di harga beli terbaik tutup hari 0 (jual: di harga jual terbaik tutup hari 0). Terisi HANYA bila harga hari itu MELEWATI batas (terendah < batas / tertinggi > batas). Tidak terisi -> kejar seperti LANGSUNG.
+ SABAR 3: sama, sampai 3 hari, batas diperbarui tiap hari memakai antrean tutup sehari sebelumnya; hari 3 tidak terisi -> kejar di tutup hari 3.
+ BUKA: beli/jual di harga pembukaan hari 1 (bila tidak ada pembukaan -> LANGSUNG).
+Ukuran: hemat = berapa persen harga yang didapat lebih baik daripada LANGSUNG (beli: lebih murah, jual: lebih mahal). Karena yang tidak terisi tetap dikejar, akibat ketinggalan sudah ikut dihitung. Jumlah beli+jual = hemat bolak-balik. t dikelompokkan per bulan.
+LOLOS bila hemat bolak-balik > 0 dengan t >= 2,4 (3 cara), positif di 2021-23 dan 2024-26, dan di 4 dari 4 geseran.
+Dilaporkan juga: porsi terisi, dan hasil untuk semua saham likuid (bukan hanya yang masuk daftar) sebagai pemeriksaan.
+HASIL:
+HASIL (25 Des 2026), 5.024 beli + 4.874 jual; tak bisa langsung 59 beli / 118 jual, dibuang 95 / 119. Jarak antrean tengah 0,54% beli, 0,55% jual. Terisi: SABAR 1 76% beli 79% jual, SABAR 3 97% / 97%.
+ Hemat bolak-balik (beli / jual; masa 21-23, 24-26):
+ SABAR 1 -0,22% t -1,8 (beli -0,31 t -4,9; jual +0,09 t +0,8; -0,04 -0,37). SABAR 3 -0,42% t -2,9 (beli -0,47 t -6,0; jual +0,05 t +0,5; -0,26 -0,54). BUKA +0,06% t +0,4 (beli -0,19 t -2,4; jual +0,24 t +1,9; +0,08 +0,04).
+ Semua TIDAK LOLOS. Acuan tetap: beli dan jual menjelang tutup.
+ Bacaan: menawar rendah terisi terutama saat harganya sedang turun, sehingga di tutup saham yang sama sudah lebih murah; yang naik harus dikejar. Beli di pembukaan juga lebih mahal. Jual di pembukaan condong lebih baik (+0,24) tetapi belum cukup bukti = PEMBANDING.
+ Batas: antrean di dalam hari tidak ada di data; pesanan dianggap terisi hanya bila harga melewati batas.
