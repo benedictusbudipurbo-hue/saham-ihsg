@@ -1,0 +1,13 @@
+PUTARAN KE-64 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan dalami". Biaya memakan hampir seluruh harapan wajar dekat puncak (0,59 lawan +-0,5%/bulan). Bisakah biaya ditekan dengan melewati saham yang mahal ditransaksikan? Penyangga, triwulan dan pesanan sabar sudah diuji (putaran 27, 46). Ini penghematan mekanis yang diketahui sebelum membeli, bukan pola harga, dan aturan fraksi hanya ada di BEI; maka langsung diuji di data resmi BEI Mar 2021-2026, sekali.
+FRAKSI: <Rp200 = 1; 200-<500 = 2; 500-<2000 = 5; 2000-<5000 = 10; >=5000 = 25. Fraksi nisbi = fraksi / harga tutup pada hari keputusan.
+CARA (3), daftar semula = 20% teratas dekat puncak dari semua saham likuid (V0):
+ F1 hanya saham dengan fraksi nisbi <= 0,5% yang boleh dipilih, lalu 20% teratas dari yang boleh.
+ F2 hanya saham dengan jarak jual-beli saat tutup hari keputusan <= 0,75% yang boleh dipilih, lalu 20% teratas dari yang boleh.
+ F3 = F1 + penyangga (dipertahankan selama masih di 40% teratas dari yang boleh).
+BIAYA NYATA: beli di harga jual terbaik, jual di harga beli terbaik, saat tutup hari berikutnya, + 0,15% beli dan 0,25% jual. Tanpa harga beli saat menjual = potong 10%. Tidak ada harga jual = tidak bisa dibeli. Ukuran: bersih dikurangi rata-rata semua saham likuid.
+LOLOS (CALON) bila bersih di atas V0 di 4 dari 4 geseran, di kedua masa (2021-23, 2024-26), dan t selisih bulanan (rata-rata geseran) >= 2,1 (3 cara). HEMAT SAJA bila biaya turun >= 0,10%/bulan tetapi syarat lain gagal = PEMBANDING.
+Dilaporkan: kotor, biaya, bersih, saham per daftar, porsi berganti. Aturan terkunci tidak diubah apa pun hasilnya.
+HASIL (BEI 2021-26, %/bulan di atas rata-rata likuid; kotor / biaya / bersih / berganti):
+ V0 +1,67 / 0,51 / +1,17 / 38%. F1 +1,57 / 0,48 / +1,10 / 46% (selisih -0,07 t -0,2, menang 1/4) TIDAK LOLOS. F2 +1,67 / 0,57 / +1,11 / 48% (-0,06 t -0,3, 2/4) TIDAK LOLOS. F3 +1,39 / 0,25 / +1,14 / 22% (-0,03 t -0,1, 1/4; 2021-23 +0,14, 2024-26 -0,20) HEMAT SAJA = PEMBANDING.
+ Mengapa F1/F2 gagal: daftarnya mengecil sehingga saham lebih sering berganti (46-48% lawan 38%), memakan hampir semua penghematan per transaksi. Yang menghemat adalah penyangga, bukan fraksi.
+PENALARAN SESUDAH HASIL (bukan uji): bila keunggulan sebenarnya sebesar harapan wajar dan mengecil sebanding di kedua cara (0,59/1,67), sisa bersih V0 +-0,1%/bulan dan F3 +-0,2%/bulan. Makin kecil keunggulan sebenarnya, makin berharga transaksi yang jarang. Aturan terkunci tidak diubah.
