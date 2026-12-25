@@ -82,6 +82,7 @@ jobs:
           python candle.py || echo "Candle gagal"
           python latihan.py || echo "Latihan gagal"
           python kerja_bulanan.py || echo "Kerja bulanan gagal"
+          python puncak3.py || echo "Tertinggi 3 tahun gagal"
           python rapor_ramalan.py || echo "Rapor ramalan gagal"
           python buat_beranda.py
           python menu.py || echo "Menu gagal"
@@ -96,6 +97,7 @@ jobs:
           git add arsip_aturan || true
           git add arsip_skor || true
           git add arsip_latihan || true
+          git add arsip_puncak3 || true
           git diff --cached --quiet || git commit -m "arsip penutupan + rebound $(date +%F)"
           git pull --rebase -X theirs origin main || git rebase --abort
           git push || echo "Riwayat rebound tidak terunggah; halaman tetap diterbitkan."

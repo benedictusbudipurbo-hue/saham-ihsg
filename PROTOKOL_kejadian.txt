@@ -33,3 +33,8 @@ HASIL UJI TEKAN (uji_puncak3.py, batas transaksi diperiksa tepat pada hari kejad
  S4 lolos: lawan gejolak mirip +3,96% t +3,3; BEI +4,06%.
  Beda +3,14 lawan +4,06: 64 kejadian hanya di skrip kedua dan 44 hanya di skrip pertama karena batas Rp1 M diperiksa tiap 5 hari lawan tepat; keduanya tanpa mengintip. Laporkan "sekitar 3-4%".
 KEPUTUSAN: puncak3th = CALON (bukan akurat). dasarRamai, dasarSepi = PEMBANDING. Aturan dekat puncak yang dikunci tidak diubah.
+CATATAN NYATA DIKUNCI 25 Des 2026 (pengguna: "Ya, buatkan"), sebelum ada catatan. puncak3.py + arsip_puncak3/kejadian.csv, kejadian mulai 28 Des 2026.
+ Aturan: tutup di atas semua tutup 749 hari bursa sebelumnya, pertama dalam 250 hari, ada transaksi >=45 dari 60 hari, nilai transaksi tengah 60 hari >= Rp1 M. Dicatat paling lambat 5 hari bursa sesudah kejadian; yang lebih lambat tidak dimasukkan (mencegah memilih belakangan). Baris tidak pernah dihapus atau diubah.
+ Nilai: beli di tutup hari berikutnya, jual 20 hari bursa kemudian, dikurangi rata-rata saham layak lain pada tanggal yang sama. Kotor.
+ BATAS GAGAL (5% terburuk sejarah, 469 kejadian 2004-2026): rata-rata sesudah 20 kejadian < -3,8%; 40 < -1,4%; 80 < +0,4%. Lewat satu saja = GAGAL. Pola yang benar keliru dinyatakan gagal 10%, tanpa keunggulan tertangkap 65%, tertinggal 2% tertangkap 89%.
+ Bukti: t=2 perlu sekitar 131 kejadian (kira-kira 3 tahun menurut laju 2021-2026), 523 bila keunggulannya hanya separuh.

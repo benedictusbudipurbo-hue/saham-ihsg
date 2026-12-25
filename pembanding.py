@@ -664,7 +664,7 @@ def bagian_puncak3():
             + '<p><b>Yang membuatnya layak jadi calon:</b> positif di keenam bursa tanpa short dan di keempat masa di Indonesia. Hasilnya juga lebih baik daripada saham yang baru mencapai tertinggi setahun saja, dan daripada saham lain yang gejolaknya setara.</p>'
             '<p><b>Bukan pola yang akurat.</b> Hanya 48 dari 100 kejadian yang naik, dibanding 41 untuk saham biasa pada tanggal yang sama. Sekitar empat per lima keuntungannya datang dari 20 kejadian saja dari 469. Selisih tengahnya cuma +0,3%, jadi satu saham lebih sering mengecewakan sesudah biaya.</p>'
             '<p><b>Masa 2012–2018 merugi tipis sesudah biaya</b> (−0,4%).</p>'
-            '<p class="redup">Pola ini bersaudara dengan "dekat puncak" yang sudah dikunci, bukan bukti yang berdiri sendiri. Dividen belum dihitung. Bukan saran beli.</p></div>')
+            '<p class="redup">Pola ini bersaudara dengan "dekat puncak" yang sudah dikunci, bukan bukti yang berdiri sendiri. Dividen belum dihitung. Bukan saran beli.</p><p><a href="puncak3.html">Daftar harian dan rapor nyatanya</a></p></div>')
 
 
 def bagian_kebetulan():

@@ -106,6 +106,7 @@ def main():
               a("Keuangan kuat", "emiten/index.html#ff=kuat&u=fp-", "Lebih jarang jatuh dalam. Belum terbukti lebih untung."),
               a("Berpotensi 6 sampai 12 bulan", "potensi.html#h250", "20 saham dengan alasan dan perkiraan harga."),
               a("Dekat harga tertinggi setahun", "skor_baru.html#puncak", "Pola naik terbaik di uji kita. Belum terbukti sesudah biaya."),
+              a("Tertinggi 3 tahun yang baru", "puncak3.html", "Calon pola naik yang sedang diuji langsung, dengan rapor otomatis."),
               a("Sebaiknya dihindari", "emiten/index.html#ff=lemah", "Keuangan lemah: kelompok yang paling sering ambruk."))
     pasar = ul(a("Hasil bursa hari ini", "penutupan.html", "Semua saham: naik atau turun, tembus MA50 dan MA200, volume. Hari sebelumnya juga tersimpan."),
                a("Yang berubah hari ini", "aturan.html", "Saham yang bisnisnya kuat, yang berisiko tinggi, dan perubahannya sejak kemarin."),
@@ -164,7 +165,7 @@ def main():
 
     semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Daftar penutupan semua saham, per hari", "penutupan.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
              ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"), ("Mercy harga bemo (bermutu + murah)", "salah_harga.html"),
-             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Daftar aturan hari ini", "aturan.html"), ("Ramalan pagi dari pasar AS", "pagi.html"), ("Rapor semua pola + aturan pemerintah", "pembanding.html"), ("Rapor ramalan", "rapor.html"), ("Skor baru", "skor_baru.html"), ("Paket lengkap semua jangka", "paket.html"), ("Latihan trading", "latihan.html"), ("Kerja bulanan", "kerja_bulanan.html"), ("Potensi rebound teknikal", "rebound.html"), ("Membaca candlestick", "candle.html"), ("Pola 15 tahun IHSG", "pola.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
+             ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Daftar aturan hari ini", "aturan.html"), ("Ramalan pagi dari pasar AS", "pagi.html"), ("Rapor semua pola + aturan pemerintah", "pembanding.html"), ("Rapor ramalan", "rapor.html"), ("Skor baru", "skor_baru.html"), ("Paket lengkap semua jangka", "paket.html"), ("Latihan trading", "latihan.html"), ("Kerja bulanan", "kerja_bulanan.html"), ("Tertinggi 3 tahun yang baru", "puncak3.html"), ("Potensi rebound teknikal", "rebound.html"), ("Membaca candlestick", "candle.html"), ("Pola 15 tahun IHSG", "pola.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
              ("Laporan harian seluruh IHSG (semua saham, juga yang kecil)", terbaru("laporan_*.html")),
              ("Skenario arah harga + rapor", terbaru("skenario_*.html")), ("Uji mundur lengkap", "uji_backtest.html"),
              ("Panduan investasi (sejarah 15 tahun)", terbaru("panduan_*.html"))]
