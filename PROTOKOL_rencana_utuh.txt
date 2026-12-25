@@ -1,0 +1,10 @@
+PUTARAN KE-59 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan dalami". Bukan mencari pola baru: MENGGABUNGKAN aturan terkunci "dekat puncak" (20% teratas, 250 hari, bulanan) dengan PORSI TETAP (putaran 56), untuk melihat apa yang wajar diharapkan dari rencana utuh.
+DATA: baris bulanan Indonesia dari uji_teman.py (saham likuid >= Rp1 M; Yahoo+lama 2004-26; BEI 2021-26), 4 geseran tanggal dirata-rata. Seluruh daftar dekat puncak, bobot sama, biaya 0,67% tiap sisi atas nilai yang berpindah (termasuk menyeimbangkan porsi). Sisa uang 4% per tahun.
+DUA ANGKA, selalu berdampingan: UJI = apa adanya. WAJAR = keunggulan bulanan terhadap semua saham likuid diturunkan rata-ratanya menjadi +0,59% (putaran 35), naik-turunnya tetap.
+SUSUNAN: porsi 25/50/75/100%. Pembanding: semua saham likuid (tanpa memilih) pada porsi yang sama, dan simpan saja 4%.
+DILAPORKAN: hasil per tahun, penurunan terdalam (akhir bulan), porsi masa 1/3/5 tahun yang merugi, porsi masa 5 tahun yang kalah dari simpanan 4%.
+SYARAT "RENCANA ACUAN" untuk porsi 50% (ditetapkan sekarang): dengan angka WAJAR, hasil di atas simpanan 4% DAN terdalam tidak lebih dari -35%, di 2004-26 maupun BEI 2021-26. Gagal salah satu = disebut apa adanya, tidak dijadikan acuan.
+HASIL (UJI | WAJAR, %/th bersih / terdalam akhir bulan):
+ 2004-Nov 2026: 25% +7,3/-15 | +6,2/-15; 50% +10,3/-30 | +8,1/-31; 75% +12,9/-43 | +9,5/-45; 100% +15,1/-54 | +10,6/-56. Tanpa memilih: +5,8/+7,0/+7,8/+8,0. Porsi 50% wajar: rugi sesudah 1/3/5 th 24/9/1%, 5 th kalah dari simpanan 16%.
+ BEI 2021-Nov 2026: 50% +10,4/-16 | +3,3/-21; 100% +15,9/-33 | +1,3/-41. Porsi 50% wajar: rugi sesudah 1/3/5 th 46/37/2%, 5 th kalah dari simpanan 60%.
+KEPUTUSAN: syarat terpenuhi di 2004-26 (+8,1/-31) tetapi GAGAL di BEI 2021-26 (+3,3% < 4%) -> TIDAK dijadikan rencana acuan. Dilaporkan apa adanya. Aturan terkunci tidak berubah.
