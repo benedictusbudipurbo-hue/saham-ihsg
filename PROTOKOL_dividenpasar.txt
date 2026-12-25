@@ -1,0 +1,16 @@
+PUTARAN KE-60 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan dalami". Data baru untuk menguji kelemahan putaran 56-59: IHSG belum termasuk dividen. PERTANYAAN: apakah kesimpulan tentang porsi berubah bila dividen dihitung?
+PERKIRAAN DIVIDEN d: dari ETF Indonesia di AS, EIDO (2010-26) dan IDX (2009-26): kenaikan harga dengan dividen kurang tanpa dividen, per tahun, rata-rata keduanya. Angka ini sudah dipotong pajak luar negeri dan biaya ETF, jadi RENDAH (hati-hati). Dipakai tetap tiap tahun untuk seluruh masa (anggapan; dividen sebelum 2009 tidak diketahui). Batas atas: d + 1% sebagai uji kepekaan.
+HITUNG ULANG tabel porsi (uji_porsi.py bagian 2) dan rencana utuh (uji_rencana_utuh.py) dengan saham memperoleh d per tahun. Dividen saham dekat puncak dianggap sama dengan pasar (belum tentu).
+KESIMPULAN LAMA YANG DIPERIKSA, dinyatakan BERUBAH bila:
+ K1 "sejak 2012, 100% saham menghasilkan lebih rendah daripada 25% saham" -> berubah bila 100% >= 25%.
+ K2 "dari separuh menjadi seluruhnya hasil hampir tidak bertambah" (+1,1%/th) -> berubah bila tambahannya >= 2%/th.
+ K3 "rencana utuh porsi 50% wajar 2021-26 di bawah simpanan 4%" -> berubah bila > 4%.
+ K4 "penurunan terdalam kira-kira sebanding porsi" -> berubah bila terdalam 100% lebih dangkal dari -60%.
+Yang berubah WAJIB dikoreksi di halaman asalnya.
+BAGIAN 2, ETF DI BURSA INDONESIA (deskriptif): R-LQ45X (sejak 2008) lawan indeks LQ45, XIIT (sejak 2012) lawan IHSG: selisih hasil per tahun dan porsi hari tanpa transaksi. Dividen ETF lokal umumnya ditanam kembali di dalamnya.
+HASIL: dividen EIDO 2,12%/th, IDX 2,25%/th -> d = 2,19%/th (sesudah pajak luar negeri dan biaya; paruh akhir 2,7-2,8).
+ Porsi 25/50/75/100% sejak 1994-12 dengan d: +6,2/+7,9/+9,2/+10,2%/th, terdalam -17/-35/-51/-64, masa 5 th rugi 0/0/6/10. Sejak 2012: +4,3/+4,3/+4,2/+3,9.
+ Rencana utuh wajar dengan d: 2004-26 +6,8/+9,2/+11,3/+13,0 (terdalam -15/-30/-44/-55); BEI 21-26 +4,4/+4,4/+4,1/+3,6. Porsi 50% kalah simpanan sesudah 5 th: 8% dan 40%.
+ K1 TIDAK berubah (+3,9 < +4,3, selisih tinggal 0,4; berbalik bila dividen d+1%). K2 BERUBAH (+2,3%/th >= 2). K3 BERUBAH (+4,4 > 4). K4 TIDAK berubah (-64).
+ ETF lokal: R-LQ45X +1,8%/th di atas indeks LQ45 (dividen ditanam kembali), hasil +1,3%/th 2008-26; XIIT -0,6%/th terhadap IHSG tanpa dividen. Nilai transaksi tengah setahun terakhir hanya Rp14 jt dan Rp10 jt per hari = sangat sepi.
+KEPUTUSAN: halaman #porsi dan #utuh dikoreksi. Rencana utuh porsi 50% kini melewati syarat putaran 59 secara TIPIS (+4,4 lawan 4), tetapi dengan dividen yang diperkirakan sesudah hasil lama dilihat, jadi statusnya tidak dinaikkan menjadi acuan.

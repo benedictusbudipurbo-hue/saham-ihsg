@@ -8,3 +8,4 @@ HASIL (UJI | WAJAR, %/th bersih / terdalam akhir bulan):
  2004-Nov 2026: 25% +7,3/-15 | +6,2/-15; 50% +10,3/-30 | +8,1/-31; 75% +12,9/-43 | +9,5/-45; 100% +15,1/-54 | +10,6/-56. Tanpa memilih: +5,8/+7,0/+7,8/+8,0. Porsi 50% wajar: rugi sesudah 1/3/5 th 24/9/1%, 5 th kalah dari simpanan 16%.
  BEI 2021-Nov 2026: 50% +10,4/-16 | +3,3/-21; 100% +15,9/-33 | +1,3/-41. Porsi 50% wajar: rugi sesudah 1/3/5 th 46/37/2%, 5 th kalah dari simpanan 60%.
 KEPUTUSAN: syarat terpenuhi di 2004-26 (+8,1/-31) tetapi GAGAL di BEI 2021-26 (+3,3% < 4%) -> TIDAK dijadikan rencana acuan. Dilaporkan apa adanya. Aturan terkunci tidak berubah.
+KOREKSI putaran 60 (PROTOKOL_dividenpasar.txt): dengan dividen +-2,2%/th, 'semua uang hampir tidak menambah hasil' tidak lagi tepat (+2,3%/th dari 50 ke 100%), dan rencana utuh porsi 50% 2021-26 menjadi +4,4%/th.

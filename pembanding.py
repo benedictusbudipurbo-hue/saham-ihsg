@@ -820,12 +820,13 @@ def bagian_kebiasaan():
 def bagian_porsi():
     """porsi uang di saham (PROTOKOL_porsi.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
-    return ('<div class="kotak" id="porsi"><h3>Berapa porsi uang di saham?</h3><p><b>Ini pengatur risiko yang paling bisa diandalkan.</b> Porsi IHSG dijaga tetap tiap bulan, sisanya disimpan dengan bunga 4% setahun. Desember 1994 sampai Desember 2026, sesudah biaya:</p>'
-            + tb(("Uang di saham", "Hasil per tahun", "Penurunan terdalam", "12 bulan terburuk", "Masa 5 tahun yang rugi"), (("25%", "+5,6%", "−17%", "−16%", "0 dari 100"), ("50%", "+6,7%", "−36%", "−32%", "2"), ("75%", "+7,5%", "−52%", "−46%", "10"), ("100%", "+7,8%", "−65%", "−58%", "13")))
-            + '<p><b>Memasukkan semua uang hampir tidak menambah hasil, tetapi hampir melipatduakan jatuhnya.</b> Dari separuh menjadi seluruhnya, hasil naik 1,1% per tahun, sedangkan penurunan terdalam memburuk dari 36% menjadi 65%.</p>'
-            '<p>Sejak 2012 lebih tidak menguntungkan lagi: 25% di saham menghasilkan +3,7% per tahun, 100% di saham hanya +1,7%.</p>'
+    return ('<div class="kotak" id="porsi"><h3>Berapa porsi uang di saham?</h3><p><b>Ini pengatur risiko yang paling bisa diandalkan.</b> Porsi IHSG dijaga tetap tiap bulan, sisanya disimpan dengan bunga 4% setahun. Desember 1994 sampai Desember 2026, sesudah biaya, termasuk perkiraan dividen 2,2% setahun:</p>'
+            + tb(("Uang di saham", "Hasil per tahun", "Penurunan terdalam", "Masa 5 tahun yang rugi"), (("25%", "+6,2%", "−17%", "0 dari 100"), ("50%", "+7,9%", "−35%", "0"), ("75%", "+9,2%", "−51%", "6"), ("100%", "+10,2%", "−64%", "10")))
+            + '<p><b>Tiap tambahan uang di saham menambah hasil sedikit dan menambah jatuhnya banyak.</b> Dari separuh menjadi seluruhnya, hasil naik 2,3% per tahun, sedangkan penurunan terdalam memburuk dari 35% menjadi 64%.</p>'
+            '<p>Sejak 2012 tambahan risikonya tidak dibayar: 25% di saham menghasilkan +4,3% per tahun, 100% di saham +3,9%.</p>'
+            '<p class="redup">Dikoreksi 25 Desember 2026: versi pertama belum menghitung dividen dan menyebut semua uang di saham "hampir tidak menambah hasil". Dengan dividen, tambahannya 2,3% per tahun, bukan 1,1%.</p>'
             '<p><b>Mengecilkan porsi saat pasar bergejolak</b> juga dicoba di enam bursa tanpa short. Dibanding porsi tetap dengan jumlah uang yang sama, penurunannya hanya mengecil 3% dan hasilnya kalah di 4 dari 6 bursa. Jadi tidak lolos, dan data Indonesia untuk bagian ini tidak dibuka.</p>'
-            '<p class="redup">IHSG tanpa dividen, jadi hasil saham sebenarnya sedikit lebih tinggi. Bunga 4% adalah anggapan tetap; bunga sebenarnya berubah-ubah, misalnya jauh lebih tinggi pada 1998. Porsi yang cocok bergantung pada keadaan Anda sendiri. Bukan saran.</p></div>')
+            '<p class="redup">Dividen diperkirakan dari dua ETF Indonesia di bursa AS (2009–2026) dan dianggap sama setiap tahun. Bunga 4% juga anggapan tetap; bunga sebenarnya berubah-ubah, misalnya jauh lebih tinggi pada 1998. Porsi yang cocok bergantung pada keadaan Anda sendiri. Bukan saran.</p></div>')
 
 
 def bagian_pasangan():
@@ -853,12 +854,13 @@ def bagian_pulihpasar():
 def bagian_utuh():
     """aturan dekat puncak x porsi (PROTOKOL_rencana_utuh.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
-    return ('<div class="kotak" id="utuh"><h3>Kalau semuanya digabung, apa yang wajar diharapkan?</h3><p>Aturan <b>dekat puncak</b> yang sudah dikunci, dijalankan dengan sebagian uang; sisanya disimpan dengan bunga 4% setahun. Hasil per tahun sesudah biaya:</p>'
-            + tb(("Uang di saham", "Uji 2004–2026", "Wajar 2004–2026", "Penurunan terdalam (wajar)", "Wajar bila seperti 2021–2026"), (("25%", "+7,3%", "+6,2%", "−15%", "+3,8%"), ("50%", "+10,3%", "<b>+8,1%</b>", "−31%", "<b>+3,3%</b>"), ("75%", "+12,9%", "+9,5%", "−45%", "+2,4%"), ("100%", "+15,1%", "+10,6%", "−56%", "+1,3%")))
-            + '<p><b>"Uji" adalah angka masa lalu apa adanya, "wajar" adalah angka yang lebih masuk akal untuk ke depan.</b> Keunggulan di masa lalu biasanya sebagian keberuntungan, jadi sudah dikecilkan memakai bukti dari bursa lain.</p>'
-            '<p><b>Belum layak disebut rencana yang aman.</b> Bila lima tahun ke depan mirip 2021–2026, hasil wajarnya di bawah simpanan 4% pada semua porsi, dan makin banyak uang di saham makin rendah hasilnya. Dengan separuh uang di saham, 5 tahun kemudian kalah dari simpanan 16 dari 100 kali menurut sejarah panjang, dan 60 dari 100 kali menurut keadaan 2021–2026.</p>'
+    return ('<div class="kotak" id="utuh"><h3>Kalau semuanya digabung, apa yang wajar diharapkan?</h3><p>Aturan <b>dekat puncak</b> yang sudah dikunci, dijalankan dengan sebagian uang; sisanya disimpan dengan bunga 4% setahun. Hasil wajar per tahun, sesudah biaya dan termasuk perkiraan dividen 2,2%:</p>'
+            + tb(("Uang di saham", "Wajar 2004–2026", "Penurunan terdalam", "Wajar bila seperti 2021–2026"), (("25%", "+6,8%", "−15%", "+4,4%"), ("50%", "<b>+9,2%</b>", "−30%", "<b>+4,4%</b>"), ("75%", "+11,3%", "−44%", "+4,1%"), ("100%", "+13,0%", "−55%", "+3,6%")))
+            + '<p><b>"Wajar" bukan angka masa lalu apa adanya.</b> Keunggulan di masa lalu biasanya sebagian keberuntungan, jadi sudah dikecilkan memakai bukti dari bursa lain. Angka uji apa adanya lebih tinggi: porsi 50% menghasilkan +10,3% per tahun sebelum dividen.</p>'
+            '<p><b>Belum layak disebut rencana yang aman.</b> Bila lima tahun ke depan mirip 2021–2026, hasil wajarnya hanya kira-kira sama dengan simpanan 4%, dan menambah uang di saham tidak menolong. Dengan separuh uang di saham, 5 tahun kemudian kalah dari simpanan 8 dari 100 kali menurut sejarah panjang, dan 40 dari 100 kali menurut keadaan 2021–2026.</p>'
             '<p>Yang menentukan hasil akhirnya terutama keadaan pasar, lalu porsi uang, baru cara memilih saham.</p>'
-            '<p class="redup">Penurunan dari harga akhir bulan. Tanpa dividen; bunga 4% adalah anggapan. Berlaku untuk uang kecil per saham, lihat <a href="#kapasitas">kapasitas</a>. Bukan saran.</p></div>')
+            '<p class="redup">Dikoreksi 25 Desember 2026: versi pertama belum menghitung dividen, sehingga porsi 50% pada 2021–2026 tertulis +3,3%, di bawah simpanan.</p>'
+            '<p class="redup">Penurunan dari harga akhir bulan. Dividen dianggap sama dengan rata-rata pasar; bunga 4% adalah anggapan. Berlaku untuk uang kecil per saham, lihat <a href="#kapasitas">kapasitas</a>. Bukan saran.</p></div>')
 
 
 def bagian_kebetulan():
