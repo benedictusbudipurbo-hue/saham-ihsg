@@ -1,0 +1,23 @@
+PUTARAN KE-65 (ditulis 25 Des 2026 SEBELUM hasil; yang sudah dilihat hanya jumlah saham dan jumlah kejadian dividen). Pengguna: "coba lebih lanjut dan mendalami".
+Pertanyaan: apakah PERUBAHAN dividen (dinaikkan, dipotong, dimulai, dihentikan) menandai naik/turun sesudahnya? Belum pernah diuji; putaran 7 dan 48 hanya memakai tanggal ex, putaran 36 hanya besar dividen.
+Data: dividen tunai Yahoo (ambil_dividen.py) dan harga yang sudah ada. Pencarian di enam bursa tanpa short: Vietnam, Tiongkok s.d. 2010-02, Mesir, Sri Lanka s.d. 2023-10, Arab Saudi s.d. 2017-03, Qatar s.d. 2023-07. Sebelas bursa lain dilaporkan sebagai tambahan, TIDAK ikut menentukan.
+Keadaan tiap saham pada awal bulan, hanya dari dividen yang tanggal ex-nya sudah lewat (d = ex terakhir): A = jumlah dividen dalam 330 hari s.d. d, B = jumlah dividen 331-695 hari sebelum d (tahan terhadap jadwal yang bergeser sebulan). Dividen > 30% harga dibuang (salah catat).
+ NAIK: d paling lama 400 hari lalu dan A >= 1,1 B, B > 0. SEGAR: NAIK dan d paling lama 92 hari lalu.
+ TURUN: A <= 0,9 B, atau dividen berhenti (d 401-765 hari lalu).
+ MULAI: d paling lama 400 hari lalu, B = 0, dan harga saham sudah ada >= 3 tahun. TANPA: tidak ada dividen 765 hari terakhir, harga sudah ada >= 3 tahun.
+Hasil: beli tutup hari kedua bulan, jual sebulan kemudian, DIVIDEN IKUT DIHITUNG; dikurangi rata-rata semua saham bursa itu (>= 15 saham; kelompok >= 5 saham). Dua geseran tanggal (0, 10) dirata-rata; Indonesia empat (0, 5, 10, 15), likuid >= Rp1 M.
+Arah yang diharapkan: NAIK +, SEGAR +, TURUN -, MULAI +, TANPA -.
+LOLOS CARI: |t| gabungan >= 2,6 (5 percobaan), arah sesuai harapan, >= 5 dari 6 bursa searah, dan searah di s.d. 2015 maupun sejak 2016.
+Hanya yang lolos cari dibuka di Indonesia, SEKALI: 2009-14, 2015-19, 2020-26 (Yahoo) dan BEI 2021-26. LOLOS bila t >= 2 dan >= 3 dari 4 masa searah = CALON. Selain itu PEMBANDING.
+Uji tekan (hanya boleh menurunkan): T1 lawan saham dengan jarak ke puncak setahun yang setara (lima kelompok); T2 lawan saham pembagi dividen saja; T3 bersih biaya 0,67% sekali jalan x pergantian. Pemeriksa alat: riwayat dividen ditukar acak antar saham harus mendekati nol.
+Kelemahan yang sudah diketahui: catatan dividen Yahoo bisa berlubang (tampak seperti "dihentikan"); daftar saham luar negeri = nama yang masih dikenal sekarang.
+HASIL (25 Des 2026). Selisih per bulan terhadap rata-rata bursa, dividen ikut dihitung; enam bursa tanpa short | 11 bursa lain (tambahan):
+ NAIK  +0,11% t 1,0 searah 3/6 | +0,10% t 2,9 searah 10/11 (s.d. 2015 +0,17, sejak 2016 +0,04)
+ SEGAR -0,02% t -0,1 3/6 | -0,04% t -0,7 5/11
+ TURUN -0,13% t -1,4 4/6 | -0,01% t -0,1 6/11
+ MULAI +0,03% t 0,2 4/5 | +0,25% t 1,9 3/10
+ TANPA +0,11% t 0,9 3/6 | +0,04% t 0,4 6/11
+ T1 (lawan jarak ke puncak setara) dan T2 (lawan pembagi dividen saja): NAIK +0,10 t 1,0 dan +0,17 t 1,9 (5/6); 11 bursa +0,08 t 2,7 dan +0,10 t 3,4. Riwayat ditukar acak: |t| <= 1,5 = alat bersih.
+KEPUTUSAN: 0 dari 5 lolos cari, Indonesia TIDAK dibuka (jangan dilihat belakangan). NAIK = PEMBANDING: arahnya cukup konsisten di luar kelompok utama tetapi hanya +-0,1%/bulan, jauh di bawah biaya. Dividen dipotong/berhenti BUKAN tanda turun sesudah tanggal ex.
+Batas kesimpulan: dihitung sejak tanggal ex, bukan sejak pengumuman (RUPS); reaksi pada hari pengumuman tidak diuji karena tanggalnya tidak ada di data.
+Perbaikan alat sebelum angka apa pun terlihat: bulan dengan < 5 pembagi dividen dilewati pada T2.
