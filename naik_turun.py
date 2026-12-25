@@ -45,6 +45,11 @@ def main():
     import lonjakan as LJ
     from aturan_hari_ini import cache_terbaru
     ch = cache_terbaru(); lj = {x["k"]: x for x in LJ.hitung(ch, hari=1)[1]} if ch else {}
+    import jatuh6 as J6
+    try:
+        T6 = J6.tingkat(J["l"])         # tingkat gejolak setahun (kotak "Risiko jatuh 6 bulan")
+    except Exception as g:
+        print("  risiko 6 bulan gagal", repr(g)); T6 = {}
     for p in glob.glob(os.path.join(HASIL, "emiten", "*.html")):
         h = open(p, encoding="utf-8").read()
         if "<!--NAIKTURUN-->" not in h:
@@ -55,11 +60,12 @@ def main():
         except Exception as g:
             print("  gagal", k, repr(g)); isi = ""
         n += bool(isi); kosong += not isi
+        isi += J6.kotak(*T6[k]) if k in T6 else ""
         if k in lj:
             isi = LJ.kotak_kartu(lj[k]) + isi
         with open(p, "w", encoding="utf-8") as f:
             f.write(h.replace("<!--NAIKTURUN-->", isi))
-    print(f"Naik besar vs turun besar: {n} kartu terisi, {kosong} tanpa tingkat gejolak (tidak likuid atau riwayat kurang), {len(lj)} baru melonjak.")
+    print(f"Naik besar vs turun besar: {n} kartu terisi, {kosong} tanpa tingkat gejolak (tidak likuid atau riwayat kurang), {len(lj)} baru melonjak, {len(T6)} dengan risiko 6 bulan.")
 
 
 if __name__ == "__main__":
