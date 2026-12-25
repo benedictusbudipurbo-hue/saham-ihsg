@@ -1,0 +1,11 @@
+PUTARAN KE-47 (ditulis 25 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dan mendalam". Dugaan dari putaran 46 (data BEI 2021-26): menjual saham yang keluar daftar di PEMBUKAAN lebih baik daripada menjelang tutup (+0,24%, t 1,9). Diuji di masa lain.
+Mutu data (diperiksa dulu, tanpa melihat hasil): pembukaan Yahoo sama dengan BEI 99,6-100% (2020-2026). Porsi "buka = tutup" 2006-2014 mencapai 64-99% = diisi salinan, TIDAK dipakai; 2015-2020 23-28%, sama wajarnya dengan 2021-26 (17-29%). Masa uji: 2015-2020.
+Pesanan: saham yang keluar dari daftar "dekat puncak" bulanan (definisi sama, Rp1 M, 4 geseran), dijual hari 1. Ukuran: buka hari 1 / tutup hari 1 - 1, harga transaksi dengan harga transaksi (antrean tidak ada di Yahoo). Angka yang sama dihitung juga di 2021-26 sebagai pembanding, karena acuan putaran 46 memakai harga beli terbaik di tutup sehingga sebagian +0,24% bisa berasal dari situ.
+LOLOS bila 2015-2020: rata-rata > 0 dengan t >= 2 (kelompok bulan), positif di 2015-17 dan 2018-20, dan di 4 dari 4 geseran. Versi ketat (buka dikurangi satu fraksi harga, karena transaksi pertama bisa terjadi di harga jual) dilaporkan; bila versi ketat <= 0, kesimpulan tertulis "paling banyak setara".
+Dilaporkan tanpa putusan: semua saham likuid tiap hari, gerak dari buka ke tutup lawan dari tutup ke buka besok, per tahun; dan beli (saham yang masuk daftar).
+HASIL:
+HASIL (25 Des 2026):
+ Jual 2015-20 (2.648 pesanan): buka lawan tutup +0,22% t +2,6; 2015-17 +0,17, 2018-20 +0,28; geseran +0,35 +0,02 +0,24 +0,27 -> LOLOS. Versi ketat (kurang satu fraksi) -0,28% -> kesimpulan: PALING BANYAK SETARA.
+ Jual 2021-26 ukuran sama +0,30% t +2,0, ketat -0,27%. Beli 2015-20 +0,09% t +1,4; 2021-26 +0,39% t +4,7 (pembukaan lebih mahal untuk pembeli).
+ Semua saham likuid, rata-rata per hari buka->tutup negatif di 12 dari 12 tahun (-0,06 s.d. -0,31%), tutup->buka besok positif di 12 dari 12 (+0,05 s.d. +0,33%). Terlalu kecil untuk ditransaksikan (biaya 0,40% + jarak antrean); sebagian bisa berasal dari transaksi pertama yang terjadi di harga jual.
+KEPUTUSAN: arah = pola yang konsisten; sebagai cara menjual = PEMBANDING, panduan kerja bulanan tetap menjelang tutup. Untuk membeli: jangan di pembukaan.
