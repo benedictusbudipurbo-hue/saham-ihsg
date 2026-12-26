@@ -1,0 +1,11 @@
+PUTARAN KE-96 (ditulis 27 Des 2026 SEBELUM hasil). HARI DALAM SEMINGGU (belum pernah diuji). Guna: bukan sinyal, tetapi pilihan HARI beli/jual bagi yang sudah memutuskan, dan ide jangka 1-2 hari.
+Minggu dihitung dari hari bursa: "hari pertama" = hari bursa pertama sesudah jeda >= 2 hari kalender tanpa bursa; "hari terakhir" = hari bursa sebelum jeda itu (di BEI: Senin dan Jumat bila tidak libur; di Timur Tengah Minggu dan Kamis). Hanya minggu berisi >= 3 hari bursa.
+H1 hari pertama LEBIH RENDAH daripada rata-rata hari lain minggu itu. H2 hari terakhir LEBIH TINGGI. H3 hari pertama sesudah hari terakhir yang TURUN lebih rendah daripada rata-rata hari lain minggu itu.
+H4 hari pertama dikurangi rata-rata lain, minggu sesudah pasar jatuh >= 3% dalam 5 hari (keadaan panik).
+LUAR: indeks Yahoo di folder indeks (tiap bursa), gerak harian dipotong +-10%, tiap minggu dirata-rata antar bursa, t antar minggu. LOLOS LUAR: |t| >= 3 dengan arah yang ditulis, >= 70% bursa searah, DAN masih searah sejak 2012 dengan t >= 2.
+INDONESIA (dibuka untuk yang lolos luar; yang tidak lolos hanya dicetak sebagai KETERANGAN, paling tinggi PEMBANDING): IHSG 1990-2026, tiga masa 1990-2001, 2002-2013, 2014-2026; saham (rata-rata dan nilai tengah saham >= Rp1 M/hari, harga resmi BEI 2020-26). LOLOS: t >= 2 seluruh masa, searah 3/3 masa, t >= 2 sejak 2014, dan saham resmi searah.
+Dicetak juga besarnya dibanding ongkos 1%: di bawah itu tidak bisa jadi strategi beli-jual, hanya pilihan hari.
+HASIL. LUAR (30 indeks): H1 -0,086% t -5,3 (20/30), H2 +0,032 t 2,7, H3 -0,182 t -8,5 (30/30), H4 -0,495 t -7,8 (28/30); SEJAK 2012 semuanya hilang (t -0,9 / -0,9 / -0,3 / -1,3) = 0 dari 4 LOLOS LUAR. Indonesia hanya KETERANGAN.
+IHSG: H1 -0,158 t -4,0 (3/3 masa, sejak 2014 -0,121 t -2,3); H3 -0,410 t -6,4 (3/3 masa, sejak 2014 -0,164 t -2,1); H4 -0,94 t -5,0 (sejak 2014 t -1,9). Saham resmi 2020-26: H1 +0,04 t 0,5, H3 -0,18 t -1,5 = tidak mendukung dengan jelas.
+Gerak nyata Senin sesudah Jumat turun: 1990-2001 -0,45% (naik 33%), 2002-13 -0,43% (44%), 2014-26 -0,10% (50%). Jumat turun >= 1%: -1,08 / -0,80 / -0,35% (naik 27/36/43%, terakhir n 68 t -1,6).
+KEPUTUSAN: PEMBANDING, pola yang memudar. Jauh di bawah ongkos 1%, sejak 2014 setara lempar koin. Tidak dipasang.
