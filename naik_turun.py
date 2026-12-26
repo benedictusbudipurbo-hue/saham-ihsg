@@ -77,6 +77,11 @@ def main():
         import tahan3 as T3; T3.pasang(ch)         # tanda "dividen dan tenang" + filter Jelajah (putaran 77)
     except Exception as g:
         print("  pegang 3 tahun gagal", repr(g))
+    try:
+        import subprocess, sys                     # kluster terpisah "hidup tenang dari dividen": hidup_tenang/
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hidup_tenang", "halaman.py")], check=True, timeout=300)
+    except Exception as g:
+        print("  hidup tenang gagal", repr(g))
 
 
 if __name__ == "__main__":

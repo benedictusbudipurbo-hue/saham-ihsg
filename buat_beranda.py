@@ -120,6 +120,9 @@ def main():
                 a("Perkiraan naik, biasa, dan turun", terbaru("skenario_*.html") or "", "Tiga kemungkinan harga untuk saham pilihan."),
                 a("Saham yang jatuh berlebihan", "rebound.html", "Kemungkinan memantul 1 sampai 4 minggu. Efeknya kecil."),
                 a("Arah harga 3 bulan", "emiten/index.html#fh=cenderung%20naik&u=pn-", "Hati-hati: hampir setara tebakan."))
+    tenang = ul(a("Buka halaman Hidup tenang", "hidup_tenang.html", "Daftar saham, perkiraan penghasilan, dan kapan berganti."),
+                a("Perlu modal berapa?", "hidup_tenang.html#hasil", "Isi kebutuhan per bulan, keluar modalnya."),
+                a("Dibanding deposito, obligasi, emas, reksa dana", "hidup_tenang.html#banding", "Termasuk pengaruh inflasi selama 10 tahun."))
     latih = ul(a("Kerja bulanan", "kerja_bulanan.html", "Sekali sebulan: apa yang ditahan, dijual, dan dibeli, beserta lotnya. Paling mudah diikuti."),
                a("Latihan trading", "latihan.html", "Beli dan jual kapan saja dengan uang pura-pura."),
                a("Belajar membaca lilin (candlestick)", "candle.html", "18 bentuk dengan gambar, dan mana yang tidak terbukti."))
@@ -164,7 +167,7 @@ def main():
 <dt>Uji mundur</dt><dd>Menguji aturan pada data lampau seolah-olah hidup di tanggal itu, tanpa mengintip masa depan.</dd></dl></details>"""
 
     semua = [("Petunjuk cara pakai", "petunjuk.html"), ("Daftar penutupan semua saham, per hari", "penutupan.html"), ("Semua saham (jelajah + filter)", "emiten/index.html"),
-             ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"), ("Mercy harga bemo (bermutu + murah)", "salah_harga.html"),
+             ("Saham berpotensi 3/6/12 bulan", "potensi.html"), ("Peringkat dividen", "dividen.html"), ("Hidup tenang dari dividen", "hidup_tenang.html"), ("Mercy harga bemo (bermutu + murah)", "salah_harga.html"),
              ("Indeks Takut–Serakah BEI", "takut_serakah.html"), ("Daftar aturan hari ini", "aturan.html"), ("Ramalan pagi dari pasar AS", "pagi.html"), ("Rapor semua pola + aturan pemerintah", "pembanding.html"), ("Rapor ramalan", "rapor.html"), ("Skor baru", "skor_baru.html"), ("Paket lengkap semua jangka", "paket.html"), ("Latihan trading", "latihan.html"), ("Kerja bulanan", "kerja_bulanan.html"), ("Tertinggi 3 tahun yang baru", "puncak3.html"), ("Potensi rebound teknikal", "rebound.html"), ("Membaca candlestick", "candle.html"), ("Pola 15 tahun IHSG", "pola.html"), ("Pelajaran makro: suku bunga, kurs, komoditas", "makro.html"), ("Rencana transaksi: target dulu atau stop dulu", "rencana.html"), ("Ringkasan pantauan + kandidat", terbaru("ringkasan_*.html")),
              ("Laporan harian seluruh IHSG (semua saham, juga yang kecil)", terbaru("laporan_*.html")),
              ("Skenario arah harga + rapor", terbaru("skenario_*.html")), ("Uji mundur lengkap", "uji_backtest.html"),
@@ -181,6 +184,7 @@ def main():
 <div class="pilihan">
 {kelompok("cari", "🔎", "Mencari saham", "Menurut dividen, harga murah, atau keuangan kuat", cari)}
 {kelompok("pasar", "📋", "Melihat kabar pasar", "Hasil bursa hari ini dan apa yang berubah", pasar)}
+{kelompok("tenang", "🌿", "Hidup tenang dari dividen", "Penghasilan dari saham, dibanding deposito dan obligasi", tenang)}
 {kelompok("hitung", "🧮", "Menghitung sebelum membeli atau menjual", "Risiko, jumlah lot, dan lama memegang", hitung)}
 {kelompok("latihan", "🎓", "Berlatih dengan uang pura-pura", "Tidak terhubung ke sekuritas", latih)}
 {kelompok("bukti", "⚖️", "Memeriksa seberapa bisa dipercaya", "Hasil uji yang jujur, termasuk yang gagal", bukti)}
