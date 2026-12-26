@@ -1124,10 +1124,16 @@ def bagian_goprivate():
 def bagian_bintang():
     """menghitung tanda baik (PROTOKOL_bintang.txt); angka tetap"""
     def tb(ju, B): return '<div class="gulir"><table class="at"><tr>' + "".join(f'<th{" class=ki" if i == 0 else ""}>{x}</th>' for i, x in enumerate(ju)) + "</tr>" + "".join(f'<tr><td class="ki">{a[0]}</td>' + "".join(f'<td data-l="{j}">{x}</td>' for j, x in zip(ju[1:], a[1:])) + "</tr>" for a in B) + "</table></div>"
+    try:
+        import bintang as BT; from aturan_hari_ini import cache_terbaru; nyata = BT.kalimat(cache_terbaru())
+    except Exception as x:
+        print("Rapor tanda baik gagal:", repr(x)); nyata = "sedang tidak tersedia."
     return ('<div class="kotak" id="bintang"><h3>Menghitung tanda baik: makin banyak, makin sering untung?</h3><p><b>Ya, dan ini stabil. Tetapi bukan berarti untungnya lebih besar.</b> Empat tanda dihitung untuk tiap saham ramai:</p><ul><li>harganya termasuk sepertiga paling dekat ke puncak setahun</li><li>geraknya termasuk sepertiga paling tenang</li><li>membayar dividen dalam 12 bulan terakhir</li><li>transaksinya tidak mengering</li></ul><p>Dipegang 120 hari bursa, dividen dihitung, harga resmi BEI 2021–2026 termasuk saham yang dihapus:</p>'
             + tb(("Tanda baik", "Untung", "Mengalahkan rata-rata pasar", "Sempat turun 30%"), (("0", "31%", "28%", "37%"), ("1", "33%", "31%", "40%"), ("2", "41%", "38%", "28%"), ("3", "47%", "45%", "17%"), ("<b>4</b>", "<b>54%</b>", "<b>55%</b>", "<b>9%</b>")))
             + '<p><b>Seberapa kuat buktinya:</b> di data Indonesia 2007–2026, saham dengan 4 tanda lebih sering untung daripada saham dengan 0–1 tanda pada 17 dari 20 tahun, dan lebih jarang sempat turun 30% pada 20 dari 20 tahun. Hasilnya bertahan di saham yang paling ramai, di jangka 60 dan 250 hari, dan bila salah satu dari dua tanda pertama dibuang. Di sepuluh bursa luar porsinya juga naik berurutan: untung 45% menjadi 62%.</p>'
             '<p><b>Batas yang perlu diingat:</b></p><ul><li>Dengan 4 tanda pun, 46 dari 100 tetap rugi. Itu hanya sedikit lebih baik daripada lempar koin.</li><li>Rata-rata untungnya tidak lebih besar daripada memilih saham yang <a href="#nyata">dekat puncak</a> saja. Yang membaik adalah seberapa sering, bukan seberapa besar.</li><li>Pada 2025 kelompok ini tertinggal 21% dari saham 0–1 tanda, karena yang melesat justru saham liar.</li><li>Keempat tandanya dipilih karena sudah pernah tampak baik. Penentunya tetap catatan nyata ke depan.</li></ul>'
+            '<p><b>Saat pasar jatuh parah</b> (30% saham tinggal separuh dari puncaknya, seperti sekarang): di bursa luar, saham dengan 4 tanda tidak lebih sering mengalahkan pasar, 40 lawan 44 dari 100. Yang tetap lebih baik hanya risikonya. Di Indonesia urutannya bertahan, tetapi contohnya sedikit.</p>'
+            f'<p><b>Catatan nyata:</b> {nyata}</p>'
             '<p><b>Diuji bersamaan, gagal:</b> perusahaan rutin berdividen yang harganya sedang murah dibanding kebiasaannya sendiri. Di luar negeri hampir tidak ada bedanya (+1,5% setahun, tidak meyakinkan).</p>'
             '<p class="redup">Statusnya calon kuat untuk ketepatan, bukan untuk besar untung. Bukan saran.</p></div>')
 

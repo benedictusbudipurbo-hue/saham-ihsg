@@ -60,3 +60,10 @@ if __name__ == "__main__":
         y = [(f(a), f(b)) for _, v in sorted(U.items()) if min(len(a := [z for q, z in v if q]), len(b := [z for q, z in v if not q])) >= 20]
         if len(y) > 3: d = [a-b for a, b in y]; sg = 1 if f(d) > 0 else -1; o.append(f"{nm} {100*f(a for a, _ in y):.0f} lawan {100*f(b for _, b in y):.0f}% beda {100*f(d):+.0f} t {tt(d)/1.2:+.1f} searah {sum(sg*z > 0 for z in d)}/{len(d)}")
     print("  UKURAN KEDUA per tahun: "+" | ".join(o))
+    for lb, ck in (("PASAR JATUH", lambda v: v >= .3), ("pasar lain", lambda v: v < .3)):
+        Q = defaultdict(list); nt = set()
+        for (m, t), w in G.items():
+            if len(w) < 30 or not ck(f(x[3] <= .5 for x in w)): continue
+            nt.add((m, t[:4])); n = len(w)//3; a1 = sorted(x[3] for x in w)[-n]; a2 = sorted(x[4] for x in w)[-n]; u = f(x[2] for x in w)
+            [Q[max(1, (x[3] >= a1)+(x[4] >= a2)+x[5]+x[6])].append((x[2] > 0, x[2] > u, x[8])) for x in w]
+        print(f"  {lb} ({len(nt)} bursa-tahun): "+" | ".join(f"{'0-1' if g == 1 else g}: {'/'.join(f'{100*f(x[i] for x in v):.0f}' for i in range(3))} (n {len(v)})" for g, v in sorted(Q.items())))
