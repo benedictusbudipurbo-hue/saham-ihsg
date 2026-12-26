@@ -48,8 +48,8 @@ pc = lambda v, d=1: f"{100 * v:+.{d}f}%".replace(".", ",").replace("-", "−")
 KALIMAT = (f'Dalam uji 2015–2026, sesudah lonjakan seperti ini harga <b>2% lebih murah dari harga buka besok</b> muncul dalam 10 hari bursa pada <b>{UJI["c"]} dari 100 kejadian</b> '
            f'(hari biasa {UJI["bc"]}; tiap tahun 89–97), dan 5% lebih murah pada {UJI["c5"]} dari 100 (biasa {UJI["bc5"]}). ')
 SISA = (f'Yang jarang terjadi: {UJI["sisa"]} dari 100 tidak pernah turun, dan 20 hari kemudian rata-rata naik {UJI["naiksisa"]}%. Karena itu menunggu membuat harga beli hampir selalu lebih murah, '
-        'tetapi rata-rata hasilnya tidak terbukti lebih besar. Harga 2% lebih mahal juga sempat muncul pada 80 dari 100 kejadian. '
-        'Yang lebih dulu tercapai menurut harga tutup: turun 2% pada 74 dari 100 (hari biasa 57), data BEI 2021–2026.')
+        'tetapi rata-rata hasilnya tidak terbukti lebih besar. Harga 2% lebih mahal juga sempat muncul pada 82 dari 100 kejadian. '
+        'Yang lebih dulu tercapai menurut harga tutup: turun 2% pada 71 dari 100 (hari biasa 55), data BEI 2020–2026.')
 RINCI = (f'Dalam uji 2015–2026 (±2.500 kejadian), sehari sesudah lonjakan seperti ini harga <b>sempat turun 2% atau lebih di bawah harga buka</b> pada {UJI["a1"]}–{UJI["a2"]} dari 100 kejadian '
            f'(hari biasa {UJI["ba"]}), dan <b>tutup di bawah harga buka</b> pada {UJI["b1"]}–{UJI["b2"]} dari 100 (hari biasa {UJI["bb"]}).')
 

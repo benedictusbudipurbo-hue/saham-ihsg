@@ -1,0 +1,21 @@
+PUTARAN KE-71 (ditulis 26 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dalami".
+Lanjutan pelajaran putaran 69: pola terpasang ARA, ARB, ARB DALAM (terbukti), LEPAS ARA dan IPO (calon) semuanya memakai "sempat menyentuh" satu arah dari harga TUTUP. Orang baru bisa bertindak di harga BUKA besoknya. Apakah masih ada arah sesudah harga buka?
+Data: harga resmi BEI 2020-01..2026 (buka, tertinggi, terendah, tutup). Definisi pola = fungsi terpasang di pembanding.py (kunci, arb_dalam, ipo_lepas), tidak diubah; nilai transaksi tengah 60 hari >= Rp1 M (IPO: tanpa syarat 60 hari). Jendela berisi aksi korporasi dibuang. Hari biasa = tiap hari ke-10 saham layak, bulan yang sama.
+Diukur:
+ U1 dari tutup hari pola, menurut ukuran terpasang (ARA/ARB 1 hari 2%; ARB DALAM 1 hari 5%; LEPAS/IPO 5 hari 5%): sempat searah, sempat berlawanan.
+ U2 dari harga BUKA besok: porsi tutup hari itu searah pola (buka = tutup tidak dihitung).
+ U3 dari harga BUKA besok: menurut harga tutup, 5% searah lebih dulu daripada 5% berlawanan dalam 10 hari.
+ U4 celah buka: berapa bagian gerak yang sudah terjadi saat pembukaan (tengah buka/tutup kemarin - 1).
+ARAH SESUDAH BUKA NYATA bila U3 berbeda dari hari biasa bulan yang sama, searah pola, |t| >= 2,6 (5 pola; deret bulanan), dan searah di 2020-21, 2022-23, 2024-26.
+Akibat: label "terbukti" untuk ukuran lama tidak berubah (ukurannya memang tepat), tetapi bila U3 tidak nyata, rapor diberi catatan "sudah habis di harga buka". Tidak ada aturan yang diubah.
+PERUBAHAN SESUDAH HITUNGAN PERTAMA TERLIHAT (syarat dan pola tidak diubah, hanya sumber harga buka): kolom "open" resmi BEI kosong +-95% sebelum Des 2024 dan +-25% sesudahnya, sehingga hitungan pertama (ARA 484, ARB 2.415, ARB dalam 371, lepas 219, IPO 12 kejadian; semua "tidak nyata") hampir hanya memuat 2025-26.
+ Harga buka baru: resmi bila ada; bila kosong, buka Yahoo x (tutup resmi / tutup Yahoo) hanya bila jatuh di antara terendah dan tertinggi resmi hari itu (toleransi 0,1%); selain itu kejadian dibuang. Dilaporkan juga porsi yang terbuang dan hasil "resmi saja".
+ Pola LONJAKAN (putaran 69) dihitung ulang dengan cara yang sama, karena tabelnya di rapor memakai kolom yang sama. Tambahan U3b: 2% lebih dulu.
+HASIL (26 Des 2026), harga buka diperbaiki, BEI 2020-26; terbuang 1-6%. Porsi searah pola dari harga BUKA besok (5% lebih dulu, 10 hari) lawan biasa:
+ ARA 951: 39/45 t -2,4 (45/49 35/44 38/43); 2%: 38/43 t -3,0 = tidak nyata, malah BERLAWANAN. Celah buka tengah +4,8%, buka->tutup tengah -3,1%. Dari tutup: sempat +2% 94, sempat -2% 64.
+ ARB 8.713: 58/57 t 2,4 (60/51 62/55 50/65) = tidak nyata; terbalik sejak 2024. Celah -1,0%.
+ ARB DALAM 1.725: 63/56 t 3,0 (67/52 64/55 53/66) = tidak nyata (masa terakhir terbalik). Celah -4,9%.
+ LEPAS 438: 59/56 t 0,6 = tidak nyata. IPO 57: 67/55 t 2,0 (79/51 62/57 67/53) = tidak nyata, sampel kecil, searah.
+ LONJAKAN 2.079: 5% 67/53 t 7,5 (61/49 67/54 69/53) = ARAH NYATA; 2% 71/55 t 8,6; tutup di bawah buka 73/58; sempat -2% 94/79, sempat +2% 82/75.
+ Resmi saja (terutama 2025-26): kesimpulan sama (lonjakan 70/54, sisanya tidak nyata).
+KEPUTUSAN: label ukuran lama tidak berubah; ARA, ARB, ARB dalam, lepas, IPO diberi catatan "arahnya habis di harga buka". Hanya lonjakan yang arahnya masih ada sesudah buka. ARA berlawanan arah dari harga buka = PEMBANDING (hindari membeli di pembukaan sesudah ARA; searah dengan lonjakan).
