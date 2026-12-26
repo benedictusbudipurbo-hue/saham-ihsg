@@ -1,0 +1,15 @@
+PUTARAN KE-79 (ditulis 26 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dalami". Pertanyaan: SAHAM SUDAH BERLIPAT DUA DALAM 60 HARI BURSA, IKUT / TAHAN / KELUAR? Belum pernah diuji (putaran 50 = naik setahun terbesar; 69-73 = lonjakan sehari).
+DATA: enam bursa/masa TANPA short seperti putaran 78; Indonesia dibuka sekali (Yahoo+lama 2004-2026, dan BEI resmi 2020-2026 termasuk saham hapus; bila data berhenti, harga terakhir dipakai).
+SYARAT IKUT: >= 251 hari data, diperdagangkan >= 45 dari 60 hari; Indonesia transaksi tengah 60 hari >= Rp1 M.
+E1 BERLIPAT = tutup pertama >= 2x tutup 60 hari sebelumnya (tidak ada E1 lain dalam 250 hari). E2 LAYU = sesudah E1, dalam 120 hari, tutup pertama <= 80% dari tutup tertinggi sejak E1.
+Semua dihitung dari tutup hari berikutnya.
+UKURAN 1 (hasil): 120 hari kurang rata-rata bursa. UKURAN 2 (bahaya): peluang tutup pernah <= 50% harga masuk dalam 250 hari, kurang 5 saham KEMBAR GEJOLAK (simpangan harian 60 hari paling mirip, tanggal kisi terdekat).
+Dirata-rata per setengah tahun (>= 5 kejadian), lalu diuji; t ukuran 2 dibagi akar 2 karena jendela tumpang tindih. EMPAT PERTANYAAN.
+LOLOS CARI: |t| >= 3, searah >= 5 dari 6 bursa (yang punya >= 30 kejadian; minimal 4), searah s.d. 2015 dan sejak 2016. INDONESIA: |t| >= 2, searah >= 3 dari 4 masa (2004-11, 2012-18, 2019-26, BEI resmi). Lolos = CALON.
+KETERANGAN SAJA (tidak dinilai): hasil 20/60/250 hari, nilai tengah, porsi rugi, dan KEMBALI KE ASAL = tutup pernah <= 1,1x harga 60 hari sebelum E1 dalam 250 dan 500 hari.
+HASIL LUAR (26 Des): 0 dari 4 lolos batas t 3. E1 hasil 120 hari -5,6 t -2,5 (5/5, dua masa searah); E1 bahaya +7,2 t +2,8 (4/4). E2 -2,9 t -1,3 dan +2,6 t +1,1. Batas TIDAK dilonggarkan.
+TAMBAHAN (ditulis sebelum dijalankan): (1) bukti baru: 4 bursa daftar merata (HK, KL, SZ, TW; ada short, jadi pendukung saja). (2) Indonesia tetap dibuka sebagai KETERANGAN untuk pemegang saham, status paling tinggi PEMBANDING apa pun hasilnya.
+HASIL TAMBAHAN: bursa merata E1 -2,9 t -1,3 (tengah -16), bahaya +3,6 t +1,6. INDONESIA E1 120 hari +17,0 t +2,7 (tengah -13), BEI resmi +7,6 t +2,2 (tengah -20,5; kalah pasar 68%): rata-rata BERLAWANAN dengan luar negeri, nilai tengah SAMA. Bahaya -50%: BEI 38% (kembar 35, semua 17) = gejolaknya, bukan karena berlipat.
+BEDAH (ditulis sebelum dijalankan, keterangan): porsi kelebihan dari 5% kejadian terbaik; hasil tanpa 5% itu; peluang orang yang memegang 1 / 5 / 10 kejadian acak mengalahkan pasar; tetangga 1,5x dan 3x; saham >= Rp10 M.
+HASIL BEDAH: BEI rata +5,3 per kejadian; tanpa 5% terbaik (13 dari ±270) -10,1; peluang menang 1/5/10/20 saham 33/45/50/57%. Yahoo +14,0 -> -3,2. Tetangga: 1,5x -0,5 (t -0,3), 3x -14,4 (t -1,7, bahaya +16,1 t +1,4), >= Rp10 M +3,3 (t +0,4). Rugi 120 hari 67% lawan saham biasa 64% = hampir sama sering, tetapi turunnya lebih dalam (tengah -21%).
+KEPUTUSAN: berlipat dua BUKAN tanda naik dan BUKAN tanda turun yang andal = PEMBANDING (E1 hasil dan bahaya); E2 (layu 20%) tidak memberi keterangan apa pun = GUGUR. Rata-rata positif di Indonesia tidak bertahan di tetangganya, jadi jangan disebut keunggulan.
