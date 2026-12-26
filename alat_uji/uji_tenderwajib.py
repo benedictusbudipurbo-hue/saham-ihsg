@@ -5,7 +5,7 @@ P, C = sys.argv[1:3]; f = st.fmean; tt = lambda s: f(s)/st.stdev(s)*len(s)**.5
 ix = json.load(open(os.path.join(C, "IHSG_15th.json"))); ix = sorted((q.get("t") or q.get("tgl") or q.get("date"), q.get("c") or q.get("close")) for q in ix); IT = [q[0] for q in ix]
 I = lambda t: ix[bisect_right(IT, t)-1][1]
 A, B, K = [], {20: [], 60: []}, []
-for e in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tender_wajib.csv"))):
+for e in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("BERKAS", "tender_wajib.csv")))):
     k, h, a, z = e["kode"], float(e["harga"]), e["awal"], e["akhir"]; fl = os.path.join(P, k+".csv")
     if not os.path.exists(fl): print(k, "tidak ada"); continue
     R = []; g = 1; pc = None
@@ -36,14 +36,14 @@ for nm, L in (("C awal-akhir", K), ("B 20", B[20]), ("B 60", B[60])):
 print("\nD: jaminan harga bawah")
 def D(sb, bt, cetak=False):
     O = []
-    for e in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tender_wajib.csv"))):
+    for e in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("BERKAS", "tender_wajib.csv")))):
         k, h, a, z = e["kode"], float(e["harga"]), e["awal"], e["akhir"]; fl = os.path.join(P, k+".csv")
         if not os.path.exists(fl): continue
         R = [(r["date"], float(r["bid"] or 0), float(r["offer"] or 0), float(r["value"] or 0), float(r["close"] or 0)) for r in csv.DictReader(open(fl))]; T = [x[0] for x in R]; i, j = bisect_left(T, a), bisect_right(T, z)-1-sb
         for q in range(i, j):
             d, b, o, v, c = R[q]
             if o and v >= 5e7 and o <= bt*h:
-                m = o*1.0015; ps = (R[j][1] or R[j][4]*.93)*.9975; ut = max(ps, h*.996)/m-1; O.append((a, k, ut, ps/m-1, I(T[j])/I(d)-1, ps > h*.996)); cetak and print(f"  {k:5s}{d} offer {o:g} tender {h:g} -> {'jual' if ps > h*.996 else 'tender'} {100*ut:+.1f}% (tanpa tender {100*(ps/m-1):+.1f}%, IHSG {100*(I(T[j])/I(d)-1):+.1f}%)"); break
+                m = o*1.0015; ps = (R[j][1] or R[j][4]*.93)*.9975; ut = max(ps, h*.996)/m-1; O.append((a, k, ut, ps/m-1, I(T[j])/I(d)-1, ps > h*.996)); cetak and print(f"  {k:5s}{e.get('batas') or '':6s}{d} offer {o:g} tender {h:g} -> {'jual' if ps > h*.996 else 'tender'} {100*ut:+.1f}% (tanpa tender {100*(ps/m-1):+.1f}%, IHSG {100*(I(T[j])/I(d)-1):+.1f}%)"); break
     y = [x[2] for x in O]; w = [x[2]-x[4] for x in O]; u = sorted(y)[:-3]; m = len(y)//2
     print(f"sebelum akhir {sb} hr, batas {bt}: n {len(y)} rata {100*f(y):+.1f} tengah {100*st.median(y):+.1f} terburuk {100*min(y):+.1f} untung {100*f(v > 0 for v in y):.0f}% t {tt(y):+.1f} | tanpa 3 terbaik {100*f(u):+.1f} | lawan IHSG {100*f(w):+.1f} t {tt(w):+.1f} | tanpa hak tender {100*f(x[3] for x in O):+.1f} terburuk {100*min(x[3] for x in O):+.1f} | paruh {100*f(y[:m]):+.1f}/{100*f(y[m:]):+.1f} | dijual {sum(x[5] for x in O)}")
 D(3, 1, True); D(1, 1); D(5, 1); D(3, .99); D(3, 1.02)
