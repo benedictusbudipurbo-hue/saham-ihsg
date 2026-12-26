@@ -1,0 +1,13 @@
+PUTARAN KE-74 (ditulis 26 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dalami". Celah: jumlah saham bertambah (rights issue, private placement, konversi utang), nasibnya sampai setahun kemudian. Uji lama hanya sekitar hari kejadian.
+Data: ringkasan resmi BEI 2020-26 (listed_shares, previous). Pertumbuhan saham 12 bulan = jumlah saham sekarang / 250 hari bursa lalu, DIBAGI faktor pemecahan (loncatan jumlah saham yang diimbangi faktor harga 'previous' dalam 15 hari bursa, toleransi 5%, dianggap pecah/gabung/saham bonus). Pertumbuhan > 20x atau < 0,2x dibuang sebagai salah catat.
+Cara: tiap akhir bulan 2021-2026, saham >= 250 hari bursa dan nilai transaksi tengah 60 hari >= Rp1 M; pegang sebulan (tutup ke tutup, sesuai 'previous' resmi; rights dianggap dinikmati penuh). Kelompok:
+ S1 bertambah >= 5%; S2 bertambah >= 25%; S3 berkurang >= 1% (penarikan saham hasil beli kembali; mungkin terlalu sedikit).
+ Diukur: rata-rata kelompok - rata-rata semua saham likuid bulan itu.
+TANDA JELEK (S1, S2) / BAIK (S3) bila: |t| >= 2,4 (3 kelompok), searah di dua paruh (2021-23, 2024-26), DAN tetap searah dengan |t| >= 2 sesudah dibandingkan hanya dengan saham yang gerak 12 bulannya mirip (tiga tingkat), karena penerbit saham sering baru naik tajam. Minimal 5 saham per bulan.
+ Keterangan: bulan ke-1..3 lawan 4..12 sesudah penambahan; risiko jatuh >= 30% dalam 120 hari.
+ Tidak ada bursa pembanding (datanya tidak dipunyai), jadi paling tinggi CALON.
+HASIL: 71 bulan. S1 (22 saham/bln, 136 nama) -0,06%/bln t -0,1; S2 (11 saham, 71 nama, 54 bln) -1,67%/bln t -1,6, paruh -1,64/-1,73, gerak lalu mirip -1,77 t -1,8; S3 tidak cukup (23 bln). 0 LOLOS.
+PEMERIKSAAN LANJUTAN (ditulis SESUDAH hasil di atas; hanya bisa menjadi PEMBANDING): risiko jatuh >= 30% dalam 120 hari tampak 44% (S2) lawan 28%. Diperiksa: (a) daftar pertumbuhan terbesar, apakah pecah saham lolos saringan; (b) risiko itu dibanding saham dengan gejolak 60 hari yang mirip (lima tingkat) pada bulan yang sama, per nama saham (satu nama satu suara) dan per paruh.
+ (a) 45 pertumbuhan terbesar dibaca sekilas: tampak penerbitan saham (ACST, WIKA, GIAA, ARTO, BUMI, BRIS), tidak dicocokkan satu per satu dengan pengumuman. COCO +1500% dan OASA +1670% belum dipastikan.
+ (b) gejolak mirip: S1 jatuh >= 30% 40% lawan 32%, per nama +5,8 poin t 2,5 (126 nama), paruh +9/+5. S2 44% lawan 33%, per nama +3,6 t 1,1 (65 nama), paruh +14/+3.
+KEPUTUSAN: 0 dari 3 lolos untuk imbal hasil. "Jumlah saham bertambah >= 5% setahun -> lebih sering jatuh dalam" = PEMBANDING (diperiksa sesudah hasil terlihat, hanya BEI 2021-26). Pola RIGHTS 5 hari yang sudah terpasang tidak berubah.
