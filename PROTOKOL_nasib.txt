@@ -1,0 +1,14 @@
+PUTARAN KE-76 (ditulis 26 Des 2026 SEBELUM hasil). Pengguna: "cari celah/view lain juga". Sudut baru: bukan kapan atau pola mana, tetapi NASIB satu saham biasa yang dibeli lalu dipegang 1, 3, 5, 10 tahun.
+Data: Yahoo 2004-2026 + dividen (ditanam lagi). Dibeli di hari bursa pertama tiap tahun 2005-2025, saham dengan nilai transaksi tengah 60 hari >= Rp1 M SAAT ITU. Saham yang sudah dihapus tidak ada di Yahoo -> hasilnya TERLALU BAGUS. Pemeriksa: harga resmi BEI 2020-26 termasuk yang dihapus/dihentikan (harga terakhir; hitungan kedua dianggap nol).
+Pembanding: deposito bersih 4% per tahun; IHSG + 2% dividen per tahun. Lompatan sehari > 5x atau < 0,1x = salah catat, saham itu dibuang dari jendela itu.
+N1 "kebanyakan saham kalah dari deposito": porsi saham yang mengalahkan deposito dalam 5 tahun < 50% di >= 70% tahun mulai DAN < 50% di data resmi BEI (2020-2026).
+N2 "rata-rata ditopang sedikit saham": sesudah 5 tahun, tanpa 10% saham terbaik rata-ratanya di bawah deposito, di >= 70% tahun mulai.
+N3 jumlah saham: 5.000 undian acak, 1/3/5/10/20/50 saham, 5 tahun, tahun mulai acak: peluang mengalahkan deposito, peluang rugi, peluang rugi >= 30%. Keterangan, tanpa putusan. Biaya sekali beli sekali jual 1,3%.
+N4 saham baru (IPO): beli 60 hari bursa sesudah tercatat (2012-2023), pegang 3 tahun, dibanding saham lama likuid yang dibeli pada bulan yang sama: porsi mengalahkan nilai tengah saham lama < 40% di dua paruh = PEMBANDING kuat.
+HASIL (26 Des 2026). Rata antar tahun mulai, menang deposito / rugi / rugi >=50% / nilai tengah per tahun: 1 th 47/48/9% -3,1; 3 th 44/48/18% -0,3; 5 th 46/47/23% -0,5; 10 th 46/41/24% +2,2.
+ N1: < 50% di 12 dari 18 tahun mulai (67%, perlu 70%) -> TIDAK LOLOS syarat sendiri, walau data resmi BEI 2020-26 hanya 15% menang (23% dengan dividen 3%/th; IHSG -17% di masa yang sama). Terpisah tajam: 2005-2010 0 dari 6, 2011-2022 12 dari 12.
+ N2: 12 dari 18 (67%) -> TIDAK LOLOS.
+ N3 5 tahun sesudah biaya (1/3/5/10/20/50 saham): menang deposito 45/57/59/64/67/74%, rugi 47/33/28/21/15/9%, rugi >=30% 33/16/11/4/1/0%. Mulai 2011-22 saja (1/3/5/10/20): menang 34/42/43/47/53, rugi 57/46/41/32/23, rugi >=30% 39/22/15/7/2.
+ N4: IPO sesudah 60 hari, 3 tahun, mengalahkan nilai tengah saham lama 47% (124) dan 47% (336) -> tidak lolos; IPO sama saja dengan saham lama.
+ KETERANGAN SESUDAH HASIL (bukan hipotesis awal): saham yang mengalahkan IHSG+dividen 2% dalam 5 tahun < 50% di 17 dari 18 tahun mulai (kecuali 2006: 62%); 2011-2022 hanya 21-39%. Jendela 5 tahun saling tumpang tindih: 18 tahun mulai setara +-4 masa terpisah. Condong terlalu bagus karena saham yang dihapus tidak ada.
+KEPUTUSAN: fakta sejarah untuk panduan jangka panjang (menyebar), bukan pola. Tidak ada aturan yang diubah.
