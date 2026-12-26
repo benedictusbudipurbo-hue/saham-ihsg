@@ -1089,6 +1089,8 @@ JELAJAH_HTML = """
 <select id="fk"><option value="">Semua</option><option value="sehat">ruang gerak lebih luas</option><option value="tengah">rata-rata</option><option value="rapuh">ruang gerak lebih sempit</option><option value="kaya">kas bersih ≥ 30% nilai pasar</option></select></div>
 <div><div class="kecil">FREE FLOAT (data sebagian)</div>
 <select id="fw"><option value="">Semua</option><option value="kecil">tercatat di bawah 15%</option><option value="tanpa">sembunyikan yang di bawah 15%</option></select></div>
+<div><div class="kecil">PEGANG 3 TAHUN (risiko rugi besar)</div>
+<select id="f3"><option value="">Semua</option><option value="dt">🛡 dividen dan tenang</option><option value="d">dividen, tetapi liar</option><option value="t">tenang, tanpa dividen</option><option value="x">tanpa dividen dan liar</option></select></div>
 <div><div class="kecil">REBOUND TEKNIKAL (1-4 minggu)</div>
 <select id="fr"><option value="">Semua</option><option value="terbaik">↺ jenuh jual kuat + skor pendukung 2-3 (lolos uji)</option><option value="kuat">jenuh jual kuat (semua fase)</option><option value="jual">semua jenuh jual</option><option value="beli">jenuh beli jangka pendek</option></select></div>
 </div>
@@ -1109,7 +1111,7 @@ JELAJAH_HTML = """
 <div class="chip"><label><input type="checkbox" id="fa" checked> Tampilkan alasan & jangka waktu</label>
 <label><input type="checkbox" id="fx"> Pantauan & kandidat saja</label>
 <button id="cepat1" type="button">PER rendah + ROE tinggi</button><button id="cepat2" type="button">Tumbuh stabil terkoreksi</button>
-<button id="cepat3" type="button">Dividen tinggi</button><button id="nol" type="button">Hapus filter</button></div>
+<button id="cepat3" type="button">Dividen tinggi</button><button id="cepatT" type="button">🛡 Dividen dan tenang</button><button id="nol" type="button">Hapus filter</button></div>
 <div class="ket"><b class="tagf">Fundamental</b> = bisnisnya membaik/sehat (laporan keuangan per industri + arah laba usaha). <b class="tagh">Harga</b> = harga cenderung naik 3 bulan (tren MA200, sebaran sejarah; % = peluang skenario Naik, ↑ = jarak ke target). Keduanya bisa berlawanan: bisnis bagus belum tentu harganya sedang naik.</div>
 <div id="jml" class="redup"></div>
 </div>
@@ -1152,7 +1154,7 @@ function isi(sel,kunci){var u={};DATA.forEach(function(d){u[d[kunci]]=(u[d[kunci
 isi($('fg'),'g');isi($('fc'),'c');
 function f(v,d){if(v===null||v===undefined)return '–';return v.toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
 function pc(v){if(v===null||v===undefined)return '–';return '<span class="'+(v>=0?'pos':'neg')+'">'+(v>0?'+':'')+f(v,1)+'%</span>'}
-function baca(){var q={};['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fk','fw'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
+function baca(){var q={};['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fk','fw','f3'].concat(NUM).forEach(function(i){if($(i).value!=='')q[i]=$(i).value});
  if($('fx').checked)q.fx=1;q.u=urut.k+(urut.arah>0?'+':'-');return q}
 function tulisHash(q){var s=Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&');history.replaceState(null,'','#'+s)}
 function muatHash(){var h=location.hash.slice(1);if(!h)return;h.split('&').forEach(function(p){var kv=p.split('=');var k=kv[0],v=decodeURIComponent(kv[1]||'');
@@ -1175,7 +1177,7 @@ function lolos(d,q){
  if(q.fm){if(q.fm==='mutu'){if(d.mk!=='bemo'&&d.mk!=='mercy')return false}else if(q.fm==='bemokuat'){if(d.mk!=='bemo'||d.fl!=='kuat')return false}else if(d.mk!==q.fm)return false}
  if(q.ft){if(d.tr===null||d.tr===undefined)return false;if(q.ft==='koreksi'?d.tr>0:d.tr<=0)return false}
  if(q.fr){var rb=d.rb;if(q.fr==='terbaik'){if(rb!=='kuat'||!(d.rs>=2))return false}else if(q.fr==='kuat'){if(rb!=='kuat')return false}else if(q.fr==='jual'){if(rb!=='kuat'&&rb!=='jenuh')return false}else if(rb!=='beli')return false}
- if(q.fs&&d.sg!==q.fs)return false;
+ if(q.fs&&d.sg!==q.fs)return false; if(q.f3&&d.t3!==q.f3)return false;
  if(q.fk&&(q.fk==="kaya"?!(d.kp>=30):d.kd!==q.fk))return false;
  if(q.fw){var kc=d.ff!=null&&d.ff<15;if(q.fw==='kecil'?!kc:kc)return false}
  if(q.fb&&!(q.fb==='tembus'?(d.bq==='atas'||d.bq==='bawah'):d.bq===q.fb))return false;
@@ -1199,7 +1201,7 @@ function gambar(){var q=baca();tulisHash(q);
  $('jml').textContent=xs.length+' dari '+DATA.length+' saham';
  document.querySelectorAll('#tbl th').forEach(function(th){th.classList.toggle('aktif',th.dataset.k===k);
   th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===k?(urut.arah>0?' ▲':' ▼'):'')});
- $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+(d.mk==='bemo'?' <span class="bemo" title="Mercy harga bemo">🏷</span>':'')+(d.mk==='bemo'&&d.fl==='kuat'?' <span title="Gabungan: bemo + fundamental kuat">⭐</span>':'')+(d.bq?' <span class="kun" title="Bollinger '+(d.bq==='sempit'?'sedang menyempit':'menyempit lalu tembus '+d.bq+(d.bh?' '+d.bh+' hari lalu':' hari ini'))+'">'+(d.bq==='sempit'?'BB=':d.bq==='atas'?'BB↑':'BB↓')+'</span>':'')+(d.rb==='kuat'||d.rb==='jenuh'?' <span title="'+(d.rb==='kuat'?'Jenuh jual kuat, skor '+d.rs+'/3':'Jenuh jual')+' ('+d.rz+' sigma dari MA20): lihat kotak Rebound teknikal">↺</span>':'')+
+ $('tbl').tBodies[0].innerHTML=xs.map(function(d){return '<tr><td class="kiri nm"><a href="'+d.k+'.html"><b>'+d.k+'</b>'+(d.x?' <span class="bintang">★</span>':'')+(d.mk==='bemo'?' <span class="bemo" title="Mercy harga bemo">🏷</span>':'')+(d.mk==='bemo'&&d.fl==='kuat'?' <span title="Gabungan: bemo + fundamental kuat">⭐</span>':'')+(d.t3==='dt'?' <span title="Dividen dan tenang: lebih jarang rugi besar dalam 3 tahun menurut uji">🛡</span>':'')+(d.bq?' <span class="kun" title="Bollinger '+(d.bq==='sempit'?'sedang menyempit':'menyempit lalu tembus '+d.bq+(d.bh?' '+d.bh+' hari lalu':' hari ini'))+'">'+(d.bq==='sempit'?'BB=':d.bq==='atas'?'BB↑':'BB↓')+'</span>':'')+(d.rb==='kuat'||d.rb==='jenuh'?' <span title="'+(d.rb==='kuat'?'Jenuh jual kuat, skor '+d.rs+'/3':'Jenuh jual')+' ('+d.rz+' sigma dari MA20): lihat kotak Rebound teknikal">↺</span>':'')+
   '<div>'+d.n.replace(/</g,'&lt;')+'</div><div>'+d.g+' · '+d.c+'</div></a></td>'+
   '<td class="'+(d.sg[0]==='B'?'pos':d.sg[0]==='J'?'neg':'kun')+'"><b>'+({'BELI bertahap':'Bisnis kuat','TAHAN / tunggu':'Bisnis biasa','JUAL / hindari':'Risiko tinggi'}[d.sg]||d.sg)+'</b></td>'+
   '<td class="'+(d.fl==='kuat'||d.fl==='baik'?'pos':d.fl==='lemah'?'neg':'redup')+'">'+d.fl+(d.fp===null?'':'<div class="kecil2">skor '+(d.fp>0?'+':'')+d.fp+'</div>')+'</td>'+
@@ -1210,10 +1212,10 @@ function gambar(){var q=baca();tulisHash(q);
   '<td>'+(d.ma===null||d.ma===undefined?'–':'<span class="'+(d.mk==='bemo'?'bemo':d.ma>=0?'pos':'neg')+'">'+(d.ma>0?'+':'')+f(d.ma,0)+'%</span><div class="kecil2">wajar '+f(d.mw)+'</div>')+'</td>'+
   '<td>'+(d.s===null||d.s===undefined?'–':(d.s>0?'+':'')+d.s)+'</td><td>'+f(d.t,0)+(d.kl===null||d.kl===undefined?'':'<div class="kecil2" title="posisi yang bisa dijual habis dalam 3 hari tanpa merusak harga">keluar ≤ '+(d.kl>=1000?f(d.kl/1000,1)+' M':f(d.kl)+' jt')+'</div>')+'</td></tr>'+
   ($('fa').checked&&d.al?'<tr class="alasan"><td colspan="17"><div class="isi"><b>'+({'BELI bertahap':'Bisnis kuat','TAHAN / tunggu':'Bisnis biasa','JUAL / hindari':'Risiko tinggi'}[d.sg]||d.sg)+'</b>: '+d.sa+'. '+d.al+'<br><span class="wk">⏱ '+d.wk+'</span></div></td></tr>':'')}).join('')}
-function kosong(){['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fk','fw'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
+function kosong(){['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fk','fw','f3'].concat(NUM).forEach(function(i){$(i).value=''});$('fx').checked=false}
 document.querySelectorAll('#tbl th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;
  if(urut.k===k)urut.arah=-urut.arah;else{urut.k=k;urut.arah=(k==='k'||k==='per'||k==='pbv'||k==='dp')?1:-1}gambar()}});
-['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fk','fw','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
+['cari','fg','fc','fv','ff','fh','fs','fm','ft','fr','m50','m200','fb','fk','fw','f3','fx','fa'].concat(NUM).forEach(function(i){$(i).addEventListener('input',gambar);$(i).addEventListener('change',gambar)});
 $('cepatF').onclick=function(){kosong();$('ff').value='baik+';urut={k:'fp',arah:-1};gambar()};
 $('cepatH').onclick=function(){kosong();$('fh').value='cenderung naik';urut={k:'pn',arah:-1};gambar()};
 $('cepatFH').onclick=function(){kosong();$('ff').value='baik+';$('fh').value='cenderung naik';urut={k:'fp',arah:-1};gambar()};
@@ -1224,6 +1226,7 @@ $('cepatR').onclick=function(){kosong();$('fr').value='jual';urut={k:'rz',arah:1
 $('cepat50').onclick=function(){kosong();$('m50').value='N5';urut={k:'n5',arah:1};gambar()};
 $('cepat200').onclick=function(){kosong();$('m200').value='N5';urut={k:'n2',arah:1};gambar()};
 $('cepatBB').onclick=function(){kosong();$('fb').value='tembus';urut={k:'t',arah:-1};gambar()};
+$('cepatT').onclick=function(){kosong();$('f3').value='dt';urut={k:'t',arah:-1};gambar()};
 $('nol').onclick=function(){kosong();gambar()};
 $('cepat1').onclick=function(){kosong();$('per').value=12;$('roe').value=12;$('lanjut').open=true;urut={k:'per',arah:1};gambar()};
 $('cepat2').onclick=function(){kosong();$('fc').value='tumbuh stabil';$('dp').value=15;urut={k:'dp',arah:1};gambar()};

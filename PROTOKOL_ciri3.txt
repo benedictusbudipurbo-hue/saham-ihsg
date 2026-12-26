@@ -18,3 +18,5 @@ HASIL UJI TEKAN (dividen | tenang; beda porsi menang, tahun searah, rugi >=50% A
  T6 lawan IHSG+dividen: 37/27% | 39/27%: kelompok baik pun KEBANYAKAN KALAH dari IHSG.
  T1 gabungan 3 tahun (menang nilai tengah / rugi / rugi >=50% / tengah / rata-rata): dividen+tenang 743: 61/45/9% +8% +40%; tanpa dividen+tenang 272: 50/53/22% -3 +45; dividen+liar 464: 47/56/20% -9 +25; tanpa dividen+liar 541: 37/64/33% -27 +33.
 KEPUTUSAN: K1 dan K3 = CALON KUAT untuk pegangan 3 tahun. Artinya: memperkecil peluang rugi besar dan memperbaiki hasil saham yang biasa; BUKAN hasil rata-rata yang jauh lebih besar (+40 lawan +33) dan BUKAN mengalahkan IHSG. Sejalan dengan putaran 66 (imbal bulanan dividen/tenang tidak lolos).
+
+DIPASANG (26 Des 2026, permintaan pengguna): tahan3.py (definisi DIKUNCI): kotak "Bila dipegang 3 tahun" di kartu saham likuid, tanda "Dividen dan tenang" di kepala kartu, filter f3 + tombol di Jelajah saham. Hari pemasangan: dividen+tenang 99, tenang tanpa dividen 20, dividen liar 40, tanpa dividen liar 77.

@@ -73,6 +73,10 @@ def main():
         with open(p, "w", encoding="utf-8") as f:
             f.write(h.replace("<!--NAIKTURUN-->", isi))
     print(f"Naik besar vs turun besar: {n} kartu terisi, {kosong} tanpa tingkat gejolak (tidak likuid atau riwayat kurang), {len(lj)} baru melonjak, {len(T6)} dengan risiko 6 bulan, {len(jk)} dengan jam beli/jual.")
+    try:
+        import tahan3 as T3; T3.pasang(ch)         # tanda "dividen dan tenang" + filter Jelajah (putaran 77)
+    except Exception as g:
+        print("  pegang 3 tahun gagal", repr(g))
 
 
 if __name__ == "__main__":
