@@ -1,0 +1,18 @@
+PUTARAN KE-69 (ditulis 26 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dalami".
+Pertanyaan: pola terpasang yang disebut "turun"/"naik" memakai ukuran "sempat menyentuh". Apakah itu ARAH, atau hanya tanda harga bergerak banyak ke dua sisi? Dan apakah berlaku di luar negeri?
+Ukuran baru, adil untuk dua arah: MANA LEBIH DULU. Dari harga tutup hari berikutnya (hari 1), hari pertama harga TUTUP <= -x atau >= +x dalam batas hari; angka = porsi "turun dulu" di antara yang menyentuh salah satu. Tanpa arah = sama dengan hari biasa.
+Pola:
+ L lonjakan (TERBUKTI, turun): naik >= 7% (< 36%), volume >= 5x rata-rata 20 hari (termasuk hari itu). x = 2%, 10 hari; juga x = 5% dan 10%, 20 hari.
+ C calon (turun): naik >= 15%, volume < 5x, tanpa L dalam 10 hari terakhir. Ukuran sama.
+ P pantul (PEMBANDING, naik): turun >= 15% dalam 5 hari. x = 8%, 20 hari; harapan "turun dulu" lebih kecil dari biasa.
+ Jeda 10 hari per saham per pola. Saham layak: transaksi >= 45 dari 60 hari; Indonesia nilai tengah 60 hari >= Rp1 M.
+Pembanding: hari biasa saham layak di bursa dan bulan yang sama (tiap hari ke-10 per saham). Selisih dirata-rata per bulan, t dari deret bulanan gabungan bursa.
+ARAH NYATA bila |t| >= 2,4 (3 pola), arah sesuai label, >= 5/6 bursa tanpa short (bursa < 30 kejadian tidak dihitung; sedikitnya 4 terhitung), dua paruh searah; dan di Indonesia arah sama di >= 3 dari 4 masa (2004-11, 2012-18, 2019-26, BEI 2021-26) dengan t >= 2.
+Akibat untuk L: bila di Indonesia TIDAK nyata, kalimat di situs diubah: angka 94% tetap benar, tetapi ditulis sebagai "harga bergerak banyak ke dua arah", bukan tanda turun. Aturan dan rapornya tidak diubah.
+Tambahan khusus BEI: L dihitung dari harga BUKA resmi hari berikutnya (sesuai aturan terpasang): seberapa sering sempat 2% lebih mahal, dan mana lebih dulu menurut harga tutup.
+HASIL (26 Des 2026), "turun dulu" lawan hari biasa bulan yang sama:
+ L 2%/10 hari: tanpa short 55/47 t 5,6 6/6 kedua paruh; 11 lain 53/47 t 5,7 8/11; Indonesia 57/52 t 4,8 4/4 masa (BEI saja 57/54 t 1,1). 5%/20 hari: 50/43 t 4,5; 48/44 t 4,3; Indonesia 54/49 t 3,5. 10%/20 hari: 43/38 t 3,9; 43/38 t 4,1; Indonesia 51/47 t 3,5.
+ C 2%/10 hari: tanpa short 54/48 t 2,7 tetapi hanya 3 bursa terhitung (perlu 4); 11 lain 53/52 7/11; Indonesia 57/54 t 3,3 3/4 (BEI t 0,4).
+ P 8%/20 hari: tanpa short 43/56 6/6 tetapi t -1,7 dan paruh kedua +2; Indonesia 55/57 t +1,5 (berlawanan).
+ BEI dari harga buka hari berikutnya, L (744): sempat -2% 96%, sempat +2% 80%, dua-duanya 76%; menurut harga tutup -2% lebih dulu 74%, -5% lebih dulu 70%. Hari biasa (17.487): 79/74/55, 57%, 56%.
+KEPUTUSAN: L = ARAH NYATA, didukung luar negeri. Tetapi kekuatannya 74 lawan 57 dari harga buka (57 lawan 52 dari harga tutup), bukan 94: angka 94 sebagian besar karena harganya bergerak banyak ke dua sisi. Kalimat kartu ditambah. C tetap calon, P tetap pembanding (bukan arah).
