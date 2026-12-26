@@ -45,6 +45,11 @@ def main():
     import lonjakan as LJ
     from aturan_hari_ini import cache_terbaru
     ch = cache_terbaru(); lj = {x["k"]: x for x in LJ.hitung(ch, hari=1)[1]} if ch else {}
+    import jam as JM
+    try:
+        jk, jl = JM.hitung(ch); jr = JM.rapor(jl)         # kemarin naik 5-20% tanpa lonjakan volume: pilih jam (putaran 75)
+    except Exception as g:
+        print("  jam beli/jual gagal", repr(g)); jk, jr = {}, ""
     import jatuh6 as J6
     try:
         T6 = J6.tingkat(J["l"])         # tingkat gejolak setahun (kotak "Risiko jatuh 6 bulan")
@@ -61,11 +66,13 @@ def main():
             print("  gagal", k, repr(g)); isi = ""
         n += bool(isi); kosong += not isi
         isi += J6.kotak(*T6[k]) if k in T6 else ""
+        if k in jk and k not in lj:
+            isi = JM.kotak(jk[k], jr) + isi
         if k in lj:
             isi = LJ.kotak_kartu(lj[k]) + isi
         with open(p, "w", encoding="utf-8") as f:
             f.write(h.replace("<!--NAIKTURUN-->", isi))
-    print(f"Naik besar vs turun besar: {n} kartu terisi, {kosong} tanpa tingkat gejolak (tidak likuid atau riwayat kurang), {len(lj)} baru melonjak, {len(T6)} dengan risiko 6 bulan.")
+    print(f"Naik besar vs turun besar: {n} kartu terisi, {kosong} tanpa tingkat gejolak (tidak likuid atau riwayat kurang), {len(lj)} baru melonjak, {len(T6)} dengan risiko 6 bulan, {len(jk)} dengan jam beli/jual.")
 
 
 if __name__ == "__main__":
