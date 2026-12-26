@@ -1,0 +1,17 @@
+PUTARAN KE-91 (ditulis 26 Des 2026 SEBELUM hasil). Pengguna: "coba cari peluang lebih lanjut". HARI PASAR ANJLOK: saham mana yang patut dilirik? Belum pernah diuji per saham (putaran 84 = pasar sudah hancur; putaran 51 = beda beta).
+PASAR = rata-rata sama rata semua saham ramai bursa itu. HARI ANJLOK = pasar turun >= 2% sehari. Saham: diperdagangkan >= 45 dari 60 hari, riwayat 250 hari, tanpa lompatan data; Indonesia >= Rp1 M.
+KELOMPOK pada hari anjlok, dihitung di tutup, dibeli di tutup hari BERIKUTNYA:
+ a HIJAU: saham itu naik >= 1% hari itu.
+ b TERJATUH: seperlima saham yang turun paling dalam hari itu.
+ c HIJAU RAMAI: a dan volume >= 2x nilai tengah 60 hari.
+ d TAHAN BANTING (tiap 20 hari bursa, bukan hanya hari anjlok): seperlima saham dengan rata-rata (gerak saham - beta 250 hari x gerak pasar) tertinggi pada semua hari pasar turun >= 1% dalam 250 hari (>= 10 hari).
+PEMBANDING: rata-rata saham lain pada hari yang sama di sepertiga gejolak (60 hari) yang sama, supaya bukan sekadar beda liar/tenang.
+JANGKA: 5, 20, 60 hari. UTAMA: a, c, d = 20 dan 60 hari; b = 5 dan 20 hari (8 uji). Harga saja, hasil dipotong +-100%.
+CARI di sepuluh bursa luar: rata-rata per bursa-hari -> per bursa-triwulan -> per triwulan -> t (dibagi 1,2). LOLOS: |t| >= 3, >= 70% bursa searah, kedua kelompok (tanpa short / merata) searah, kedua paruh searah. Yang lolos dibuka SEKALI di Indonesia (Yahoo dan BEI): searah keduanya, t >= 2 di Yahoo. Biaya pulang-pergi +-0,6% harus terlampaui untuk disebut peluang.
+KETERANGAN: porsi untung, mengalahkan kembaran, gerak pasar 5/20/60 hari sesudah hari anjlok.
+PERIKSA TAMBAHAN (ditulis sesudah hasil, hanya keterangan): kelompok a-c pada HARI BIASA (|pasar| < 1%, tiap 10 hari bursa) untuk melihat apakah efeknya khas hari anjlok (env BIASA=1).
+HASIL LUAR (1.932 hari anjlok): HIJAU - kembaran 20 hari -1,71% t -3,9 (9/10), 60 hari -2,75 t -4,4 (10/10) = LOLOS, arahnya LEMAH. HIJAU RAMAI -2,04 t -3,9 (8/10), -2,91 t -4,0 (9/10) = LOLOS, lemah. TERJATUH 5 hari +0,51 t 5,9 (10/10), 20 hari +0,82 t 5,0 (10/10) = LOLOS, menang hanya 53%. TAHAN BANTING -0,07 t -0,6 / +0,02 t 0,1 = GUGUR.
+INDONESIA (dibuka sekali): HIJAU Yahoo +0,14 t 0,1 / -0,66 t -0,3 (menang 45/44), BEI -1,95 t -1,0 / -1,74 t -0,5 (menang 43/43): TIDAK LOLOS. HIJAU RAMAI Yahoo -0,51 / -2,09 (t -0,3/-0,8), BEI -2,00 / -4,12 (t -0,6/-0,7; menang 46/45): searah, t < 2: TIDAK LOLOS. TERJATUH Yahoo +0,42 t 1,7 / +0,79 t 1,6 (menang 52), BEI +0,27 / -0,52: TIDAK LOLOS.
+HARI BIASA: luar HIJAU 20 hari -0,13 t -1,5, 60 hari -0,08; TERJATUH 20 hari -0,01 = efek di atas khas hari anjlok. Indonesia hari biasa HIJAU menang 50/50 (Yahoo), 49/48 (BEI).
+PASAR sesudah hari anjlok (20 hari): luar naik 61% (hari biasa 58), Yahoo 60 (58), BEI 60 (48): bukan tanda beli.
+KEPUTUSAN: dua PEMBANDING. (1) "Hijau saat pasar anjlok" BUKAN tanda kuat, cenderung kalah kemudian; jangan dibaca sebagai tanda jual. (2) "Terjatuh saat anjlok" pulih sedikit, di Indonesia di bawah atau setara biaya +-0,6%. "Tahan banting" gugur.
