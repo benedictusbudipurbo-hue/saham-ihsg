@@ -5,7 +5,7 @@ from multiprocessing.dummy import Pool
 H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hasil")
 BUTIR = [("🏠", "Beranda", "index.html"), ("🔎", "Saham", "emiten/index.html"), ("📋", "Hari ini", "penutupan.html"), ("🎓", "Latihan", "index.html#latihan"), ("⚖️", "Bukti", "index.html#bukti")]
 LATIHAN = {"latihan.html", "kerja_bulanan.html", "candle.html"}
-BUKTI = {"pembanding.html", "rapor.html", "uji_backtest.html", "skor_baru.html"}
+BUKTI = {"yang_bertahan.html", "pembanding.html", "rapor.html", "uji_backtest.html", "skor_baru.html"}
 GAYA = ("<style>html{scroll-padding-top:56px}.mnu{display:flex;max-width:1100px;margin:0 auto;background:#161b22;border-bottom:1px solid #30363d;font:14px/1.2 system-ui,sans-serif}.mnu a{flex:1;text-align:center;padding:11px 4px;color:#c9d1d9;text-decoration:none;white-space:nowrap}"
         ".mnu a:hover{background:#21262d}.mnu a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 -3px #1f6feb}.mnu i{font-style:normal;margin-right:6px}"
         "@media(max-width:760px){.mnu{position:fixed;left:0;right:0;bottom:0;z-index:50;border:0;border-top:1px solid #30363d;padding-bottom:env(safe-area-inset-bottom)}.mnu a{padding:7px 2px 8px;font-size:12px}.mnu i{display:block;margin:0 0 2px;font-size:18px}.mnu a[aria-current]{box-shadow:inset 0 3px #1f6feb}body{padding-bottom:72px!important}}"

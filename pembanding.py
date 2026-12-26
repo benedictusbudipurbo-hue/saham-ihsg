@@ -1280,7 +1280,7 @@ def halaman(cache, BG=None):
     o = ["""<style>.at td,.at th{padding:6px 8px;border-bottom:1px solid #30363d;text-align:right;font-size:13px;vertical-align:top}.at .ki{text-align:left}.at{border-collapse:collapse;width:100%}.gulir{overflow-x:auto}.pos{color:#3fb950}.neg{color:#f85149}.redup{color:#8b949e}
 .kotak{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;margin:14px 0}.kotak h3{margin:0 0 6px;font-size:18px}.cip2{display:inline-block;border:1px solid #30363d;border-radius:12px;padding:2px 9px;margin:2px;font-size:13px}
 @media(max-width:640px){.at tr:first-child{display:none}.at tr{display:block;padding:8px 0;border-bottom:1px solid #30363d}.at td{display:block;border:0;padding:2px 0;text-align:left}.at td[data-l]::before{content:attr(data-l) ": ";color:#8b949e;font-size:12px}}</style>
-<nav><a href="index.html">&#8962; beranda</a> · <a href="aturan.html">daftar aturan</a> · <a href="pagi.html">ramalan pagi</a></nav>
+<nav><a href="index.html">&#8962; beranda</a> · <a href="yang_bertahan.html">ringkasan pola yang bertahan</a> · <a href="aturan.html">daftar aturan</a> · <a href="pagi.html">ramalan pagi</a></nav>
 <h2 style="font-size:24px;margin:8px 0">Rapor semua pola dan efek aturan pemerintah</h2>""",
          f'<p class="redup">{"<b class=neg>Harga SEMENTARA, bursa masih berjalan saat data diambil:</b>" if belum_tutup(cache, akhir) else "Harga penutupan"} {akhir}. Semua definisi dikunci {MULAI}. Pola yang belum terbukti tetap disimpan sebagai pembanding, karena bisa cocok lagi pada keadaan tertentu; pola itu tidak dipakai sebagai saran.</p>',
          '<div class="kotak"><h3>Rapor pola</h3><div class="gulir"><table class="at"><tr><th class="ki">Pola</th><th class="ki">Yang diramal</th><th>Tepat di uji (%)</th><th>Hari biasa (%)</th><th>60 hari terakhir</th><th>Sejak dikunci</th></tr>']
@@ -1339,3 +1339,7 @@ if __name__ == "__main__":
     except Exception as ex:
         print("Batas gerak gagal:", ex); BG = None
     print("Pembanding:", halaman(ch, BG), "kartu batas", kartu(ch, BG))
+    try:
+        import yang_bertahan; yang_bertahan.main(ch)
+    except Exception as ex:
+        print("Pola yang bertahan gagal:", ex)
