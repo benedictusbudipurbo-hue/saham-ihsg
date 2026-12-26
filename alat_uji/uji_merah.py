@@ -57,3 +57,7 @@ if __name__ == "__main__":
             if len(u) >= 50: print(f"  risiko, {lb}, {g} bendera lain: sempat -50% setahun {100*f(u):.0f}% ({len(u)})")
     J = defaultdict(lambda: defaultdict(list)); [J[x[2][:4]][min(3, sum(B))].append(x[4]) for x, d, B in E if x[4] is not None]
     print("  per tahun sempat -50% (0 | 3+ bendera):", " ".join(f"{t} {100*f(v[0]):.0f}|{100*f(v[3]):.0f}" for t, v in sorted(J.items()) if len(v[0]) >= 10 and len(v[3]) >= 10))
+    sh = defaultdict(list); [sh[x[0], x[1]].append(B[1]) for x, d, B in E]
+    for lb, ck in (("PASAR JATUH (>=30% saham <=50% puncak)", lambda v: v >= .3), ("pasar lain", lambda v: v < .3)):
+        W = [(x, d, B) for x, d, B in E if ck(f(sh[x[0], x[1]])) and x[4] is not None]
+        if W: print(f"  {lb}: {len({(x[0], x[1]) for x, _, _ in W})} tanggal, tahun {sorted({x[2][:4] for x, _, _ in W})} |", " ".join(f"{g}: {100*f(u):.0f}% ({len(u)})" for g in range(4) if len(u := [x[4] for x, d, B in W if min(3, sum(B)) == g]) >= 20))

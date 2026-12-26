@@ -78,6 +78,10 @@ def main():
     except Exception as g:
         print("  pegang 3 tahun gagal", repr(g))
     try:
+        import bendera as BM; BM.pasang(ch)        # jumlah bendera merah + filter Jelajah (putaran 83)
+    except Exception as g:
+        print("  bendera merah gagal", repr(g))
+    try:
         import subprocess, sys                     # kluster terpisah "hidup tenang dari dividen": hidup_tenang/
         subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hidup_tenang", "halaman.py")], check=True, timeout=300)
     except Exception as g:
