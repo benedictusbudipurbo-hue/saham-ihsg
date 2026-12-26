@@ -1,0 +1,11 @@
+PUTARAN KE-90 (ditulis 26 Des 2026 SEBELUM hasil). Pengguna: "coba cari peluang lebih lanjut". SAHAM TERPURUK YANG BANGKIT, relevan bila pasar pulih. Belum pernah dibedakan (putaran 41: tertinggi 3 tahun; alas 60 hari; +50% dari dasar).
+KEJADIAN: tutup di atas tertinggi 250 hari sebelumnya, yang pertama dalam 60 hari. Riwayat >= 750 hari.
+ G1 BANGKIT: harga itu masih <= 60% dari tutup tertinggi 750-1250 hari terakhir (jadi pernah jauh lebih tinggi).
+ G2 PUNCAK SEJATI: >= 95% dari tertinggi itu.
+ G3 ALAS SETAHUN: tertinggi / terendah tutup 250 hari sebelumnya <= 1,35 (diam setahun), di atas berapa pun.
+PERTANYAAN: (a) G1 lawan pasar, (b) G1 lawan G2, (c) G3 lawan pasar, (d) G3 lawan kejadian bukan G3. Hasil 60 hari (utama) dan 120 hari dari tutup hari berikutnya, harga saja; pasar = rata-rata harian semua saham ramai bursa itu.
+Saham: diperdagangkan >= 45 dari 60 hari, tanpa lompatan data 250 hari; Indonesia >= Rp1 M. Hasil dipotong di +-100%.
+CARI di sepuluh bursa luar: rata-rata per bursa-triwulan -> per triwulan -> t (dibagi 1,2). LOLOS: |t| >= 2,8, >= 70% bursa (>= 20 kejadian) searah, kedua kelompok searah. Yang lolos dibuka SEKALI di Indonesia (Yahoo dan BEI): searah di keduanya, t >= 2 di Yahoo.
+KETERANGAN: porsi untung, mengalahkan pasar, sempat -20%, dan G1 yang terjadi <= 250 hari sesudah PASAR JATUH (>= 30% saham <= 50% puncak).
+HASIL LUAR (60 hari, 10.760 kejadian): (a) BANGKIT - pasar +0,7% t 0,9 (4/10 bursa); (b) - PUNCAK -0,6 t -0,5; (c) ALAS SETAHUN +0,5 t 0,5; (d) +0,5 t 0,4. 120 hari: -2,3 t -1,5; -2,0 t -1,2; -1,0 t -0,8; +1,0 t 0,9. SEMUA GUGUR. BANGKIT sesudah pasar jatuh: -1,4 t -0,6.
+INDONESIA (KETERANGAN): BANGKIT Yahoo 60 hari +5,4 t 1,8 tetapi menang 44%, tengah -3%, sempat -20% 34%; BEI +0,9 t 0,3; 120 hari +3,4 t 1,0 / -3,5 t -1,0. Sesudah pasar jatuh menang 44% (60 hari), 38% (120 hari), n 102. = PEMBANDING, tidak dipakai. ALAS SETAHUN hanya lebih jarang sempat -20% (60 hari: 9 lawan 25 luar, 10 lawan 26 Yahoo, 16 lawan 39 BEI) = ketenangan, bukan arah.
