@@ -1,0 +1,17 @@
+PUTARAN KE-70 (ditulis 26 Des 2026 SEBELUM hasil). Pengguna: "coba lebih lanjut dalami cari di sisi lain ato cara lain".
+Cara lain: bukan antar saham, tetapi antar NEGARA. Pertanyaan: bursa yang tertinggal jauh dari bursa lain, apakah kemudian mengejar?
+Data: indeks bursa Yahoo yang sudah tersimpan (scratchpad indeks/), IHSG tidak ikut menentukan; akhir bulan; dijadikan dolar AS dengan kurs Yahoo (nilai tengah 5 catatan terakhir bulan itu, karena kurs Yahoo punya salah catat). Mulai saat kurs tersedia (+-2003). Tanpa dividen. Satu indeks per negara.
+Tiap akhir bulan, sedikitnya 15 bursa. Hasil = kenaikan dolar kurang rata-rata semua bursa.
+ B1 20% bursa terburuk 36 bulan terakhir -> 12 bulan berikutnya. Harapan + (mengejar).
+ B2 20% terburuk 60 bulan -> 36 bulan berikutnya. Harapan +.
+ B3 20% terbaik 12 bulan -> 12 bulan berikutnya. Harapan + (yang kuat tetap kuat).
+ B4 20% terburuk 36 bulan DAN sudah kembali di atas rata-rata 10 bulannya -> 12 bulan berikutnya. Harapan +.
+t memakai koreksi tumpang tindih (Newey-West, jeda = lama pegang). LOLOS: t >= 2,5, kedua paruh +, dan >= 55% kejadian (bursa-bulan) mengalahkan rata-rata. Masanya cuma +-20 tahun, jadi daya uji lemah: "tidak lolos" bukan berarti "tidak ada".
+Peka terhadap satu bursa: diulang tanpa tiap bursa satu per satu; tanda harus tetap.
+Dilaporkan: letak IHSG sekarang, dan nasib IHSG sendiri pada keadaan yang sama di masa lalu (gambaran, bukan bukti).
+HASIL (26 Des 2026), 28 bursa (7 dari daftar dibuang: indeks atau kursnya < 60 bulan), dolar AS, kelebihan terhadap rata-rata bursa:
+ B1 terburuk 36 bln -> 12 bln: -0,6% t -0,4, paruh -1,3/+0,1, mengalahkan 42%, untung 53%. B2 terburuk 60 -> 36 bln: -2,7% t -0,7, -5,6/+0,1, 41%, untung 61%.
+ B3 terbaik 12 -> 12 bln: +0,5% t 0,3, +2,0/-1,0, 48%. B4 terburuk 36 bln dan sudah di atas rata-rata 10 bln: -3,4% t -2,5, -2,6/-4,2, 34% (BERLAWANAN dengan harapan); tanpa satu bursa -3,9..-2,1.
+ Lompatan sebulan > 0,5 log hanya Oktober 2008 (GD, XU100, ATX, KS11): krisis, bukan salah catat.
+ IHSG s.d. Des 2026: 12/36/60 bulan -45/-40/-39% dolar, urutan TERBURUK dari 29; bursa tengah +2/+40/+37. IHSG pernah di 20% terburuk 36 bln: 34 bulan (2014-16, 2020, 2021, 2025); 12 bln kemudian selisih -11%, untung 14/34. 60 bln: 7 bulan, 36 bln kemudian -15%, untung 5/7.
+KEPUTUSAN: 0 dari 4 lolos. "Tertinggal jauh" BUKAN tanda akan mengejar. B4 berlawanan arah = PEMBANDING (jangan dibalik menjadi aturan; dugaan baru yang belum diuji terpisah). Daya uji lemah (+-20 tahun, kejadian tumpang tindih). Tanpa dividen.
