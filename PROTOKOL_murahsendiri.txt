@@ -1,0 +1,11 @@
+PUTARAN KE-87 (ditulis 26 Des 2026 SEBELUM hasil). Pengguna: "coba cari peluang lebih lanjut". MURAH DIBANDING KEBIASAANNYA SENDIRI. Belum pernah diuji (putaran 66: hasil dividen terbesar ANTAR saham, tahan sebulan; putaran 65: perubahan dividen).
+RAJIN = ada dividen di setiap satu dari lima jendela 365 hari terakhir. H(t) = jumlah dividen 365 hari s.d. t / harga t. MURAH = H(t) / nilai tengah H di 20 awal triwulan sebelumnya (5 tahun). UTUH = dividen 365 hari terakhir >= 0,9 x 365 hari sebelumnya.
+Tiap awal triwulan (Jan/Apr/Jul/Okt), masuk tutup hari bursa ke-2, tahan 250 hari, DIVIDEN IKUT DIHITUNG. Saham: >= 45 dari 60 hari diperdagangkan, tanpa lompatan data; Indonesia >= Rp1 M.
+ P1 (utama): di antara RAJIN dan UTUH, sepertiga paling MURAH lawan sepertiga paling MAHAL (dibanding dirinya sendiri).
+ P2 (jebakan): dividen DIPOTONG (tidak UTUH) lawan UTUH, di antara RAJIN.
+ P3: RAJIN, UTUH, MURAH >= 1,5 (harga jauh di bawah kebiasaan) lawan SEMUA saham bursa itu.
+CARI di sepuluh bursa luar (enam tanpa short + empat merata). Satu angka per bursa-triwulan, dirata per triwulan lalu per TAHUN; t antar tahun dibagi 1,2 (tumpang tindih). LOLOS: |t| >= 2,6, >= 70% bursa (yang >= 4 tahun) searah, kedua kelompok bursa searah. Kelompok >= 5 saham.
+Yang lolos dibuka SEKALI di Indonesia: searah, t >= 2, kedua paruh searah -> CALON KUAT. Yang tidak lolos: KETERANGAN, paling tinggi PEMBANDING.
+KETERANGAN untuk semua: % untung, % rugi >= 30%, hasil tengah, % mengalahkan rata-rata bursa.
+HASIL LUAR: P1 +1,5% t 0,8 (11/18 tahun); P2 -0,2 t -0,2; P3 -0,3 t -0,2 = SEMUA GUGUR. P3 rugi >= 30% 9% lawan 15% (risiko lebih kecil, sejalan dengan "dividen" putaran 77).
+INDONESIA (KETERANGAN, karena luar gugur): P1 +5,9% t 1,4 (9/15 tahun), menang 47/40%; P2 0,0; P3 -2,6 t -0,6, rugi >= 30% 12% lawan 23%. P1 = PEMBANDING, P2 dan P3 gugur.
