@@ -1,0 +1,13 @@
+PUTARAN KE-97 (ditulis 27 Des 2026 SEBELUM hasil). MUSIM DIVIDEN YANG BISA DITEBAK: tanggal ex tahun lalu + 364 hari = perkiraan tanggal ex tahun ini (P). Berbeda dari putaran 48 dan siklus.py, yang memakai tanggal ex SEBENARNYA (belum diketahui saat membeli).
+KEJADIAN: saham likuid (diperdagangkan >= 45 dari 60 hari; Indonesia >= Rp1 M) dengan ex tahun lalu yang nilainya 1-30% dari harga. Tidak diperiksa apakah dividennya jadi dibayar tahun ini (yang batal ikut dihitung).
+JENDELA (hari bursa terhadap P, beli/jual di harga tutup, imbal TERMASUK dividen yang benar-benar dibayar):
+ A menjelang: beli P-40, jual P-15 (sebelum pengumuman biasanya keluar). B utuh: beli P-30, jual P+10. C sesudah: beli P+10, jual P+35 (diduga LEBIH BURUK).
+PEMBANDING: rata-rata semua saham pembayar dividen (ex >= 1% dalam 400 hari terakhir) yang likuid di bursa yang sama pada jendela yang sama, sehingga bukan sekadar "saham dividen bagus" atau pasar.
+PALSU: P digeser 182 hari.
+LUAR: enam bursa tanpa short (negara4) + contoh merata (HK, KL, SZ, TW). Kejadian dirata-rata per bursa per bulan, lalu antar bursa, t antar bulan dibagi 1,2 (jendela melewati lebih dari sebulan).
+LOLOS LUAR: |t| >= 3 dengan arah yang ditulis, >= 7 dari 10 bursa searah, searah sebelum dan sejak 2016.
+INDONESIA (sekali, hanya jendela yang lolos; lainnya KETERANGAN): Yahoo + data lama t >= 2, searah 3 masa (s.d. 2014, 2015-20, 2021-26), BEI resmi searah. CALON bila selisihnya juga > 1% (ongkos). Kurang dari itu PEMBANDING.
+HASIL. LUAR (10 bursa): A +0,46% t 2,2 (8/10, tiga masa positif), B +0,67 t 2,2 (8/10), C -0,15 t -0,7; palsu A -0,23, B -0,06, C -0,19 = 0 dari 3 LOLOS (perlu t 3). Indonesia hanya KETERANGAN.
+INDONESIA Yahoo: A +0,74 t 1,2 (masa -0,45 / -1,04 / +3,68), B +0,47 t 0,6, C +0,32 t 0,5. BEI: A +3,14 t 3,0, B +0,73 t 0,6, C +0,59.
+TEKANAN A di BEI sejak 2021: bulan berisi >= 5 kejadian +1,9 (t 3,0); per kejadian +1,5, tengah +0,4, menang 52%; tanpa 5% terbaik -0,3; tiap tahun positif (+3,4 +3,8 +0,7 +0,9 +2,4 +0,5).
+KEPUTUSAN: PEMBANDING. Arah searah di luar dan sejak 2021 di BEI, tetapi 2009-2020 negatif, sesudah ongkos 1% tinggal +-0,5%, dan bergantung pada sedikit saham. Tidak dipasang.
