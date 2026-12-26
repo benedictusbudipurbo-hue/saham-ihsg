@@ -35,7 +35,7 @@ def pec(S, i):
     return (sum(z[0]-z[1] for z in u)/vo if vo else 0, (sum(z[3] for z in u)/fr)/(y3/f0) if fr and f0 and y3 else 1)
 def kelas(x):
     if x[4] >= RM and x[5] >= 10: return 1 if abs(x[6]) <= DM else 2 if x[6] > DM else 3
-    return 4 if x[4] <= .5 and abs(x[6]) <= DM else 0
+    return 4 if x[4] <= float(os.environ.get("KR", .5)) and abs(x[6]) <= DM else 0
 if __name__ == "__main__":
     md, X = sys.argv[1:3]
     if md == "indo": A = [(md, k, X, sys.argv[3]) for k in sorted({os.path.basename(p)[:-5] for p in glob.glob(os.path.join(sys.argv[3], "*.json"))} | {os.path.basename(p)[:-10] for p in glob.glob(os.path.join(X, "*_15th.json")) if "IHSG" not in p})]
