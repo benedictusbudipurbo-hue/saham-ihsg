@@ -1,0 +1,11 @@
+PUTARAN KE-108 (ditulis 27 Des 2026 SEBELUM hasil; yang sudah dilihat: hanya jumlah hari per golongan harga; hari dengan harga < Rp50 naik dari 857 (2022) ke 5.066 (2023) dan 25.429 (2024)). LANTAI HARGA Rp50: dekat lantai ruginya terbatas, naiknya tidak?
+DATA resmi BEI 2020-Des 2026 termasuk saham hapus, harga mentah + faktor aksi korporasi ("previous"). Syarat: nilai transaksi tengah 20 hari >= Rp200 juta (lebih longgar dari biasa karena saham murah; dilaporkan juga >= Rp1 M), ada antrean jual (offer) dan beli.
+GOLONGAN harga tutup: LANTAI 51-60, 61-75, 76-100, PEMBANDING 101-150. Diambil tiap 20 hari bursa (4 geseran digabung).
+CARA: beli di OFFER penutupan besok, jual di BID penutupan sesudah 20/60/120 hari. Kalau tidak ada bid: tidak bisa keluar, dinilai 0,7 x tutup dan dihitung sebagai TERJEBAK. Ongkos 0,15% + 0,25%. Tidak ada transaksi/data lagi (hapus/henti): dinilai 0,5 x tutup terakhir, TERJEBAK.
+UKUR: rata-rata bersih, nilai tengah, untung %, rugi >= 20% %, naik >= 30% %, terjebak %, kurang PEMBANDING di bulan yang sama; t antar bulan dibagi akar(jangka/20). Masa: 2020-21, 2022-Jun 2023, Jul 2023-2024, 2025-26.
+BANGUN: tutup pertama >= 52 sesudah >= 20 hari berturut di tepat 50 (nilai hari itu >= Rp200 juta): beli offer besok, 5/20/60 hari.
+LOLOS bila LANTAI bersih > 0 dan > PEMBANDING, t >= 2,5, 3/4 masa termasuk 2025-26. 3 uji + 3 uji BANGUN. Khas BEI, tidak ada cek luar negeri: paling tinggi CALON.
+HASIL (beli offer, jual bid): 51-60 20 hari -3,5% (kurang pembanding -2,9 t -3,4), 60 hari -0,9% (t -0,7), 120 hari +2,7% (t -0,5), untung 31-34%, nilai tengah -4/-7,5/-11%, TERJEBAK tanpa pembeli 17/29/35%. BANGUN dari Rp50: 5 hari -10,4%, 20 hari -9,2%, 60 hari -2,0%, untung 22-38%.
+Kepekaan (terjebak dinilai penuh, paling ramah): 51-60 +1,6% (kurang pembanding +1,6 t 2,0) / +7,9 (t 1,2) / +12,6 (t 0,5), tanpa 5% terbaik -2,4/-0,9/+0,9; BANGUN 5 hari -1,4. Tetap tidak ada yang t >= 2,5. >= Rp1 M: 20 hari -3,8, sama buruknya.
+Lantai bocor (catatan tiap 60 hari, 51-60): dalam setahun pernah < Rp50: 2020-22 0/7/4%, 2023 50% (<= Rp30 42%), 2024 11%, 2025 31%.
+KEPUTUSAN: GUGUR. Lantai bukan pelindung: sampai 2022 menjadi jebakan tanpa pembeli, sejak 2023 bisa ditembus.
