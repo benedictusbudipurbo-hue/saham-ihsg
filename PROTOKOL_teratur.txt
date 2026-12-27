@@ -1,0 +1,11 @@
+PUTARAN KE-115 (ditulis 27 Des 2026 SEBELUM hasil). TRANSAKSI YANG TERATUR: penelitian luar negeri menduga saham yang nilai transaksinya hampir sama tiap hari berperilaku lain daripada saham yang transaksinya melonjak-lonjak. Belum pernah diuji di sini (yang sudah: ramai/sepi, mengering, akumulasi, lonjakan volume).
+Tiap akhir bulan, hari tanda i = hari bursa kedua terakhir, beli tutup hari terakhir (i+1), jual 20 dan 60 hari bursa kemudian. Saringan sama dengan putaran 113 (aktif 45 dari 60 hari, tanpa lompatan data, >= 25 saham).
+ S60 = simpangan baku logaritma nilai transaksi harian 60 hari (hari tanpa transaksi dibuang); S180 = sama untuk 120 hari sebelumnya. Kecil = teratur.
+ E1 TERATUR = 20% S60 terkecil. E2 = sepertiga S60 terkecil DAN sepertiga terdekat tertinggi 250 hari. E3 TERKENDALI = di dalam 3x3 kotak (gejolak 60 hari x nilai transaksi), sepertiga S60 terkecil tiap kotak. E4 MAKIN TERATUR = 20% S60 - S180 paling negatif.
+ Pembanding: N = 20% gejolak 60 hari terkecil (tenang); D = 20% terdekat tertinggi 250 hari.
+Hasil dikurangi rata-rata semua saham bursa itu; satu angka per bulan (rata-rata antar bursa). Untuk 60 hari, t dibagi akar 3.
+LOLOS LUAR (10 bursa: 6 tanpa short + 4 merata; 8 uji): t >= 3, >= 7/10 bursa positif (>= 4 dari 6 tanpa short), kedua paruh waktu positif. Temuan BARU juga harus lebih baik dari N DAN D (selisih t >= 1,5).
+Hanya yang lolos dibuka di Indonesia SEKALI: searah di Yahoo/lama dan BEI resmi, t >= 2, >= +1,5% per kejadian (ongkos). Lolos tetapi tidak lebih baik dari N/D = paling tinggi PEMBANDING.
+HASIL LUAR (10 bursa, 262 bulan). 20 hari: E1 -0,18% t -2,4 3/10; E2 -0,00 t 0,0 5/10; E3 +0,03 t 0,6 7/10; E4 +0,01 t 0,2 3/10. 60 hari: E1 -0,46 t -1,9 1/10; E2 +0,17 t 0,4 6/10; E3 -0,07 t -0,4 6/10; E4 +0,03 t 0,1 4/10. Enam bursa tanpa short: terbaik E3 20 hari +0,08 t 1,1.
+Pembanding bulan yang sama: dekat puncak +0,39 t 3,5 / +0,88 t 2,5 (bursa lama, BUKAN bukti baru); tenang -0,27 t -2,5 / -0,55 t -1,6. E2 lebih buruk dari dekat puncak saja (t -4,0 / -2,3).
+KEPUTUSAN: 0 dari 8 lolos = GUGUR. Indonesia TIDAK dibuka dan jangan dinilai belakangan.
