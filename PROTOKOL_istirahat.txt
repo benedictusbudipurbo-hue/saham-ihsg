@@ -1,0 +1,11 @@
+PUTARAN KE-113 (ditulis 27 Des 2026 SEBELUM hasil). JUARA YANG SEDANG ISTIRAHAT: penelitian luar negeri ("momentum menengah") menduga kenaikan 7-12 bulan lalu lebih berguna daripada kenaikan 6 bulan terakhir. Belum pernah diuji di sini (yang sudah: naik 20/60/120/250 hari utuh, naik merata, menyempit di puncak, dekat puncak).
+Tiap akhir bulan, hari tanda i = hari bursa kedua terakhir, beli tutup hari terakhir (i+1), jual 20 dan 60 hari bursa kemudian. Saringan sama dengan putaran 105 (aktif 45 dari 60 hari, tanpa lompatan data, Indonesia >= Rp1 M, >= 25 saham).
+ DULU = naik i-250 -> i-125; BARU = naik i-125 -> i-20.
+ E1 = 20% teratas DULU. E2 = 20% teratas BARU. E3 ISTIRAHAT = 20% teratas DULU dan harga i-125 -> i di antara -10% dan +10%. E4 DUA-DUANYA = sepertiga teratas DULU dan sepertiga teratas BARU.
+ Pembanding: N = 20% teratas naik 250 hari; D = 20% terdekat tertinggi 250 hari.
+Hasil dikurangi rata-rata semua saham bursa itu; satu angka per bulan (rata-rata antar bursa). Untuk 60 hari, t dibagi akar 3 karena bulan bertumpuk.
+LOLOS LUAR (10 bursa: 6 tanpa short + 4 merata; 8 uji): t >= 3, >= 7/10 bursa positif (>= 4 dari 6 tanpa short), kedua paruh waktu positif. Supaya disebut temuan BARU juga harus lebih baik dari N DAN D pada jangka yang sama (selisih t >= 1,5).
+Yang lolos saja dibuka di Indonesia SEKALI (Yahoo/lama + BEI resmi 2020-26): searah di keduanya, t >= 2, >= +1,5% per kejadian (ongkos). Lolos luar tetapi tidak lebih baik dari N/D = paling tinggi PEMBANDING.
+HASIL LUAR (10 bursa, 262 bulan). 20 hari: E1 +0,02% t 0,3 6/10; E2 +0,13 t 1,4 6/10; E3 -0,28 t -1,7 4/10; E4 +0,16 t 1,3 7/10. 60 hari: E1 -0,10 t -0,3 5/10; E2 +0,38 t 1,2 6/10; E3 -0,42 t -0,7 4/10; E4 +0,42 t 0,9 6/10. Enam bursa tanpa short: terbaik E4 20 hari +0,44 t 2,4 5/6 (di bawah batas, dan tidak lebih baik dari N/D: t 1,0/0,4).
+Pembanding pada bulan yang sama: D dekat puncak 20 hari +0,38 t 3,5 7/10, 60 hari +0,88 t 2,5 7/10; N +0,07 t 0,6. (Bursa yang sama dengan putaran lama, jadi BUKAN bukti baru untuk dekat puncak.)
+KEPUTUSAN: 0 dari 8 lolos = GUGUR. Indonesia TIDAK dibuka dan jangan dinilai belakangan.
