@@ -1,0 +1,11 @@
+PUTARAN KE-114 (ditulis 27 Des 2026 SEBELUM hasil). SAHAM KECIL MENYUSUL SAHAM BESAR? Dugaan: kabar masuk ke saham ramai dulu, saham sepi menyusul beberapa hari kemudian. Beda dari putaran 51 (saham teman/lambat, bulanan per saham), 66 (saham sepi selalu), 84 (pemimpin sesudah jatuh parah).
+Tiap 5 hari bursa (kalender bursa itu), hari tanda t, beli tutup t+1, jual tutup t+6 (5 hari) dan t+21 (20 hari). Saham aktif 45 dari 60 hari, tanpa lompatan data, Indonesia nilai tengah 60 hari >= Rp1 M, >= 40 saham.
+ BESAR = 20% nilai transaksi tengah 60 hari terbesar; KECIL = 40% terbawah. Celah = rata-rata naik 5 hari BESAR kurang KECIL.
+ TANDA = BESAR naik > 0 dan celah termasuk 20% terbesar dari 50 pengamatan (250 hari) sebelumnya di bursa itu.
+ K1/K2 = hasil KECIL kurang BESAR sesudah tanda, dikurangi selisih KECIL-BESAR yang biasa di bursa itu (5/20 hari). Menyusul = positif.
+ K3/K4 = hasil KECIL sesudah tanda kurang hasil KECIL yang biasa (5/20 hari). Inilah untung bagi yang hanya boleh beli.
+ K5/K6 = pada tanda itu, saham KECIL yang belum bergerak (naik 5 hari <= 0) kurang semua saham KECIL (5/20 hari).
+Satu angka per bulan (rata-rata semua kejadian lintas bursa), t antar bulan; 20 hari dibagi akar 1,2.
+LOLOS LUAR (10 bursa): t >= 3, >= 7/10 bursa positif (>= 4 dari 6 tanpa short), kedua paruh waktu positif. Yang lolos saja dibuka di Indonesia SEKALI (Yahoo/lama + BEI resmi): searah, t >= 2, dan ongkos 1% tertutup. Lolos tetapi di bawah ongkos = PEMBANDING (memilih urutan beli saja).
+HASIL LUAR (10 bursa, 1.415 tanda, 258 bulan): K1 +0,08% t 0,9 3/10; K2 +0,04 t 0,2 3/10; K3 +0,01 t 0,1 7/10; K4 -0,20 t -0,6 8/10; K5 +0,09 t 2,2 7/10; K6 -0,03 t -0,3 3/10. Enam bursa tanpa short: semua |t| <= 1,1; kecil kurang besar 20 hari negatif di 6/6 bursa.
+KEPUTUSAN: 0 dari 6 lolos = GUGUR. K5 (0,09%) juga jauh di bawah ongkos. Indonesia TIDAK dibuka dan jangan dinilai belakangan.
