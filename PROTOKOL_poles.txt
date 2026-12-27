@@ -1,0 +1,7 @@
+PUTARAN KE-112 (ditulis 27 Des 2026 SEBELUM hasil). MEMOLES PORTOFOLIO DI AKHIR KUARTAL: dana membeli yang sudah naik dan membuang yang jatuh sebelum laporan kuartal, lalu berbalik sesudahnya? Beda dari akhir Desember IHSG (niche10), pergantian bulan indeks (putaran 68), dan Januari antar saham (105).
+Hari T = hari bursa terakhir bulan itu. Peringkat dari kenaikan 60 hari s.d. T-6. NAIK = 20% teratas, JATUH = 20% terbawah. Saringan sama dengan putaran 105 (aktif 45 dari 60 hari, tanpa lompatan data; Indonesia >= Rp1 M).
+ P1 NAIK, tutup T-5 -> tutup T (harapan +). P2 NAIK, tutup T -> T+5 (harapan -). P3 JATUH T-5 -> T (harapan -). P4 JATUH T -> T+5 (harapan +).
+Hasil dikurangi rata-rata semua saham bursa itu. Kuartal = akhir Mar, Jun, Sep, Des; pembanding = akhir delapan bulan lain (kalau memoles, hanya akhir kuartal yang berbeda).
+LOLOS LUAR (10 bursa: 6 tanpa short + 4 merata; satu angka per kuartal): arah sesuai, |t| >= 3, >= 7/10 bursa, kedua paruh waktu, DAN beda dari bulan biasa t >= 2. Yang lolos saja dibuka di Indonesia (Yahoo/lama + BEI resmi 2020-26): searah, t >= 2, dan >= 1% per kejadian supaya menutup ongkos. Di bawah 1% = hanya informasi memilih hari. Paling tinggi CALON.
+HASIL LUAR (10 bursa, 90 kuartal): P1 +0,02% t 0,2 5/10; P2 +0,16% t 1,8 6/10 (arah terbalik dari harapan); P3 +0,10% t 1,3 (terbalik); P4 +0,01% t 0,1 5/10. Beda dari bulan biasa t 0,4..1,0. Enam bursa tanpa short: sama, |t| <= 1,8.
+KEPUTUSAN: 0 dari 4 lolos = GUGUR. Indonesia TIDAK dibuka dan jangan dinilai belakangan.
