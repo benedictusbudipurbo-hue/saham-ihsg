@@ -1,0 +1,12 @@
+PUTARAN KE-110 (ditulis 27 Des 2026 SEBELUM hasil). GEJOLAK PASAR YANG MEREDA = tanda aman masuk? Beda dari pola.py (VIX >= 25), putaran 56 (porsi menurut gejolak), 58 (dalamnya jatuh), 67 (isi pasar).
+R = gejolak 20 hari indeks dibagi nilai tengah gejolak 20 hari selama 750 hari sebelumnya.
+ V0 PANIK: R pertama kali >= 2 (sesudah 60 hari di bawah 2).
+ V1 MEREDA: sesudah V0, hari pertama R <= 1,25 (paling lama 250 hari sesudah V0).
+ V2 MEREDA + indeks di atas rata-rata 50 hari pada hari itu.
+ V3 MEREDA TETAPI indeks masih di bawah rata-rata 50 hari.
+Masuk tutup besok; 60/120/250 hari; dikurangi rata-rata hasil semua hari indeks itu; juga % untung dan % sempat turun >= 10% dalam 120 hari, dibanding semua hari.
+Kejadian antar negara bertumpuk waktunya: rata-rata dulu per triwulan kalender, t antar triwulan.
+LOLOS CARI (29 indeks luar): 120 hari >= +2 poin, t >= 3, >= 70% indeks positif, dan sempat -10% tidak lebih sering daripada hari biasa. 3 uji (V1-V3; V0 keterangan). IHSG 1990-2026 lalu dibuka sekali: searah dan >= +2 poin = CALON; kejadiannya sedikit, jadi tidak pernah lebih dari itu. Kalau tidak lolos: IHSG keterangan, dan keadaan IHSG hari ini dilaporkan.
+HASIL CARI (28 indeks luar yang datanya layak): 120 hari V1 +1,1 t 0,8, 14/28, untung 63% (biasa 64), sempat -10% 33% (biasa 31); V2 -0,2 t -0,1, 14/28; V3 +2,8 t 1,4, 16/27. V0 panik +2,6 t 1,8, 17/28. TIDAK ADA YANG LOLOS.
+IHSG (keterangan): V1 120 hari +7,8 t 1,4, untung 71% (biasa 64), sempat -10% 18% (biasa 35), n 17. V2 +4,8 t 0,7 n 13; V3 +17,4 tetapi hanya n 4. Terakhir: panik 16 Okt 2026, mereda 1 Des 2026 di bawah rata-rata 50 hari (V3), R 1,24 pada 23 Des. Mereda sebelumnya, 5 Agu 2026, diikuti -19,7 poin dari rata-rata dalam 60 hari.
+KEPUTUSAN: V1 dan V3 PEMBANDING, V2 GUGUR. Tidak dipakai untuk menentukan waktu masuk.
