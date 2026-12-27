@@ -1,0 +1,10 @@
+PUTARAN KE-104 (ditulis 27 Des 2026 SEBELUM hasil). SAHAM MUDA MENEMBUS TERTINGGI SEJAK TERCATAT. Beda dari niche3 O (umur saja) dan "tertinggi 3 tahun" (putaran 41).
+MUDA = tercatat 255-750 hari bursa. Dianggap baru tercatat hanya bila data pertamanya > 120 hari kalender sesudah data paling awal di bursa itu (data Yahoo bisa mulai terlambat; dicatat sebagai batas).
+ M1 tutup tertinggi sejak tercatat, sesudah >= 120 hari bursa tanpa tertinggi baru. M2 = M1 dan volume >= 1,5x rata-rata 50 hari. M3 = M1 dan pernah turun >= 30% dari tertinggi lama.
+ P (pembanding) = saham TUA (> 750 hari) yang menutup di tertinggi 750 hari sesudah >= 120 hari tanpa tertinggi baru.
+ Saringan, beli tutup besok, pembanding rata-rata bursa, jangka 5/20/60 hari, t antar bulan: sama dengan putaran 98.
+LOLOS CARI (bursa tanpa short CA CM QA SR SS VN): 20 atau 60 hari t >= 3, >= 5/6 bursa positif, dan lebih baik daripada P. Lalu Indonesia dibuka SEKALI: >= +1%, t >= 2, 3/3 masa, resmi BEI searah -> uji tekan (tanpa 5% terbaik, biaya nyata). Bila cari gagal, Indonesia hanya KETERANGAN (paling tinggi PEMBANDING). 6 uji utama.
+HASIL. Enam bursa tanpa short, 20 hari: M1 +0,58 t 0,6 (4/6), M2 +1,04 t 0,9, M3 +0,76 t 0,6; 60 hari M1 +3,22 t 0,9; semua di bawah P (+2,06 t 2,8 6/6; 60 hari +3,44 t 2,1). Sepuluh bursa: M1 +0,87 t 0,7, P +1,16 t 2,6 9/10. TIDAK LOLOS CARI.
+KETERANGAN Indonesia (koreksi sesudah lari pertama: 892 dari 903 saham Yahoo terhitung "baru tercatat" karena riwayat mulai pada tanggal berbeda; diulang dengan AWAL=2012-01-01, 530 saham): 20 hari M1 +7,22 t 1,7 (n 74, kejadian +6,89), tanpa 3 terbaik +1,04. Resmi BEI M1 +10,28 t 1,4 (n 46, kejadian +6,91), tanpa 2 terbaik -0,08; 60 hari tengah -17,1, menang 35.
+P (saham tua, tertinggi 750 hari sesudah >= 120 hari diam) Indonesia +2,25 t 2,5: searah dengan CALON putaran 41, tetapi kejadiannya sebagian besar sama = BUKAN bukti baru; tanpa 5% terbaik juga negatif.
+KEPUTUSAN: PEMBANDING, tidak dipasang.
