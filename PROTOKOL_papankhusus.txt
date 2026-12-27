@@ -1,0 +1,23 @@
+PUTARAN KE-118 (ditulis 27 Des 2026 SEBELUM hasil). MASUK DAN KELUAR PAPAN PEMANTAUAN KHUSUS (lelang berkala / FCA), khas BEI. Belum pernah diuji.
+Yang sudah dilihat: HANYA lamanya saham di papan itu (315 masuk, 451 keluar 2025-26; lama 7 hari bursa paling sering), belum satu pun hasil harga.
+Cara mengenali (data resmi BEI tidak memuat nama papan): harga buka KOSONG padahal ada transaksi, >= 5 hari transaksi berturut (saham biasa yang sepi hanya kosong 1-4 hari). Taksiran, bukan daftar resmi. Mulai 2 Jan 2025 (kolom buka baru terisi sejak pertengahan Des 2024).
+Saringan: nilai transaksi tengah 20 hari transaksi terakhir >= Rp500 juta. Harga disesuaikan pecah saham. Kejadian saham yang sama berjarak >= 10 hari bursa.
+UJI:
+ F1 MENJELANG KELUAR: masuk papan sesudah disuspensi (>= 1 hari bursa tanpa transaksi tepat sebelum masuk, sebelumnya aktif). Beli tutup hari ke-5 di papan, jual tutup hari biasa pertama, paling lama 10 hari bursa.
+ F2 KELUAR SINGKAT: lama 6-8 hari; beli tutup hari biasa pertama; tahan 5 dan 20 hari bursa.
+ F3 KELUAR LAMA: lama >= 20 hari; sama, 5 dan 20 hari.
+ F4 DI DALAM PAPAN: semua yang masuk; dari tutup hari ke-5 di papan; 5 dan 20 hari (berguna bagi yang memegang).
+Hasil dikurangi rata-rata semua saham likuid (>= Rp1 M) pada jendela tanggal yang sama. t dihitung dari rata-rata PER BULAN (kejadian menumpuk pada tanggal tertentu).
+Harga nyata: beli di antrean jual, jual di antrean beli, ongkos 0,4% (tanpa antrean jual = tidak bisa beli, dilewati; tanpa antrean beli saat menjual = tutup -10%).
+CALON (naik) bila: t >= 3, 2025 dan 2026 sama-sama positif, nilai tengah > 0, tanpa 5% terbaik > 0, harga nyata >= +1% dan t >= 2. Tanda bahaya: kebalikannya (t <= -3, kedua tahun negatif, nilai tengah < 0, menang <= 40 dari 100). Selain itu PEMBANDING (|t| >= 2) atau GUGUR.
+Tidak ada data luar negeri dan masanya hanya 2 tahun: paling tinggi CALON. 7 uji sekaligus: satu hasil |t| >= 2 bisa kebetulan.
+PERIKSA ALAT: 40 kejadian tiruan (suspensi, 7 hari papan, lalu naik 1%/hari) terbaca semua; hasil 20 hari +21,5% = 22,0% kurang pasar tiruan.
+HASIL (BEI resmi, Jan 2025 - 22 Des 2026, dikurangi saham likuid; rata-rata / nilai tengah / menang / t per bulan):
+ F1 n 155: +7,78 / +4,18 / 60 / t 2,0; 2025 +9,7, 2026 +4,5; tanpa 5% terbaik +5,8; NYATA +1,75 t -0,1 (n 111).
+ F2 5 hari n 191: +1,68 / -2,82 / 43 / t 0,1; nyata -2,65 t -2,3. F2 20 hari: +9,00 / +0,36 / 50 / t 1,2; 2026 -1,6; tanpa 5% terbaik -1,7; nyata t -0,1.
+ F3 n 5 saja (t tidak dihitung): tidak bisa dinilai.
+ F4 5 hari n 248: +6,68 / -1,08 / 47 / t 1,9; nyata +0,91 t 0,0. F4 20 hari n 245: +10,46 / +0,04 / 50 / t 1,7; nyata +2,59 t 0,5.
+SEBAB (dihitung sesudah hasil terlihat): F1 44 dari 155 tidak punya penjual pada saat mau beli; yang itu +17,6 (tengah +12,6), yang bisa dibeli +3,9 (tengah +1,5) sebelum selisih antrean dan ongkos.
+ Keluar singkat, 5 hari kemudian: 17 dari 100 naik >= 20%, 16 dari 100 turun >= 20%.
+KEPUTUSAN: 0 dari 7 lolos. F1 = PEMBANDING (kenaikannya ada tetapi tidak bisa diambil), F2 dan F4 GUGUR sebagai arah, F3 tidak bisa dinilai. Bukan tanda bahaya menurut syarat (menang 43-50, bukan <= 40).
+Batas: anggota papan ditaksir dari harga buka kosong; hanya 2 tahun; tidak ada bandingan luar negeri.
