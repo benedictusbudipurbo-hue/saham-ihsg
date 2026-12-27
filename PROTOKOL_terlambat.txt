@@ -1,0 +1,13 @@
+PUTARAN KE-109 (ditulis 27 Des 2026 SEBELUM hasil). TANGGAL TERBIT LAPORAN KEUANGAN: cepat = kabar baik, terlambat = kabar buruk? (niche2 H menguji ISI laporan, bukan waktunya.) Saham lotre dibatalkan: sudah di putaran 40 dan 95.
+DATA: kolom "published" laporan resmi BEI (lokal), Q1 2025 - Q3 2026 = 7 kuartal; harga resmi BEI. Saham: transaksi tengah 60 hari >= Rp1 M.
+TENGGAT: Q1 30 Apr, Q2 31 Jul, Q3 31 Okt, setahun penuh 31 Mar, + 3 hari kalender kelonggaran.
+ L1 BELUM TERBIT sampai tenggat (diketahui saat itu juga). Q2 dilaporkan terpisah karena yang ditelaah/diaudit boleh sampai Agustus/September.
+ L2 LEBIH LAMBAT DARI DIRI SENDIRI: melewati tanggal terbit kuartal yang sama tahun lalu + 10 hari dan masih belum terbit (hanya 2026, 3 kuartal).
+ L3 CEPAT: termasuk 20% pertama yang terbit di kuartal itu.
+ Masuk/hitung mulai tutup hari bursa ke-2 sesudah diketahui; 20 dan 60 hari; dikurangi rata-rata saham lain yang ramai pada jendela yang sama; juga dikurangi kembar gejolak (sepertiga gejolak 60 hari yang sama).
+ Satu angka per kuartal; t antar kuartal. LOLOS bila searah >= 6/7 kuartal (L2 3/3), >= 2 poin (20 hari) atau >= 4 (60 hari), t >= 3, dan bertahan terhadap kembar. Karena hanya 7 kuartal dan tak ada cek luar negeri: paling tinggi CALON LEMAH. L1 dan L2 = tanda hindari/keluar, bukan jual kosong.
+HASIL: dugaan TERBALIK. L1 belum terbit saat tenggat: 20 hari +4,5 t 2,7 (6/7), lawan kembar +4,5 t 3,9 (7/7), menang 54%; 60 hari +3,9 t 2,4, kembar +4,3 t 3,2, menang 51%. L2 -1,4 t -0,4; L3 cepat -0,1 t -0,1. L2 dan L3 GUGUR.
+UJI TEKAN L1 (ditulis SEBELUM hasil). Karena arahnya berlawanan dengan dugaan, paling tinggi PEMBANDING kecuali semua lolos (lalu CALON LEMAH):
+ T1 tanpa 5% kejadian terbaik tiap kuartal: 20 hari masih >= +1 poin dan >= 5/7. T2 nilai tengah selisih > 0. T3 TANGGAL PALSU: saham yang sama, 30 hari bursa sebelum tenggat dan 40 hari sesudahnya; bedanya harus jauh lebih kecil (< separuh). T4 biaya nyata: beli offer, jual bid, ongkos 0,4%, saham lain dihitung tutup ke tutup: masih > 0. T5 tanpa saham yang laporannya tidak pernah ada di data kuartal itu (mungkin data hilang).
+HASIL UJI TEKAN L1 (20 hari): T1 tanpa 5% terbaik +0,3 t 0,2 (5/7) GAGAL; T2 nilai tengah -2,3 GAGAL; T3 tanggal palsu -0,8 / +1,9 lolos; T4 offer->bid +1,6 t 1,0 (positif tetapi tidak nyata), bersama T1 -2,0; T5 +4,8. 60 hari: T1 -1,9, T3 +3,3/+6,7 GAGAL, T4 -0,6.
+KEPUTUSAN: L1 PEMBANDING (bukan peluang); L2 dan L3 GUGUR. Terlambat melapor bukan tanda jual, cepat melapor bukan tanda beli. Batas: 7 kuartal, hanya saham ramai yang masih diperdagangkan (yang disuspensi karena sangat terlambat tidak terhitung).
