@@ -1,0 +1,9 @@
+PUTARAN KE-100 (ditulis 27 Des 2026 SEBELUM hasil). MASUK SEBELUM TEMBUS: saham menyempit tepat di bawah puncak setahun, belum menembusnya. Lanjutan putaran 98 (di sana masuk sesudah tembus). Arah dugaan: lebih baik dari saham biasa.
+KEJADIAN hari i (tutup dan volume): tutup >= 95% dari tertinggi 250 hari tetapi BUKAN tertinggi baru, dan puncak itu berumur >= 10 hari. Hari pertama syarat terpenuhi, jeda 20 hari per saham per kelompok.
+ SEMPIT = 20 hari terakhir (termasuk i) tertinggi/terendah <= 1,10 dan gejolak 20 hari <= 0,7 x 120 hari (angka sama dengan putaran 98, tidak disetel).
+ B1 = SEMPIT. B2 = B1 + volume rata-rata 20 hari <= 0,7 x 120 hari (mengering). B3 = B1 + naik >= 25% dari terendah 250 hari. P = dekat puncak dengan syarat sama tetapi TIDAK sempit.
+Masuk tutup besoknya; hasil 5/20/60 hari kurang rata-rata saham layak; mesin, bursa, saham layak sama dengan putaran 98.
+LOLOS LUAR: t >= 3 (60 hari dibagi 1,7), >= 7 dari 10 bursa positif, positif s.d. 2015 dan sejak 2016, dan lebih baik daripada P. INDONESIA sekali; hanya yang lolos luar bisa CALON (Yahoo t >= 2, 3 masa positif, BEI positif, di atas ongkos 1%). Lainnya paling tinggi PEMBANDING.
+HASIL LUAR: 5 hari B2 +0,32 t 3,1 7/10 dan B3 +0,31 t 3,3 7/10 LOLOS (P +0,25), tetapi +-0,3% = jauh di bawah ongkos. 20 hari B1 +0,55 t 2,5, B2 +0,35 t 1,3, B3 +0,75 t 2,8 9/10 (P +0,83 t 6,0) = tidak lolos, tidak lebih baik daripada P. 60 hari t 2,1-2,5, P +1,93 t 3,7.
+INDONESIA: 5 hari B3 +0,80 t 4,1 (masa +1,01/+0,02/+1,03), BEI +1,26 t 3,1; B2 +0,15 t 0,6. 20 hari (keterangan) B1 +2,55 t 5,4, B3 +2,44 t 5,1, BEI +3,2/+3,3; P +1,98 t 5,3, BEI +2,67.
+KEPUTUSAN: B3 5 hari positif tetapi di bawah ongkos 1% = PEMBANDING; B2 GUGUR di Indonesia. Menyempit tidak menaikkan rata-rata di atas "dekat puncak". Yang konsisten: menang lebih sering (60 hari 58/59/63 lawan P 53/56/55) dan turun 7% dulu lebih jarang (34/38/37 lawan 41/43/46) = lebih tenang, bukan lebih untung. Tidak dipasang.
