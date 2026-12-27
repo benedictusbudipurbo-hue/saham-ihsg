@@ -1,0 +1,13 @@
+PUTARAN KE-116 (ditulis 27 Des 2026 SEBELUM hasil). KEMBALI KE GARIS YANG BARU DITEMBUS ("retest"): nasihat populer "jangan mengejar tembusan, tunggu harga kembali ke garisnya, lalu beli". Belum pernah diuji (yang sudah: tembus biasa, menyempit lalu tembus, support/resistance, jebakan turun, menunggu turun pada saham bertanda baik). "Kebangkitan serempak" dibatalkan karena sama dengan BANGKIT di putaran 67.
+TEMBUS = penutupan tertinggi 250 hari, sesudah >10 hari tanpa tertinggi baru. GARIS = tertinggi 250 hari sebelum hari itu. Dipantau 20 hari bursa sesudah tembus.
+ R1 KEMBALI = sesudah pernah ditutup >= 3% di atas garis, penutupan PERTAMA di antara -2% dan +1% dari garis.
+ R2 MEMANTUL = dalam 5 hari sesudah R1, penutupan pertama yang lebih tinggi daripada hari sebelumnya dan masih >= garis -2%.
+ R3 KEMBALI SEPI = R1 dengan volume hari itu di bawah rata-rata 50 hari sebelumnya.
+ J JEBOL = dalam 20 hari sesudah tembus ditutup < garis -5% (tanda keluar? diuji ke arah turun).
+ Pembanding P = beli langsung sesudah hari tembus.
+Beli tutup hari berikutnya, 5/20/60 hari, dikurangi rata-rata semua saham layak bursa dan tanggal yang sama; satu angka per bulan; kejadian sekelompok >= 20 hari terpisah per saham; t 60 hari dibagi 1,7. 5 hari hanya keterangan.
+LOLOS LUAR (10 bursa; 8 uji = R1 R2 R3 J x 20/60 hari): |t| >= 3 searah harapan, >= 7/10 bursa, searah s.d. 2015 dan sejak 2016, juga >= 4/6 bursa tanpa short. R juga harus >= 0,3% lebih baik dari P pada jangka yang sama.
+Yang lolos dibuka di Indonesia SEKALI (Yahoo/lama + BEI resmi): searah di keduanya, t >= 2, R >= +1,5% per kejadian (ongkos). J paling tinggi PEMBANDING sebagai informasi keluar.
+PEMERIKSA ALAT: tiga deret buatan, letak P/R1/R2/J tepat.
+HASIL LUAR (10 bursa; tembus 25.621, kembali ke garis 9.865, jebol 10.198 kejadian). 20 hari: R1 +0,25% t 1,1 7/10; R2 +0,48 t 1,7 7/10; R3 +0,84 t 2,4 7/10; J +0,24 t 0,8 5/10; P +1,14 t 4,6 8/10. 60 hari: R1 +1,66 t 1,9; R2 +1,76 t 1,4; R3 +2,44 t 2,1; J +0,53 t 0,6; P +2,59 t 3,5. Enam bursa tanpa short: R2 20 hari +1,31 t 3,0 5/6, tetapi P +1,33 = tidak lebih baik.
+KEPUTUSAN: 0 dari 8 lolos = GUGUR. Menunggu harga kembali ke garis TIDAK lebih baik daripada masuk langsung di 20 maupun 60 hari. Jebol 5% di bawah garis juga BUKAN tanda turun. Angka P berasal dari bursa lama (sudah dikenal, putaran 98) = bukan bukti baru dan tetap terikat ongkos BEI. Indonesia TIDAK dibuka, jangan dinilai belakangan.
