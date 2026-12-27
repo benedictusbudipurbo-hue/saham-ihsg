@@ -1,0 +1,10 @@
+PUTARAN KE-111 (ditulis 27 Des 2026 SEBELUM hasil). MENYEIMBANGKAN ULANG porsi saham dan simpanan: adakah hasil tambahan tanpa menebak arah? Beda dari putaran 56 dan 60 (berapa porsinya); di sini porsinya tetap 50%, yang diuji KAPAN dikembalikan.
+Data: indeks harga harian, tanpa dividen (dividen tidak dihitung di semua cara). Simpanan 4%/th (anggapan sama untuk semua negara). Biaya 0,3% dari nilai yang dipindahkan. Semua masa 10 tahun, mulai tiap 3 bulan.
+ S0 dibiarkan. S1 tiap bulan (pembanding utama). S2 setahun sekali. S3 hanya bila porsi saham <= 40% atau >= 60% (diperiksa tiap bulan). S4 hanya menambah saat porsi <= 40%, tidak pernah mengurangi.
+Ukuran: hasil per tahun dan penurunan terdalam (bulanan). Rata-rata per indeks, lalu antar indeks. Indeks bergerak bersama, jadi yang dihitung jumlah indeks yang searah, bukan t.
+LOLOS CARI: S2/S3/S4 mengalahkan S1 >= +0,2%/th, >= 70% indeks, di kedua paruh waktu mulai, dan penurunan terdalam tidak lebih dari 1 poin lebih dalam. Hanya yang lolos dibaca sebagai calon di IHSG (sekali; searah = CALON sebagai CARA MENGELOLA, bukan sinyal). Selisih terhadap S0 = keterangan.
+HASIL CARI (28 indeks luar, porsi 50%, lawan S1 tiap bulan): S2 setahun sekali +0,21%/th 27/28, mulai <2008 +0,37 tetapi >=2008 +0,00; S3 +0,19 27/28, +0,34/-0,01; S4 +0,15 12/28. Terdalam rata-rata S0 -24,4 S1 -22,9 S2 -21,8 S3 -22,5 S4 -25,9. TIDAK LOLOS (paruh kedua nol).
+Lawan dibiarkan (S0): S2 +0,18 19/28. Hasil tambahan dari menyeimbangkan hampir nol; manfaatnya penurunan lebih dangkal.
+IHSG (dibuka hanya sebagai KETERANGAN, karena pencarian tidak lolos): hasil S0 8,30 S1 8,02 S2 8,28 S3 8,39 S4 8,86; terdalam -29,8 -25,7 -24,5 -25,6 -31,1. S2 lawan S1 +0,26 (+0,36 / +0,04). S4 tampak tinggi karena porsi sahamnya 61%, bukan karena caranya. 107 masa 10 tahun saling bertindihan, kira-kira hanya 3 masa terpisah.
+Kepekaan (biaya 0/1%, porsi 30/70%, simpanan 6%): S2 lawan S1 selalu +0,17..+0,28, 25-27 dari 28 indeks; paruh kedua -0,02..+0,06.
+KEPUTUSAN: PEMBANDING sebagai cara mengelola. Setahun sekali tidak lebih buruk daripada tiap bulan dan lebih sedikit kerja. Bukan sumber untung.
