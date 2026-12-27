@@ -86,6 +86,10 @@ def main():
     except Exception as g:
         print("  tanda baik gagal", repr(g))
     try:
+        import jarak as JP; JP.pasang(ch)         # jarak ke puncak + sejarah pemulihan (putaran 106)
+    except Exception as g:
+        print("  jarak ke puncak gagal", repr(g))
+    try:
         import subprocess, sys                     # kluster terpisah "hidup tenang dari dividen": hidup_tenang/
         subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hidup_tenang", "halaman.py")], check=True, timeout=300)
     except Exception as g:
