@@ -1261,7 +1261,7 @@ def bagian_sempitpuncak():
             + '<p>“Menang” = mengalahkan saham tengah. Yang benar-benar untung lebih sedikit: 55–60 dari 100. Di Indonesia hasilnya tetap positif ketika aturannya digeser sedikit, tanpa kejadian terbaik, dan di tiap masa.</p>'
             '<p><b>Harapan wajar:</b> sekitar +0,9% per 20 hari sebelum biaya, jadi kira-kira habis oleh biaya. Angka ini menggabungkan hasil Indonesia dengan hasil luar negeri yang jauh lebih lemah.</p>'
             '<p><b>Batasnya:</b></p><ul><li>Di saham yang ramai (Rp10 miliar sehari atau lebih) hasilnya jauh lebih kecil dan belum bisa dibedakan dari kebetulan.</li><li>Dengan harga antrean nyata di BEI, hanya 51 dari 100 kejadian yang masih unggul.</li><li>Jarang terjadi: sekitar 15 kali setahun.</li><li>Menyempit saja, tanpa puncak setahun, sudah diuji dan gagal.</li></ul>'
-            '<p class="redup">Status: pembanding. Bukan saran.</p></div>')
+            '<p class="redup">Status: pembanding. Bukan saran.</p><p><a href="sempit.html">Daftar harian dan rapor nyatanya</a></p></div>')
 
 
 def bagian_kebetulan():
