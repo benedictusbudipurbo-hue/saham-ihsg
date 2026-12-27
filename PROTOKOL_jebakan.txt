@@ -1,0 +1,8 @@
+PUTARAN KE-99 (ditulis 27 Des 2026 SEBELUM hasil). JEBAKAN TURUN ("spring" / "false breakdown"): harga jebol dasar 60 hari lalu cepat kembali ke atasnya. Putaran 82 menguji jebolnya support, bukan kembalinya.
+KEJADIAN (harga tutup): D = tutup terendah 60 hari sebelum jebol, dan dasar itu berumur >= 10 hari. Jebol = tutup < D. KEMBALI = tutup > D untuk pertama kali dalam <= 5 hari bursa sesudah hari jebol. Jeda 20 hari per saham per kelompok.
+ J1 = kembali. J2 = J1 + volume hari kembali >= 1,5 x rata-rata 50 hari. J3 = J1 + tutup di atas rata-rata 200 hari (turun sementara di tren naik). P = jebol dan pada hari ke-5 masih di bawah D (pembanding; kejadian = hari ke-5).
+Masuk tutup hari berikutnya; hasil 5, 20, 60 hari kurang rata-rata saham layak pada tanggal yang sama; saham layak, bursa, dan mesin sama dengan putaran 98.
+LOLOS LUAR: t >= 3 (60 hari: t dibagi 1,7), >= 7 dari 10 bursa positif, positif s.d. 2015 dan sejak 2016, dan lebih baik daripada P. INDONESIA sekali; hanya yang lolos bisa CALON (Yahoo t >= 2, 3 masa positif, BEI positif, di atas ongkos 1%); lainnya paling tinggi PEMBANDING.
+HASIL LUAR (20 hari): J1 -0,77% t -5,5 (9/10 bursa negatif), J2 (volume ramai) -0,76 t -2,5, J3 (di atas MA200) -0,28 t -1,0, P (tidak kembali) -0,68 t -3,7. 60 hari J1 -1,58 t -3,5 (10/10 negatif). = 0 dari 9 lolos sebagai peluang beli; arahnya TERBALIK.
+INDONESIA (KETERANGAN): Yahoo J1 -0,49 t -0,9, J2 -1,12 t -1,6; BEI J1 -1,87 t -3,1, J2 -2,86 t -2,8; menang 46-48 dari 100, untung 37-42.
+KEPUTUSAN: GUGUR sebagai peluang; PEMBANDING sebagai peringatan "kembali ke atas dasar lama bukan tanda beli". Selisihnya kecil dan Yahoo tidak signifikan, jadi bukan tanda jual.
