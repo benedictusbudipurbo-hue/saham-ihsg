@@ -82,6 +82,10 @@ def main():
     except Exception as g:
         print("  bendera merah gagal", repr(g))
     try:
+        import tertinggal as TG; TG.pasang(ch)        # tanda jangan beli saat pasar naik (putaran 129)
+    except Exception as g:
+        print("  tertinggal gagal", repr(g))
+    try:
         import bintang as BT; BT.pasang(ch)        # jumlah tanda baik, filter Jelajah, arsip harian (putaran 87)
     except Exception as g:
         print("  tanda baik gagal", repr(g))
