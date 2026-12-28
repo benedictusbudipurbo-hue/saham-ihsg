@@ -1,0 +1,14 @@
+PUTARAN KE-122 (ditulis 28 Des 2026 SEBELUM hasil). DEKAT PUNCAK DIPEGANG LEBIH LAMA: aturan terkunci menyusun ulang tiap bulan dan ongkosnya (+-0,5%/bulan) memakan hampir seluruh harapan wajarnya (0,59). Apakah kelebihannya masih ada bila saham dipegang 6 atau 12 bulan? Yang sudah diuji: tiap bulan, tiap 3 bulan, penyangga 40% (putaran 27), tanda keluar (42). Pegang 6-12 bulan belum.
+CARA: tiap akhir bulan (tanda hari bursa kedua terakhir, beli tutup hari terakhir) dibentuk satu angkatan = 20% saham terdekat tertinggi 250 hari. PEGANG-H = uang dibagi rata ke H angkatan terakhir (H = 1, 3, 6, 12); tiap bulan hanya angkatan tertua yang diganti. Hasil bulanan tidak bertindihan, jadi t biasa berlaku.
+Saringan angkatan sama dengan putaran 113-121. Saham yang kemudian sepi tetap dipegang sampai angkatannya habis; saham yang datanya berhenti dianggap diam di harga terakhir. Pembanding = rata-rata semua saham layak bulan itu, tanpa ongkos.
+ONGKOS = perubahan bobot x 0,5% per sisi (setara +-1% bolak-balik, seperti BEI). Dilaporkan juga kotor dan perputaran.
+DUA PERTANYAAN: H = 6 dan H = 12, BERSIH.
+LOLOS LUAR (10 bursa: 6 tanpa short + 4 merata): bersih t >= 3, >= 7/10 bursa positif (>= 4 dari 6 tanpa short), kedua paruh waktu positif, DAN lebih baik daripada H = 1 bersih di >= 7/10 bursa.
+Yang lolos dibuka di Indonesia SEKALI (Yahoo+lama dan BEI resmi, transaksi tengah >= Rp1 M saat dibentuk): bersih positif di keduanya, t >= 2 di Yahoo+lama, dan lebih baik dari H = 1 bersih di keduanya.
+Aturan terkunci TIDAK diubah apa pun hasilnya. Bursa luar ini sudah pernah dipakai untuk dekat puncak: yang dinilai hanya LAMA PEGANG, bukan bukti baru bahwa dekat puncak bekerja. Paling tinggi CALON sebagai cara menjalankan.
+KETERANGAN: kelebihan menurut umur angkatan (bulan ke-1 s.d. ke-12).
+PERIKSA ALAT: deret buatan yang angkatannya tidak pernah berubah memberi hasil sama untuk semua H dan ongkos 0, tepat sampai 6 desimal dengan hitungan tangan; data acak tidak memberi kelebihan.
+HASIL LUAR (10 bursa, 250 bulan), kotor / perputaran dua sisi / BERSIH per bulan: H1 +0,46 / 78% / +0,07 t 0,6 5/10; H3 +0,28 / 37% / +0,09 t 1,0 7/10; H6 +0,16 / 22% / +0,05 t 0,6 7/10; H12 +0,01 / 13% / -0,05 t -0,7 5/10. Lebih baik dari H1: H6 4/10, H12 4/10. Enam bursa tanpa short: +0,06 / +0,03 / -0,04 / -0,11.
+MENURUT UMUR (bulan ke-1..12): +0,46 +0,17 +0,19 +0,08 -0,01 +0,05 -0,12 -0,06 -0,03 -0,19 -0,19 -0,23.
+KEPUTUSAN: 0 dari 2 lolos = GUGUR. Indonesia TIDAK dibuka, jangan dinilai belakangan. Aturan terkunci (bulanan) tetap.
+PELAJARAN: "dekat puncak" adalah kelebihan jangka PENDEK (sebagian besar di bulan pertama, habis sesudah +-4 bulan), bukan alasan memegang setahun. Dengan ongkos 1% bolak-balik, bersihnya mendekati nol pada masa pegang mana pun. Beda dari putaran 34 (di sana saham yang MASIH di daftar tidak melemah sesudah 3 bulan): di sini saham dipegang walau sudah keluar daftar.
