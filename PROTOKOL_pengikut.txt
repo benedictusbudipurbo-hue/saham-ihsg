@@ -1,0 +1,11 @@
+PUTARAN KE-135 (ditulis 28 Des 2026 SEBELUM hasil). PEMIMPIN DAN PENGIKUT: bila saham A melonjak hari ini, adakah saham B yang menyusul sesudahnya? Semua pasangan saham ramai BEI dicoba. Belum pernah diuji di sini.
+DATA: harga resmi BEI 2020-22 Des 2026. Ramai = transaksi tengah 60 hari >= Rp1 M pada hari itu, untuk A dan B.
+KEJADIAN: A naik >= 5% lebih tinggi daripada rata-rata saham ramai hari itu; B belum ikut (naik < 3% di atas rata-rata). Beli B di harga BUKA hari berikutnya.
+HASIL B: J1 = buka sampai tutup hari itu; J5 = buka sampai tutup hari kelima; dikurangi rata-rata saham ramai pada jendela yang sama. NYATA = jual di antrean beli penutupan (kosong = tutup -10%), ongkos 0,4%.
+PENCARI Jul 2020 - Mar 2023: pasangan dengan >= 15 kejadian, rata-rata >= +1,0% dan t >= 3,0. PENGUJI sejak Jul 2023: SEMUA pasangan terpilih dijalankan sebagai satu kelompok (bukan dipilih lagi).
+LOLOS (J1 dan J5 dinilai terpisah): kelompok di penguji >= 200 kejadian, rata-rata per bulan > 0 dengan t >= 3, kedua paruh positif, dan NYATA > 0.
+KEBETULAN: 5 kali, tanggal kejadian tiap A digeser acak (pasangan dan jumlah kejadian sama), lalu pencarian dan pengujian diulang.
+Lolos = paling tinggi CALON.
+PERIKSA ALAT: 5 pasangan yang ditanam ditemukan semua dan hanya itu (penguji +2,5% t 14); sesudah digeser hilang.
+HASIL: 9.165 pasangan dengan >= 15 kejadian. J1: 8 terpilih (geseran 6-11), penguji 90 kejadian -0,15% t -0,5, nyata -0,80. J5: 90 terpilih (geseran 65-86), pencari +2,74% tetapi penguji 1.410 kejadian +0,03% per bulan t 0,2, menang 50, nyata -0,65.
+KEPUTUSAN: GUGUR. Jumlah pasangan terpilih sama dengan kebetulan dan tidak bertahan. Contoh yang tampak hebat di masa pencari (INAF lalu ANTM +8,9% dalam 5 hari, 16 kejadian) = kebetulan, jangan dikutip sebagai pola.
