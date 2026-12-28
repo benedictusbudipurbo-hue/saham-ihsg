@@ -1,0 +1,11 @@
+PUTARAN KE-126 (ditulis 28 Des 2026 SEBELUM hasil). NAIK KARENA DIRINYA SENDIRI ("residual momentum", penelitian luar negeri: lebih stabil daripada momentum biasa). Kenaikan saham dipisah: bagian yang ikut pasar dan bagian miliknya sendiri. Belum pernah diuji per bulan di sini (yang pernah: tahan banting di hari anjlok, beta sebagai ciri mesin).
+UKURAN: tiap akhir bulan, dari 12 kenaikan bulanan (21 hari bursa) terakhir: beta = kovarians dengan rata-rata bursa / ragam rata-rata bursa atas 12 bulan itu. SISA bulan j = kenaikan - beta x rata-rata bursa. SENDIRI = jumlah sisa bulan ke-12 s.d. ke-2 (bulan terakhir dilewati) / simpangan sisa itu. IKUT = beta x jumlah rata-rata bursa bulan yang sama.
+KELOMPOK (akhir bulan, tanda sehari sebelumnya, saringan sama dengan putaran 117):
+ N1 SENDIRI 20% teratas. N2 +PUNCAK = sepertiga teratas SENDIRI dan sepertiga terdekat puncak. N3 TERKENDALI = SENDIRI dalam kotak 3x3 (kenaikan 12-1 bulan x dekat puncak).
+ Keterangan: N4 SENDIRI 20% terbawah. Pembanding M = kenaikan 12-1 bulan 20% teratas; D = dekat puncak 20% teratas.
+ENAM UJI: N1-N3 pada 20 dan 60 hari, kurang rata-rata semua saham.
+LOLOS LUAR (6 bursa tanpa short + 4 merata): t >= 3, >= 7/10 bursa positif (>= 4 dari 6 tanpa short), kedua paruh positif, dan beda t >= 1,5 lawan M DAN lawan D (N3: cukup t >= 3, karena sudah dikendalikan).
+Yang lolos dibuka di Indonesia SEKALI: searah di Yahoo+lama dan BEI, t >= 2, >= 1,5% per 60 hari atau >= 0,5% per 20 hari. Paling tinggi CALON.
+PERIKSA ALAT: kenaikan sendiri yang ditanam ditemukan 12 dari 12; nilai satu saham sama dengan hitungan terpisah; data acak t 0,6.
+HASIL LUAR (262 bulan) 20 hari / 60 hari: N1 +0,16 t 1,7 7/10 / +0,48 t 1,6 6/10. N2 +0,35 t 3,5 7/10 / +0,94 t 2,8 8/10. N3 terkendali -0,01 t -0,2 / +0,10 t 0,6. N4 terbawah -0,25 t -3,5 / -0,68 t -2,9. M +0,04 / +0,09. D dekat puncak +0,37 t 3,5 / +0,88 t 2,5.
+KEPUTUSAN: 0 dari 6 lolos. N2 sama saja dengan dekat puncak (beda t -0,3 dan 0,2) = PEMBANDING. N1 lebih baik daripada momentum biasa (t 1,8-1,9) tetapi t sendiri < 3 = PEMBANDING. N3 GUGUR: sesudah dikendalikan tidak ada sisa. Indonesia TIDAK dibuka, jangan dinilai belakangan.

@@ -1,0 +1,18 @@
+PUTARAN KE-123, 124, 125 (ditulis 28 Des 2026 SEBELUM hasil). Pengguna: "cari peluang yang lebih kuat terus menerus hingga dapat". Arah: peluang STRUKTURAL khas BEI (yang bertahan sejauh ini: e-IPO, tender wajib, jam). Data resmi BEI Jan 2020 - 22 Des 2026. Tidak ada bandingan luar negeri: paling tinggi CALON.
+Dividen >= 6% di sekitar tanggal ex TIDAK diuji ulang: sudah ada di putaran 48 (bersih +0,02%).
+123 BLOK BESAR DI PASAR NEGO: volume non-reguler sehari >= 1% seluruh saham tercatat dan nilainya >= Rp5 miliar. Harga blok = nilai / volume, dibanding harga tutup hari itu.
+  B1 PREMI >= +10%. B2 SETARA -3..+3%. B3 DISKON <= -10%. (Putaran niche6 menguji harga nego tanpa melihat besarnya blok dan hanya jangka pendek.)
+124 SESUDAH TEKANAN RIGHTS ISSUE: kejadian ex rights di rights.csv (status terjadi). R1 = 5 hari bursa sesudah ex (minggu terburuk sudah lewat), R2 = 30 hari bursa sesudah ex (saham baru biasanya sudah beredar).
+125 GARIS HARGA PERDANA: I1 KEMBALI = penutupan pertama di atas harga perdana sesudah >= 120 hari bursa di bawahnya. I2 JEBOL = penutupan pertama di bawah harga perdana sesudah >= 20 hari bursa di atasnya (diuji ke arah turun).
+CARA: beli tutup hari bursa berikutnya, tahan 20, 60 dan 120 hari bursa. Saringan: nilai transaksi tengah 60 hari >= Rp500 juta; kejadian sejenis saham yang sama >= 60 hari terpisah. Dikurangi rata-rata semua saham likuid (>= Rp1 M) pada jendela yang sama.
+t dari rata-rata per bulan, dibagi 1 / 1,7 / 2,4 untuk 20 / 60 / 120 hari (jendela bertindihan).
+HARGA NYATA: beli di antrean jual, jual di antrean beli, ongkos 0,4%; tanpa antrean jual = dilewati; tanpa antrean beli saat menjual = tutup -10%.
+CALON bila SEMUA: t >= 3, 2020-22 dan 2023-26 sama-sama positif, nilai tengah > 0, tanpa 5% terbaik > 0, harga nyata >= +1% dengan t >= 2, n >= 30. Tanda bahaya: kebalikannya dan menang <= 40 dari 100. |t| >= 2 = PEMBANDING.
+21 uji sekaligus: menurut kebetulan kira-kira satu akan mencapai |t| >= 2.
+PERIKSA ALAT: data tiruan memberi kejadian, tanggal beli dan selisih sesuai hitungan (premi 60 hari +33,8 = +34,9 dikurangi andil 10 saham itu pada rata-rata pasar).
+HASIL (28 Des 2026), selisih 20 hari / 60 hari / 120 hari (t), menang 20 hari:
+ B1 premi (199): -4,2 (-2,2) / -3,3 (-0,6) / -6,6 (-0,9), menang 30; kedua masa minus di 20 hari (-4,7 / -3,9). B2 setara (566): -0,3 (-0,7) / +3,3 (0,5) / +8,6 (0,7), menang 42. B3 diskon (447): +2,4 (1,5) / +10,4 (0,7) / +22,4 (0,9), menang 43, tengah minus, tanpa 5% terbaik minus.
+ R1 rights +5 hr (62): +1,2 (0,7) / +2,4 (0,3) / +22,4 (0,4). R2 +30 hr (60): +3,3 (0,7) / +0,9 (0,3) / +2,2 (0,1); semua tengah minus.
+ I1 kembali ke harga perdana (48): +5,5 (0,7) / -4,2 (-0,9) / -1,1 (-0,5). I2 jebol (237): -1,9 (-2,8) / -0,2 (-1,1) / -5,7 (-1,2), tetapi 2023-26 20 hari 0,0.
+KEPUTUSAN: 0 dari 21 lolos CALON; tanda bahaya juga tidak (|t| < 3). B1 20 hari dan I2 20 hari = PEMBANDING (arah turun). B2, B3, R1, R2, I1 = GUGUR.
+Kolom "nyata" sudah memuat ongkos dan jarak bid/offer, jadi minusnya JANGAN dibaca sebagai ramalan turun.
