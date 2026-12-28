@@ -1,0 +1,14 @@
+PUTARAN KE-121 (ditulis 28 Des 2026 SEBELUM hasil). PUNCAK BERSAMA: apakah "dekat puncak setahun" lebih baik bila saham-saham sekelompoknya juga dekat puncak? Penelitian luar negeri menduga kelompok industri lebih menentukan daripada sahamnya sendiri. Beda dari putaran 51 (kenaikan 20/250 hari teman, tanpa jarak puncak dan tidak di dalam daftar).
+TEMAN = 10 saham dengan korelasi imbal 5-harian tertinggi (dikurangi rata-rata pasar) dalam 250 hari, dipilih ulang tiap awal kuartal hanya dari data sebelumnya. PT = rata-rata (harga / tertinggi 250 hari) para teman; sedikitnya 5 teman layak.
+Tiap akhir bulan, hari tanda = hari bursa kedua terakhir, beli tutup hari terakhir, jual 20 dan 60 hari bursa kemudian. Saringan sama dengan putaran 113-120 (aktif 45 dari 60 hari, tanpa lompatan data, >= 25 saham).
+ E1 TEMAN DEKAT PUNCAK = 20% PT terbesar, semua saham.
+ E2 PUNCAK BERSAMA = di dalam 20% saham terdekat puncaknya sendiri (D), separuh dengan PT terbesar. Dinilai terhadap SELURUH daftar D, bukan terhadap pasar.
+ E3 TERKENDALI = di dalam 3x3 kotak (kenaikan 250 hari x jarak puncak sendiri), sepertiga PT terbesar.
+ E4 TERTINGGAL TEMAN = di antara 40% saham terjauh dari puncaknya, sepertiga PT terbesar (menyusul temannya?).
+E1, E3, E4 dikurangi rata-rata semua saham; E2 dikurangi rata-rata D. Satu angka per bulan (rata-rata antar bursa). Untuk 60 hari, t dibagi akar 3.
+LOLOS LUAR (10 bursa: 6 tanpa short + 4 merata; 8 uji): t >= 3, >= 7/10 bursa positif (>= 4 dari 6 tanpa short), kedua paruh waktu positif. E1 dan E4 juga harus lebih baik dari D (selisih t >= 1,5).
+Hanya yang lolos dibuka di Indonesia SEKALI: searah di Yahoo/lama dan BEI resmi, t >= 2; E1/E3/E4 >= 1,5% per kejadian, E2 >= +0,3% per 20 hari di atas D. Aturan dekat puncak yang dikunci TIDAK diubah apa pun hasilnya; versi baru paling tinggi CALON.
+PERIKSA ALAT: 600/600 teman buatan jatuh di kelompok yang benar, 60/60 baris cocok dengan hitungan tangan, isyarat tanaman terbaca di E1-E4, data acak mendekati nol.
+HASIL LUAR (10 bursa, 260 bulan). 20 hari: E1 -0,19% t -1,9 1/10 positif; E2 -0,10 (di bawah daftar D) t -1,4 2/10; E3 -0,12 t -2,2 1/10; E4 -0,20 t -2,3 3/10. 60 hari: E1 -0,53 t -1,7 0/10; E2 -0,37 t -1,6 2/10; E3 -0,43 t -2,4 0/10; E4 -0,62 t -2,2 2/10. Pembanding D +0,37 t 3,3 / +0,78 t 2,2 (bursa lama, bukan bukti baru).
+KEPUTUSAN: 0 dari 8 lolos = GUGUR, arahnya bahkan TERBALIK. Saham yang tertinggal dari teman sekelompoknya juga tidak menyusul (E4).
+KETERANGAN (terlihat sesudah hasil, jadi BUKAN temuan): saham dekat puncak yang kelompoknya tidak di puncak sedikit lebih baik (kira-kira +0,1% per 20 hari di atas daftar). |t| terbesar 2,4 < 3 dan jauh di bawah ongkos. Jangan dijadikan penyaring. Indonesia TIDAK dibuka, jangan dinilai belakangan. Aturan dekat puncak tidak berubah.
