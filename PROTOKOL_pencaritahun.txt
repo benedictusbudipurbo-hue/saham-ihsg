@@ -1,0 +1,21 @@
+PUTARAN KE-136 (ditulis 28 Des 2026 SEBELUM hasil). Pengguna: "cari peluang lebih lanjut terus menerus". MESIN PENCARI UNTUK PEGANGAN SETAHUN (250 hari bursa), DIVIDEN IKUT DIHITUNG dan ditanam lagi. Alasannya: ongkos 1% hampir tidak berarti bila dipegang setahun. Uji lama jangka panjang melihat satu ciri (putaran 13, 66, 77) atau dividen murah menurut sejarah sendiri; gabungan 1-3 tanda belum.
+SAHAM: riwayat >= 760 hari, diperdagangkan >= 45 dari 60 hari, tanpa lompatan data; sepertiga dengan transaksi terkecil dibuang (saringan putaran 128). Indonesia: transaksi tengah >= Rp1 M juga.
+22 CIRI: imbal dividen 12 bulan; rajin membayar (berapa dari 3 tahun terakhir, lalu imbalnya); dividen 12 bulan dibanding setahun sebelumnya; imbal sekarang dibanding rata-rata 3 tahunnya; naik 20, 60, 120, 250 (tanpa 20 terakhir), 750 hari; dekat puncak 250 dan 750; jarak terendah 250; umur puncak; gejolak 60, 250, 20/250; porsi hari naik 60; transaksi 20/250 dan 60/500; besar transaksi; MA50; MA50/200. + pasar naik / turun. 15.226 aturan.
+BURSA: pencari CA QA VN HK SZ, penguji CM SR SS KL TW, tiap akhir bulan, selisih terhadap rata-rata saham bursa itu, dibatasi -100..+150%. t dibagi akar 12,5 (tumpang tindih).
+DUA ARAH. UNGGUL: pencari >= +4,0% setahun, t >= 3, kedua paruh, >= 4/5 bursa; penguji >= +2,0%, t >= 2,5, kedua paruh, >= 4/5 bursa, di atas dekat puncak. TERTINGGAL: sama, dibalik, lebih buruk daripada sepertiga terjauh dari puncak.
+KOCOKAN: 5 kali; hasil tiap saham diganti hasil saham lain dari bursa yang sama pada bulan yang sama, pasangannya tetap sepanjang waktu, supaya tumpang tindih dan sifat saham tetap ada.
+INDONESIA SEKALI, paling banyak 3 aturan per arah: Yahoo+lama >= 3,0% searah, t >= 2, kedua paruh; BEI resmi searah. Lolos = CALON, lalu uji tekan (tanpa 20 saham penyumbang, seperlima/separuh, empat masa).
+Batas: Yahoo tidak memuat semua saham hapus catat; untuk pegangan setahun bias ini lebih besar, terutama bagi saham berisiko.
+TEKNIS (sebelum hasil arah tertinggal dilihat): arah unggul memakai saringan kasar per saham > 1,2% (0 lolos). Arah tertinggal terlalu lambat, maka saringan kasarnya > 3,0% per saham (syarat lolos tetap 4,0% per bulan), dan kocokan dijalankan terpisah. Syarat lolos tidak berubah.
+HASIL. UNGGUL: 0 lolos pencari (5 kocokan: 0). TERTINGGAL: 560 lolos pencari, daftar pendek 20, lolos penguji 10; hampir semuanya bermuatan GEJOLAK TINGGI, JARANG DIVIDEN, atau NAIK 3 TAHUN TINGGI. Tiga terkuat dibuka di Indonesia (sekali), tertinggal setahun:
+ Z1 RAJIN DIVIDEN RENDAH + GEJOLAK 250 TINGGI: penguji 8,2% t 4,3 4/5; Indonesia 7,5% t 2,1, paruh 6,8/8,2, kalah 67 dari 100 = LOLOS Yahoo.
+ Z2 RAJIN DIVIDEN RENDAH + NAIK 750 TINGGI: penguji 10,0% t 4,3 5/5; Indonesia 5,7% t 1,4 = GAGAL.
+ Z3 = Z2 + BESAR TRANSAKSI TINGGI: penguji 14,6% t 3,4 5/5; Indonesia 1,9% t 0,2 = GAGAL.
+UJI TEKAN Z1 (rincian ditulis SEBELUM hasil): searah (tertinggal > 0) di SEMUA: BEI resmi; tanpa 20 saham penyumbang; seperlima; separuh; >= 3 dari 4 masa (s.d. 2011, 2012-15, 2016-20, 2021+). Selain itu PEMBANDING. Keterangan: bandingkan dengan masing-masing ciri sendirian; porsi untung, rugi >= 30% dan >= 50%.
+KOCOKAN arah tertinggal: 3 kali (bukan 5, demi waktu): 0, 0, 0 lolos pencari.
+HASIL UJI TEKAN Z1 (tertinggal setahun): BEI resmi -0,5% (= sedikit UNGGUL) t -0,1 GAGAL; tanpa 20 penyumbang Yahoo +1,7 t 0,4, BEI -14,3; seperlima +9,5; separuh +5,8 t 2,3; empat masa +11,9 +6,1 +4,1 +9,4.
+KEPUTUSAN: Z1, Z2, Z3 = PEMBANDING. Di sepuluh bursa luar polanya kuat (10 dari 20 lolos, kocokan 0), tetapi rata-rata di BEI ditarik segelintir saham liar yang melesat.
+KETERANGAN PALING BERGUNA (tidak diajukan sebagai pola baru; sejalan dengan CALON KUAT putaran 77), dipegang setahun, dividen ikut, untung / rugi >= 30% / rugi >= 50% / tengah:
+ Indonesia 2006-2025: RAJIN DIVIDEN + TENANG 57 / 8 / 2 / +4,3%. JARANG DIVIDEN + LIAR 35 / 38 / 19 / -18,1%. Semua saham 45 / 22 / 9 / -4,3%.
+ BEI resmi (34 bulan beli): 48 / 9 / 1 / -1,3%. 42 / 30 / 13 / -9,9%. Semua 42 / 22 / 8 / -6,6%.
+ TETAPI rata-ratanya: rajin + tenang +3,0% di atas semua (Yahoo, t 0,9), 7,1% DI BAWAH semua di BEI resmi. Jadi lebih jarang rugi besar, bukan untung lebih besar.

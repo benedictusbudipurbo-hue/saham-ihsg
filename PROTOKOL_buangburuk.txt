@@ -1,0 +1,13 @@
+PUTARAN KE-137 (ditulis 28 Des 2026 SEBELUM hasil). Pengguna: "lanjut cari peluang terus menerus, jangan putus asa". KERANJANG LUAS TANPA SAHAM BERTANDA BURUK. Yang bertahan selama ini adalah tanda buruk, bukan tanda baik. Apakah membuangnya memperbaiki keranjang, sesudah ongkos? (Putaran 15 menguji "hindari pola bahaya" jangka pendek; tanda di sini lain.)
+K0 = semua saham yang bisa ditransaksikan (tanpa sepertiga tersepi; Indonesia juga >= Rp1 M), sama berat.
+TANDA BURUK, definisi lama yang sudah dikunci: X1 = pasar naik + sepertiga terjauh dari puncak 250 + sepertiga MA50/200 terendah (putaran 129). BENDERA = dua atau lebih dari tiga: harga <= 50% puncak setahun, gejolak 250 hari sepertiga tertinggi, tanpa dividen 12 bulan (putaran 83, tanpa bendera KERING).
+K1 = K0 tanpa X1. K2 = K0 tanpa BENDERA. K3 = K0 tanpa keduanya.
+CARA: disusun tiap akhir bulan, dipegang 60 hari bursa, dividen ikut. Tiap keranjang dianggap tiga angkatan bergantian. ONGKOS 1% dari porsi saham yang berganti dibanding susunan 3 bulan sebelumnya, untuk K0 juga.
+DINILAI: K1, K2, K3 kurang K0, bersih, per 60 hari. Sepuluh bursa luar; per bulan dirata antar bursa; t / akar 3.
+LOLOS LUAR: >= +0,4% per 60 hari, t >= 3, >= 7/10 bursa (>= 4/6 tanpa short), kedua paruh positif, DAN 10% masa terburuk tidak lebih buruk daripada K0.
+Indonesia SEKALI untuk yang lolos: Yahoo+lama dan BEI searah, Yahoo t >= 2. Lolos = CALON sebagai CARA MENYUSUN KERANJANG, bukan sinyal beli.
+Batas: X1 dan BENDERA pernah dilihat di bursa-bursa ini, jadi yang baru hanya gunanya sesudah ongkos di dalam keranjang.
+PERIKSA ALAT: tanda buruk yang ditanam (-4%) memberi +1,15 untuk K2, sesuai hitungan; data acak -0,01.
+HASIL LUAR (225 bulan), bersih per 60 hari kurang K0: K1 +0,34 t 5,4 9/10, 5/6 (kurang dari syarat 0,4). K2 +0,21 t 1,6. K3 +0,48 t 3,4 8/10, 4/6, paruh +0,43/+0,53, 10% masa terburuk -15,2 lawan -16,5 = LOLOS LUAR.
+INDONESIA (sekali, K3): Yahoo+lama +0,65 t 1,5, paruh +0,65/+0,64, terburuk -20,4 lawan -22,8; BEI +0,02 t 0,0 (paruh -1,06/+1,11), terburuk -20,3 lawan -25,7 = GAGAL (perlu t 2). Keterangan K1: +0,50 t 2,4 / +0,18.
+KEPUTUSAN: K3 = PEMBANDING. Arahnya sama di semua data dan masa terburuknya selalu lebih ringan, tetapi untungnya di Indonesia belum bisa dibedakan dari kebetulan.

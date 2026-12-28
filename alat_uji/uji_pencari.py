@@ -10,6 +10,7 @@ from uji_modalpemegang import baca, AKHIR
 f = st.fmean; tt = lambda d: f(d)/st.stdev(d)*len(d)**.5 if len(d) > 4 and st.stdev(d) else 0
 CIRI = ("naik5", "naik20", "naik60", "naik120", "naik250x20", "puncak250", "puncak750", "terendah250", "umurpuncak", "gejolak20", "gejolak60", "gejolak250", "gejolak20/250", "maks20", "min20", "harinaik60", "menceng60", "transaksi20/250", "transaksi5/60", "besartransaksi", "MA50", "MA50/200")
 CR = ("CA", "QA", "VN", "HK", "SZ"); UJ = ("CM", "SR", "SS", "KL", "TW"); BIT = 12; BUANG = os.environ.get("BUANG") == "1"; TURUN = os.environ.get("TURUN") == "1"; HARI = int(os.environ.get("HARI", 60)); TB = max(1, HARI/20)**.5; TU = 2.5 if HARI == 60 else 3.0     # putaran 130-131
+MINC, MINU = 2, 1       # syarat selisih pencari / penguji (putaran 136 mengubahnya)
 def saham(a):
     """-> bursa, [(bulan, 22 ciri, hasil 60 hari)], {tanggal: tutup} jarang untuk pasar"""
     m, b = baca(a); ak = AKHIR.get(m, "9"); b = [q for q in b if q[0] <= ak]; n = len(b); O = []
@@ -27,7 +28,7 @@ def saham(a):
     return m, O
 def susun(G):
     """-> panel: baris urut bursa, bulan. L = [(bursa, bulan, awal, akhir)], tanda[46] = bilangan bit, hasil selisih, dekat puncak 20%"""
-    L = []; Y = []; Z = [[] for _ in range(46)]; DP = []; n0 = 0
+    L = []; Y = []; KD = []; Z = [[] for _ in range(46)]; DP = []; n0 = 0
     for m in sorted(G):
         B = defaultdict(list); [B[t].append((x, h)) for O in G[m] for t, x, h in O]; lv = {}; v = 1.0; bl = sorted(B)
         for t in bl:            # keadaan pasar: indeks rata-rata kenaikan 20 hari per bulan, dibanding rata-rata 10 bulan terakhir (= +-200 hari)
@@ -37,7 +38,7 @@ def susun(G):
             if BUANG: w = sorted(w, key=lambda q: q[0][19])[len(w)//3:]      # putaran 128: tanpa sepertiga tersepi
             n = len(w)
             if n < 25 or z < 10: continue
-            u = f(min(3, h) for _, h in w); Y += [max(-1, min(1.5, h-u)) for _, h in w]
+            u = f(min(3, h) for _, h in w); Y += [max(-1, min(1.5, h-u)) for _, h in w]; KD += [q[0][22] if len(q[0]) > 22 else None for q in w]
             for j in range(22):
                 o = sorted(range(n), key=lambda q: (w[q][0][j], q)); k = n//3; Z[2*j] += [n0+q for q in o[n-k:]]; Z[2*j+1] += [n0+q for q in o[:k]]
                 if j == 5: DP += [n0+q for q in o[n-n//5:]]
@@ -46,7 +47,7 @@ def susun(G):
         a = bytearray(n0//8+1)
         for q in I: a[q >> 3] |= 1 << (q & 7)
         return int.from_bytes(a, "little")
-    return dict(L=L, Y=Y, Z=[bit(z) for z in Z], DP=bit(DP), n=n0)
+    return dict(L=L, Y=Y, Z=[bit(z) for z in Z], DP=bit(DP), n=n0, KD=KD)
 def muat(p):
     P = pickle.load(open(p, "rb"))
     if TURUN: P["Y"] = [-max(-1, min(1, y)) for y in P["Y"]]; P["DP"] = P["Z"][11]     # putaran 129: tanda dibalik; pembanding = sepertiga terjauh dari puncak
@@ -84,18 +85,18 @@ def cari(P):
         nA += 1; x = topeng(P, a) & rg; n = x.bit_count()
         if n < 400: continue
         mu = sum((x & s).bit_count() << b for b, s in enumerate(S))/n/10-100
-        if mu > (.8 if HARI == 20 else 1.2): H.append((mu, a))      # saringan kasar per saham; syarat sesungguhnya per bulan di bawah
+        if mu > (.8 if HARI == 20 else 3 if HARI == 250 and TURUN else 1.2): H.append((mu, a))      # saringan kasar per saham; syarat sesungguhnya per bulan di bawah
     L = []
     for mu, a in H:
         r = rinci(P, topeng(P, a), CR)
-        if r and r["rata"] >= 2 and r["t"] >= 3 and min(r["p1"], r["p2"]) > 0 and sum(v > 0 for v in r["pr"].values()) >= 4: L.append((r["t"], a, r))
+        if r and r["rata"] >= MINC and r["t"] >= 3 and min(r["p1"], r["p2"]) > 0 and sum(v > 0 for v in r["pr"].values()) >= 4: L.append((r["t"], a, r))
     L.sort(key=lambda z: -z[0]); K = []
     for t, a, r in L:
         x = topeng(P, a) & rg
         if all((x & y).bit_count() <= .5*(x | y).bit_count() for _, _, y in K): K.append((a, r, x))
         if len(K) == 20: break
     return nA, len(H), len(L), K
-def lolos(r): return bool(r) and r["t"] >= TU and r["rata"] >= 1 and min(r["p1"], r["p2"]) > 0 and sum(v > 0 for v in r["pr"].values()) >= 4 and r["rata"] > r["dp"]
+def lolos(r): return bool(r) and r["t"] >= TU and r["rata"] >= MINU and min(r["p1"], r["p2"]) > 0 and sum(v > 0 for v in r["pr"].values()) >= 4 and r["rata"] > r["dp"]
 def putar(a):
     p, benih = a; P = muat(p)
     if benih:
