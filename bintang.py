@@ -7,7 +7,7 @@ Arsip dikunci sekali per hari bursa: arsip_skor/bintang-<tgl>.json (awan). Rapor
 Dipanggil naik_turun.py sesudah bendera; `python bintang.py` memasang ulang di kartu dan Jelajah yang sudah ada (pratinjau lokal).
 """
 import glob, json, os, re, statistics as st
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 FOLDER = os.path.dirname(os.path.abspath(__file__)); HASIL = os.path.join(FOLDER, "hasil"); LAMA = 120
 TABEL = ((31, 28, 37), (33, 31, 40), (41, 38, 28), (47, 45, 17), (54, 55, 9))       # BEI resmi 2021-2026: untung, mengalahkan rata-rata pasar, sempat -30% dalam 120 hari
 WARNA = ("#8b949e", "#8b949e", "#d29922", "#7ee787", "#3fb950")
@@ -51,7 +51,8 @@ def kotak(x, jatuh=0):
 
 def arsip(O, akhir):
     f = os.path.join(FOLDER, "arsip_skor") if os.environ.get("GITHUB_ACTIONS") else os.path.join(HASIL, "arsip_skor_lokal"); os.makedirs(f, exist_ok=True); p = os.path.join(f, f"bintang-{akhir}.json")
-    if O and not os.path.exists(p):
+    w = datetime.now(timezone(timedelta(hours=7))); siang = akhir == w.date().isoformat() and (w.hour, w.minute) < (16, 45)   # sebelum 16:45 WIB belum harga penutupan: jangan dikunci
+    if O and not siang and not os.path.exists(p):
         json.dump({"t": akhir, "n": {k: x[0] for k, x in sorted(O.items())}}, open(p, "w"))
 
 

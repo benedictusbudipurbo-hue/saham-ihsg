@@ -1,0 +1,14 @@
+PUTARAN KE-120 (ditulis 28 Des 2026 SEBELUM hasil). NAIK KELAS / TURUN KELAS: saham yang peringkat keramaiannya di bursa naik jauh dibanding setahun lalu (dulu sepi, kini termasuk ramai), dan kebalikannya. Dugaan: perhatian dan pembeli baru bertahan lama. Belum pernah diuji (yang sudah: ramai/sepi saat ini, akumulasi 20 hari, mengering terhadap diri sendiri, transaksi teratur).
+Tiap akhir bulan, hari tanda i = hari bursa kedua terakhir, beli tutup hari terakhir (i+1), jual 20 dan 60 hari bursa kemudian. Saringan sama dengan putaran 113/115/117 (aktif 45 dari 60 hari, tanpa lompatan data, >= 25 saham).
+ K = peringkat (0-1) nilai transaksi tengah 60 hari terakhir di bursa itu DIKURANGI peringkat nilai tengah 60 hari yang sama setahun sebelumnya (hari i-309 s.d. i-250), di antara saham yang sama.
+ E1 NAIK KELAS = 20% K terbesar. E2 = sepertiga K terbesar DAN sepertiga terdekat tertinggi 250 hari. E3 TERKENDALI = di dalam 3x3 kotak (kenaikan 250 hari x dekat tertinggi 250 hari), sepertiga K terbesar. E4 HARGA BELUM IKUT = di antara saham yang 250 harinya -15..+15%, sepertiga K terbesar.
+ E5 TURUN KELAS (jangan beli / tanda keluar) = seperti E3, sepertiga K TERKECIL.
+ Pembanding: M = 20% kenaikan 250 hari terbesar; D = 20% terdekat tertinggi 250 hari.
+Hasil dikurangi rata-rata semua saham bursa itu; satu angka per bulan (rata-rata antar bursa). Untuk 60 hari, t dibagi akar 3.
+LOLOS LUAR (10 bursa: 6 tanpa short + 4 merata; 10 uji): t >= 3, >= 7/10 bursa positif (>= 4 dari 6 tanpa short), kedua paruh waktu positif, DAN lebih baik dari M DAN D (selisih t >= 1,5). E5 dibalik: t <= -3, >= 7/10 negatif (>= 4 dari 6), kedua paruh negatif.
+Hanya yang lolos semua syarat dibuka di Indonesia SEKALI: searah di Yahoo/lama dan BEI resmi, t >= 2, >= 1,5% per kejadian (ongkos; E5: <= -1,5%).
+PERIKSA ALAT: 14/14 bulan contoh cocok dengan hitungan tangan, selisih peringkat tepat, isyarat tanaman terbaca di E1-E5, data acak mendekati nol.
+HASIL LUAR (10 bursa, 259 bulan). 20 hari: E1 +0,08% t 1,0 7/10; E2 +0,38 t 3,3 7/10 (tanpa short 4/6); E3 +0,06 t 1,1 6/10; E4 -0,02 t -0,2 4/10; E5 -0,05 t -1,1. 60 hari: E1 +0,15 t 0,5 6/10; E2 +0,75 t 2,0 6/10; E3 +0,12 t 0,8 5/10; E4 +0,05 t 0,1 4/10; E5 -0,09 t -0,6.
+Pembanding bulan yang sama: dekat puncak +0,38 t 3,5 / +0,87 t 2,5; naik 250 hari +0,03 / +0,15 (bursa lama, BUKAN bukti baru).
+KEPUTUSAN: 0 dari 10 lolos. E2 20 hari memenuhi t, bursa dan paruh waktu tetapi sama persis dengan dekat puncak saja (selisih t 0,0; perlu 1,5) = PEMBANDING. E1, E3, E4, E5 GUGUR. Indonesia TIDAK dibuka dan jangan dinilai belakangan.
+PELAJARAN (117 dan 120): tanda keramaian apa pun yang digabung dengan dekat puncak akan TAMPAK lolos, karena dekat puncaknya yang bekerja. Wajib dibandingkan dengan dekat puncak saja.
