@@ -1,0 +1,14 @@
+PUTARAN KE-119 (ditulis 28 Des 2026 SEBELUM hasil). CANGKIR ("cup with handle") dan PULIH CEPAT / LAMBAT: apakah bentuk penurunan sebelum menembus puncak lama membedakan hasil sesudahnya? Belum pernah diuji (yang sudah: tembus biasa, menyempit, retest, support/resistance, jebakan turun, kemiripan bentuk).
+TEMBUS = penutupan di atas tertinggi 250 hari sebelumnya, sesudah >10 hari tanpa tertinggi baru. G = puncak lama, L = hari sejak puncak itu, DALAM = penurunan terdalam di antaranya.
+ C1 CANGKIR = L 35-250 hari, DALAM 12-35%, titik terendah berada di sepertiga tengah (bentuk U).
+ C2 CANGKIR + PEGANGAN = C1, dan dalam 25 hari terakhir pernah >= 95% G lalu (>= 5 hari sebelum tembus) turun 3-12% dari sana tetapi tetap di paruh atas cangkir.
+ C3 PULIH CEPAT = DALAM >= 12% dan L <= 30 hari (bentuk V).
+ C4 PULIH LAMBAT = DALAM >= 12% dan L >= 120 hari.
+ Pembanding P = semua tembusan.
+Beli tutup hari berikutnya, 5/20/60 hari, dikurangi rata-rata semua saham layak bursa dan tanggal yang sama; satu angka per bulan; kejadian sekelompok >= 20 hari terpisah per saham; t 60 hari dibagi 1,7. 5 hari hanya keterangan.
+LOLOS LUAR (10 bursa; 8 uji = C1-C4 x 20/60 hari): t >= 3, >= 7/10 bursa positif, positif s.d. 2015 dan sejak 2016, >= 4/6 bursa tanpa short, DAN >= 0,3% lebih baik dari P pada jangka yang sama. Bentuk grafik yang lolos juga wajib dilawankan harga tiruan (pelajaran putaran 107).
+Yang lolos dibuka di Indonesia SEKALI (Yahoo/lama + BEI resmi): searah di keduanya, t >= 2, >= +1,5% per kejadian.
+PERIKSA ALAT: lima bentuk buatan (U, U + pegangan, V, lambat, dangkal) dikelompokkan tepat.
+HASIL LUAR (10 bursa, 25.621 tembusan). 20 hari: C1 +1,02% t 2,9 8/10; C2 +0,76 t 1,3 7/10; C3 +0,55 t 0,9 8/10; C4 +1,26 t 3,2 8/10; P +1,14 t 4,6. 60 hari: C1 +3,47 t 2,6 10/10; C2 +2,68 t 1,5 8/10; C3 +0,01 t 0,0 5/10; C4 +2,19 t 1,9 9/10; P +2,59 t 3,5.
+KEPUTUSAN: 0 dari 8 lolos. C1 60 hari: 10/10 bursa dan +0,9% di atas P, tetapi t 2,6 < 3 = PEMBANDING (batas tidak dilonggarkan). C4 20 hari: t 3,2 tetapi hanya +0,1% di atas P = tidak menambah apa pun. C2 (pegangan) lebih buruk daripada cangkir biasa di 20 dan 60 hari = GUGUR. C3 (pulih cepat) GUGUR.
+Nilai tengah semua kelompok NEGATIF (-1,2 s.d. -5,9%): kelebihan rata-rata datang dari sedikit saham yang melesat; menang 46-55 dari 100. Indonesia TIDAK dibuka, jangan dinilai belakangan.
