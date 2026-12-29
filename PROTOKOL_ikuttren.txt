@@ -1,0 +1,27 @@
+PUTARAN KE-141 (ditulis 29 Des 2026 SEBELUM hasil). Pengguna: "cari formula cara mendapatkan untung di ihsg terus menerus". SISTEM UTUH IKUT TREN, dicek SEBULAN SEKALI. Dugaan (dari putaran 79, 140): untung datang dari segelintir saham yang melesat, jadi yang naik dibiarkan, yang patah tren dijual, dan uang menganggur di simpanan. Beda dari putaran 42 (cara keluar per kejadian), 43 (jeda menurut pasar) dan 122 (lama pegang tetap).
+ATURAN T, tanda tutup hari kedua terakhir tiap bulan, transaksi tutup hari terakhir:
+ JUAL saham yang tutupnya di bawah rata-rata 200 hari.
+ BELI saham yang tutupnya >= 98% tertinggi 250 hari dan belum dipegang, paling banyak 20 saham dipegang; bila calon lebih banyak, dahulukan yang transaksinya terbesar.
+ Tiap pembelian = 1/20 nilai seluruh uang saat itu (atau sisa kas bila kurang). Yang sudah dipegang TIDAK disamaratakan. Kas mendapat 0,2% sebulan.
+ Saham boleh dibeli: riwayat >= 250 hari, aktif >= 45 dari 60 hari, tanpa lompatan data, tanpa sepertiga tersepi; Indonesia juga tengah >= Rp1 M.
+ONGKOS 0,5% tiap sisi. Dividen ditanam bila datanya ada (IS dan SA tidak ada: harga saja, untuk T dan A sama).
+PEMBANDING A = semua saham yang boleh dibeli, sama rata, ongkos sama, disamaratakan tiap Januari (putaran 138). UNDIAN: ciri saham ditukar utuh dengan saham lain 3 kali.
+TAHAP 1 (10 bursa lama) LOLOS bila: T - A >= +2%/th, t tahunan >= 3, >= 7/10 bursa, kedua paruh positif; terdalam lebih dangkal >= 8/10; masa 3 tahun rugi <= A >= 8/10; di atas semua undian.
+TAHAP 2 (8 bursa baru, hanya bila tahap 1 lolos): T - A >= +1%/th, t >= 2, >= 6/8; terdalam lebih dangkal >= 7/8.
+INDONESIA SEKALI bila keduanya lolos: Yahoo+lama T - A positif t >= 2, BEI positif, terdalam lebih dangkal di keduanya. Lolos = CALON, lalu uji tekan (10 dan 40 saham; rata-rata 150 dan 250 hari; 95% dan 100% dari tertinggi; ongkos 1%; tanpa 10 penyumbang).
+Bila tahap 1 gagal: bursa baru dan Indonesia TIDAK dibuka.
+PERIKSA ALAT: satu saham naik 2% sebulan 30 bulan lalu dijual, sama dengan hitungan tangan sampai 8 desimal.
+HASIL TAHAP 1 (10 bursa): T - A +1,7%/th t 0,50, 6/10 bursa, 13/22 tahun, paruh +3,4/+0,1 = GAGAL. Terdalam lebih dangkal 10/10 (rata-rata -34 lawan -58); 3 tahun rugi 8/10; undian -1,4..-1,7. Kas rata-rata 20-56%.
+KEPUTUSAN PUTARAN 141: GUGUR sebagai cara untung lebih. Tahap 2 dan Indonesia tidak dibuka untuk pertanyaan ini.
+
+PUTARAN KE-142 (ditulis 29 Des 2026 SESUDAH melihat 10 bursa lama, SEBELUM membuka 8 bursa baru dan Indonesia). PERTANYAAN BARU: apakah T lebih baik daripada orang yang PORSI KASNYA SAMA BESAR TETAPI TETAP? Dugaan lahir dari 10 bursa lama, jadi bursa itu bukan bukti.
+K = A dengan porsi saham tetap sebesar rata-rata porsi saham T di bursa itu, disamakan tiap bulan tanpa ongkos (menguntungkan K), kas 0,2% sebulan. Aturan T tidak diubah.
+LOLOS (8 bursa baru NS BK SI KS JO WA IS SA) bila SEMUA: T - K >= +1%/th, t >= 2, >= 6/8 bursa; terdalam T lebih dangkal daripada K >= 7/8; masa 3 tahun rugi T <= K >= 6/8.
+INDONESIA SEKALI bila lolos: T - K positif di Yahoo+lama (t >= 2) dan BEI; terdalam lebih dangkal di keduanya. Lolos = CALON sebagai CARA MENGELOLA, lalu uji tekan yang sudah ditulis di putaran 141.
+HASIL PUTARAN 142 (8 bursa baru): T - K +2,9%/th t 1,39 (perlu 2), 7/8 bursa, 18/22 tahun, paruh +3,9/+1,8; terdalam lebih dangkal 7/8; 3 tahun rugi 4/8 (perlu 6) = GAGAL. Lawan A: +0,4%/th t 0,1; terdalam lebih dangkal 8/8 (rata-rata -27 lawan -54). Undian -3,5..-4,1. Asal dugaan (10 bursa lama): T - K +3,5 t 1,57 10/10.
+KEPUTUSAN: TIDAK LOLOS = PEMBANDING. Yang kokoh: penurunan terdalam lebih dangkal daripada memegang semua saham di 18/18 bursa, dengan hasil tahunan kurang lebih sama.
+INDONESIA dibuka SEKALI sebagai KETERANGAN (ditulis sebelum dibuka): status paling tinggi PEMBANDING apa pun hasilnya, tidak boleh dipakai menaikkan status di kemudian hari. Yang dilaporkan: T, K, A di Yahoo+lama dan BEI resmi, per tahun, dan kepekaan yang sudah ditulis (10/40 saham; MA150/250; 95%/100%; ongkos 1%; tanpa 10 penyumbang).
+HASIL INDONESIA (KETERANGAN): Yahoo+lama Okt 2004-Nov 2026 T +13,4%/th terdalam -52, K +10,2/-50, A +11,4/-58; T - A +2,8 t 0,62, T - K +3,5 t 0,88; untung 16 dari 23 tahun (A 15). BEI resmi Jan 2021-Nov 2026 T +8,9/-51, K +0,0/-41, A -0,4/-45; T - A +8,6 t 1,04, hanya 3 dari 6 tahun lebih baik. 2025 +117 (A +45), 2026 -47 (A -42).
+ Undian (ciri saham lain): BEI -4,4 +10,9 -1,4 = satu dari tiga undian acak lebih baik daripada T.
+ Kepekaan BEI: 10/40 saham +5,9/+6,1; MA150/250 +6,9/+4,8; 95%/100% +5,6/+13,1; ongkos 1% +7,4; TANPA 10 PENYUMBANG -2,1 (K +0,1). Yahoo: tanpa 10 penyumbang +9,7 (K +10,0).
+KEPUTUSAN AKHIR 141-142: PEMBANDING. Di luar negeri meredam (18/18), di BEI resmi TIDAK (-51 lawan -45): isinya terkumpul di saham yang baru saja melesat dan jatuhnya 2026 lebih cepat daripada pemeriksaan sebulan sekali. Untungnya bertumpu pada 2025 dan 10 saham.
