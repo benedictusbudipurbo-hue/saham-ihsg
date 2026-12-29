@@ -5,6 +5,9 @@ cd /d "%~dp0"
 rem data yang dihitung ulang di laptop: versi awan yang dipakai
 git checkout -- arsip_kuartal rebound_riwayat.csv riwayat.csv skenario_riwayat.csv >nul 2>&1
 git checkout -- pagi.json >nul 2>&1
+rem arsip baru yang belum tercatat di laptop bisa bentrok dengan versi awan: dipindah ke folder sementara, tidak dihapus
+if not exist "%TEMP%\saham_arsip_laptop" mkdir "%TEMP%\saham_arsip_laptop"
+for /f "delims=" %%F in ('git ls-files --others --exclude-standard arsip_kuartal arsip_skor') do move /y "%%F" "%TEMP%\saham_arsip_laptop\" >nul
 set N=0
 :ulang
 set /a N+=1
