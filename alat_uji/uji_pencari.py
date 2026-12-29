@@ -10,6 +10,7 @@ from uji_modalpemegang import baca, AKHIR
 f = st.fmean; tt = lambda d: f(d)/st.stdev(d)*len(d)**.5 if len(d) > 4 and st.stdev(d) else 0
 CIRI = ("naik5", "naik20", "naik60", "naik120", "naik250x20", "puncak250", "puncak750", "terendah250", "umurpuncak", "gejolak20", "gejolak60", "gejolak250", "gejolak20/250", "maks20", "min20", "harinaik60", "menceng60", "transaksi20/250", "transaksi5/60", "besartransaksi", "MA50", "MA50/200")
 CR = ("CA", "QA", "VN", "HK", "SZ"); UJ = ("CM", "SR", "SS", "KL", "TW"); BIT = 12; BUANG = os.environ.get("BUANG") == "1"; TURUN = os.environ.get("TURUN") == "1"; HARI = int(os.environ.get("HARI", 60)); TB = max(1, HARI/20)**.5; TU = 2.5 if HARI == 60 else 3.0     # putaran 130-131
+TC, KBC, KBU, KASAR = 3, 4, 4, None      # t pencari, bursa positif pencari / penguji, saringan kasar (putaran 140 mengubahnya)
 MINC, MINU = 2, 1       # syarat selisih pencari / penguji (putaran 136 mengubahnya)
 def saham(a):
     """-> bursa, [(bulan, 22 ciri, hasil 60 hari)], {tanggal: tutup} jarang untuk pasar"""
@@ -85,18 +86,18 @@ def cari(P):
         nA += 1; x = topeng(P, a) & rg; n = x.bit_count()
         if n < 400: continue
         mu = sum((x & s).bit_count() << b for b, s in enumerate(S))/n/10-100
-        if mu > (.8 if HARI == 20 else 3 if HARI == 250 and TURUN else 1.2): H.append((mu, a))      # saringan kasar per saham; syarat sesungguhnya per bulan di bawah
+        if mu > (KASAR if KASAR else .8 if HARI == 20 else 3 if HARI == 250 and TURUN else 1.2): H.append((mu, a))      # saringan kasar per saham; syarat sesungguhnya per bulan di bawah
     L = []
     for mu, a in H:
         r = rinci(P, topeng(P, a), CR)
-        if r and r["rata"] >= MINC and r["t"] >= 3 and min(r["p1"], r["p2"]) > 0 and sum(v > 0 for v in r["pr"].values()) >= 4: L.append((r["t"], a, r))
+        if r and r["rata"] >= MINC and r["t"] >= TC and min(r["p1"], r["p2"]) > 0 and sum(v > 0 for v in r["pr"].values()) >= KBC: L.append((r["t"], a, r))
     L.sort(key=lambda z: -z[0]); K = []
     for t, a, r in L:
         x = topeng(P, a) & rg
         if all((x & y).bit_count() <= .5*(x | y).bit_count() for _, _, y in K): K.append((a, r, x))
         if len(K) == 20: break
     return nA, len(H), len(L), K
-def lolos(r): return bool(r) and r["t"] >= TU and r["rata"] >= MINU and min(r["p1"], r["p2"]) > 0 and sum(v > 0 for v in r["pr"].values()) >= 4 and r["rata"] > r["dp"]
+def lolos(r): return bool(r) and r["t"] >= TU and r["rata"] >= MINU and min(r["p1"], r["p2"]) > 0 and sum(v > 0 for v in r["pr"].values()) >= KBU and r["rata"] > r["dp"]
 def putar(a):
     p, benih = a; P = muat(p)
     if benih:

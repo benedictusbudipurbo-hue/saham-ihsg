@@ -1,0 +1,18 @@
+PUTARAN KE-140 (ditulis 29 Des 2026 SEBELUM hasil). Pengguna: "cari formula cara mendapatkan untung di ihsg terus menerus". MESIN PENCARI DENGAN MATA DUA KALI LEBIH BANYAK. Dulu (putaran 127-131) hanya 5 bursa mencari dan 5 menguji, sehingga kelebihan yang sedang besarnya bisa luput. Kini SEMUA 10 bursa lama mencari, dan 8 bursa yang belum pernah dipakai mesin ini menguji (NS BK SI KS JO WA IS SA).
+Arah NAIK, tahan 60 dan 120 hari, tanpa sepertiga saham tersepi. 22 ciri dan 15.226 aturan sama persis.
+PENCARI (10 bursa): selisih kotor >= +1,5% per pembelian (bersih >= +0,5%), t >= 3,5 (sudah dibagi akar tumpang tindih; dinaikkan karena syarat besarnya diturunkan), kedua paruh positif, >= 8/10 bursa. Daftar pendek paling banyak 20, isi berbeda (irisan <= 50%). Saringan kasar per saham > 0,7%.
+PENGUJI (8 bursa baru): selisih >= +1,5%, t >= 2,5, kedua paruh positif, >= 6/8 bursa, dan di atas dekat puncak 20% pada bulan yang sama.
+KOCOKAN 3 kali per masa pegang.
+INDONESIA SEKALI, paling banyak 2 aturan per masa pegang: Yahoo+lama >= +1,5%, t >= 2, kedua paruh positif, di atas dekat puncak; BEI resmi positif. Lolos = CALON, lalu uji tekan (tanpa 5% terbaik, seperlima/separuh, harga nyata bid/offer).
+Batas: dekat puncak pernah dilihat di sebagian bursa penguji; karena itu wajib mengalahkannya.
+PERIKSA ALAT: pola tanam ditemukan peringkat 1 dan lolos penguji; data acak 0.
+HASIL 60 HARI: 15 lolos pencari, daftar pendek 10, lolos penguji 0 (kocokan 0 0 0). Terbaik: puncak750 tinggi + umur puncak rendah + pasar naik, uji +1,496% t 4,1 8/8 (kurang sedikit dari +1,5; tidak dibulatkan ke atas).
+HASIL 120 HARI: 7 lolos pencari, daftar pendek 4, lolos penguji 2 (kocokan 0 0 0):
+ N1 PUNCAK250 TINGGI + BESAR TRANSAKSI RENDAH + PASAR NAIK: cari +3,96 t 3,8 9/10; uji +2,65 t 2,7 8/8.
+ N2 UMUR PUNCAK RENDAH + BESAR TRANSAKSI RENDAH: cari +3,05 t 3,8 10/10; uji +2,47 t 3,1 8/8.
+ ('Besar transaksi rendah' di sini = sepertiga terbawah dari saham yang tersisa sesudah sepertiga tersepi dibuang = kelompok transaksi SEDANG.) Keduanya keluarga SEPIPUNCAK (putaran 66, 127).
+UJI TEKAN (ditulis SEBELUM Indonesia dibuka; hanya menurunkan): T1 tanpa 20 saham penyumbang terbesar masih > 0; T2 tanpa 5% kejadian terbaik >= tanpa 5% terbaik milik dekat puncak; T3 empat masa (s.d. 2011, 2012-15, 2016-20, 2021+) >= 3 positif; T4 harga nyata BEI beli di offer jual di bid + 0,4% biaya: selisih terhadap semua saham > 0; T5 saham >= Rp5 miliar per hari searah.
+INDONESIA (sekali), 120 hari: N1 Yahoo+lama +6,00% t 1,972 (perlu 2, TIDAK dibulatkan) = GAGAL tipis; BEI +4,80% t 0,9 (32 bulan). N2 Yahoo+lama +3,78% t 1,5 = GAGAL; BEI +3,70 t 0,9.
+UJI TEKAN N1 (dijalankan sebelum angka t yang tidak dibulatkan terlihat; hanya keterangan): T1 tanpa 20 penyumbang Yahoo +0,54 t 0,2, BEI -7,01 = GAGAL; T2 tanpa 5% terbaik -1,60 lawan dekat puncak -1,84 (BEI -2,24 lawan -2,36) = lolos tipis; T3 4/4 masa; T4 offer->bid +3,97 t 0,7; T5 >= Rp5 M +5,95.
+KEPUTUSAN: N1, N2 = PEMBANDING. Menang 48 dan 44 dari 100, tengah -1,3 dan -3,1: rata-ratanya ditarik segelintir saham.
+PELAJARAN: ke-14 aturan di kedua daftar pendek SEMUANYA memuat dekat puncak atau puncak baru, dan 11 dari 14 memuat pasar naik. Dengan mata dua kali lebih banyak pun mesin tidak menemukan keluarga lain. Dekat puncak (sepertiga atas) saat pasar naik di 8 bursa baru: +0,97% per 60 hari t 3,9 dan +1,66% per 120 hari t 3,3, 8/8 bursa, sebelum ongkos +-1%.
