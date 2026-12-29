@@ -1,0 +1,24 @@
+PUTARAN KE-145 (ditulis 29 Des 2026 SEBELUM hasil; yang sudah dilihat: titik balik 8% CMRY dan rentang bulanannya). Pengguna: "coba amati saham cmry selalu naik turun seperti dg polah tertentu. selalu rebound saat kena resistan ato suport". Putaran 82 sudah menggugurkan support/resistance untuk SEMUA saham bersama-sama; yang belum: adakah SAHAM TERTENTU yang memang punya sifat memantul?
+DATA: harga tutup resmi BEI, Des 2021 - 22 Des 2026 untuk CMRY; saham lain 2020 - 2026. Batas memakai data yang SUDAH ada pada hari itu.
+ S = tutup terendah hari -N s.d. -10, R = tutup tertinggi masa yang sama; N = 120 (utama) dan 60. DI SUPPORT = hari pertama tutup <= S x 1,02 (dan >= S x 0,98) sesudah menjauh >= 5%. DI RESISTANCE = cermin. Satu kejadian per 10 hari.
+A. PANTULAN CMRY: dari tutup hari sentuhan, mana lebih dulu: 5% ke arah pantulan atau 5% ke arah jebol (paling lama 60 hari). Porsi memantul.
+B. SIFAT BOLAK-BALIK: rasio ragam 20 dan 60 hari (ragam gerak n hari / n x ragam harian). Di bawah 1 = bolak-balik, 1 = acak, di atas 1 = tren.
+C. FORMULA: beli tutup BESOKNYA sesudah menyentuh support; jual besoknya sesudah tutup >= R x 0,98 (R saat beli), atau tutup < S x 0,95 (S saat beli), atau 60 hari. Ongkos 1%. Dibanding tahan CMRY terus.
+PEMBANDING A-C: 1.000 CMRY TIRUAN (gerak harian yang sama, urutan dikocok).
+ CMRY BERPOLA bila porsi pantulan support ATAU resistance di atas 95% tiruan DAN rasio ragam 60 hari di bawah 95% tiruan DAN formula C di atas 95% tiruan, semuanya pada N = 120. N = 60 keterangan.
+D. SAHAM LAIN: semua saham >= 1.000 hari, nilai transaksi tengah >= Rp1 M. Separuh pertama riwayat: hitung rasio ragam 60 hari dan hasil formula C. PILIHAN = 20% rasio ragam terkecil (paling bolak-balik) dan 20% hasil C terbaik. Separuh kedua: hasil per transaksi formula C.
+ LOLOS bila di separuh kedua PILIHAN untung bersih > 0 per transaksi, t >= 2 (dikelompokkan per saham), dan lebih baik daripada saham lain dengan t >= 2. Lolos = CALON. Kalau tidak: sifat memantul tidak menetap, dan CMRY paling tinggi PEMBANDING.
+PERIKSA ALAT: harga buatan yang selalu kembali ke tengah: pantulan support 81%, di atas 100% tiruannya.
+HASIL 145, CMRY N = 120: memantul di support 57% (n 14, di atas 62% tiruan), di resistance 60% (n 15, 77%); rasio ragam 20/60 hari 0,51/0,39 = LEBIH RENDAH DARI SEMUA 1.000 tiruan; formula support +21% dalam 10 transaksi (73% tiruan), tahan terus +11%. N = 60: 53% / 70% (97%) / +11% (66%).
+ Semua 211 saham: memantul di support 47,7% (n 2.880), di resistance 49,1% = lempar koin. CMRY urutan ke-7 dari 211 paling bolak-balik (separuh pertama).
+ D: paling bolak-balik -1,30% per transaksi (t -1,4), formula terbaik -3,14%, lainnya -1,95% = GAGAL. Sifat bolak-balik hanya sedikit menetap (korelasi peringkat 0,20).
+KEPUTUSAN 145: garis support/resistance TIDAK memantulkan CMRY lebih sering daripada kebetulan (syarat gabungan gagal) = PEMBANDING. Yang nyata: CMRY bolak-balik di sekitar tengahnya.
+
+PUTARAN KE-146 (ditulis SEBELUM hasil, SESUDAH melihat rasio ragam CMRY). FORMULA KEMBALI KE RATA-RATA: beli tutup besoknya sesudah tutup <= rata-rata 60 hari x 0,93; jual tutup besoknya sesudah tutup >= rata-rata 60 hari, atau sesudah 60 hari. Ongkos 1%. Tanpa batas rugi.
+ CMRY LOLOS bila: total di atas 95% dari 1.000 tiruan DAN di atas tahan terus; kedua separuh riwayat positif; >= 8 transaksi; tetangga (0,95 dan 0,90; rata-rata 40 dan 90 hari) semuanya positif dan >= 3 dari 4 di atas 80% tiruan. Paling tinggi CALON untuk satu saham, karena sahamnya dipilih sesudah terlihat bolak-balik.
+ SAHAM LAIN (hakimnya): 20% paling bolak-balik di separuh pertama -> formula sama di separuh kedua: untung bersih > 0 t >= 2 dan lebih baik daripada saham lain t >= 2. Lolos = CALON cara; gagal = tidak boleh dipakai ke saham lain.
+HASIL 146, CMRY rata-rata 60 hari, batas 0,93: 13 transaksi, 10 untung, total +56,2% (tahan terus +17%), separuh +18,5/+31,9, terburuk -13,8%, 288 hari memegang; di atas 90% tiruan (perlu 95) = SYARAT GAGAL.
+ Tetangga: 0,95 +24,3% (74% tiruan); 0,90 +33,7% (80%); rata 40 +15,7% (69%); rata 90 -1,0% (49%) = SYARAT GAGAL (satu negatif, 0 dari 4 di ATAS 80%).
+ SAHAM LAIN: 42 saham paling bolak-balik di separuh pertama, separuh kedua -0,62% per transaksi (t -0,8); lainnya -2,44% (beda t 2,1) = lebih baik tetapi tetap rugi sesudah ongkos = GAGAL.
+ KETERANGAN: rasio ragam 60 hari < 0,5 sepanjang riwayat (bukan saran beli): CMRY 0,39, SMSM 0,42, CMNT 0,42, MIDI 0,44, MIKA 0,45, INDF 0,46, MTMH 0,49.
+KEPUTUSAN 146: PEMBANDING. Jangan kutip +56% tanpa "90% tiruan, rata-rata 90 hari -1%, saham lain -0,6% per transaksi". Boleh diikuti ke depan: transaksi CMRY sesudah 29 Des 2026 dengan susunan 60/0,93 yang dikunci.
