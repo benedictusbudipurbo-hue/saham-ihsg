@@ -1,0 +1,21 @@
+PUTARAN KE-148 (ditulis 29 Des 2026 SEBELUM hasil). Lanjutan pengamatan pengguna tentang CMRY: apakah SAHAM YANG BOLAK-BALIK memang bisa dibeli saat jauh di bawah rata-ratanya? Putaran 146 hanya satu saham dan 42 saham BEI. Kini 10 bursa luar.
+(Harga induk lawan anak usaha semula akan diuji, ternyata sudah gugur di kreatif CC: tidak diulang.)
+ATURAN (sama dengan 146, dikunci): beli tutup besoknya sesudah tutup <= 0,93 x rata-rata 60 hari; jual tutup besoknya sesudah tutup >= rata-rata 60 hari, atau sesudah 60 hari. Satu posisi per saham. Saham aktif 45 dari 60 hari, tanpa lompatan harga harian di luar 0,4-2,5x dalam 500 hari terakhir maupun masa pegang.
+SIFAT diukur SEBELUM beli: rasio ragam 60 hari dari 500 hari terakhir. BOLAK = < 0,5; LAIN = >= 0,5.
+ V1 = harga biasa. V2 = harga dibagi indeks bursanya (rata-rata semua saham aktif, gerak harian dibatasi 15%): turun sendirian, bukan karena pasar.
+UKURAN: hasil kurang indeks bursa pada hari yang sama. Satu angka per bulan (rata-rata antar bursa); t dibagi akar 2 karena masa pegang tumpang tindih.
+LOLOS CARI (10 bursa: CA CM QA SR SS VN HK KL SZ TW), untuk V1 dan V2 masing-masing: BOLAK >= +1,0% dan t >= 3; BOLAK - LAIN > 0 dan t >= 3; >= 7 dari 10 bursa positif pada keduanya; kedua paruh positif.
+ Yang lolos diuji ULANG di bursa baru (NS BK SI KS JO WA IS SA): BOLAK > 0 t >= 2 dan BOLAK - LAIN t >= 2. Lalu Indonesia (V2 belum pernah dilihat; V1 sudah dilihat di 146, jadi hanya keterangan). Tidak lolos cari = GUGUR, Indonesia tidak dibuka.
+PERIKSA ALAT: harga buatan yang kembali ke tengah +5,7% t 30; acak +0,2% t 0,2 (V1), +1,3% t 1,3 (V2) = tidak nyata.
+HASIL 148 (10 bursa, 253 bulan). V1: BOLAK -0,04% t -0,2; LAIN -0,97 t -5,3; beda +0,90 t 2,9 8/10. V2: BOLAK +0,68% t 3,9 8/10 (tengah +2,2, menang 60, tanpa 5% terbaik -0,8); LAIN -0,76 t -4,5; beda +1,41 t 7,5 10/10, paruh +1,62/+1,20.
+KEPUTUSAN 148: TIDAK LOLOS (BOLAK harus >= +1,0%). Indonesia tidak dibuka untuk 148. Tetapi bedanya sangat konsisten, maka:
+
+PUTARAN KE-149 (ditulis SESUDAH hasil 148, SEBELUM angka di bawah). DOSIS V2: makin bolak-balik dan makin jauh turun, makin baik? Aturan V2 sama.
+ PILIH di 10 bursa lama: batas beli 0,93 / 0,88 / 0,83 x sifat < 0,5 / 0,35 / 0,25 (9 susunan). Dipilih SATU: t BOLAK tertinggi di antara yang rata-ratanya >= +1,5% dan >= 8/10 bursa. Tidak ada = berhenti.
+ UJI di 8 bursa baru (NS BK SI KS JO WA IS SA) untuk susunan terpilih: BOLAK >= +1,0% dan t >= 2, >= 6/8 bursa; BOLAK - LAIN (sifat >= 0,5, batas sama) t >= 2.
+ Uji kedua di bursa baru, terpisah: beda V2 asli (0,93; 0,5) t >= 3 dan >= 6/8 = SIFAT BOLAK-BALIK NYATA; dan LAIN < 0 dengan t <= -2 = "saham yang tidak bolak-balik jangan ditangkap saat jatuh sendirian".
+ INDONESIA (V2 belum pernah dibuka) hanya untuk yang lolos: Yahoo 2004-2026 dan resmi BEI 2020-26, SEKALI. Cara beli: >= +1,5% di atas pasar DAN hasil mutlak sesudah ongkos 1% > 0, t >= 2, 3/3 masa. Paling tinggi CALON.
+PILIHAN DOSIS (bursa lama): makin ketat makin besar secara teratur; terpilih batas 0,93 sifat < 0,25: BOLAK +1,60% t 5,1 8/10, beda +2,60 t 7,4 9/10 (mutlak +4,1%, pegang tengah 19 hari, menang 58, tanpa 5% terbaik -0,6).
+HASIL UJI 8 BURSA BARU: susunan terpilih (0,93; < 0,25) BOLAK +0,00% t 0,0 (6/8; paruh +0,64/-0,62), beda +0,05 t 0,1 = GAGAL. V2 asli (0,93; < 0,5): BOLAK +0,23 t 1,0, beda +0,46 t 1,7 7/8 (perlu t 3) = GAGAL; LAIN -0,20 t -1,1 (perlu -2) = GAGAL.
+KEPUTUSAN 149: GUGUR sebagai cara beli DAN sebagai peringatan. Indonesia V2 TIDAK dibuka dan jangan dinilai belakangan. Dugaan sebab (belum diuji): bursa lama berisi lebih banyak saham kecil/sepi. Jangan kutip +1,60% / t 7,5 tanpa hasil bursa baru +0,00%.
+PELAJARAN: hasil teratur menurut dosis dan 10/10 bursa pun bisa hilang di bursa lain; uji ulang di bursa baru wajib.
