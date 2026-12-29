@@ -53,7 +53,7 @@ def kotak(x, ps):
          (ya, "Pasar sedang naik", f"rata-rata saham ramai {q(abs(ps[1]))} di {'atas' if ps[1] >= 0 else 'bawah'} rata-rata 200 hari terakhirnya"))
     return ('<!--TERTINGGAL--><div class="kotak" id="tertinggal"><h3>Tertinggal jauh saat pasar naik: ' + ('<span style="color:#f0883e">berlaku sekarang</span>' if ya else '<span class="redup">belum berlaku</span>') + '</h3><ul style="list-style:none;padding:0;margin:8px 0">'
             + "".join(f'<li style="margin:7px 0">{"✔️" if a else "▫️"} {n}<br><span class="redup" style="font-size:12px">{t}</span></li>' for a, n, t in B) + "</ul>"
-            + ("<p>Saat pasar naik, saham seperti ini <b>kalah dari rata-rata saham lain pada 64 dari 100 kejadian</b> dalam 60 hari. Selisihnya 3,8% di Indonesia 2004–2026. Harapan wajarnya sekitar 2,3%.</p><p>Gunanya: jangan membeli hanya karena sahamnya belum ikut naik.</p>" if ya
+            + ("<p>Saat pasar naik, saham seperti ini <b>kalah dari rata-rata saham lain pada 64 dari 100 kejadian</b> dalam 60 hari. Selisihnya 3,8% di Indonesia 2004–2026. Harapan wajarnya lebih kecil: sekitar 1,4%, dan kalah pada 59 dari 100, menurut delapan bursa yang dipakai menguji ulang.</p><p>Gunanya: jangan membeli hanya karena sahamnya belum ikut naik.</p>" if ya
                else "<p>Saham ini memenuhi dua syarat pertama, tetapi <b>pasarnya sedang turun, dan pada keadaan itu tanda ini tidak berguna</b>. Bila pasar kembali naik dan saham ini tetap di sini, tandanya baru berlaku.</p>")
             + '<p class="redup">Status calon, bukan alasan menjual: 36 dari 100 tetap mengalahkan saham lain. Bukan saran. <a href="../pembanding.html#pencari">Buktinya</a></p></div><!--/TERTINGGAL-->')
 
