@@ -1,0 +1,19 @@
+PUTARAN KE-154 (ditulis 29 Des 2026 SEBELUM hasil). LAMA TERTINGGAL, SETAHUN TERAKHIR MENGUAT ("value dan momentum bersama", penelitian luar negeri; murah diwakili harga 5 tahun). Beda dari putaran 90 (kejadian tembus tertinggi 250 hari saat jauh di bawah puncak, gugur) dan 139 (jauh dari puncak saat pasar naik).
+Tiap 21 hari bursa. V = - (harga 250 hari lalu / harga 1250 hari lalu). M = harga 20 hari lalu / harga 250 hari lalu. Peringkat 0-1 di bursa itu.
+ VM = 20% teratas dari rata-rata peringkat V dan M. PEMBANDING: M saja 20% teratas; V saja 20% teratas; dekat puncak 250 hari 20% teratas.
+Saham: riwayat 1251 hari, aktif 45 dari 60 hari, tanpa lompatan harga di luar 0,4-2,5x dalam 1250 hari dan masa pegang; >= 25 saham. Beli tutup besok, tahan 60 hari, kurang rata-rata semua saham layak bursa dan tanggal itu.
+Deret per bulan, rata-rata antar bursa, t dibagi akar 3.
+LOLOS CARI (10 bursa lama): VM >= +1,5% per 60 hari, t >= 3, >= 7/10 bursa, kedua paruh positif; DAN VM di atas M saja dan di atas dekat puncak, masing-masing t >= 2.
+Lolos -> 8 bursa baru (t >= 2, >= 6/8) -> Indonesia SEKALI. Tidak lolos = GUGUR, tidak dibuka.
+PERIKSA ALAT (satu benih): ada pola VM +1,34 t 2,1; tanpa pola VM -1,46 t -2,5 (diperiksa ulang dengan banyak benih di putaran 155).
+HASIL 154 (10 bursa lama, 213 bulan): VM +0,47% t 1,5 (7/10, tengah -2,7, unggul 42%); VM - M +0,55 t 1,9; VM - dekat puncak -0,09 t -0,2. KEPUTUSAN 154: GUGUR, Indonesia tidak dibuka untuk VM.
+Keterangan yang mencolok: V saja (lama tertinggal) +1,08% t 3,7, 10/10 bursa, paruh +1,09/+1,07; M saja -0,08.
+
+PUTARAN KE-155 (ditulis SESUDAH hasil 154, SEBELUM angka di bawah). LAMA TERTINGGAL SAJA. V = - (harga 250 hari lalu / harga 1250 hari lalu), 20% teratas, semua aturan sama dengan 154.
+ Karena V dipilih sesudah melihat 4 angka, bursa lama TIDAK dihitung sebagai bukti.
+KECURIGAAN UTAMA, ditulis lebih dulu: BIAS BERTAHAN HIDUP. Daftar saham luar berisi saham yang masih ada sekarang; saham lama tertinggal yang bangkrut hilang dari daftar, sehingga V tampak lebih baik daripada kenyataan. Lolos pun paling tinggi CALON.
+UJI 8 bursa baru (NS BK SI KS JO WA IS SA): V >= +0,8% per 60 hari, t >= 2, >= 6/8 bursa, kedua paruh positif. Lolos -> Indonesia SEKALI (Yahoo + harga lama; t >= 2, kedua paruh) lalu uji bias dengan data resmi BEI yang memuat saham mati. Tidak lolos = GUGUR.
+PERIKSA ALAT ULANG (24 benih acak): VM rata +0,32 V +0,20, simpangan t 0,82/0,66, |t| >= 2 hanya 1 dan 0 dari 24 = alat tidak condong; t -2,5 tadi kebetulan satu benih.
+HASIL 155 (8 bursa baru, 214 bulan): V +0,75% per 60 hari t 1,9, 7/8 bursa, paruh +0,95/+0,55. Perlu +0,8 dan t 2 = TIDAK LOLOS (nyaris; syarat tidak diturunkan). Indonesia TIDAK dibuka, jangan dinilai belakangan.
+STATUS: PEMBANDING. Arah sama di 17 dari 18 bursa, tetapi bias bertahan hidup belum dihitung dan bisa menghapus semuanya; +0,75% per 60 hari sebelum ongkos juga lebih kecil dari ongkos BEI 0,8-1,2% sekali putar.
+Keterangan bursa baru: VM +0,92 t 3,1 8/8, M +1,36 t 3,0 8/8 (di bursa lama -0,08): momentum setahun hanya ada di kelompok bursa ini.
