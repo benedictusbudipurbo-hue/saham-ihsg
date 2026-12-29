@@ -1,0 +1,8 @@
+PUTARAN KE-151 (ditulis 29 Des 2026 SEBELUM hasil). IKUT NAIK, TIDAK IKUT JATUH. Belum pernah diuji (putaran 91 d hanya sisa gerak di hari pasar turun >= 1%; putaran 51 beta biasa).
+Tiap 60 hari bursa, dari 250 hari terakhir, pasar = rata-rata sama rata gerak harian saham aktif (dibatasi 15%): b+ = kepekaan pada hari pasar naik, b- = kepekaan pada hari pasar turun (regresi terpisah). Gerak harian saham dibatasi 15%.
+ A1 MIRING = b+ - b- (tinggi = ikut naik, tidak ikut jatuh). A2 = b- saja (rendah = tahan jatuh). A3 KOSKEW = rata-rata sisa gerak saham x (pasar - rata-rata)^2, dibakukan (tinggi = menguat saat pasar bergerak besar).
+Beli tutup besok, tahan 60 hari. Seperlima tertinggi (A2: terendah) kurang rata-rata semua saham bursa itu (bisa dibeli tanpa short). Saham: aktif 45 dari 60 hari, 250 hari lengkap, tanpa lompatan harga di luar 0,4-2,5x; sedikitnya 25 saham.
+PENCARI: 10 bursa lama. Deret per masa 60 hari, rata-rata antar bursa. LOLOS CARI: |rata-rata| >= 1,0% per 60 hari, |t| >= 3, >= 7/10 bursa searah, kedua paruh searah. Lolos -> 8 bursa baru (t >= 2, >= 6/8) -> Indonesia sekali. Tidak lolos = GUGUR, Indonesia tidak dibuka.
+PERIKSA ALAT: buatan yang diberi untung +1,29% t 2,6 (A1); tanpa untung +0,44 t 0,9.
+HASIL 10 bursa lama, 87 masa: A1 -0,51% per 60 hari t -2,3 (2/10); A2 -0,14 t -0,5 (4/10); A3 -0,25 t -1,1 (3/10). Kebalikannya +0,25 / -0,04 / +0,05.
+KEPUTUSAN: GUGUR semua. Bursa baru dan Indonesia TIDAK dibuka, jangan dinilai belakangan. "Ikut naik tapi tidak ikut jatuh" di masa lalu tidak berlanjut; bila ada, arahnya malah sedikit terbalik.

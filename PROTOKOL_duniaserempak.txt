@@ -1,0 +1,14 @@
+PUTARAN KE-150 (ditulis 29 Des 2026 SEBELUM hasil). DUNIA SEREMPAK: bila sebagian besar bursa dunia sedang naik, apakah sebuah bursa lebih baik bulan berikutnya, melebihi yang sudah diketahui dari arahnya sendiri? Belum pernah diuji (putaran 39/43 = arah sendiri saja).
+DATA: 40 indeks negara tanpa Indonesia, tutup akhir bulan. NAIK = tutup > rata-rata 10 tutup akhir bulan. DUNIA(i) = porsi indeks LAIN yang NAIK (sedikitnya 10 indeks lain).
+ Hasil = bulan berikutnya, masuk tutup hari bursa kedua bulan itu (beda jam bursa), keluar tutup hari bursa kedua bulan sesudahnya. Bulan indeks yang bergerak > 60% dibuang.
+G1 WAKTU: DUNIA >= 50% lawan < 50%: beda hasil (tiap bulan dirata-rata antar indeks).
+G2 TAMBAHAN: hal yang sama, dipisah menurut arah indeks itu sendiri (sendiri NAIK / sendiri TURUN), dirata-rata: apakah dunia menambah keterangan?
+G3 TERTINGGAL (selisih terhadap rata-rata semua indeks bulan itu, jadi bebas dari arah dunia): a) sendiri TURUN saat DUNIA >= 70%; b) sendiri NAIK saat DUNIA <= 30%.
+KEBETULAN G1/G2: deret DUNIA digeser melingkar 300 kali (>= 12 bulan).
+LOLOS CARI: G1 beda >= +0,5%/bulan, di atas 95% geseran, positif di >= 70% indeks dan di kedua paruh (s.d. 2007, sejak 2008); G2 juga di atas 95% geseran dan positif di kedua paruh. G3: |rata-rata| >= 0,5%/bulan, |t| >= 3, kedua paruh searah.
+INDONESIA (IHSG) dibuka SEKALI hanya untuk yang lolos, paling tinggi CALON. Tidak lolos = GUGUR, IHSG tidak dilihat.
+KETERANGAN (bukan syarat): uang di indeks hanya saat DUNIA >= 50% lawan saat sendiri NAIK, biaya 0,3% per pindah, simpanan 3%/th: hasil dan penurunan terdalam.
+PERIKSA ALAT: harga buatan bergelombang dunia +2,60%/bln di atas 100% geseran 25/25; buatan tanpa pola +0,50 di atas 96% (satu benih, di batas kebetulan 5%).
+HASIL (40 indeks, 411 bulan 1992-2026, dunia naik 72% bulan): G1 +0,62%/bln tetapi hanya di atas 83% geseran, paruh +1,05/+0,27, 24/30. G2 +0,57 di atas 85%, paruh +1,23/+0,01. G3a -0,40 t -1,4; G3b -0,49 t -1,2.
+Keterangan (tengah antar indeks): tahan +5,9%/th terdalam -61; ikut dunia +7,3 / -34; ikut arah sendiri +7,0 / -32 = manfaatnya sama dengan aturan arah sendiri yang sudah ada.
+KEPUTUSAN: GUGUR. IHSG TIDAK dibuka dan jangan dinilai belakangan.
