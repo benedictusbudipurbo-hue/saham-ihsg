@@ -1,0 +1,12 @@
+PUTARAN KE-152 (ditulis 29 Des 2026 SEBELUM hasil). DIVIDEN MURAH MENURUT SEJARAHNYA SENDIRI: beli saham pembayar dividen saat imbalnya termasuk tertinggi dalam 5-10 tahun saham itu. Yang pernah: besar imbal antar saham (36), perubahan dividen (65), imbal dibanding rata-rata 3 tahun hanya sebagai satu dari 22 ciri mesin (tidak dilaporkan sendiri).
+IMBAL akhir bulan = jumlah dividen 365 hari terakhir / harga (harga dan dividen sudah disesuaikan pemecahan). Dividen > 30% harga dibuang.
+LAYAK: tiap akhir bulan ke-3 (Mar Jun Sep Des); saham aktif 45 dari 60 hari; imbal sekarang >= 1%; sejarah imbal bulanan 60-120 bulan dengan >= 80% bulan berimbal > 0. >= 15 saham layak per bursa.
+MURAH = imbal sekarang di seperlima teratas sejarahnya sendiri DAN dividen 365 hari terakhir >= 0,95 x dividen 365 hari sebelumnya (tidak dipotong).
+MAHAL = imbal di seperlima terbawah sejarahnya sendiri.
+Beli tutup hari berikutnya, tahan 250 hari, dividen dihitung (90% setelah pajak). Dividen yang dipakai hanya yang tanggal ex-nya sudah lewat.
+UKURAN: M1 MURAH kurang semua LAYAK. M2 MURAH kurang saham LAYAK dengan besar imbal yang sama (kelompok sepertiga imbal di bursa dan tanggal itu): apakah sejarah sendiri menambah keterangan di atas "imbal besar"? M3 MURAH kurang MAHAL. Deret per kuartal, rata-rata antar bursa, t dibagi 2 (tumpang tindih setahun).
+PENCARI 10 bursa lama. LOLOS CARI: M1 >= +2,0% per tahun, t >= 3, >= 7 bursa (dari yang punya data >= 8 kuartal, minimal 70%), kedua paruh positif; M2 > 0 dan t >= 2.
+Lolos -> 6 bursa baru yang datanya ada dividen (NS BK SI KS JO WA): M1 t >= 2 dan >= 4/6 -> Indonesia Yahoo 2004-26 SEKALI (t >= 2, kedua paruh; CALON). Tidak lolos = GUGUR, Indonesia tidak dibuka.
+PERIKSA ALAT: buatan yang harganya kembali ke nilai +12,1%/th t 7,2; buatan acak +3,7 t 2,2 (TIDAK nol: dividen buatan tetap, jadi yang murah memang menerima imbal lebih besar). Alat condong menguntungkan MURAH, sehingga kegagalan di bawah tidak disebabkan alat.
+HASIL 10 bursa lama (65 kuartal, 6.194 kejadian): M1 -0,33%/th t -0,3 (6/10; paruh +0,43/-1,06); M2 -0,75 t -0,8 (5/10); M3 +0,33 t 0,1. Tengah -5,3, unggul 42%. Mutlak: murah +13,2%/th, semua layak +13,5%/th (bias: hanya saham yang masih ada).
+KEPUTUSAN: GUGUR. Bursa baru dan Indonesia TIDAK dibuka, jangan dinilai belakangan. "Imbal dividen lebih tinggi dari biasanya" = biasanya harga turun dengan alasan, bukan diskon.
