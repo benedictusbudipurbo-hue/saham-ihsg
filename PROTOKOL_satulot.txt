@@ -1,0 +1,14 @@
+PUTARAN KE-144 (ditulis 29 Des 2026 SEBELUM hasil). Pengguna: "cari formula cara mendapatkan untung di ihsg terus menerus". MEMESAN SEDIKIT SUPAYA TIDAK TERJEBAK. Kelemahan formula modal kecil (putaran 143): IPO sepi (rugi) diterima penuh, IPO ramai (untung) hanya 1 lot. Dugaan dari aturan penjatahan, bukan dari hasil: bila yang dipesan hanya 1-2 lot, jebakan itu hilang karena yang rugi pun hanya 1-2 lot.
+(Masa kunci IPO 8 bulan semula akan diuji, ternyata sudah gugur di niche6: tidak diulang. Harga hak/HMETD dan waran tidak ada datanya.)
+CARA: sama persis dengan putaran 143 (IPO 319, jual pada hari pertama harga bergerak di harga rata-rata - 1%, ongkos 0,25%, uang terkunci 6 hari, simpanan BI - 0,5 dipajaki), hanya pesanannya N lot = 1, 2, 3, 5, 10 (bukan rupiah). TANPA tender, supaya jelas asalnya.
+PENJATAHAN: BURUK = penuh hanya di IPO yang tutup hari pertamanya rugi, lainnya 1 lot. KEJAM = seperti BURUK, tetapi 20% IPO yang untungnya terbesar tidak memberi SATU LOT PUN.
+LOLOS untuk suatu N bila di modal Rp10 juta DAN Rp50 juta, penjatahan KEJAM: >= 6 dari 7 tahun di atas simpanan, tidak ada tahun rugi, rata-rata >= Rp100 ribu per tahun di atas simpanan; dan BURUK tetap di atas simpanan tanpa 5% IPO terbaik.
+Lima N diuji; yang dilaporkan semuanya. Status paling tinggi CALON (data sama dengan putaran 101-102, 143). Ukuran untung dalam RUPIAH.
+Kepekaan: harga jual 3% lebih buruk lagi; jual di tutup hari pertama; tiap separuh IPO; biaya tetap Rp5.000 per IPO (materai/transfer, anggapan).
+PERIKSA ALAT: 1 lot harga Rp100 untung 50% = Rp5.000, tepat.
+HASIL (lebih dari simpanan, ribu rupiah per tahun, modal Rp10 / 50 jt), 319 IPO, harga 1 lot tengah Rp14.800:
+ KEJAM 1 lot +223/+249, 2 lot +212/+238, 3 lot +200/+226, 5 lot +177/+203 (semua 7/7 tahun, 0 tahun rugi), 10 lot +120/+146 (6/7, 0 rugi).
+ BURUK 1 lot +913/+939, 2 +902/+928, 3 +890/+916, 5 +867/+893 (7/7), 10 +810/+836 (6/7); tanpa 5% IPO terbaik 1 lot +356/+382, 10 lot +255/+281.
+ KELIMA N LOLOS semua syarat.
+KEPEKAAN 1 lot modal Rp10 jt BURUK/KEJAM: jual 3% lebih buruk +865/+188; tutup hari pertama +305/+236; separuh IPO +377 dan +543 / +110 dan +120; BIAYA TETAP Rp5.000 PER IPO +681 (6/7) / -9 (4/7) = titik lemahnya.
+KEPUTUSAN: CALON (lebih kokoh daripada putaran 143; memesan sedikit menggantikan 'Rp1 juta per IPO' sebagai cara yang dianjurkan diuji). HARAPAN WAJAR Rp5-20 ribu per IPO, Rp0,2-0,9 juta per tahun pada +-46 IPO; pada 9 IPO seperti 2026 hanya Rp0,07-0,55 juta. Tidak membesar dengan modal. Data sama dengan putaran 101-102, jadi bukan bukti baru; bukti nyata = IPO sesudah 29 Des 2026.
