@@ -1,0 +1,10 @@
+PUTARAN KE-153 (ditulis 29 Des 2026 SEBELUM hasil). REKOR SEPANJANG MASA: saham menutup di atas SEMUA penutupan sebelumnya (tidak ada lagi pemegang yang rugi). Yang pernah: tertinggi 250 hari dan 3 tahun (CALON, terkunci); rekor sepanjang masa belum pernah.
+KEJADIAN: tutup > semua tutup sebelumnya di data (riwayat >= 1250 hari), dan rekor sebelumnya >= 250 hari bursa lalu (rekor BARU sesudah lama, bukan rekor harian beruntun). Aktif 45 dari 60 hari, tanpa lompatan harga di luar 0,4-2,5x dalam 250 hari terakhir dan masa pegang. Batas: "sepanjang masa" = sejak awal data.
+PEMBANDING B: tutup tertinggi 750 hari, pertama kali dalam 250 hari, TETAPI masih di bawah rekor sepanjang datanya (masih ada pemegang lama yang rugi); riwayat dan syarat sama.
+Beli tutup besok, tahan 60 hari (utama), 20 dan 120 (keterangan). Hasil = kurang rata-rata semua saham layak bursa itu pada hari yang sama (indeks sama rata, gerak dibatasi 15%). Satu angka per bulan antar bursa; t dibagi akar 3 (120 hari: akar 6; 20 hari: 1).
+PENCARI 10 bursa lama. LOLOS: R (rekor) >= +2,0% per 60 hari, t >= 3, >= 7/10 bursa, kedua paruh positif; DAN R - B > 0 dengan t >= 2 (menambah keterangan di atas calon yang sudah ada).
+Lolos -> 8 bursa baru: R t >= 2, >= 6/8, R - B > 0 -> Indonesia SEKALI (Yahoo t >= 2 kedua paruh; BEI searah). Tidak lolos = tidak dibuka.
+PERIKSA ALAT: buatan diberi untung 9% terbaca +6,9% t 2,2 (60 hari); tanpa pola -2,2 t -0,7.
+HASIL 10 bursa lama, 60 hari: R +2,03% t 1,0 (6/10; paruh -0,70/+4,74; n 1.968 rata +0,33 tengah -3,2 unggul 43%, tanpa 5% terbaik -3,9). B +1,51 t 1,1 (8/10). R - B +0,42 t 0,2. 20 hari: R +0,23 t 0,4; B +0,96 t 1,8; R - B -0,79 t -1,1. 120 hari: R +2,49 t 0,7.
+KEPUTUSAN: GUGUR. Bursa baru dan Indonesia TIDAK dibuka, jangan dinilai belakangan.
+CATATAN untuk calon "tertinggi 3 tahun" (definisi terkunci, TIDAK diubah): kerabat dekatnya di sini (B: riwayat >= 5 tahun, belum rekor sepanjang data) hanya +0,96% per 20 hari t 1,8 di 10 bursa. Bukan uji ulang calon itu (syaratnya lain), tetapi mendukung harapan wajar yang rendah, bukan angka uji +3-4%.
