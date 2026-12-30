@@ -1,6 +1,6 @@
 {
- "dibuat": "2026-12-29 11:37",
- "tutup_bei": "2026-12-28",
+ "dibuat": "2026-12-30 09:01",
+ "tutup_bei": "2026-12-29",
  "sesi_as": "2026-12-28",
  "mulai": "2026-12-24",
  "aturan": [
@@ -25,8 +25,8 @@
     ]
    ],
    "biasa": 54,
-   "z": 0.21,
-   "as": 0.35,
+   "z": null,
+   "as": null,
    "sinyal": false,
    "lalu": [
     [
@@ -142,8 +142,8 @@
     ]
    ],
    "biasa": 54,
-   "z": 0.18,
-   "as": 0.57,
+   "z": null,
+   "as": null,
    "sinyal": false,
    "lalu": [
     [
@@ -269,8 +269,8 @@
     ]
    ],
    "biasa": 54,
-   "z": 0.21,
-   "as": 0.35,
+   "z": null,
+   "as": null,
    "sinyal": false,
    "lalu": [
     [
@@ -386,8 +386,8 @@
     ]
    ],
    "biasa": 54,
-   "z": 0.18,
-   "as": 0.57,
+   "z": null,
+   "as": null,
    "sinyal": false,
    "lalu": [
     [
@@ -513,8 +513,8 @@
     ]
    ],
    "biasa": 48,
-   "z": -0.16,
-   "as": -0.22,
+   "z": null,
+   "as": null,
    "sinyal": false,
    "lalu": [
     [
@@ -600,8 +600,8 @@
     ]
    ],
    "biasa": 52,
-   "z": 0.18,
-   "as": 0.57,
+   "z": null,
+   "as": null,
    "sinyal": false,
    "lalu": [
     [
@@ -667,8 +667,8 @@
     ]
    ],
    "biasa": 45,
-   "z": -0.43,
-   "as": -1.36,
+   "z": null,
+   "as": null,
    "sinyal": false,
    "lalu": [
     [
